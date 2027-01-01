@@ -1,0 +1,120 @@
+{
+ "pos": {
+  "t": "The f-file, and a hole on e6",
+  "line": "e4 e5 Nf3 Nc6 Bc4 f5 d3 fxe4 dxe4 Nf6 Ng5 d5",
+  "marks": [
+   "g5",
+   "f7",
+   "d5",
+   "e6",
+   "f8"
+  ],
+  "p": [
+   "You opened the f-file for your rook, but you opened the diagonal c4-g8 as well. That diagonal is the problem of this opening.",
+   "With ...d5 you block it and attack. It costs a pawn.",
+   "White is better with good play: without d3, the move 4.d4 is even stronger. Use it as a surprise."
+  ]
+ },
+ "you": [
+  [
+   "...Na5 or ...Nd4",
+   "After exd5. ...Na5 attacks the bishop on c4 and is the safer one, as in the Two Knights. ...Nd4 is the wild one."
+  ],
+  [
+   "...Bc5 and ...O-O",
+   "Fast, then the rook attacks f2."
+  ],
+  [
+   "...Bg4 or ...Bf5",
+   "Free development."
+  ],
+  [
+   "...h6",
+   "Asks the knight on g5 to go, when Nf7 is not possible."
+  ],
+  [
+   "...Qd6 or ...Qe7",
+   "Ready for long castling or to guard e6."
+  ]
+ ],
+ "them": [
+  [
+   "exd5",
+   "Do not take back with the knight: Nxf7 or Qf3 or Qh5+ comes. Take time with ...Nd4 or ...Na5."
+  ],
+  [
+   "Nf7",
+   "He attacks queen and rook. Only works when your queen has no check: see it each move."
+  ],
+  [
+   "d6",
+   "He opens the diagonal again. Look at ...Qxd6 and Nf7."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "As here, at once.",
+   "Not when his knight on c3 and queen on e2 already watch it."
+  ],
+  [
+   "...e4",
+   "Gains space and chases a knight.",
+   "Not when d4 and e5 become his."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on c5",
+   "f2."
+  ],
+  [
+   "Rook on f8",
+   "The open file."
+  ],
+  [
+   "Knight on d4 or a5",
+   "Against c2 or the bishop on c4."
+  ],
+  [
+   "Queen on d6",
+   "Centre."
+  ]
+ ],
+ "bad": [
+  "The light squares e6, f7 and g6",
+  "Before you castle, always check the bishop on c4 and a queen check on h5."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on c4",
+   "The dangerous diagonal is closed for ever."
+  ],
+  [
+   "bad",
+   "Your dark bishop",
+   "Then f2 is safe."
+  ],
+  [
+   "good",
+   "Queens, when your king cannot castle",
+   "You have a pawn less but open lines."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing ...Nxd5 after exd5",
+   "This is the Fried Liver with even less cover."
+  ],
+  [
+   "Castling before you block the diagonal",
+   "You cannot: the king would be in check."
+  ],
+  [
+   "...d6 and waiting",
+   "Then Ng5 and O-O leave you passive."
+  ]
+ ],
+ "end": "If you got his light bishop and e5 stands firm, it is playable, even with a pawn less."
+}

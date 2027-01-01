@@ -1,0 +1,120 @@
+{
+ "pos": {
+  "t": "A queen's pawn game with the knight on c3",
+  "line": "Nc3 d5 d4 Nf6 Nf3 e6 e3 Be7 Bd3 O-O O-O c5",
+  "marks": [
+   "c3",
+   "d4",
+   "d5",
+   "c5",
+   "e4"
+  ],
+  "p": [
+   "Your knight on c3 stands in front of the c-pawn. So you cannot press with c4. Your break is e4.",
+   "Black has an easy game with ...c5. You must decide if you take, hold, or play e4.",
+   "Your pieces point to the kingside: the bishop on d3 and the knight on f3 look at h7 and g5."
+  ]
+ },
+ "you": [
+  [
+   "Ne5",
+   "Supported by the d-pawn, and later by f4."
+  ],
+  [
+   "b3 and Bb2",
+   "If you want to hold the centre first."
+  ],
+  [
+   "dxc5 and e4",
+   "The sharp way: you open the centre with more pieces near his king."
+  ],
+  [
+   "f4 and Qf3",
+   "The attack with a knight on e5, the Stonewall way."
+  ],
+  [
+   "Bf4 before e3",
+   "A good order: the bishop gets out. That is what most strong players do here."
+  ]
+ ],
+ "them": [
+  [
+   "...c4",
+   "He chases your bishop from d3. Go to e2 and hit with b3 or e4 at once: his centre has no tension any more."
+  ],
+  [
+   "...Nc6 and ...Nb4",
+   "He takes the bishop. Play a3 in time."
+  ],
+  [
+   "...b5",
+   "Space on the queenside. Your answer is e4 in the centre."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "When two pieces guard e4 and ...d4 does not hurt.",
+   "Not when ...cxd4 and ...dxe4 leaves you with a weak d-pawn."
+  ],
+  [
+   "f4",
+   "With a knight on e5.",
+   "Not with the bishop still on c1 and holes on e3 and e4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d3",
+   "Looks at h7."
+  ],
+  [
+   "Knight on e5",
+   "The strongest square."
+  ],
+  [
+   "Knight on c3, later e2 and g3",
+   "Move it when the c-pawn wants to go."
+  ],
+  [
+   "Queen on f3 or e2",
+   "Supports e4 and the attack."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "e3 shut it in. b3 and Bb2, or e4, or the better order Bf4 before e3."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f6",
+   "h7 loses its guard."
+  ],
+  [
+   "bad",
+   "Your bishop on d3 for the knight on b4",
+   "The attack needs it."
+  ],
+  [
+   "good",
+   "His light bishop on b7",
+   "d5 and e6 are weaker."
+  ]
+ ],
+ "slips": [
+  [
+   "Forgetting that c4 is not possible",
+   "Do not play this like a Queen's Gambit."
+  ],
+  [
+   "A quiet game without e4",
+   "Black has ...c5 and ...b5, you have nothing."
+  ],
+  [
+   "Bxh7+ because it looks nice",
+   "Count: bishop, knight on g5, queen on h5, and where does his king go?"
+  ]
+ ],
+ "end": "Level. Your knight on c3 can be a target for ...b4. If the centre is open, the better developed side wins."
+}

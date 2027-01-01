@@ -1,0 +1,120 @@
+{
+ "pos": {
+  "t": "Let him build, then hit",
+  "line": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 Nc6",
+  "marks": [
+   "e4",
+   "d4",
+   "f4",
+   "d6",
+   "g7"
+  ],
+  "p": [
+   "White has three pawns in the middle and you have none there. That looks bad, but those pawns must be guarded.",
+   "Your bishop on g7 looks at d4. The knights attack d4 and e4. One pawn hit, ...e5 or ...c5, then shows if his centre is strong.",
+   "If you wait, he plays e5 and attacks your king. So strike before move 10."
+  ]
+ },
+ "you": [
+  [
+   "Castle",
+   "Your king is well guarded by the bishop."
+  ],
+  [
+   "...Nc6 or ...Na6",
+   "c6 attacks d4. a6 supports ...c5."
+  ],
+  [
+   "...e5",
+   "The main hit. If he takes, d6xe5 gives you a share of the centre. If he pushes f5, you play on the dark squares."
+  ],
+  [
+   "...Bg4",
+   "The knight on f3 guards d4. Pin it, and d4 shakes."
+  ],
+  [
+   "...c5",
+   "When e5 by him is no longer strong."
+  ]
+ ],
+ "them": [
+  [
+   "e5",
+   "He chases your knight. Take once on e5 and put the knight on d5 or d7. Then attack e5 with ...c5 or ...f6."
+  ],
+  [
+   "f5",
+   "He attacks g6. Keep the bishop on g7 and answer in the centre."
+  ],
+  [
+   "Qe1 and Qh4",
+   "The usual attack with f5 and Bh6. Trade the bishop on c1 or the queens, and play ...exd4 at the right time."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "When d4 is attacked twice or the knight on f3 is pinned.",
+   "Not when dxe5 and fxe5 wins time by attacking your knight."
+  ],
+  [
+   "...c5",
+   "When the knight on c6 is not in the way or has gone.",
+   "Not when d5 leaves you with no square for the knight."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g7",
+   "Your best piece. Do not trade it for a knight."
+  ],
+  [
+   "Bishop on g4",
+   "It goes out to remove the guard of d4."
+  ],
+  [
+   "Knight on f6",
+   "Keeps an eye on e4."
+  ],
+  [
+   "Rook on e8 or b8",
+   "e8 after the centre opens, b8 with ...b5 in the ...c5 lines."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "It often has no good future. Trade it for the knight on f3 and do not be sorry."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your light bishop for the knight on f3",
+   "It takes a guard of d4."
+  ],
+  [
+   "bad",
+   "The bishop on g7",
+   "Then h6, f6 and your king are open."
+  ],
+  [
+   "good",
+   "Queens",
+   "His big centre is an attacking tool. Without queens it is a target."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing without a break",
+   "...a6, ...b6 and ...Nbd7 with no hit gives him time for e5 and h4."
+  ],
+  [
+   "...Nxe4 tricks",
+   "Check that Bxh7+ or Nd5 is not the answer."
+  ],
+  [
+   "Opening h7",
+   "Keep ...h6 and ...h5 for a real reason."
+  ]
+ ],
+ "end": "If his centre pawns are traded, your bishop on g7 is stronger than his. Endgames with a white pawn on e5 that cannot be guarded are good for you."
+}

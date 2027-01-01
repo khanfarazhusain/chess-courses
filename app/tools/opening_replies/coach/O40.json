@@ -1,0 +1,119 @@
+{
+ "pos": {
+  "t": "A risky pawn for a diagonal",
+  "line": "g4 d5 Bg2 Bxg4 c4 c6 Qb3 e6 d4 Nf6",
+  "marks": [
+   "g2",
+   "d5",
+   "b7",
+   "g4",
+   "c4"
+  ],
+  "p": [
+   "This opening is a surprise weapon and objectively weak. You gave the g-pawn and have holes on f4 and h4.",
+   "What you have is the bishop on g2 and the queen on b3: both look at d5 and b7, and his light bishop has left the queenside.",
+   "If you win back the pawn on b7 or d5, you live. If he finishes development, you are simply worse."
+  ]
+ },
+ "you": [
+  [
+   "h3",
+   "A small useful move: ask the bishop on g4 to go or to take."
+  ],
+  [
+   "c4 and Qb3",
+   "Attack d5 and b7 at the same time."
+  ],
+  [
+   "cxd5",
+   "Open the diagonal when he must take with the c-pawn."
+  ],
+  [
+   "Nc3",
+   "One more attacker of d5."
+  ],
+  [
+   "Qxb7",
+   "Take when your queen has a way back and the rook on a8 is not defended well."
+  ],
+  [
+   "Bf4 and O-O-O",
+   "Your king does not belong on g1. Go long."
+  ]
+ ],
+ "them": [
+  [
+   "...Qd7 or ...Qb6",
+   "He guards b7. Trade queens if it breaks his pawns."
+  ],
+  [
+   "...Nc6 and ...e5",
+   "He opens the centre. Your king must be gone by then."
+  ],
+  [
+   "...h5 and ...Qh4",
+   "He uses your dark holes. Put the knight on f3."
+  ]
+ ],
+ "breaks": [
+  [
+   "cxd5 and e4",
+   "Opens lines when he is still undeveloped.",
+   "Not when he has castled: then the open centre hurts you."
+  ],
+  [
+   "f3",
+   "Chases the bishop from g4.",
+   "Not when h4 and g3 open for ...Qh4+."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g2",
+   "Your only strong piece."
+  ],
+  [
+   "Queen on b3",
+   "b7 and d5."
+  ],
+  [
+   "Knight on c3",
+   "d5."
+  ],
+  [
+   "King on c1",
+   "The kingside is open."
+  ]
+ ],
+ "bad": [
+  "The kingside itself",
+  "No pawn on g2 or g4 means no safe king there."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens when you got the pawn back",
+   "His better king no longer matters."
+  ],
+  [
+   "bad",
+   "Your bishop on g2",
+   "Without it you have only weaknesses."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing it in every game",
+   "Use it for a surprise. A prepared player gets a clear plus."
+  ],
+  [
+   "Castling short",
+   "The g-file is open against you."
+  ],
+  [
+   "Being a pawn down and quiet",
+   "You must make a threat each move."
+  ]
+ ],
+ "end": "Even material is fine, your bishop is good. A pawn down is bad. So win the pawn back or keep queens on."
+}

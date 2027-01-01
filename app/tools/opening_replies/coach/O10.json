@@ -1,0 +1,115 @@
+{
+ "pos": {
+  "t": "Black gets ...c6 and ...d5",
+  "line": "e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 Bd6 O-O O-O",
+  "marks": [
+   "d5",
+   "e5",
+   "b3",
+   "e4",
+   "d3"
+  ],
+  "p": [
+   "Black has two pawns in the centre, you have one and a half. So he has more space, and you have targets.",
+   "The targets are d5 and e5. Your bishop on b3 looks at d5, a rook on e1 will look at e5.",
+   "Your plan is not to attack the king. It is to make Black guard his centre until something breaks."
+  ]
+ },
+ "you": [
+  [
+   "exd5",
+   "Take when Black must take back with the c-pawn. Then d5 has no pawn beside it that can guard it."
+  ],
+  [
+   "Re1",
+   "The rook attacks e5 as soon as your e-pawn is gone."
+  ],
+  [
+   "Nc3 and Bg5",
+   "Both attack d5: the knight directly, the bishop by pinning the knight that guards it."
+  ],
+  [
+   "h3",
+   "Stops the pin on your knight, which attacks e5."
+  ],
+  [
+   "d4",
+   "The second attack on the centre. If ...e4 comes, go to e5 with the knight."
+  ]
+ ],
+ "them": [
+  [
+   "...dxe4",
+   "He releases the tension. Take back with the d-pawn: the centre is equal and your pieces are good."
+  ],
+  [
+   "...Bg4",
+   "The pin. Ask with h3. If he goes to h5, g4 is possible when your king stays safe."
+  ],
+  [
+   "...Re8 and ...Nbd7",
+   "He guards e5. Now d4 or Ng5 asks new questions."
+  ]
+ ],
+ "breaks": [
+  [
+   "d4",
+   "When e5 is attacked by the knight and the rook.",
+   "Not when ...e4 wins time by attacking your knight and bishop."
+  ],
+  [
+   "c4",
+   "Attacks d5 once more.",
+   "Not when it shuts in your own bishop on b3."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b3",
+   "Against d5 and f7."
+  ],
+  [
+   "Rook on e1",
+   "Against e5."
+  ],
+  [
+   "Knight on c3",
+   "Against d5."
+  ],
+  [
+   "Bishop on g5",
+   "Pins a guard of d5."
+  ]
+ ],
+ "bad": [
+  "The bishop on b3",
+  "If Black holds d5 it bites on stone. Then c3 and Bc2 bring it to the other diagonal."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your dark bishop for the knight on f6",
+   "It is a guard of d5."
+  ],
+  [
+   "bad",
+   "The bishop on b3 for a knight on c5 or a5, without reason",
+   "Your pressure on d5 is gone."
+  ]
+ ],
+ "slips": [
+  [
+   "Giving f7 too much hope",
+   "Bc4 and Qh5 or Ng5 wins nothing when Black has ...d5. It is a normal developing move."
+  ],
+  [
+   "Bb3 and then c3 and then Bc2 with no threat",
+   "Three slow moves give Black the whole centre."
+  ],
+  [
+   "Nxe5 when the rook on e8 pins it",
+   "Count the e-file first."
+  ]
+ ],
+ "end": "An isolated black pawn on d5 is your target in the endgame. Trade knights and dark bishops and put a piece in front of it on d4."
+}

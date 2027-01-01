@@ -1,0 +1,121 @@
+{
+ "pos": {
+  "t": "The spring",
+  "line": "c4 c5 Nf3 Nf6 g3 b6 Bg2 Bb7 O-O e6 Nc3 Be7 d4 cxd4 Nxd4 Bxg2 Kxg2 d6",
+  "marks": [
+   "b6",
+   "d6",
+   "e6",
+   "c4",
+   "d4",
+   "g2"
+  ],
+  "p": [
+   "Your pawns stand on the third row: a6, b6, d6, e6. White has all the space and nothing to attack.",
+   "It is like a pressed spring. Two moves can release it: ...b5 and ...d5. He must watch both of them all the time.",
+   "The light bishops are traded, so his king on g2 has lost its guard, and you have more room."
+  ]
+ },
+ "you": [
+  [
+   "...a6",
+   "Keeps b5 and the knight out."
+  ],
+  [
+   "...O-O, ...Nbd7",
+   "Or ...Nc6 to trade once more."
+  ],
+  [
+   "...Qb8 or ...Qc7",
+   "Behind the pawns. From b8 or b7 she supports ...b5, and looks at the long diagonal to his king."
+  ],
+  [
+   "...Rc8 and ...Re8",
+   "The rooks look at c4 and e4."
+  ],
+  [
+   "...b5 or ...d5",
+   "Count each move. When it works, play it at once."
+  ]
+ ],
+ "them": [
+  [
+   "Qd4 and Rd1",
+   "He presses on d6. Guard it with ...Ra7-d7 or ...Rfd8 and ...Ne8."
+  ],
+  [
+   "b3 and Bb2 or Ba3",
+   "He holds c4, attacks d6 from a3. Keep the bishop on e7 or f8."
+  ],
+  [
+   "f4 or g4",
+   "He attacks. Hit in the centre with ...d5: his king is open."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "When c4 is pinned or guarded only once.",
+   "Not when cxb5 axb5 and Nxb5 wins a pawn."
+  ],
+  [
+   "...d5",
+   "When the pieces on e7 and d8 are safe after the centre opens.",
+   "Not when his rook on d1 looks at your queen."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on b8 or b7",
+   "Both breaks and the long diagonal."
+  ],
+  [
+   "Rook on c8",
+   "Against c4."
+  ],
+  [
+   "Knight on d7",
+   "Goes to c5 or e5, guards b6."
+  ],
+  [
+   "Bishop on e7 or f8",
+   "Guards d6. Later ...Bf6 is possible."
+  ]
+ ],
+ "bad": [
+  "The pawn on d6",
+  "Your only weak point. Two guards are always needed."
+ ],
+ "trades": [
+  [
+   "good",
+   "Knights on c6",
+   "Less space is a smaller problem."
+  ],
+  [
+   "bad",
+   "The dark bishop",
+   "d6 and b6 need it."
+  ],
+  [
+   "good",
+   "The light bishops, as here",
+   "His king is thinner."
+  ]
+ ],
+ "slips": [
+  [
+   "Moving without looking at b5 and d5",
+   "Each turn ask: does one of the breaks work now?"
+  ],
+  [
+   "Getting impatient",
+   "The Hedgehog likes to wait. Change nothing if nothing is attacked."
+  ],
+  [
+   "...e5 without reason",
+   "It gives him d5 for the rest of the game."
+  ]
+ ],
+ "end": "Good when one of the breaks was played. If not, guard d6 and b6 and keep rooks active on the c-file."
+}

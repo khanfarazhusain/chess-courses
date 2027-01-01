@@ -1,0 +1,113 @@
+{
+ "pos": {
+  "t": "Less space, no weakness",
+  "line": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bc4 O-O O-O",
+  "marks": [
+   "e4",
+   "d6",
+   "d4"
+  ],
+  "p": [
+   "White has a pawn on the fourth row, yours is on the third. He has more room, but your position has no holes.",
+   "The e-file is half open for you: your rook on e8 will look at the pawn on e4. This is your main target.",
+   "You free your game with one pawn move: ...d5 or ...c5. Until then, place your pieces and wait for the moment."
+  ]
+ },
+ "you": [
+  [
+   "...Re8",
+   "The rook looks at e4. White must spend a piece to guard it."
+  ],
+  [
+   "...Bf8",
+   "The bishop makes room for the rook and still guards g7 and d6."
+  ],
+  [
+   "...Nbd7 and ...Nc5 or ...Ne5",
+   "The knight attacks e4 from c5 or the bishop on c4 from e5."
+  ],
+  [
+   "...c6",
+   "Takes b5 and d5 away from White's knights and prepares ...d5."
+  ],
+  [
+   "...d5",
+   "When e4 is pinned to your attack, this move makes you equal at once."
+  ]
+ ],
+ "them": [
+  [
+   "e5",
+   "He pushes when your knight on f6 has no good square. Keep the rook on e8 and take on e5."
+  ],
+  [
+   "f4",
+   "It makes room for an attack, but e4 loses a guard. Answer with ...Re8 and ...Bf8 and attack e4."
+  ],
+  [
+   "Nf5",
+   "The knight comes near your king. Trade it with the bishop from c8, or push it back with ...g6 after ...Bf8."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "When e4 is attacked by a rook and a knight. Count: what takes on d5, what takes back?",
+   "Not when your bishop on e7 has no guard after exd5."
+  ],
+  [
+   "...c5",
+   "To push the knight from d4, if d5 cannot be used by White at once.",
+   "Not when a white knight can sit on d5 for the rest of the game."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e8",
+   "Against e4."
+  ],
+  [
+   "Knight on c5 or e5",
+   "It attacks e4, d3 and c4."
+  ],
+  [
+   "Bishop on f8, later g7",
+   "Out of the way of the rook."
+  ],
+  [
+   "Queen on c7 or a5",
+   "She leaves the d-file, where White's rook will come."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "Your own knight on d7 often shuts it in. Decide early: bishop first to g4 or e6, or knight first and ...b6 later."
+ ],
+ "trades": [
+  [
+   "good",
+   "One or two minor pieces",
+   "You have less room, so each trade makes your position easier."
+  ],
+  [
+   "bad",
+   "Your dark bishop",
+   "Then d6 is hard to hold."
+  ]
+ ],
+ "slips": [
+  [
+   "3...Bg4",
+   "After dxe5 you have to give this bishop for the knight, or you lose a pawn. Play 3...exd4."
+  ],
+  [
+   "...Nxe4 tricks without a count",
+   "After ...Nxe4 and Bxf7+ White often wins the pawn back with your king outside."
+  ],
+  [
+   "Waiting too long",
+   "Without ...d5 or ...c5 White brings all pieces and attacks. Have the plan ready by move 10."
+  ]
+ ],
+ "end": "If you got ...d5 in, the endgame is equal. If d6 is still weak, keep a knight on c5 or e5 in front of it and avoid trading all the minor pieces."
+}

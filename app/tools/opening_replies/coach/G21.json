@@ -1,0 +1,115 @@
+{
+ "pos": {
+  "t": "Active, but on thin ice",
+  "line": "e4 e5 Nf3 f5 Nxe5 Qf6 d4 d6 Nc4 fxe4 Nc3 Qg6",
+  "marks": [
+   "e4",
+   "g6",
+   "f8",
+   "c4",
+   "d5"
+  ],
+  "p": [
+   "Material is equal. Your pawn on e4 takes f3 and d3 away from his pieces, and the f-file is half open for your rook.",
+   "But your queen had to move early and your king is still on e8. White is ahead in development.",
+   "Be honest: White is clearly better with good play. You need sharp play and his mistakes."
+  ]
+ },
+ "you": [
+  [
+   "...Nf6",
+   "Guards e4 and d5."
+  ],
+  [
+   "...Be7 and ...O-O",
+   "As fast as possible. Then the rook on f8 is your best piece."
+  ],
+  [
+   "...c6 or ...a6",
+   "Holds b5 and d5."
+  ],
+  [
+   "...Bg4 or ...Nc6",
+   "Attack d4 when e4 is safe."
+  ]
+ ],
+ "them": [
+  [
+   "f3",
+   "He attacks e4. ...exf3 Qxf3 helps him to develop; look at ...Nf6 and keep the pawn if you can."
+  ],
+  [
+   "Bf4 and Ne3",
+   "He looks at d5, d6 and c7. Develop, don't grab."
+  ],
+  [
+   "d5",
+   "He takes c6. Then e5 is free for your knight by d7."
+  ],
+  [
+   "Nb5",
+   "He attacks c7. ...Kd8 or ...Na6 is ugly, so have ...c6 or ...a6 in time."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "Chases the knight on c4 and holds e4.",
+   "Not when Ne5 comes with attack on the queen."
+  ],
+  [
+   "...c5",
+   "Against d4, after castling.",
+   "Not when d5 and d6 become weak."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on g6",
+   "Guards e4, looks at g2."
+  ],
+  [
+   "Knight on f6",
+   "The centre."
+  ],
+  [
+   "Rook on f8",
+   "The half open file."
+  ],
+  [
+   "Bishop on e7",
+   "Lets you castle."
+  ]
+ ],
+ "bad": [
+  "The diagonal h5-e8 and the squares e6 and g6",
+  "Without the f-pawn your king is easy to check. Castle soon."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "Your king is then safe, and the pawn on e4 is not bad."
+  ],
+  [
+   "bad",
+   "The knight on f6",
+   "It holds e4 and your king side."
+  ]
+ ],
+ "slips": [
+  [
+   "Taking g2 with the queen",
+   "Most of the time it loses time or the queen."
+  ],
+  [
+   "Playing it against prepared players",
+   "3.Nxe5 and 3.Bc4 are both hard for you."
+  ],
+  [
+   "Leaving c7 alone",
+   "Nb5 is a real threat in each line."
+  ]
+ ],
+ "end": "Without queens your e-pawn is both strong and weak. Guard it with ...d5 and you are close to equal."
+}

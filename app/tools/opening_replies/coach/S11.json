@@ -1,0 +1,120 @@
+{
+ "pos": {
+  "t": "You give the bishop, you take the centre",
+  "line": "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nf3 d6 Nc3 g5",
+  "marks": [
+   "e4",
+   "d4",
+   "f6",
+   "g5",
+   "c3"
+  ],
+  "p": [
+   "You gave a bishop for a knight. For that you have a full centre and quick development.",
+   "He has the two bishops and has pushed ...g5 and ...h6. That takes space, but his king has no quiet place on the kingside.",
+   "He wants to open the game for the bishops later. You want to use your time now."
+  ]
+ },
+ "you": [
+  [
+   "Qd2 and O-O-O",
+   "Fast. Your rook stands on d1 behind the centre."
+  ],
+  [
+   "h4",
+   "Attack g5 while his pieces are at home."
+  ],
+  [
+   "e5",
+   "Chase the queen from f6 and open the d-file."
+  ],
+  [
+   "Bb5+ or Bc4 and Be2",
+   "Develop with a question for him."
+  ],
+  [
+   "Nb5 or Ne4",
+   "After e5, towards d6 and f6."
+  ]
+ ],
+ "them": [
+  [
+   "...Bg7 and ...Nc6",
+   "He attacks d4. Guard it with the rook on d1, or push e5."
+  ],
+  [
+   "...g4",
+   "He chases the knight. Go to e1 or h4, the pawn on g4 becomes weak."
+  ],
+  [
+   "...c5 or ...e5",
+   "He opens lines for his bishops. Play d5 or trade queens: with queens off his king is fine but your development counts."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When dxe5 and dxe5 wins time on the queen.",
+   "Not when his bishop on g7 then attacks e5 and wins it."
+  ],
+  [
+   "h4",
+   "When your rook is on h1 and g5 cannot be held.",
+   "Not when ...g4 comes with an attack on your knight that has no square."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on d2 or e3",
+   "Connects the rooks."
+  ],
+  [
+   "Rook on d1",
+   "Behind d4."
+  ],
+  [
+   "Knight on c3",
+   "Against d5 and b5."
+  ],
+  [
+   "Bishop on c4 or b5",
+   "Active, because it is your only one."
+  ]
+ ],
+ "bad": [
+  "The dark squares",
+  "Your bishop that covered them is gone. Keep pawns and knights on e5 and d4 to cover them."
+ ],
+ "trades": [
+  [
+   "good",
+   "One of his bishops for a knight",
+   "The pair is his long-term plus."
+  ],
+  [
+   "good",
+   "Queens, when you have more development and his pawns are loose",
+   "g5 and h6 become targets."
+  ],
+  [
+   "bad",
+   "Opening the long diagonal a1-h8",
+   "His bishop on g7 wants only this."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing slowly",
+   "Two bishops win long games."
+  ],
+  [
+   "Forgetting b2 after ...Qxf6 and ...Bg7",
+   "Look at it each time the d-pawn moves."
+  ],
+  [
+   "2.Bg5 Ne4",
+   "He attacks your bishop. Know Bf4 or h4."
+  ]
+ ],
+ "end": "Try to close it or to attack g5 and h6. An open endgame against the two bishops is not what you want."
+}
