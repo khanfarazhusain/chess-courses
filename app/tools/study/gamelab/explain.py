@@ -426,6 +426,7 @@ def explain(g, meta, raw, sans, op, year, players, upto=None):
                     k2 = next((j for j in range(k + 1, min(len(line), k + 3) + 1) if calm(x, line, j)), None)
                     if k2: k = k2; d, w = total(k)
                     else: d, w = 0, ''
+                if d <= -2 and v > -90 or d >= 2 and v < 90 and abs(v) < 9000: d, w = 0, ''                   # the piece comes back after the end of the line
                 fc = F if line[0] == u else facts(x, mm, z, last, tm, None, (), end, book, None, h)[0]; idea = [list(f[1:]) for f in pick(fc, 2, ('threat', 'threatmate', 'route', 'prepare', 'matein'))]
                 vd = [level(v)]
                 if w and d and abs(v) < 9000: vd.append([('r_win' if v > 35 else 'r_hcomp') if d > 0 else 'r_lose' if v < -35 else 'r_comp', w])
