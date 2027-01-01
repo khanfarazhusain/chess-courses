@@ -83,10 +83,10 @@
       out.push({ ply: o.ply, step: o.step, kind: o.kind, head: o.head, fen: c.fen(), last: u, ar: [arrow(u, mine ? 'move' : 'his'), ...w.ar], calc: { sans, k, start: o.ply + (o.after ? 1 : 0) }, cp: last ? o.e : null, t: [!k && o.t && `<b>The idea:</b> ${o.t}`, say, last && o.end, last && !o.quiet && gain(o.fen, c.fen())].filter(Boolean) }); });
     return out;
   }
-  /* which tool now: 0 checks and captures (CCT), 1 a target (Burger), 2 a plan, 3 take back. The answer comes from the lines of the lab, the steps on the board from study/walk.js */
+  /* which tool now: 1 a move that hits a target (Burger, comes first), 0 checks and captures (CCT), 2 a plan, 3 take back. The answer comes from the lines of the lab, the steps on the board from study/walk.js */
   function tool(fen, m, prev) {
     const best = m.c[0], mv = new Chess(fen).move(mk(best.u[0])), two = m.c[1], gap = two ? Math.abs(best.e - two.e) : 300, back = prev && mv.captured && prev.slice(2, 4) === mv.to, hard = /[+#]/.test(mv.san) || (mv.captured && !back);
-    return back ? 3 : hard && gap >= 50 ? 0 : sort(fen, best.u[0]) === 'attack' && gap >= 25 ? 1 : 2;
+    return back ? 3 : (w => w >= 3 || (w >= 2 && gap >= 25))(Walk.power(fen, best.u[0]).n) ? 1 : hard && gap >= 50 ? 0 : 2;
   }
   const FILES = 'abcdefgh', men = c => c.board().flat().map((p, k) => p && { ...p, sq: FILES[k & 7] + (8 - (k >> 3)) }).filter(Boolean);
   function mates(fen) {                                       // mating patterns that the pieces near his king could give
@@ -99,11 +99,11 @@
   }
   /* every pawn move by itself: the four questions, then his answer on the board */
   function pawnSteps(fen, m, p, prev, later) {
-    const q = pawns(fen, m.pp), bst = Math.max(...q.map(x => x.e * (L.hero === 'w' ? 1 : -1))), out = [{ ply: p, step: 5, kind: '5 Pawn moves', head: later ? 'For your eye: the pawn moves here' : 'Which pawn may go forward now?', fen, last: prev, ar: q.map((x, k) => arrow(x.u, x.good ? 'move' : 'hit', k + 1)), list: q.map(x => [x.s, x.good ? 'Right now. See why in the next steps.' : 'Wrong now. See why in the next steps.', x.good ? '✓' : '✗']),
+    const q = pawns(fen, m.pp), bst = Math.max(...q.map(x => x.e * (L.hero === 'w' ? 1 : -1))), out = [{ ply: p, step: 6, kind: '6 Pawn moves', head: later ? 'For your eye: the pawn moves here' : 'Which pawn may go forward now?', fen, last: prev, ar: q.map((x, k) => arrow(x.u, x.good ? 'move' : 'hit', k + 1)), list: q.map(x => [x.s, x.good ? 'Right now. See why in the next steps.' : 'Wrong now. See why in the next steps.', x.good ? '✓' : '✗']),
       t: ['<b>A pawn can never go back.</b> So ask four questions before each pawn move: what does it do, what does it leave behind, is it safe there, and is my king still safe?', 'Green arrows are right now, red arrows are wrong now.'], cp: L.ev[p] }];
     q.forEach((x, k) => { const w = Walk.pawn(fen, x.u), v = m.pp[k], u = ucis(v[0]);
-      out.push({ ply: p, step: 5, kind: `5 Pawn move ${k + 1} of ${q.length}`, head: `${x.s}: ${x.good ? 'right now' : 'not now'}`, fen, last: prev, ar: [arrow(x.u, x.good ? 'move' : 'hit')], m: w.m, rows: [...w.rows, ...w.when, ['The idea', all(v[2], k)], ['So', x.good ? `<b>✓ Right.</b> Stockfish gives ${sign(x.e)} after it. Nothing is lost.` : `<b>✗ Wrong now.</b> ${all(v[3], k)} Stockfish gives ${sign(x.e)} after it.`]], t: [], cp: L.ev[p] });
-      if (u.length > 1) out.push(...line({ ply: p, step: 5, kind: `5 Pawn move ${k + 1}: his answer`, head: `${x.s}, and then?`, fen, u: u.slice(0, 5), t: '', e: x.e, end: x.good ? 'So the pawn move holds.' : `<b>That is why it is wrong now.</b> ${all(v[3], k)} The same move can be right later, when this answer is gone.` })); });
+      out.push({ ply: p, step: 6, kind: `6 Pawn move ${k + 1} of ${q.length}`, head: `${x.s}: ${x.good ? 'right now' : 'not now'}`, fen, last: prev, ar: [arrow(x.u, x.good ? 'move' : 'hit')], m: w.m, rows: [...w.rows, ...w.when, ['The idea', all(v[2], k)], ['So', x.good ? `<b>✓ Right.</b> Stockfish gives ${sign(x.e)} after it. Nothing is lost.` : `<b>✗ Wrong now.</b> ${all(v[3], k)} Stockfish gives ${sign(x.e)} after it.`]], t: [], cp: L.ev[p] });
+      if (u.length > 1) out.push(...line({ ply: p, step: 6, kind: `6 Pawn move ${k + 1}: his answer`, head: `${x.s}, and then?`, fen, u: u.slice(0, 5), t: '', e: x.e, end: x.good ? 'So the pawn move holds.' : `<b>That is why it is wrong now.</b> ${all(v[3], k)} The same move can be right later, when this answer is gone.` })); });
     return out;
   }
   const pawns = (fen, v) => v.map(([l, e, t, bad], k) => { const u = ucis(l), good = !bad.length; return { u: u[0], s: new Chess(fen).move(mk(u[0])).san, e, good, t: `${all(t, k)}${good ? '' : ` <b>Not now:</b> ${all(bad, k)}`}` }; });
@@ -116,24 +116,24 @@
       chapter(p);
       const fen = c.fen(), mine = c.turn() === L.hero, prev = L.ucis[p - 1];
       if (m.c) {
-        const ph = L.chapters.filter(x => x.at <= p && x.f).pop(), deep = !L.op && ph && ph.f !== 'Opening' && !c.in_check() && window.Walk, ask = { ply: p, step: deep ? 6 : 1, kind: 'Your move', head: `${num(p)} You are to move`, fen, last: prev, ask: true, t: [`<b>The point of this position:</b> ${m.see}`], cp: L.ev[p] }; let k = 0;
-        if (deep) {                                            // the seven steps, all on the board
+        const ph = L.chapters.filter(x => x.at <= p && x.f).pop(), deep = !L.op && ph && ph.f !== 'Opening' && !c.in_check() && window.Walk, ask = { ply: p, step: deep ? 7 : 1, kind: 'Your move', head: `${num(p)} You are to move`, fen, last: prev, ask: true, t: [`<b>The point of this position:</b> ${m.see}`], cp: L.ev[p] }; let k = 0;
+        if (deep) {                                            // the eight steps, all on the board
           m.seven = true; k = tool(fen, m, prev); const w = prev ? does(L.fens[p - 1], prev, null, false).t : '', put = l => F.push(...l.map(x => ({ ply: p, fen, last: prev, t: [], cp: L.ev[p], ...x })));
-          put(Walk.safety(fen, L.hero, { what: w })); put(Walk.cct(fen, L.hero, { k })); if (k === 1 || k === 2) put(Walk.burger(fen, L.hero, { k }));
-          if (k === 2) { const short = p - planned < 8; if (!short) planned = p; put((ph.f === 'Endgame' ? Walk.ending : Walk.middle)(fen, L.hero, { short, air: short ? [] : mates(fen) })); }
-          if (m.pp && k !== 0 && k !== 3) F.push(...pawnSteps(fen, m, p, prev)); F.push(ask);
+          put(Walk.safety(fen, L.hero, { what: w })); put(Walk.burger(fen, L.hero, { k, best: m.c[0].u[0] })); if (k === 0 || k === 2) put(Walk.cct(fen, L.hero, { k }));
+          if (k === 2) { const short = p - planned < 8; if (!short) { planned = p; put(Walk.strategy(fen, L.hero)); } put((ph.f === 'Endgame' ? Walk.ending : Walk.middle)(fen, L.hero, { short, air: short ? [] : mates(fen) })); }
+          if (m.pp && k === 2) F.push(...pawnSteps(fen, m, p, prev)); F.push(ask);
         } else { const s = look(fen, L.fens[p - 1], prev); F.push({ ply: p, step: 1, kind: 'Look', head: `${num(p)} Ask the board first`, fen, last: prev, rows: s.rows, m: s.m, t: [], cp: L.ev[p] }, ask); }
-        const st = x => (deep ? 6 : x);
-        F.push({ ply: p, step: st(2), kind: 'Candidates', head: 'Which moves come into question?', fen, last: prev, ar: m.c.map((x, k) => arrow(x.u[0], 'line', k + 1)), list: m.c.map(x => [x.s, x.t, sort(fen, x.u[0])]), t: ['Look for checks first, then captures, then attacks, then quiet moves.'], cp: L.ev[p] });
+        const st = x => (deep ? 7 : x);
+        F.push({ ply: p, step: st(2), kind: 'Candidates', head: 'Which moves come into question?', fen, last: prev, ar: m.c.map((x, k) => arrow(x.u[0], 'line', k + 1)), list: m.c.map(x => [x.s, x.t, sort(fen, x.u[0])]), t: ['Take the moves that hit a target first, then checks and captures, then quiet moves.'], cp: L.ev[p] });
         m.c.forEach((x, k) => { if (x.u.length > 1) F.push(...line({ ply: p, step: st(3), kind: 'Calculation', head: `Candidate ${k + 1} of ${m.c.length}: ${x.s}`, fen, u: x.u, t: x.t, e: x.e, end: `<b>End of the line.</b> ${full(x.v)}` })); });
         if (m.w) F.push(...line({ ply: p, step: st(3), kind: 'Tempting, but wrong', head: `Why not ${m.w.s}?`, fen, u: m.w.u, t: m.w.t, e: m.w.e, end: `<b>The point:</b> ${m.w.v}` }));
         const pick = m.c.findIndex(x => x.s === L.names[p]);
         F.push({ ply: p, step: st(4), kind: 'The choice', head: `Compare, then play ${L.names[p]}`, fen, last: prev, ar: m.c.map((x, k) => arrow(x.u[0], k === pick ? 'move' : 'his', k + 1)), list: m.c.map(x => [x.s, x.u.length > 1 ? full(x.v) : x.t, x.e == null ? '' : sign(x.e)]), pick, t: [], after: `<b>Why ${h(L.names[p])}:</b> ${m.d}`, cp: L.ev[p] });
-        if (m.pp && deep && (k === 0 || k === 3)) F.push(...pawnSteps(fen, m, p, prev, true));
+        if (m.pp && deep && k !== 2) F.push(...pawnSteps(fen, m, p, prev, true));
       }
       const mv = c.move(L.names[p]), u = mv.from + mv.to + (mv.promotion || ''); L.ucis.push(u); L.fens.push(c.fen());
       const fell = cost(L.ev[p], L.ev[p + 1], !(p % 2));
-      F.push({ ply: p, step: mine ? (m.seven ? 7 : 5) : 0, played: true, kind: mine ? 'Played' : 'His move', head: `${num(p)} ${mv.san}`, fen: c.fen(), last: u, m: m.m, ar: m.ar, cp: L.ev[p + 1],
+      F.push({ ply: p, step: mine ? (m.seven ? 8 : 5) : 0, played: true, kind: mine ? 'Played' : 'His move', head: `${num(p)} ${mv.san}`, fen: c.fen(), last: u, m: m.m, ar: m.ar, cp: L.ev[p + 1],
         t: [], rows: [['Purpose', m.p], m.a && [mine ? 'Attacks and guards' : 'What it does', m.a], m.g && [mine ? 'Your plan' : 'His plan', m.g], mine && !c.game_over() && ['Safety check: his answers', safe(c.fen())], m.x && [mine ? 'What was missed' : 'His mistake', m.x],
           ['Stockfish', `${sign(L.ev[p])} before, ${sign(L.ev[p + 1])} after${fell ? `: ${fell}` : ''}`]].filter(Boolean), rule: m.r });
       (m.b || []).forEach((x, k) => F.push(...line({ ply: p, step: 6, after: true, kind: x.gift ? 'His mistake' : 'He plays something else', head: `What if he plays ${x.s}?`, fen: c.fen(), u: x.u, t: `${x.pc ? `${x.pc}% of club players choose this. ` : ''}${x.gift ? `It is a mistake, and ${h(x.a)} uses it.` : `Your answer is ${h(x.a)}.`}`, e: x.e, end: `<b>Why ${h(x.a)}:</b> ${h(x.v)}` })));
@@ -163,8 +163,8 @@
     const calc = f.calc && `<p class="lbln">${f.calc.sans.map((s, k) => { const p = f.calc.start + k; return `${k === 0 || p % 2 === 0 ? num(p) : ''}<b class="${k === f.calc.k ? 'on' : ''}">${h(s)}</b>`; }).join(' ')}</p>`;
     const keys = [...new Set([...(f.ar || []).map(a => a[2]), ...(f.m || []).map(a => a[1])])];
     const ph = L.chapters.filter(x => x.at <= f.ply && x.f).pop();
-    const M = L.moves[f.ply] || {}, nm = M.seven ? ['Safety', 'CCT', 'Burger', 'Plan', 'Pawns', 'Calculate', 'Play'] : ['Look', 'Candidates', 'Calculate', 'Compare', 'Play'].concat(M.b ? ['What if?'] : []), have = new Set(F.filter(x => x.ply === f.ply).map(x => x.step));
-    const steps = f.step ? `<div class="lbst${nm.length > 5 ? ' six' : ''}" role="group" aria-label="Steps of this move">${nm.map((t, k) => `<button data-lab="step" data-k="${k + 1}" ${have.has(k + 1) ? '' : 'disabled title="Not needed in this position"'} class="${f.step === k + 1 ? 'on' : f.step > k + 1 && have.has(k + 1) ? 'done' : ''}" ${f.step === k + 1 ? 'aria-current="step"' : ''}><i>${k + 1}</i>${t}</button>`).join('')}</div>` : '';
+    const M = L.moves[f.ply] || {}, nm = M.seven ? ['Safety', 'Burger', 'CCT', 'Strategy', 'Plan', 'Pawns', 'Calculate', 'Play'] : ['Look', 'Candidates', 'Calculate', 'Compare', 'Play'].concat(M.b ? ['What if?'] : []), have = new Set(F.filter(x => x.ply === f.ply).map(x => x.step));
+    const steps = f.step ? `<div class="lbst${nm.length > 6 ? ' eight' : nm.length > 5 ? ' six' : ''}" role="group" aria-label="Steps of this move">${nm.map((t, k) => `<button data-lab="step" data-k="${k + 1}" ${have.has(k + 1) ? '' : 'disabled title="Not needed in this position"'} class="${f.step === k + 1 ? 'on' : f.step > k + 1 && have.has(k + 1) ? 'done' : ''}" ${f.step === k + 1 ? 'aria-current="step"' : ''}><i>${k + 1}</i>${t}</button>`).join('')}</div>` : '';
     return `<div class="lbh"><span class="lbk">${f.kind}</span><span>${ph ? `${ph.f} · ` : ''}${Math.round(100 * i / (F.length - 1))}%</span></div>${steps}<h3>${f.head}</h3>${calc || ''}${f.t.map(t => `<p>${t}</p>`).join('')}${f.rows ? `<dl class="lbt">${f.rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''}
       ${f.list ? `<div class="lbl">${f.list.map(([s, t, g], k) => `<div class="${f.pick === k ? 'on' : ''}"><b>${k + 1}. ${h(s)}</b>${g ? `<em>${g}</em>` : ''}<small>${t}</small></div>`).join('')}</div>` : ''}${f.gm ? f.gm.map(([n, t, y]) => `<button class="stbtn" data-go="study/lab/${n}">🧪 ${h(t)}, ${y}</button>`).join('') : ''}${f.after ? `<p>${f.after}</p>` : ''}${f.go ? `<p class="lbrule lbgo">${f.go}</p>` : ''}${f.pick != null ? '<p class="lbkey">The numbers are Stockfish after each line (plus: White is better).</p>' : ''}
       ${f.calc && f.cp != null ? `<p><b>Stockfish:</b> ${Math.abs(f.cp) >= 9000 ? words(f.cp) : `${f.cp > 0 ? '+' : f.cp < 0 ? '−' : ''}${(Math.abs(f.cp) / 100).toFixed(1)}`} <span class="lbkey">(plus: White is better)</span></p>` : ''}${f.rule ? `<p class="lbrule"><b>Rule for your games:</b> ${f.rule}</p>` : ''}
