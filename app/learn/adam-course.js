@@ -708,7 +708,7 @@
   /* the recorded games with the sides that count: Adam's own side, and the player's side of a Lichess game */
   function adamGames() {
     const L = window.Games ? Games.list() : [];
-    return L.map(g => ({ g, side: (adamName(g.white) || (g.src === 'lichess' && g.me === 'w') ? 'w' : '') + (adamName(g.black) || (g.src === 'lichess' && g.me === 'b') ? 'b' : '') })).filter(x => x.side && x.g.moves && x.g.moves.length > 8);
+    return L.map(g => ({ g, side: (adamName(g.white) || (g.src === 'lichess' && g.me === 'w') ? 'w' : '') + (adamName(g.black) || (g.src === 'lichess' && g.me === 'b') ? 'b' : '') })).filter(x => x.side && x.g.moves && !x.g.startFen && x.g.moves.length > 8);
   }
   const plies = x => { const l = []; for (let i = 6; i < x.g.moves.length; i++) if (x.side.includes(i % 2 ? 'b' : 'w')) l.push(i); return l; };
   const practiceCount = () => adamGames().reduce((n, x) => n + plies(x).length, 0);
