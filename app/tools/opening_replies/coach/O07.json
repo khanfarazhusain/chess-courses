@@ -1,0 +1,111 @@
+{
+ "pos": {
+  "t": "A slow Italian with a knight on c3",
+  "line": "e4 e5 Nc3 Nf6 Bc4 Nc6 d3 Bb4 Bg5 d6 Nf3 Na5 Bb3 h6 Bd2 O-O O-O",
+  "marks": [
+   "e4",
+   "d3",
+   "c3",
+   "d5",
+   "b4"
+  ],
+  "p": [
+   "The centre is closed with pawns on e4 and d3 against e5 and d6. Your knight on c3 holds d5, the most important square.",
+   "Your f-pawn is still free to move, because the king's knight often comes out late. f4 is the special idea of the Vienna.",
+   "Black's easiest plan is ...d5. If you stop it, your game is pleasant."
+  ]
+ },
+ "you": [
+  [
+   "Hold d5",
+   "The knight on c3 and the bishop on c4 or b3 look at it together. When nobody can chase a knight from there, jump in with Nd5."
+  ],
+  [
+   "Answer ...Nxb3 with axb3",
+   "Your a-rook gets an open file and your centre gets one more pawn to help."
+  ],
+  [
+   "Castle",
+   "Then the pin on c3 does not hurt any more."
+  ],
+  [
+   "Bring the knight from f3 to h4 and f5, or play f4",
+   "Your play is on the kingside. Prepare f4 by moving the knight on f3."
+  ]
+ ],
+ "them": [
+  [
+   "...Bxc3",
+   "He doubles your pawns. bxc3 gives you the b-file and more pawns for d4. Do not fear it."
+  ],
+  [
+   "...Na5 and ...Nxb3",
+   "He takes the bishop. That cost him three knight moves. Take with the a-pawn."
+  ],
+  [
+   "...c6 and ...d5",
+   "His real plan. Trade on d5, and attack e5, which has lost its pawn guard."
+  ]
+ ],
+ "breaks": [
+  [
+   "f4",
+   "When the knight is no longer on f3 and your king is safe. It opens the f-file against f7.",
+   "Not when ...Bc5+ or ...exf4 gives Black's pieces the square e5 for free."
+  ],
+  [
+   "d4",
+   "After bxc3, when two pawns can support it.",
+   "Not before your pieces are out: the centre opens for both."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c3, later d5",
+   "Goes in when it cannot be chased."
+  ],
+  [
+   "Bishop on b3 or c4",
+   "Points at f7 and d5."
+  ],
+  [
+   "Bishop on d2 or g5",
+   "g5 pins the knight that guards d5."
+  ],
+  [
+   "Rook on f1 or a1",
+   "f1 for the f-pawn, a1 after axb3."
+  ]
+ ],
+ "bad": [
+  "The bishop on c4 when ...Na5 comes",
+  "Decide before it happens: make room with a3 or a4, or agree to the trade on b3."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your bishop on g5 for the knight on f6",
+   "That knight guards d5. After Bxf6 your own knight sits there."
+  ],
+  [
+   "good",
+   "His bishop for your knight on c3, if you take back with the b-pawn",
+   "Your centre becomes bigger."
+  ]
+ ],
+ "slips": [
+  [
+   "Ng5 without support",
+   "Black castles, and ...d5 wins time. Attack f7 only with two pieces and the king still on e8."
+  ],
+  [
+   "Nd5 too early",
+   "Black takes, you take back, and the square d5 is now filled with your own pawn."
+  ],
+  [
+   "Forgetting ...Nxe4",
+   "The trick ...Nxe4 and ...d5 wins the piece back. Look for it after Bc4."
+  ]
+ ],
+ "end": "You often have the better bishop or the open a-file. A knight on d5 in an endgame is worth more than a small pawn weakness."
+}

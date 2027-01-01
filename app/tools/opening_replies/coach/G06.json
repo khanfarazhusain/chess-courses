@@ -1,0 +1,120 @@
+{
+ "pos": {
+  "t": "Two open files for a pawn",
+  "line": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6",
+  "marks": [
+   "c4",
+   "e5",
+   "d6",
+   "d1",
+   "c1"
+  ],
+  "p": [
+   "You have a lead of about two moves and the c- and d-files are open for your rooks.",
+   "His queen has no quiet place: on d8 a rook on d1 looks at her, on c7 a rook on c1.",
+   "The weak point is d6, and your break is e5."
+  ]
+ },
+ "you": [
+  [
+   "Qe2",
+   "Frees d1 and supports e5."
+  ],
+  [
+   "Rd1",
+   "On the same file as his queen."
+  ],
+  [
+   "Bf4 or Be3, and Rac1",
+   "The last pieces. Now every piece works."
+  ],
+  [
+   "e5",
+   "The break. When d6 is pinned on the queen, it wins something."
+  ],
+  [
+   "Nd5",
+   "The famous sacrifice. Only when your rook is on e1 or d1 and his king is on e8."
+  ]
+ ],
+ "them": [
+  [
+   "...Be7 and ...e5",
+   "He blocks. Then d5 is a fine square for your knight and your bishop is open."
+  ],
+  [
+   "...a6 and ...Qc7",
+   "Put the rook on c1 and look at Nd5."
+  ],
+  [
+   "...Ng4 or ...Ne5",
+   "He trades. Less pieces help him, so avoid it or win time."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When your rook stands on d1 and the queen on e2.",
+   "Not when he takes and then your knight must move too."
+  ],
+  [
+   "b4",
+   "When he castled and his knight can be chased.",
+   "Not when c3 or b4 then hangs."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on e2",
+   "The usual square."
+  ],
+  [
+   "Rook on d1 and rook on c1",
+   "Both open files."
+  ],
+  [
+   "Bishop on c4 or b3",
+   "Pressure on e6, sacrifices on e6 and d5."
+  ],
+  [
+   "Knight on c3",
+   "Jumps to d5 or b5."
+  ]
+ ],
+ "bad": [
+  "The pawn you gave",
+  "You never get it back automatically. Look for d6 each move."
+ ],
+ "trades": [
+  [
+   "bad",
+   "Queens",
+   "He is then simply a pawn up."
+  ],
+  [
+   "bad",
+   "One pair of knights on d4",
+   "It helps him to breathe."
+  ],
+  [
+   "good",
+   "The pawn on e4 for the pawn on d6",
+   "Lines open to his king."
+  ]
+ ],
+ "slips": [
+  [
+   "Sacrificing without the rooks",
+   "First all pieces, then the sacrifice."
+  ],
+  [
+   "Playing Bg5 as a habit",
+   "Here it often does little. f4 or e3 is better."
+  ],
+  [
+   "h3 too late",
+   "...Ng4 and ...Qb6 against f2 is a known trick."
+  ]
+ ],
+ "end": "He is happy if he gets there. Only when d6 or the c-file brings a pawn back, it is level."
+}

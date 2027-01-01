@@ -1,0 +1,125 @@
+{
+ "pos": {
+  "t": "The race on two sides",
+  "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7",
+  "marks": [
+   "d5",
+   "e5",
+   "e4",
+   "d6",
+   "g1",
+   "c5"
+  ],
+  "p": [
+   "The centre is locked: d5 and e4 against d6 and e5. So both sides attack where their pawns point.",
+   "His pawns point to the queenside: c5 is his break. Yours point to the kingside: ...f5 is your break.",
+   "He is usually faster. But his attack wins pawns, yours wins the king."
+  ]
+ },
+ "you": [
+  [
+   "...Nd7 or ...Ne8 or ...Nh5",
+   "Move the knight from f6, so that the f-pawn can go."
+  ],
+  [
+   "...f5",
+   "Attack e4. This is the move you need before anything else."
+  ],
+  [
+   "...f4",
+   "Close the centre completely. Now his king has no help from the middle."
+  ],
+  [
+   "...g5, ...Ng6, ...h5 and ...g4",
+   "The pawn storm. Open the g-file."
+  ],
+  [
+   "...Rf7 and ...Bf8",
+   "The rook goes to g7 or h7, the bishop guards d6 and c7."
+  ]
+ ],
+ "them": [
+  [
+   "b4 and c5",
+   "His whole play. Guard d6 with ...Bf8 and ...Ne8, and do not answer on the queenside more than you must."
+  ],
+  [
+   "Nb5 and cxd6",
+   "He attacks c7 and d6. Take back with the c-pawn and keep a guard on c7."
+  ],
+  [
+   "exf5",
+   "He opens the game before ...f4. Take back with the g-pawn in most cases: you keep e4 under control."
+  ],
+  [
+   "f3",
+   "He holds e4. Good: then ...f4 comes and g4 is your target."
+  ]
+ ],
+ "breaks": [
+  [
+   "...f5",
+   "As soon as the knight has left f6.",
+   "Not when exf5 gives him the square e4 for a knight and you cannot attack it."
+  ],
+  [
+   "...g4",
+   "When it opens a line against his king. Prepare with ...h5 and a rook on g7.",
+   "Not when he can close everything with g4 or h4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on g6",
+   "Goes to h4 or f4."
+  ],
+  [
+   "Knight on f6",
+   "Back later, to support ...g4."
+  ],
+  [
+   "Rook on f7, then g7",
+   "Behind the attack and a guard of c7."
+  ],
+  [
+   "Bishop on c8",
+   "Stays there! It supports ...g4 and is needed for the sacrifice on h3."
+  ]
+ ],
+ "bad": [
+  "The bishop on g7",
+  "Your own pawn on e5 blocks it. Bring it to f8 as a guard, or trade it with ...Bh6."
+ ],
+ "trades": [
+  [
+   "bad",
+   "The light bishop from c8",
+   "Without it the attack on his king has no last move."
+  ],
+  [
+   "good",
+   "Your dark bishop for his on h6",
+   "Yours is bad, his is good."
+  ],
+  [
+   "bad",
+   "Queens",
+   "The race is then only about the queenside, and he wins that one."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing on both sides",
+   "...a5 once to slow b4 is fine. After that go forward with the f-pawn."
+  ],
+  [
+   "...fxe4 too early",
+   "You lose the chance to play ...f4, and he gets e4 for a piece."
+  ],
+  [
+   "Counting pawns in the attack",
+   "If he wins c7 and you win the king, the pawn was nothing."
+  ]
+ ],
+ "end": "A locked endgame is bad for you: his queenside pawns break through. Keep queens and keep going forward."
+}

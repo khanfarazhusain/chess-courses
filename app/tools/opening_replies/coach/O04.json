@@ -1,0 +1,116 @@
+{
+ "pos": {
+  "t": "The Spanish centre",
+  "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O",
+  "marks": [
+   "e4",
+   "c3",
+   "e5",
+   "d6",
+   "b5",
+   "b3"
+  ],
+  "p": [
+   "White puts quiet pressure on e5 for the whole opening. You do not want to win the pawn. You want Black to be busy with it.",
+   "You will build d4 with the support of c3. Black then has to decide: hold e5, take on d4, or let you push d5. Each choice gives you a different game.",
+   "The queenside pawns on a6 and b5 took space, but they can be attacked with a4."
+  ]
+ },
+ "you": [
+  [
+   "h3",
+   "Before d4. It stops the pin ...Bg4, which would attack your guard of d4."
+  ],
+  [
+   "d4",
+   "Now your centre is complete. Keep the tension: you do not have to take on e5."
+  ],
+  [
+   "Nbd2, Nf1, Ng3",
+   "The Spanish knight tour. Guard e4 from d2, then go on to g3 or e3, where f5 and d5 are near."
+  ],
+  [
+   "Bc2",
+   "The bishop leaves before ...Na5 hits it, guards e4, and looks at h7 when the centre moves."
+  ],
+  [
+   "a4",
+   "The second front. Attack b5 when Black's pieces are busy in the centre."
+  ]
+ ],
+ "them": [
+  [
+   "...Na5 and ...c5",
+   "Black chases your bishop and hits d4. Play Bc2 and hold the centre. His knight on a5 is then out of play."
+  ],
+  [
+   "...Re8 and ...Bf8",
+   "He attacks e4 as soon as the e-file opens. Keep Re1 and Bc2, and e4 has enough guards."
+  ],
+  [
+   "...d5",
+   "He breaks when your pieces are not ready. Count e4 and d5 before you make a slow move like a4."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "When Black's knight on c6 has to move to a bad square, and the centre is closed. Then play on the side: c4 or a4 on the left, Nh2 and f4 on the right.",
+   "Not while you still want to attack e5: d5 takes away your own pressure."
+  ],
+  [
+   "a4",
+   "When the pawn on b5 needs its guards. If Black plays ...b4, c4 becomes a good square.",
+   "Not before your centre is safe."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on c2 or b3",
+   "b3 looks at f7, c2 guards e4. Move it when ...Na5 comes, not before."
+  ],
+  [
+   "Knight on g3 or e3",
+   "It looks at f5 and d5."
+  ],
+  [
+   "Rook on e1",
+   "Guards e4 and makes f1 free for the knight."
+  ],
+  [
+   "Bishop on c1",
+   "Is good at home. It goes to g5 or e3 when the knight has left d2."
+  ]
+ ],
+ "bad": [
+  "The bishop on b3 or c2",
+  "After d5 it bites on your own pawn. Then bring it to a4 or d1, or open a file for your rooks."
+ ],
+ "trades": [
+  [
+   "bad",
+   "The light bishop for the knight on a5",
+   "It is the piece you built the opening around."
+  ],
+  [
+   "good",
+   "Your dark bishop for the knight on f6 when the centre is closed",
+   "Without that knight, d5 and the kingside light squares are yours."
+  ]
+ ],
+ "slips": [
+  [
+   "Bxc6 and Nxe5 on move 4 or 5",
+   "After 4.Bxc6 dxc6 5.Nxe5 Qd4 Black wins the pawn back at once with a good game."
+  ],
+  [
+   "d4 before h3",
+   "...Bg4 pins the knight, and the pawn on d4 begins to shake."
+  ],
+  [
+   "A lost bishop: d4 too early, then ...b5, ...c5, ...c4",
+   "When Black has pawns on a6, b5 and c5, be sure the bishop on b3 has a way out. This trap is called the Noah's Ark."
+  ]
+ ],
+ "end": "A closed endgame suits you if b5 is weak and your knight reaches d5 or f5. In an open endgame, the a-file decides: open it with a4 and put a rook there first."
+}

@@ -1,0 +1,120 @@
+{
+ "pos": {
+  "t": "Two centre pawns against a ready army",
+  "line": "c4 Nf6 Nc3 e6 Nf3 Bb4 Qc2 O-O e4 d6 d4 e5 a3 Bxc3+ bxc3 exd4 cxd4",
+  "marks": [
+   "c4",
+   "d4",
+   "e4",
+   "b4",
+   "e8"
+  ],
+  "p": [
+   "You have three pawns in the centre and the two bishops. He has better development, and your king is still on e1.",
+   "The pawn on e4 is the point of attack: his knight and the rook on the e-file will look at it.",
+   "So the first moves are defence. After you castled your centre is very strong."
+  ]
+ },
+ "you": [
+  [
+   "Bd3",
+   "Guards e4 and prepares to castle. If he takes on e4, you get open lines."
+  ],
+  [
+   "O-O",
+   "At once."
+  ],
+  [
+   "Re1",
+   "The third guard of e4, when his rook comes to e8."
+  ],
+  [
+   "Bb2",
+   "Supports d4 and looks at g7."
+  ],
+  [
+   "e5 or d5",
+   "Push when all is guarded. Your bishops open."
+  ]
+ ],
+ "them": [
+  [
+   "...Re8 and ...Bg4",
+   "He attacks e4 and the guard of d4. Nd2 or Bd3 and Re1 hold both."
+  ],
+  [
+   "...Nxe4",
+   "He takes at once. Bd3 wins time, and then you castle: you have open lines for a pawn."
+  ],
+  [
+   "...c5",
+   "He attacks d4. d5 closes, and your bishops need f4."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When his knight on f6 has no good square.",
+   "Not when your king is on the e-file."
+  ],
+  [
+   "c5",
+   "Opens lines for the bishops against d6.",
+   "Not when d4 then is alone."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d3",
+   "e4 and h7."
+  ],
+  [
+   "Bishop on b2",
+   "g7."
+  ],
+  [
+   "Rook on e1",
+   "Behind e4."
+  ],
+  [
+   "Queen on c2 or c3",
+   "c2 guards e4, c3 looks at g7."
+  ]
+ ],
+ "bad": [
+  "The king on e1",
+  "Until you have castled, every open line is his."
+ ],
+ "trades": [
+  [
+   "good",
+   "His light bishop",
+   "Your light squares around c4 and e4 are then safe."
+  ],
+  [
+   "bad",
+   "One of your bishops for a knight",
+   "The pair is your trump."
+  ],
+  [
+   "good",
+   "Queens, when your centre holds",
+   "Two bishops and a centre are good in an endgame."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing for the attack before castling",
+   "He opens the e-file."
+  ],
+  [
+   "a3 too late",
+   "If he can go back to a5 or c5, you got nothing for it."
+  ],
+  [
+   "Qc2 and e4 with the knight on b1 side weak",
+   "Look at ...Nc6-d4 when the pawn is not on d4."
+  ]
+ ],
+ "end": "Good for you with two bishops and the centre, if the c4 and d4 pawns are guarded."
+}

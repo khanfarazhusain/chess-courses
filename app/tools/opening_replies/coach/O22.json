@@ -1,0 +1,121 @@
+{
+ "pos": {
+  "t": "Your bishop is out, his centre comes later",
+  "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O",
+  "marks": [
+   "c4",
+   "f5",
+   "b4",
+   "a4",
+   "c6",
+   "e6"
+  ],
+  "p": [
+   "You took on c4 to give your light bishop a life. White used the move a4 to win the pawn back, and that left a hole on b4.",
+   "He wants one thing: e4. Your bishop on f5, the knight on f6 and the bishop on b4, which attacks the knight on c3, all work against that move.",
+   "If e4 comes, your bishop goes to g6 or g4 and attacks the centre from there."
+  ]
+ },
+ "you": [
+  [
+   "...O-O",
+   "The king first."
+  ],
+  [
+   "...Nbd7",
+   "Supports ...c5 and ...e5."
+  ],
+  [
+   "...Bg6",
+   "Before or after Nh4 or Qe2 and e4. From g6 it still looks at e4."
+  ],
+  [
+   "...c5 or ...e5",
+   "One of these must come. They take away his space."
+  ],
+  [
+   "...a5",
+   "Fixes b4 for your pieces for the rest of the game."
+  ]
+ ],
+ "them": [
+  [
+   "Qe2 and e4",
+   "The main plan. Let him play it when you can answer ...Bg6 or ...Bg4 and then ...e5."
+  ],
+  [
+   "Nh4",
+   "He takes your bishop. Let him take on g6: you get the h-file, and his knight has used three moves."
+  ],
+  [
+   "e5",
+   "He gives you d5. Put a knight there for ever."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When White's centre is on d4 and e4 and your rook can come to d8.",
+   "Not when d5 gives him a passed pawn that is guarded."
+  ],
+  [
+   "...e5",
+   "When e4 has been played: d4 is then attacked.",
+   "Not when Nxe5 and a pin decide."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on f5, g6 or g4",
+   "Against e4 or the knight on f3."
+  ],
+  [
+   "Bishop on b4",
+   "Holds the knight that supports e4. Nobody can chase it with a pawn."
+  ],
+  [
+   "Knight on d5 or b4",
+   "After e5 or a trade."
+  ],
+  [
+   "Rooks on c8 and d8",
+   "Opposite the open lines."
+  ]
+ ],
+ "bad": [
+  "The bishop on f5 when he plays e4",
+  "Know its next square in advance, or the centre pawns win time."
+ ],
+ "trades": [
+  [
+   "good",
+   "The light bishop for a knight on h4 or d2",
+   "After ...hxg6 your king stays safe and you have the h-file."
+  ],
+  [
+   "good",
+   "The knight on c3",
+   "Then e4 has one friend less."
+  ],
+  [
+   "bad",
+   "The dark bishop too early",
+   "The dark squares on the queenside are your property."
+  ]
+ ],
+ "slips": [
+  [
+   "Trying to keep the pawn on c4",
+   "After a4, ...b5 loses more than it holds."
+  ],
+  [
+   "...e6 before ...Bf5",
+   "The bishop is locked in and you play a bad Semi-Slav."
+  ],
+  [
+   "Taking on f3 when it helps him",
+   "gxf3 gives him a guard of e4 and two bishops."
+  ]
+ ],
+ "end": "Equal. The hole on b4 and his pawn on a4 are for you. A knight on b4 or d5 is worth a lot."
+}

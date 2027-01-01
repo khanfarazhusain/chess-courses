@@ -1,0 +1,115 @@
+{
+ "pos": {
+  "t": "Two side pawns and a long diagonal",
+  "line": "e4 a6 d4 b5 Nf3 Bb7 Bd3 e6 O-O c5 c3 Nf6 Re1 Be7",
+  "marks": [
+   "b5",
+   "b7",
+   "e4",
+   "d4",
+   "c5"
+  ],
+  "p": [
+   "You gave White the centre. You have space on the queenside and attack e4 and d4 from the side.",
+   "...c5 is the most important move. Without it you have only pawn moves.",
+   "You are behind in development, so keep the centre closed until you have castled."
+  ]
+ },
+ "you": [
+  [
+   "...c5",
+   "Done early. It attacks d4."
+  ],
+  [
+   "...Nf6 and ...Be7",
+   "Attack e4 and get ready to castle."
+  ],
+  [
+   "...O-O",
+   "Before he plays e5 and a4."
+  ],
+  [
+   "...d6 or ...d5",
+   "d6 holds e5. d5 attacks e4 once more."
+  ],
+  [
+   "...Nc6 or ...Nbd7",
+   "Finish the development and use the c-file."
+  ]
+ ],
+ "them": [
+  [
+   "a4",
+   "He attacks b5. Answer ...b4 or ...c4, or take, when your rook is guarded. Do not lose the pawn."
+  ],
+  [
+   "e5",
+   "The knight goes to d5. That is a strong square: his c-pawn is on c3."
+  ],
+  [
+   "dxc5 and e5",
+   "He opens the d-file. Take with the bishop and castle at once."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "When your king is safe and e5 by him would give you a good French.",
+   "Not when exd5 opens the e-file against your king."
+  ],
+  [
+   "...c4",
+   "When his bishop must leave d3 and e4 gets weaker.",
+   "Not when b3 breaks your chain."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b7",
+   "Against e4."
+  ],
+  [
+   "Knight on d5",
+   "After e5."
+  ],
+  [
+   "Queen on b6 or c7",
+   "b6 presses on d4."
+  ],
+  [
+   "Rook on c8",
+   "On the file that opens after ...cxd4."
+  ]
+ ],
+ "bad": [
+  "The king on e8",
+  "You made two pawn moves before development. It pays you back if he opens the centre."
+ ],
+ "trades": [
+  [
+   "good",
+   "Knights and the light bishops",
+   "His space is worth less."
+  ],
+  [
+   "bad",
+   "The bishop on b7 for nothing",
+   "It is your pressure."
+  ]
+ ],
+ "slips": [
+  [
+   "Too many pawn moves",
+   "...a6, ...b5, ...c5 is enough. Then pieces."
+  ],
+  [
+   "...b4 too early",
+   "It gives c4 to his knight."
+  ],
+  [
+   "Forgetting Bxb5 and a4 tricks",
+   "When your rook on a8 has no guard, axb5 wins something."
+  ]
+ ],
+ "end": "Your queenside majority after ...cxd4 is not bigger, so the endgame is about equal. A knight on d5 and the c-file are your assets."
+}

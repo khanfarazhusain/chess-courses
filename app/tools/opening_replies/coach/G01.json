@@ -1,0 +1,112 @@
+{
+ "pos": {
+  "t": "A knight on e5 and a pawn on f4 to win back",
+  "line": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 d4 d6",
+  "marks": [
+   "e5",
+   "d4",
+   "e4",
+   "f4",
+   "g4",
+   "f7"
+  ],
+  "p": [
+   "Black has an extra pawn on f4, but the pawns on f4 and g4 are far from home and cannot guard each other.",
+   "You have the whole centre. The f-pawn is gone, so the f-file will be yours after you take on f4.",
+   "Both kings are a little open. Whoever finishes development first has the attack."
+  ]
+ },
+ "you": [
+  [
+   "Nd3",
+   "The knight goes back and attacks f4. Do not stay on e5 and lose time."
+  ],
+  [
+   "Bxf4",
+   "Win the pawn back. Then your pieces are out and his king has no pawns in front."
+  ],
+  [
+   "Nc3",
+   "Guards e4. Every piece helps."
+  ],
+  [
+   "Qe2 and O-O-O, or Kf2",
+   "Choose the king's place by looking at where his pieces aim. Long castling is common here."
+  ]
+ ],
+ "them": [
+  [
+   "...Nxe4",
+   "He takes your centre pawn. Play Qe2: the pin on the e-file wins back time or a pawn."
+  ],
+  [
+   "...Bg7 and ...O-O",
+   "He wants to hit d4 and e4. Keep d4 guarded with c3."
+  ],
+  [
+   "...d5",
+   "He opens the centre. Take on d5 only if your king is safe."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When his knight on f6 has no good square.",
+   "Not when your king is still in the middle and dxe5 opens the e-file."
+  ],
+  [
+   "c3",
+   "To hold d4.",
+   "Not if the knight needs c3 and d4 is guarded in another way."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on f4",
+   "After it takes the pawn it guards e5 and looks at d6."
+  ],
+  [
+   "Knight on c3",
+   "Guards e4, can jump to d5."
+  ],
+  [
+   "Knight on d3",
+   "Attacks f4, later goes to f2 to attack g4."
+  ],
+  [
+   "Queen on e2 or d2",
+   "Ready for long castling."
+  ]
+ ],
+ "bad": [
+  "Your king on e1",
+  "The diagonal e1-h4 is weak without the f-pawn. Look at ...Qe7, ...Bh4 and ...Nh5-g3 each move."
+ ],
+ "trades": [
+  [
+   "good",
+   "The pawn on e4 for the pawn on f4",
+   "The files open and his king is weak too."
+  ],
+  [
+   "bad",
+   "Queens, when you are still a pawn down",
+   "Then only the pawn counts."
+  ]
+ ],
+ "slips": [
+  [
+   "Looking only for the attack",
+   "The King's Gambit is often won in the endgame, because g4 and f4 fall."
+  ],
+  [
+   "Leaving the knight on e5 after ...d6",
+   "It must move at once: d3 is the square."
+  ],
+  [
+   "Forgetting h4",
+   "Your own h-pawn needs a guard. The knight on d3 or the rook does it."
+  ]
+ ],
+ "end": "Often fine for you: his pawns f4, g4 and h7 are split, yours are together. Attack g4 with the knight from f2."
+}

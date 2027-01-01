@@ -1,0 +1,125 @@
+{
+ "pos": {
+  "t": "You give the centre and attack it",
+  "line": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 O-O",
+  "marks": [
+   "d4",
+   "e4",
+   "c3",
+   "g7",
+   "c7"
+  ],
+  "p": [
+   "White has the centre he always wanted: pawns on c3, d4 and e4. You gave it to him on purpose.",
+   "A big centre needs guards. Your bishop, knight, queen and c-pawn all attack one point, d4.",
+   "If d4 falls or must go forward, your pieces get the best squares. If the centre holds, you are worse. So every move must attack."
+  ]
+ },
+ "you": [
+  [
+   "...c5",
+   "At once. The first and most important hit."
+  ],
+  [
+   "...Nc6",
+   "The second attacker of d4."
+  ],
+  [
+   "...Bg4",
+   "Takes or pins the knight that guards d4."
+  ],
+  [
+   "...cxd4 and ...Qa5+",
+   "The check makes him block badly and can lead to a good endgame."
+  ],
+  [
+   "...Rd8 and ...Rc8",
+   "Rooks on the open files."
+  ]
+ ],
+ "them": [
+  [
+   "d5",
+   "He goes forward with a gain of space. Move the knight to e5 or a5, and attack the pawn with ...e6."
+  ],
+  [
+   "Rb1",
+   "He leaves the long diagonal and looks at b7. Take the a2 pawn only when you know the way home."
+  ],
+  [
+   "h4 or Bh6",
+   "He attacks your king with the centre behind him. Hit the centre harder: that is your answer to every attack."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "Right after castling.",
+   "Never delay it. One move later he has Be2, O-O and Be3."
+  ],
+  [
+   "...e6",
+   "When his pawn is on d5. Opening the e-file helps your rook.",
+   "Not when the passed d-pawn then runs."
+  ],
+  [
+   "...b6",
+   "To support c5 or to get the bishop to a6.",
+   "Not when d5 locks it out."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g7",
+   "Attacks d4 and, after d5, the rook on a1."
+  ],
+  [
+   "Knight on c6, then a5",
+   "Attacks d4, later c4."
+  ],
+  [
+   "Bishop on g4",
+   "Against the guard on f3."
+  ],
+  [
+   "Queen on a5",
+   "Checks and attacks c3 and a2."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "If g4 is not possible, play ...b6 and ...Bb7 against e4."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens on d2 or c3",
+   "Without queens his centre pawns are only targets."
+  ],
+  [
+   "good",
+   "The light bishop for the knight on f3",
+   "d4 loses its guard."
+  ],
+  [
+   "bad",
+   "The bishop on g7",
+   "Both your attack and your king depend on it."
+  ]
+ ],
+ "slips": [
+  [
+   "Development without attack",
+   "...b6, ...Bb7, ...Nd7 without ...c5: he has a free centre."
+  ],
+  [
+   "Taking a2 or c3 without counting",
+   "Your queen can be trapped, or Bb5 and d5 come with time."
+  ],
+  [
+   "...cxd4 too early",
+   "After cxd4 his c-file is open too. Do it with a follow-up: ...Nc6, ...Bg4 or ...Qa5+."
+  ]
+ ],
+ "end": "Very good for you when his centre is fixed: your extra queenside pawn can run, and your rook takes the c-file. Be careful of a passed d-pawn on d6."
+}

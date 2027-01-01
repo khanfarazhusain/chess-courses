@@ -1,0 +1,120 @@
+{
+ "pos": {
+  "t": "The pawn chain",
+  "line": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3",
+  "marks": [
+   "d4",
+   "e5",
+   "d5",
+   "e6",
+   "c5"
+  ],
+  "p": [
+   "White's pawns stand on d4 and e5, yours on e6 and d5. He has room on the kingside, you have room on the queenside.",
+   "A chain is attacked at its base. His base is d4, so ...c5 is not a pawn move, it is the whole opening.",
+   "Later ...f6 attacks the head on e5. With both moves you take his centre apart."
+  ]
+ },
+ "you": [
+  [
+   "...c5 and ...Nc6",
+   "Two attackers on d4."
+  ],
+  [
+   "...Qb6",
+   "The third one, and she looks at b2."
+  ],
+  [
+   "...cxd4 and ...Bc5",
+   "Trade on d4 and bring the bishop out. It attacks the knight on d4 and the bishop on e3."
+  ],
+  [
+   "...a6 and ...b5",
+   "Your space is on this side. Push when your centre is stable."
+  ],
+  [
+   "...O-O and ...f6",
+   "Open the f-file for your rook when his f-pawn is fixed on f4."
+  ]
+ ],
+ "them": [
+  [
+   "Qd2 and O-O-O",
+   "He guards d4 again and plans f5. Be quick on the queenside with ...a6, ...b5 and ...b4."
+  ],
+  [
+   "f5",
+   "He attacks e6. If you take, his e-pawn and the f-file open. Keep a piece on e6's guard: the knight on d7 or the bishop."
+  ],
+  [
+   "dxc5",
+   "He gives up the base. Take back with a piece and then attack e5: it has lost its friend."
+  ]
+ ],
+ "breaks": [
+  [
+   "...f6",
+   "When your king is safe and e6 is guarded. It gives your pieces air.",
+   "Not when exf6 leaves e6 alone on an open file with his rook on e1."
+  ],
+  [
+   "...c4",
+   "Only when his bishop on d3 must move and your pawns can run to b4.",
+   "Not as a habit: it takes the pressure off d4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c6",
+   "Against d4 and e5."
+  ],
+  [
+   "Queen on b6 or a5",
+   "Against d4, b2 and c3."
+  ],
+  [
+   "Bishop on c5",
+   "Your good bishop, out of the chain."
+  ],
+  [
+   "Rook on c8 and f8",
+   "On the files you open."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "Your own pawns on e6 and d5 lock it in. Trade it with ...b6 and ...Ba6, or open the chain with ...f6 and ...e5."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bad bishop for his good one on d3",
+   "This is a small victory every time."
+  ],
+  [
+   "good",
+   "Pieces in general",
+   "You have less room."
+  ],
+  [
+   "bad",
+   "Your dark bishop for a knight on d4, if he can then use d6 and c5",
+   "Those squares have no pawn guard."
+  ]
+ ],
+ "slips": [
+  [
+   "Castling into an attack",
+   "With his bishop on d3 and the knight gone from f6, look at Bxh7+ before you castle."
+  ],
+  [
+   "Taking b2 with the queen",
+   "Ask what happens after Rb1. Often a3 or Na4 locks her in."
+  ],
+  [
+   "Forgetting ...c5",
+   "Without it White has a free attack. Play it by move 5."
+  ]
+ ],
+ "end": "If you win d4 or trade his good bishop, the endgame is good for you. If you are left with a bishop behind e6 and d5 against a knight on d4, it is hard."
+}

@@ -1,0 +1,115 @@
+{
+ "pos": {
+  "t": "A centre that runs",
+  "line": "e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4 d5 Nxe5 dxe4 Nxc6 Qg5",
+  "marks": [
+   "e4",
+   "g5",
+   "g2",
+   "c6",
+   "e2"
+  ],
+  "p": [
+   "Pieces hang on both sides. White has a knight on c6 that you will take, you attack g2 and b5.",
+   "Your pawn on e4 is strong: it takes f3 and d3 away. Your c-pawns will be broken.",
+   "You must know these moves. This is a sharp line, and one careless move loses."
+  ]
+ },
+ "you": [
+  [
+   "...Nf6",
+   "After Qe2, guard e4 and develop."
+  ],
+  [
+   "...Qxg2",
+   "Only when your king can stand the check by Ne5 or Nd4 with a discovered attack."
+  ],
+  [
+   "...Bg4, ...O-O-O",
+   "Quick development on the long side."
+  ],
+  [
+   "...bxc6 and ...Bd6",
+   "When his knight leaves with check or is taken."
+  ]
+ ],
+ "them": [
+  [
+   "Qe2",
+   "The main move. ...Nf6 and then f4 comes: take it or go to h4."
+  ],
+  [
+   "f4",
+   "He guards, and attacks your queen. ...Qxf4 or ...Qh4+ g3 Qh3."
+  ],
+  [
+   "Ne5+",
+   "He saves the knight with check. ...c6 and both bishop and knight are attacked."
+  ],
+  [
+   "d4",
+   "He gives g2 and opens his bishop onto your queen."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e3",
+   "Breaks his position when he has not castled.",
+   "Not when he just takes it."
+  ],
+  [
+   "...Bd6",
+   "Against a knight on e5.",
+   "Not when e4 falls."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on g5, h4 or h3",
+   "Near his king."
+  ],
+  [
+   "Knight on f6",
+   "Guards e4."
+  ],
+  [
+   "Bishop on d6 or c5",
+   "Against e5, h2 or d4."
+  ],
+  [
+   "Rook on e8 or d8",
+   "Open files after castling long."
+  ]
+ ],
+ "bad": [
+  "The pawn on e4 and your broken c-pawns",
+  "In an ending they are targets. Your play is now."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens, if you have your pawn back",
+   "The bishops are good on open lines."
+  ],
+  [
+   "bad",
+   "The knight on f6",
+   "It is the only guard of e4."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing it from memory for eight moves and then thinking",
+   "Learn the ideas: e4, g2, b5, and his check on e5."
+  ],
+  [
+   "4.d3 as an answer",
+   "Many players choose it. Then ...fxe4 dxe4 Nf6 and ...d6 or ...Bc5 is normal play."
+  ],
+  [
+   "Leaving the king on e8",
+   "The open e-file will decide."
+  ]
+ ],
+ "end": "Often level with opposite chances: you have two bishops, he has better pawns."
+}

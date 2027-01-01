@@ -1,0 +1,121 @@
+{
+ "pos": {
+  "t": "Space on the king's side",
+  "line": "Nf3 d5 g3 Nf6 Bg2 c5 O-O Nc6 d3 e6 Nbd2 Be7 e4 O-O",
+  "marks": [
+   "e4",
+   "d3",
+   "g2",
+   "e5",
+   "f4",
+   "h4"
+  ],
+  "p": [
+   "You let him take the centre and the queenside. You take the kingside with e5.",
+   "The pawn on e5 will push his knight away from f6. Then his king has no guard, and your pieces come: Nf1, h4, Bf4, Ng4, Qd2.",
+   "He attacks on the other side with ...b5, ...a5, ...b4. He will win something there. You must win the king."
+  ]
+ },
+ "you": [
+  [
+   "Re1",
+   "Supports e5."
+  ],
+  [
+   "e5",
+   "Now. The knight on f6 has to go to d7 or e8."
+  ],
+  [
+   "Nf1",
+   "On its way to h2 and g4, or to e3."
+  ],
+  [
+   "h4",
+   "Takes g5, and h5 or h6 will follow."
+  ],
+  [
+   "Bf4 and Qd2",
+   "Guard e5 and look at h6."
+  ]
+ ],
+ "them": [
+  [
+   "...b5, ...a5, ...a4",
+   "Let him. Answer one time with a3 if it slows him, but do not play on his side."
+  ],
+  [
+   "...f6",
+   "He attacks your e5. Take, and then e6 and d5 are weak on the open e-file."
+  ],
+  [
+   "...dxe4",
+   "He opens the game early. Take back: you have a good centre and easy play."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When the rook is on e1 and he has castled short.",
+   "Not when he can castle long. Then keep the centre and play exd5 or c3."
+  ],
+  [
+   "h5 and h6",
+   "When his bishop or knight cannot stop it. It makes holes around the king.",
+   "Not when ...h5 by him blocks it for good."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on g4 or h2",
+   "Looks at f6 and h6."
+  ],
+  [
+   "Bishop on f4",
+   "Holds e5."
+  ],
+  [
+   "Bishop on g2",
+   "Defends the king and holds ...d4 and ...c4 back."
+  ],
+  [
+   "Queen on d2, then h6",
+   "The last attacker."
+  ]
+ ],
+ "bad": [
+  "The bishop on g2",
+  "Behind e4 or looking at d5 it has little to do. After exd5 or when it goes to h3 it becomes useful."
+ ],
+ "trades": [
+  [
+   "good",
+   "His dark bishop for yours",
+   "f6, g7 and h6 have no guard."
+  ],
+  [
+   "bad",
+   "Your knight that goes to g4",
+   "It is the key to f6 and h6."
+  ],
+  [
+   "bad",
+   "Queens",
+   "Without them his queenside pawns win."
+  ]
+ ],
+ "slips": [
+  [
+   "e4 and then nothing",
+   "If you do not go e5, he simply has more space."
+  ],
+  [
+   "Playing it when he has a bishop on g7",
+   "This plan works against ...e6. Against ...g6, play c3 and d4 instead."
+  ],
+  [
+   "Too many defensive moves on the left",
+   "You lose the race there anyway."
+  ]
+ ],
+ "end": "He wins endgames, because he has gained space on the queenside. So keep queens and keep attacking."
+}

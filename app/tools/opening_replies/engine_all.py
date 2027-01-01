@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""The student's best answers to EVERY legal opponent move along the main line of every opening in the trainer.
+"""The student's best answers to EVERY legal opponent move along the main line, or the variations, of every opening in the trainer.
 
     python engine_all.py --engine stockfish --shard 0/20 --out shard-0.json      (.github/workflows/opening-replies-all.yml)
+    python engine_all.py --set variations ...      the course's other lines, without the positions of the main lines
     python engine_all.py --count
 
 The main lines and the student's side come from app/learn/train/*.json. A position that several openings share is
@@ -32,10 +33,26 @@ def key(b):
     return ' '.join(b.fen().split()[:4])
 
 
-def positions():
-    """Every position after an opponent move that leaves the main line or stays in it, once each: {key: fen}."""
+def variations():
+    """[(opening id, line)]: the course's variations, and its answers to single moves that are for the student's side. O01 too."""
+    out = []
+    for x in json.loads((TRAIN / 'index.json').read_text()):
+        d = json.loads((TRAIN / f'{x[0]}.json').read_text())
+        out += [(x[0], l) for l in d['lines'] if l['k'] == 'var' or (l['k'] == 'reply' and d['side'] in l)]
+    return out
+
+
+def all_lines(what):
+    if what == 'main':
+        return [(side, line) for _, _, side, line in openings()]
+    side = {x[0]: x[2] for x in json.loads((TRAIN / 'index.json').read_text())}
+    return [(side[o], l['m'].split()) for o, l in variations()]
+
+
+def positions(what='main'):
+    """Every position after an opponent move that leaves the line or stays in it, once each: {key: fen}."""
     out = {}
-    for _, _, side, line in openings():
+    for side, line in all_lines(what):
         me = side == 'w'
         b = chess.Board()
         for san in line:
@@ -46,6 +63,9 @@ def positions():
                     if not a.is_game_over():
                         out.setdefault(key(a), a.fen())
             b.push_san(san)
+    if what != 'main':
+        for q in positions():
+            out.pop(q, None)
     return out
 
 
@@ -54,12 +74,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--engine')
     ap.add_argument('--count', action='store_true')
+    ap.add_argument('--set', default='main', choices=['main', 'variations'])
     ap.add_argument('--shard', default='0/1')
     ap.add_argument('--out')
     ap.add_argument('--nodes', type=int, default=8_000_000)
     ap.add_argument('--multipv', type=int, default=10)
     A = ap.parse_args()
-    P = positions()
+    P = positions(A.set)
     if A.count:
         print(len(openings()), 'openings', len(P), 'positions')
         return

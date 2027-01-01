@@ -1,13 +1,16 @@
 name: Opening counts
 # How often people play each opening move (app/tools/opening_replies/count.py): the first games of 20 Lichess months in parallel.
 on:
+  push:                          # a change of this file on the work branch starts a run; main never does
+    branches: [claude/project-thread-2tgisn]
+    paths: [.github/workflows/opening-counts.yml]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   count:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 80
     strategy:
       fail-fast: false
       matrix:
@@ -17,7 +20,7 @@ jobs:
       - run: |
           url=$(curl -sSL --retry 4 https://database.lichess.org/standard/list.txt | sed -n '${{ matrix.month }}p')
           echo "$url"
-          (curl -sS "$url" || true) | (zstd -dc || true) | python3 app/tools/opening_replies/count.py --out counts-${{ matrix.month }}.json
+          (curl -sS "$url" || true) | (zstd -dc || true) | python3 app/tools/opening_replies/count.py --plies 30 --seconds 2700 --least 6 --out counts-${{ matrix.month }}.json
       - uses: actions/upload-artifact@v4
         with:
           name: counts-${{ matrix.month }}

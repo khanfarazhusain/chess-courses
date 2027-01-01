@@ -1,0 +1,128 @@
+{
+ "pos": {
+  "t": "Five pieces against a king",
+  "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6",
+  "marks": [
+   "d5",
+   "d6",
+   "h4",
+   "g4",
+   "e5"
+  ],
+  "p": [
+   "You gave the e-pawn and White's king lost its knight on f3. That was the only defender there.",
+   "White's queenside is asleep: rook, knight and bishop are still at home. You have about six moves before they come.",
+   "The attackers come by a fixed road: bishop to d6, queen to h4, then h3, bishop to g4, rooks to e8 and e6."
+  ]
+ },
+ "you": [
+  [
+   "...Bd6",
+   "With time: it attacks the rook on e5."
+  ],
+  [
+   "...Qh4",
+   "After Re1 or Re2. The threat is mate on h2, so he must play g3."
+  ],
+  [
+   "...Qh3",
+   "Stay near the king."
+  ],
+  [
+   "...Bg4 or ...Bf5",
+   "The next piece."
+  ],
+  [
+   "...Rae8 and ...Re6",
+   "The last one. A rook on h6 or f3 ideas."
+  ],
+  [
+   "...f5 and ...f4",
+   "Opens the position when all pieces are there."
+  ]
+ ],
+ "them": [
+  [
+   "d4 and g3",
+   "The normal defence. Go on with ...Qh3 and ...Bg4."
+  ],
+  [
+   "Qf3 or Qf1",
+   "He offers queens. Go away to h5 if you have more, or trade only when you get an equal ending."
+  ],
+  [
+   "Be3 and Nd2",
+   "He finishes development. Now rooks: ...Rae8, ...Re6, and look at ...f5."
+  ],
+  [
+   "a4",
+   "He opens the a-file for his rook. Often ...bxa4 or ignore it with ...Re8."
+  ]
+ ],
+ "breaks": [
+  [
+   "...f5",
+   "When g3 and e3 are weak.",
+   "Not when it only blocks your bishop and weakens e6."
+  ],
+  [
+   "...h5",
+   "When the queen is traded or blocked and g3 is the target.",
+   "Not in place of bringing the last rook."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d6",
+   "h2 and g3."
+  ],
+  [
+   "Queen on h3",
+   "Next to the king."
+  ],
+  [
+   "Rook on e8 and e6",
+   "The e-file and the lift."
+  ],
+  [
+   "Bishop on g4 or f5",
+   "f3 or d3."
+  ]
+ ],
+ "bad": [
+  "The pawn less",
+  "But even in quiet endings with two bishops you can often hold a draw."
+ ],
+ "trades": [
+  [
+   "bad",
+   "Queens when his queenside is developed",
+   "Your attack is over."
+  ],
+  [
+   "good",
+   "The knight on d5 for his bishop on b3 or e3 only when it opens something",
+   "It is a strong piece."
+  ],
+  [
+   "bad",
+   "The bishop on d6",
+   "It carries the attack."
+  ]
+ ],
+ "slips": [
+  [
+   "Sacrificing at once",
+   "First five pieces, then a sacrifice."
+  ],
+  [
+   "Going back after g3",
+   "...Qh3, not ...Qe7."
+  ],
+  [
+   "Expecting a mate",
+   "Strong players defend. Then win the pawn back or hold the ending."
+  ]
+ ],
+ "end": "A pawn less, but with two bishops and active rooks strong players draw it all the time."
+}
