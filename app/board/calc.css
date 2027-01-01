@@ -36,3 +36,9 @@ main .btn.cmin,.coach .btn.cmin{color:#5A3A00;background:#FFE9B8;box-shadow:inse
 .cmnew .cmb{background:#fff;color:#3b2700}
 @media (min-width:820px){.cmwin{padding:18px 22px}.cmmain{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:20px;align-items:start}
   .cmbd{max-width:min(100%,calc(100vh - 110px))}.cmside{margin-top:0;max-height:calc(100vh - 110px);overflow:auto}}
+/* the winning strip (play/strip.js), in the gap above the frame, so the board keeps its size and place */
+.cmend{display:flex;flex-wrap:wrap;gap:6px}
+.cmbd .evstrip{position:absolute;left:0;right:0;top:-10px;height:4px;background:#0B0B0B;box-shadow:0 0 0 .5px rgba(128,128,128,.8);pointer-events:none}
+.cmbd .evstrip i{display:block;height:100%;background:#fff;transition:width .4s}
+.cmbd .evstrip::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#F0A93A}
+@media (prefers-reduced-motion:reduce){.cmbd .evstrip i{transition:none}}
