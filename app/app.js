@@ -223,7 +223,7 @@ function go(h, push = true) {
   learnRoute = t === 'learn' || t === 'study' ? parts.slice(1) : [];
   const key = [t, ...learnRoute].join('/'), changed = key !== lastKey; lastKey = key; tab = t;
   if (push && location.hash !== '#' + h) history.pushState(null, '', '#' + (VIEWS[parts[0]] ? h : t));
-  render();
+  render(); if (window.GameLab) GameLab.pin();
   if (window.Board) Board.apply();                 // 3D only in Play; courses stay 2D
   if (changed) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
 }

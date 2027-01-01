@@ -61,7 +61,7 @@
 .lbst.six{gap:2px}.lbst.six button{font-size:9.5px;letter-spacing:-.02em}@media(min-width:700px){.lbst.six button{font-size:11.5px}}
 
 /* Middlegame Lab */
-.mid h4 { margin: .9em 0 .3em; } .midol { margin: .3em 0 .8em; padding-left: 1.3em; } .midol li { margin: .3em 0; } #midboard { max-width: 380px; margin: 0 auto .8em; }
+.mid h4 { margin: .9em 0 .3em; } .midol { margin: .3em 0 .8em; padding-left: 1.3em; } .midol li { margin: .3em 0; } #midboard { width: 100%; }
 .midt > div { display: grid; grid-template-columns: 4.2em 1fr auto; gap: 0 .6em; padding: .45em 0; border-top: 1px solid rgba(127, 127, 127, .2); align-items: baseline; } .midt em { font-style: normal; font-weight: 700; } .midt em.ok { color: #1a8f3c; } .midt em.no { color: #d62828; } .midt small { grid-column: 2 / 4; opacity: .75; }
 .midb > div { position: relative; display: flex; justify-content: space-between; padding: .45em .6em; margin: .3em 0; border-radius: 8px; overflow: hidden; background: rgba(127, 127, 127, .12); } .midb i { position: absolute; inset: 0 auto 0 0; background: rgba(20, 140, 120, .28); } .midb span, .midb b { position: relative; }
 .midq { display: flex; flex-wrap: wrap; gap: .5em; margin: .6em 0; } .midd summary { padding: .7em .2em; cursor: pointer; font-weight: 600; }
@@ -77,11 +77,15 @@
 .lbboth{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--p)}.strow,a.strow{text-decoration:none;color:inherit}.lbt dd small{color:var(--muted)}
 .lblearn{display:inline-block;margin:0 0 6px;font-size:13px;color:var(--muted)}
 
-/* Labs: the board and its buttons stay, the text moves under them */
-.an:not(.allg)>.anleft:has(.lbnav,.midnav){position:sticky;top:var(--labtop,0px);z-index:4;background:var(--bg)}
+/* Every page with a board beside or above a long text: the board and its buttons stay, the text moves under them */
 .an .annav.lbnav{grid-template-columns:1fr 1fr 2.2fr 1fr}
 .lbmore{margin:8px 0;border-top:1px solid var(--line)}.lbmore summary{display:flex;align-items:baseline;gap:8px;min-height:44px;padding:10px 0;cursor:pointer;color:var(--accent);list-style:none}.lbmore summary::-webkit-details-marker{display:none}
 .lbmore summary::after{content:'▾';margin-left:auto}.lbmore[open] summary::after{content:'▴'}.lbmore summary small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.lbmore[open] summary small{display:none}
-@media(max-width:899px){.an>.anleft:has(.lbnav,.midnav):not(#agboard){margin:0 -16px;padding:4px 16px 8px;box-shadow:0 8px 10px -8px rgba(0,0,0,.35)}.an>.anleft:has(.lbnav,.midnav):not(#agboard) .bwrap{width:min(100%,42vh);margin-inline:auto}.an .anleft:has(.lbnav,.midnav) .bturn{margin-top:4px}}
-@media(max-width:899px) and (orientation:landscape){.an>.anleft:has(.lbnav,.midnav){position:static!important}}
-@media(min-width:900px){.an>.anleft:has(.lbnav,.midnav){position:sticky;top:calc(var(--labtop,0px) + 12px)}.an .anright{position:relative;z-index:1}}
+@media(max-width:899px) and (orientation:portrait){
+  #agboard,.stack:has(>#stboard)>#stboard{display:contents}
+  .an>.anleft:has(.board):not(#agboard),.agtop,.sttop,.stack.rep>.bwrap{position:sticky;top:var(--labtop,0px);z-index:4;background:var(--bg);margin:0 -16px;padding:4px 16px 8px;box-shadow:0 8px 10px -8px rgba(0,0,0,.35);max-width:none;width:auto}
+  .an>.anleft:not(#agboard) .bwrap,.agtop .bwrap,.sttop .bwrap{width:min(100%,42vh);margin-inline:auto}.stack.rep>.bwrap>.board{width:min(100%,42vh);margin-inline:auto}
+  .an .anleft:has(.board) .bturn{margin-top:4px}
+}
+@media(min-width:900px){.an>.anleft:has(.board),.stack.rep>.bwrap{position:sticky;top:calc(var(--labtop,0px) + 12px)}.stack.rep>.bwrap{align-self:start}.an .anright{position:relative;z-index:1}}
+.midq .btn{width:auto;flex:1 1 auto;margin:0}

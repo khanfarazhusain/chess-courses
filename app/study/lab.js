@@ -222,7 +222,7 @@
   document.addEventListener('toggle', e => { if (!e.target.matches || !e.target.matches('.lbmore') || e.target.open === more) return; more = e.target.open; try { localStorage.setItem(MORE, more ? '1' : ''); } catch (x) { /* this visit only */ } }, true);
   /* the board stays under the bar of the app (study.css), and a new step starts at its first line */
   function pin() { const t = document.querySelector('.top'), b = t && t.getBoundingClientRect(); document.documentElement.style.setProperty('--labtop', `${b && b.width > innerWidth / 2 ? Math.round(b.height) : 0}px`); }
-  window.addEventListener('resize', () => { if (/^#\/?study\/lab\//.test(location.hash)) pin(); });
+  window.addEventListener('resize', pin); window.addEventListener('scroll', pin, { passive: true });
   const up = () => { if (scrollY > 0) scrollTo(0, 0); };
   const asks = f => f.ask && S.me && !auto && !said;
   function panel(f) {
@@ -386,7 +386,8 @@
     if (!L) return;
     if (d.sq) { const f = F[i]; if (!asks(f)) return; if (sel && sel !== d.sq && Board.legalTargets(f.fen, sel).includes(d.sq)) { mine(sel, d.sq); return; } const p = new Chess(f.fen).get(d.sq); sel = p && p.color === L.hero && sel !== d.sq ? d.sq : null; paint(); }
     else if (d.lab === 'next') go2(i + 1); else if (d.lab === 'back') go2(i - 1);
-    else if (d.lab === 'nm') go2(first(F[i].ply + 1)); else if (d.lab === 'pm') go2(first(i > first(F[i].ply) ? F[i].ply : F[i].ply - 1 < 0 ? 0 : F[i].ply - 1));
+    else if (d.lab === 'nm') { const k = F.findIndex((f, n) => n > i && f.played); go2(k < 0 ? F.length - 1 : k); }      // one move of the game further: the picture where it is played
+    else if (d.lab === 'pm') { const P = F.map((f, n) => (f.played && n <= i ? n : -1)).filter(n => n >= 0); go2(P.length > 1 ? P[P.length - 2] : 0); }
     else if (d.lab === 'step') { const k = F.findIndex(f => f.ply === F[i].ply && f.step === +d.k); if (k >= 0) go2(k); }
     else if (d.lab === 'ply') { go2(first(+d.p)); } else if (d.lab === 'auto') { auto = !auto; paint(); } else if (d.lab === 'way') { const p = F[i].ply, st = F[i].step; S.way = d.v; build(); const k = F.findIndex(f => f.ply === p && f.step === st); go2(k < 0 ? first(p) : k); } else if (d.lab === 'me') { S.me = !S.me; save(); paint(); }
   }

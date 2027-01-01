@@ -255,13 +255,13 @@
   function boardPart() {
     if (G.line) {
       const step = G.line.steps[G.lineAt - 1], fen = step ? step.fen : G.line.fen;
-      return boardHTML(fen, { above: strip(), flip: G.flip, noswitch: true, from: step && step.m.from, to: step && step.m.to, label: step ? `${G.line.title}: ${step.m.san}` : G.line.title }) +
-        `<div class="stnav"><button data-lstep="-1" ${G.lineAt ? '' : 'disabled'}>◀</button><button data-lstep="1" ${G.lineAt < G.line.steps.length ? '' : 'disabled'}>Next in line ▶</button><button data-lclose>Back to game</button></div>
+      return '<div class="sttop">' + boardHTML(fen, { above: strip(), flip: G.flip, noswitch: true, from: step && step.m.from, to: step && step.m.to, label: step ? `${G.line.title}: ${step.m.san}` : G.line.title }) +
+        `<div class="stnav"><button data-lstep="-1" ${G.lineAt ? '' : 'disabled'}>◀</button><button data-lstep="1" ${G.lineAt < G.line.steps.length ? '' : 'disabled'}>Next in line ▶</button><button data-lclose>Back to game</button></div></div>
          <p class="stline">${G.line.steps.map((s, k) => `<b class="${k === G.lineAt - 1 ? 'on' : ''}">${h(s.m.san)}</b>`).join(' ')}</p>`;
     }
     const m = G.moves[G.ply - 1];
-    return boardHTML(G.fens[G.ply], { above: strip(), flip: G.flip, noswitch: true, from: m && m.from, to: m && m.to }) +
-      `<div class="stnav"><button data-ply="0" aria-label="First move">⏮</button><button data-ply="${G.ply - 1}" ${G.ply ? '' : 'disabled'}>◀ Previous</button><button data-ply="${G.ply + 1}" ${G.ply < G.moves.length ? '' : 'disabled'}>Next ▶</button><button data-ply="${G.moves.length}" aria-label="Last move">⏭</button><button data-flip aria-label="Flip the board">⇅</button></div>
+    return '<div class="sttop">' + boardHTML(G.fens[G.ply], { above: strip(), flip: G.flip, noswitch: true, from: m && m.from, to: m && m.to }) +
+      `<div class="stnav"><button data-ply="0" aria-label="First move">⏮</button><button data-ply="${G.ply - 1}" ${G.ply ? '' : 'disabled'}>◀ Previous</button><button data-ply="${G.ply + 1}" ${G.ply < G.moves.length ? '' : 'disabled'}>Next ▶</button><button data-ply="${G.moves.length}" aria-label="Last move">⏭</button><button data-flip aria-label="Flip the board">⇅</button></div></div>
        <div class="stchips"><button data-adam>🔍 Analyze with a coach</button><button data-addpz>➕ Add to puzzles</button></div>
        <div class="stmoves">${G.moves.map((x, k) => `${k % 2 ? '' : `<i>${k / 2 + 1}.</i>`}<button data-ply="${k + 1}" class="${G.ply === k + 1 ? 'on' : ''}">${h(x.san)}</button>`).join('')}</div>`;
   }

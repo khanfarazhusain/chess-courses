@@ -65,6 +65,7 @@
   let skipNext = false;
   function animateBoards() {
     let played = false;                                // at most one sound per redraw
+    oneByOne();
     document.querySelectorAll('.board[data-mv]').forEach(bd => {
       const mv = bd.dataset.mv, key = (bd.dataset.pos || '') + '|' + mv;
       if (!mv || seen.has(key)) return;
@@ -82,7 +83,33 @@
       }
     });
   }
-  function slide(bd, from, to) {
+  /* One move at a time. When a page goes two or more moves further (or back) in one step, the pieces do not run together:
+     the board that was there is compared with the new one and the pieces go one after the other. Another position altogether is just shown. */
+  const men = bd => { const g = {}; bd.querySelectorAll('[data-sq]').forEach(q => { const e = q.querySelector('.pc'), k = e && e.className.match(/p-([KQRBNP])/); if (k) g[q.dataset.sq] = (/(^| )w( |$)/.test(e.className) ? 'w' : 'b') + k[1]; }); return g; };
+  function movers(a, b) {
+    const gone = Object.keys(a).filter(q => a[q] !== b[q]), came = Object.keys(b).filter(q => a[q] !== b[q]), far = (x, y) => Math.max(Math.abs(x.charCodeAt(0) - y.charCodeAt(0)), Math.abs(x[1] - y[1])), M = [];
+    if (!came.length || gone.length + came.length > 18) return null;
+    const take = (ok, lim) => { for (const t of came.slice()) { const f = gone.filter(q => ok(a[q], b[t]) && far(q, t) <= lim).sort((x, y) => far(x, t) - far(y, t))[0]; if (f) { M.push([f, t, b[t]]); gone.splice(gone.indexOf(f), 1); came.splice(came.indexOf(t), 1); } } };
+    take((x, y) => x === y, 8); take((x, y) => x[0] === y[0] && (x[1] === 'P') !== (y[1] === 'P'), 1);      // the same piece; then a pawn that became a piece, or the way back
+    if (gone.length + came.length > 6) return null;
+    const col = q => (q.charCodeAt(0) + +q[1]) % 2;                // a bishop that changed its colour, a pawn or king far away: this is another position, not the same game a little later
+    if (M.some(([f, t, p]) => (p[1] === 'B' && a[f] === b[t] && col(f) !== col(t)) || (p[1] === 'P' && a[f] === b[t] && Math.abs(f.charCodeAt(0) - t.charCodeAt(0)) > 1) || (p[1] === 'K' && far(f, t) > 3))) return null;
+    const out = []; for (const m of M) { const k = m[2][1] === 'R' && M.find(x => x[2] === m[2][0] + 'K' && x[0][0] === 'e' && 'gc'.includes(x[1][0]) && x[0][1] === m[0][1] && x[1][1] === m[1][1] || x[2] === m[2][0] + 'K' && x[1][0] === 'e' && 'gc'.includes(x[0][0]) && x[0][1] === m[0][1] && x[1][1] === m[1][1]); if (!k) out.push([m, ...M.filter(x => x !== m && m[2][1] === 'K' && x[2] === m[2][0] + 'R' && (m[0][0] === 'e' && 'gc'.includes(m[1][0]) || m[1][0] === 'e' && 'gc'.includes(m[0][0])) && x[0][1] === m[0][1])]); }
+    return out;
+  }
+  let was = null;
+  function oneByOne() {
+    const bd = [...document.querySelectorAll('.board')].find(x => x.offsetParent && x.id !== 'pboard'); if (!bd || bd.dataset.wkanim) { was = null; return; }
+    if (was && was.bd === bd) return; const now = men(bd), old = was; was = { bd, now, page: location.hash };
+    if (!old || old.page !== location.hash || !S.anim || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const G = movers(old.now, now); if (!G || G.length < 2 || G.length > 6) return;
+    const mv = bd.dataset.mv || '', last = G.findIndex(g => g[0][1] === mv.slice(2)), L = last < 0 ? G : [...G.filter((g, i) => i !== last), G[last]], W = L.filter(g => g[0][2][0] === 'w'), B = L.filter(g => g[0][2][0] === 'b');
+    const end = L[L.length - 1][0][2][0], order = []; for (let c = end; W.length || B.length; c = c === 'w' ? 'b' : 'w') { const x = (c === 'w' ? W : B).pop(); if (x) order.unshift(x); }
+    const gap = Math.min(420, 1800 / order.length), own = skipNext; skipNext = false; if (mv) seen.add((bd.dataset.pos || '') + '|' + mv);
+    bd.dataset.walk = order.map(g => g[0][0] + g[0][1]).join(' ');
+    order.forEach((g, i) => { if (!(own && !i)) g.forEach(([f, t]) => slide(bd, f, t, Math.round((own ? i - 1 : i) * gap))); if (i && g[0][2]) setTimeout(() => { if (bd.isConnected) sound(g[0][2][1]); }, Math.round(i * gap)); });
+  }
+  function slide(bd, from, to, wait = 0) {
     const a = bd.querySelector(`[data-sq="${from}"]`), b = bd.querySelector(`[data-sq="${to}"]`), pc = b && b.querySelector('.pc');
     if (!a || !pc) return;
     const dx = a.offsetLeft - b.offsetLeft, dy = a.offsetTop - b.offsetTop;   // layout offsets: right in 2D and inside the tilted 3D board
@@ -90,9 +117,9 @@
     pc.classList.add('pmv');
     pc.style.transition = 'none'; pc.style.translate = `${dx}px ${dy}px`;
     pc.getBoundingClientRect();
-    pc.style.transition = ''; pc.style.translate = '0 0';
+    const run = () => { pc.style.transition = ''; pc.style.translate = '0 0'; }; if (wait) setTimeout(run, wait); else run();
     const done = () => { pc.classList.remove('pmv'); pc.style.translate = ''; pc.removeEventListener('transitionend', done); };
-    pc.addEventListener('transitionend', done); setTimeout(done, 450);
+    pc.addEventListener('transitionend', done); setTimeout(done, 450 + wait);
   }
   let queued = false;
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; animateBoards(); }); } };
