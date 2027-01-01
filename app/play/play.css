@@ -314,3 +314,4 @@ html:has(.pgame){scrollbar-gutter:stable;overflow-anchor:none}
 .ppos .linput{box-sizing:border-box;margin:4px 0 8px}
 .ppos .perr{margin:0 0 8px}
 .pprev{width:min(100%,260px);margin:0 auto 10px;pointer-events:none}
+.pfcm{margin:0 0 10px;text-align:center}

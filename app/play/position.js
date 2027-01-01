@@ -74,7 +74,7 @@
     return `<details class="card pfold ppos" data-ppos ${open || raw ? 'open' : ''}><summary>📍 Add position to play from${f ? ' <small>✓ added</small>' : ''}</summary><div class="pfbody">
       <textarea class="linput" data-pfen rows="2" aria-label="Position as FEN, or the moves of a game" placeholder="Paste a FEN, or the moves of a game" autocomplete="off" autocapitalize="off" spellcheck="false">${esc(raw)}</textarea>
       ${now.err ? `<p class="perr" role="alert">${esc(now.err)}</p>` : ''}
-      ${f ? `<div class="pprev">${boardHTML(f, { noswitch: true, nocm: true })}</div>${game}` : now.err ? '' : '<p class="muted small">The game starts from this position. Empty: the normal start.</p>'}
+      ${f ? `<div class="pprev">${boardHTML(f, { noswitch: true, nocm: true })}</div>${window.Calc ? `<p class="pfcm">${Calc.btn(f, false, 'btn ghost cmin')}</p>` : ''}${game}` : now.err ? '' : '<p class="muted small">The game starts from this position. Empty: the normal start.</p>'}
       ${more}${raw ? '<button class="btn ghost wide" data-pfenx>✕ Remove the position</button>' : ''}</div></details>`;
   }
   function set(text) { raw = text; now = Object.assign({ fen: null, err: '' }, parse(text)); at = now.fens ? now.fens.length - 1 : 0; }
