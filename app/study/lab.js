@@ -191,7 +191,10 @@
       chapters: j.ch.map(([at, f, hd, t, m, a]) => ({ at, f: ['Opening', 'Middlegame', 'Endgame'][f], h: hd, t: t.map((x, k) => say(x, k)), m: marks(m), ar: ars(a) })) };
   }
   async function pack(url) {
-    const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+    const site = 'https://khanfarazhusain.github.io/chess-courses/app/';         // the PC app and a fresh copy: what is not here comes from the site
+    let r = await fetch(url).catch(e => { if (/^https:/.test(url)) throw e; return { ok: false }; });
+    if ((!r.ok || /html/.test(r.headers.get('content-type') || '')) && !/^https:/.test(url) && !location.hostname.endsWith('github.io')) r = await fetch(site + url);
+    if (!r.ok) throw new Error(r.status);
     const b = await r.arrayBuffer(), z = new Uint8Array(b);                       // some servers unpack .gz by themselves
     return JSON.parse(z[0] === 0x1f && z[1] === 0x8b ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(b));
   }
@@ -207,7 +210,7 @@
     if (L && id === want) return paint();
     L = null; id = want; auto = false; el.innerHTML = '<p class="muted">Opening the lab…</p>';
     index.then(() => fetchLab(want)).then(j => { if (id !== want) return; L = j; build(); i = Math.min(S.at[id] || 0, F.length - 1); paint(); })
-      .catch(() => { if (on()) el.innerHTML = '<div class="stack"><button class="stback" data-go="study">‹ Study</button><p class="muted">This lab could not be loaded.</p></div>'; });
+      .catch(() => { if (on()) el.innerHTML = '<div class="stack"><button class="stback" data-go="study">‹ Study</button><p class="muted">The Game Lab of this game is not ready yet, or there is no internet. Try again later.</p></div>'; });
   }
   function click(e) {
     const t = e.target.closest('button'); if (!t) return; const d = t.dataset;

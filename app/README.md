@@ -80,6 +80,8 @@ Saved on the phone: lesson progress in `P.learn[U] = { pass:'date', stars, pos, 
 
 When you change files, bump the cache name in `sw.js` (for example `chess-course-v10` → `v11`) so phones get the update.
 
+**Openings are optional:** parts 2-5 (`OPEN`, 351 lessons) are always open and have their own progress. The main course (`MAIN`, 207 lessons) is what the big button, "Lesson n / 207", the lock order of the basics and the progress bar use. "Previous" and "Next lesson" stay inside the course of the lesson (`beside`).
+
 ## Calculate it step by step (every course example on the board)
 
 Every example with a real position (not a schematic or hand-drawn board) has a **🧮 Calculate it step by step, the course way** button: in Learn (after you answer the example, in "Read the whole lesson", and on repeated examples) and in Practice. In the calculation lessons (Part 7, U116-U139) it is the main green button.

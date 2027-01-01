@@ -18,6 +18,9 @@ button.main{background:var(--green);border-color:var(--green);color:#fff;font-we
 #list{height:min(640px,76vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}#list div{padding:6px 10px;cursor:pointer;border-bottom:1px solid var(--line);font-size:14px}#list div.on{background:color-mix(in srgb,var(--p) 13%,var(--base))}
 #boardwrap{position:relative;width:min(600px,72vh,92vw);aspect-ratio:1}#board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%;border-radius:8px;overflow:hidden}
 #board div{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}.l{background:#eeeed2}.d{background:#769656}#board img{width:92%}
+#board div{position:relative}#board [data-r]::before,#board [data-f]::after{position:absolute;font:700 10px/1 system-ui,sans-serif;pointer-events:none}#board [data-r]::before{content:attr(data-r);left:3px;top:3px}#board [data-f]::after{content:attr(data-f);right:3px;bottom:3px}#board .l::before,#board .l::after{color:#5d7a43}#board .d::before,#board .d::after{color:#eeeed2}
+#hidebox{display:inline-flex;align-items:center;gap:4px}#hidebox input{margin:0}
+#labset>details{margin-top:6px}
 #arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .nav{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:12px}.card p{margin:6px 0}
@@ -41,7 +44,7 @@ details{padding:4px 10px;margin-bottom:6px}
 .nav{margin-top:6px;gap:5px}
 .row{gap:8px}
 @media(max-width:1000px){#list{order:3;height:150px}#boardwrap{margin:0 auto}}
-@media(min-width:1001px){#boardwrap{width:min(600px,max(240px,calc(100vh - 275px)),44vw)}#list{height:calc(100vh - 200px)}}
+@media(min-width:1001px){#boardwrap{width:min(600px,max(240px,calc(100vh - 190px)),44vw)}#list{height:calc(100vh - 200px)}}
 .nav input,.nav select{height:28px!important;min-height:0!important;padding:2px 6px!important}
 .itext:not(.open){display:none!important}
 .ibtn{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;border:1.5px solid color-mix(in srgb,var(--p) 18%,#808080);border-radius:50%;background:none;color:color-mix(in srgb,color-mix(in srgb,var(--p) 18%,#808080) var(--dk),#fff);font:italic 700 12px/1 Georgia,serif}
@@ -51,6 +54,7 @@ html[data-mode=dark] a{color:#9FC4FF}html[data-mode=dark] header a{color:#fff}
 </style></head><body>
 <header><a href="../#practice">← Back to the app</a><h1>🧪 Puzzle Lab</h1></header>
 <main>
+<details id="labset"><summary>⚙ Puzzles and settings</summary>
 <details><summary>Scores</summary><div id="scores"></div><p class="muted">A puzzle counts as solved only if every move of the line is right.</p></details>
 <div class="bar">
 <select id="set"><option value="tune">Practice set</option><option value="hidden">Hidden set</option><option value="quiet">Quiet-move set</option><option value="mine">My puzzles</option></select>
@@ -68,6 +72,7 @@ html[data-mode=dark] a{color:#9FC4FF}html[data-mode=dark] header a{color:#fff}
 <details id="gamebox"><summary>♟ Add a position from a game</summary>
 <div class="nav"><textarea id="gtext" rows="3" placeholder="Paste a Lichess game link, or the PGN of any game" style="flex:1;min-width:320px;font:inherit;padding:7px 10px"></textarea></div>
 <div class="nav"><button id="gload" class="main">Load game</button><button id="gfirst" disabled>⏮</button><button id="gprev" disabled>◀ Move</button><button id="gnext" disabled>Move ▶</button><button id="gadd" disabled>➕ Add this position to puzzles</button><span id="gmsg" class="muted"></span></div>
+</details>
 </details>
 <div class="row">
 <div id="list"></div>
@@ -162,7 +167,7 @@ function drawBoard(c){
   const spare=im=>{im.remove();(SPARE[im.alt]=SPARE[im.alt]||[]).push(im)};
   if(!B.firstChild||B.firstChild.dataset.s!==(flip?'h1':'a8')){
     B.querySelectorAll('img').forEach(spare);
-    let h='';for(let y=0;y<8;y++)for(let x=0;x<8;x++)h+=`<div data-s="${F[flip?7-x:x]+(flip?y+1:8-y)}" class="${(x+y)%2?'d':'l'}"></div>`;
+    let h='';for(let y=0;y<8;y++)for(let x=0;x<8;x++)h+=`<div data-s="${F[flip?7-x:x]+(flip?y+1:8-y)}" class="${(x+y)%2?'d':'l'}"${x?'':` data-r="${flip?y+1:8-y}"`}${y<7?'':` data-f="${F[flip?7-x:x]}"`}></div>`;
     B.innerHTML=h;
   }
   const want=d=>{const q=c.get(d.dataset.s);return q?q.color+q.type:''},cells=[...B.children];
