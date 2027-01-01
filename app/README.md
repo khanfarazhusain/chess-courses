@@ -414,3 +414,6 @@ In the three labs the board and its buttons stay on the screen (`study/study.css
 
 ## When a file does not arrive
 `net.js` (first script of the page) asks again for a file of the app before a page gives up. On the PC the files come from `run-app.bat`, not from the internet: when that window is closed a bar says so and the page loads by itself when it is open again. `sw.js` never answers a missing file with the start page, and keeps saved lessons when the app is updated. Only these need the internet on the PC: Game Labs of library games (if `study/labs/all/` is not copied), new tournament games and their labs, Lichess (your games, online play, new puzzles), and the one-time download of some engines. After new library games run `tools/study/gamelab/heroes.py`.
+
+## One click, one move
+In the labs ⏮ and ⏭ go one move of the game back or further, never two. When a page must go several moves at once (a calculated line is taken back), `oneByOne()` in `board/board.js` compares the board that was there with the new one and lets the pieces go one after the other. It works for every board of the app except Play, which has its own.
