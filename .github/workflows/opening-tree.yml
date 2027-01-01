@@ -1,0 +1,40 @@
+name: Opening tree
+# The repertoire 10 to 15 moves deep along the moves people really play (app/tools/opening_replies/tree.py).
+on:
+  push:                          # a change of this file on the work branch starts a run; main never does
+    branches: [claude/project-thread-2tgisn]
+    paths: [.github/workflows/opening-tree.yml]
+env:
+  COUNTS_RUN: '53071472081'      # the run of opening-counts.yml with 30 half-moves
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tree:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - uses: actions/download-artifact@v4
+        with:
+          path: counts
+          merge-multiple: true
+          run-id: ${{ env.COUNTS_RUN }}
+          github-token: ${{ github.token }}
+      - name: Stockfish 18
+        run: |
+          curl -sSL --retry 4 -o sf.tar https://github.com/official-stockfish/Stockfish/releases/download/sf_18/stockfish-ubuntu-x86-64-avx2.tar
+          tar xf sf.tar
+      - run: python app/tools/opening_replies/tree.py --engine stockfish/stockfish-ubuntu-x86-64-avx2 --counts counts --shard ${{ matrix.shard }}/20 --budget 500 --out tree-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tree-${{ matrix.shard }}
+          path: tree-${{ matrix.shard }}.json
