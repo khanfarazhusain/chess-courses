@@ -33,6 +33,8 @@ window.RepDeep = (K => {
   /* the moves that follow when the tree ends, with the reason of each */
   const tail = (d, n, ply) => (n[6].length ? `<section class="card repg"><p class="rept"><b>How the game can go on</b></p>${n[6].map(([m, y], i) => `<p class="repl"><b>${esc(no(ply + i, m))}</b> ${esc(d.why[y])}</p>`).join('')}</section>` : '');
 
+  const labRow = (id, n) => { const u = window.GameLab && n && GameLab.treeLink(id, TREE[id], n); return u ? `<a class="card trow" href="#${u}"><span class="tpc">🧪</span><span class="tn"><b>Opening Lab from here</b><small>This line move by move: candidates, calculation, what is tempting but wrong, and the plan</small></span><span class="ttag">›</span></a>` : ''; };
+
   /* ---------- explore ---------- */
   function explore() {
     const d = TREE[W.id], n = W.node, o = tree(W.id), kids = W.at[5];
@@ -41,6 +43,7 @@ window.RepDeep = (K => {
       : W.ready ? `<b>${esc(no(W.moves.length - 2, W.moves[W.moves.length - 2]))} → ${esc(no(W.moves.length - 1, n[2]))}</b>${W.swap ? '<p class="repl">Another order of moves, the same position. So the same answer.</p>' : ''}${say(d, n)}` : `<b>${esc(no(W.moves.length - 1, n[0]))}</b><p>What would you play?</p>`}</section>
       ${W.ready && kids.length ? `<section class="card repg"><p class="rept"><b>${other(o.side)} can play</b></p><div class="repm">${kids.map((k, i) => { const t = real(W.id, k); return `<button class="${k[1] >= 20 ? 'often' : ''}" data-rp="xgo" data-v="${i}">${esc(k[0])}${k[1] === null ? '' : ` <i>${Math.round(k[1])}%</i>`}${t && t[8] ? ' <i>✗</i>' : ''}</button>`; }).join('')}</div>${kids.some(k => (real(W.id, k) || [])[8]) ? '<p class="repr">✗ = a mistake. You can punish it.</p>' : ''}</section>` : ''}
       ${W.ready && n && !kids.length ? tail(d, n, W.moves.length) : ''}
+      ${W.ready ? labRow(W.id, n) : ''}
       ${W.moves.length ? history(W.moves) : ''}
       <div class="tnav"><button class="btn ghost" data-rp="xback" ${W.steps.length ? '' : 'disabled'}>‹ Back</button><button class="btn ghost" data-rp="xnew" ${W.steps.length ? '' : 'disabled'}>From the start</button></div>
       ${W.steps.length ? '' : `<a class="btn main wide" href="#${START}/${W.id}/play">▶ Play a whole line</a>${d.slips ? `<a class="btn ghost wide" href="#${START}/${W.id}/punish">⚡ Punish their mistakes (${d.slips})</a>` : ''}`}`, 'trun');
@@ -64,7 +67,7 @@ window.RepDeep = (K => {
     main.innerHTML = page('A whole line', `${START}/${W.id}`, `<p class="trtop"><span><b>${W.moves.length ? esc(no(W.moves.length - 1, W.moves[W.moves.length - 1])) : 'Ready'}</b><small>${esc(o.t)} · you play ${K.sideName(o.side)}</small></span><em class="ttag">${W.right + W.missed} moves</em></p>
       ${board(W.c, o, { last: W.last, slide: W.slide, n: 'x' + W.n, sel: W.sel, bad: W.bad, hint })}
       <section class="card tsay" aria-live="polite">${W.end ? `<b>${W.missed ? 'The line is done' : '🏆 The whole line without a mistake'}</b><p>${W.right} right at once · ${W.missed} missed</p>${say(d, n)}` : W.say ? `<p class="tmsg ${W.say.k}">${esc(W.say.t)}</p>${W.ready || !n || !n[8] ? '' : `<p class="repl"><b>${esc(n[0])} was a mistake.</b> ${esc(n[8])}</p>`}` : `<b>${W.ready ? `${other(o.side)} played ${esc(n[0])}. Your move.` : `${other(o.side)} is moving…`}</b>`}</section>
-      ${W.end ? `<button class="btn main wide" data-rp="xagain">Another line</button><a class="btn ghost wide" href="#${START}/${W.id}">Back to the opening</a>${tail(d, n, W.moves.length)}` : `<div class="tnav"><button class="btn ghost" data-rp="xtell" ${W.ready && !W.fix ? '' : 'disabled'}>💡 Show me</button></div>`}
+      ${W.end ? `<button class="btn main wide" data-rp="xagain">Another line</button><a class="btn ghost wide" href="#${START}/${W.id}">Back to the opening</a>${labRow(W.id, n)}${tail(d, n, W.moves.length)}` : `<div class="tnav"><button class="btn ghost" data-rp="xtell" ${W.ready && !W.fix ? '' : 'disabled'}>💡 Show me</button></div>`}
       ${history(W.moves)}`, 'trun');
     if (W.end && n) K.takes(W.id, W.c, W.moves.length);
   }

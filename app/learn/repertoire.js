@@ -28,7 +28,7 @@
   let drag = null;
 
   const loadList = () => fetch('learn/repertoire/index.json').then(r => { if (!r.ok) throw new Error('index'); return r.json(); }).then(j => { LIST = j; })
-    .then(() => fetch('learn/repertoire/coach/index.json')).then(r => (r.ok ? r.json() : [])).then(j => { PAGES = j; }).then(() => Deep.loadIndex());
+    .then(() => fetch('learn/repertoire/coach/index.json')).then(r => (r.ok ? r.json() : [])).then(j => { PAGES = j; }).then(() => Promise.all([Deep.loadIndex(), window.GameLab && GameLab.openings()]));
   const sideName = s => (s === 'w' ? 'White' : 'Black');
   const other = s => (s === 'w' ? 'Black' : 'White');
   const top = id => id.split('-')[0];                          // the opening a variation belongs to
@@ -356,6 +356,7 @@
       ${next < 0 ? '' : `<a class="btn ghost wide" href="#${START}/${id}/drill">🎯 Drill all steps</a>`}
       ${d.vars && d.vars.length ? `<a class="btn ghost wide" href="#${START}/${id}/drill/all">🎲 Drill main line and variations together</a>` : ''}
       ${d.vars ? `<div class="tnav"><a class="btn ghost" href="#${START}/${id}/find">🔎 Find my answer</a><button class="btn ghost" data-rp="take" data-v="${id}">${mine().includes(id) ? '★ In my repertoire' : '☆ Add to my repertoire'}</button></div>` : ''}
+      ${window.GameLab && GameLab.hasOpening(id) ? `<a class="card trow" href="#study/lab/${id === top(id) ? `open/${id}` : `o${id}`}"><span class="tpc">🧪</span><span class="tn"><b>Opening Lab</b><small>Every move explained: look, choose, calculate, compare, and what to do when he plays something else</small></span><span class="ttag">›</span></a>` : ''}
       ${[id, top(id)].filter(x => PAGES.includes(x)).slice(0, 1).map(x => `<a class="card trow" href="#${START}/${x}/coach"><span class="tpc">🧠</span><span class="tn"><b>Understand it</b><small>${x === id ? 'Plans, pawn breaks, where the pieces belong, usual mistakes, a model game' : 'This is the main line going on, so its plans, pawn breaks and model game are those of the opening'}</small></span><span class="tst">›</span></a>`).join('')}
       ${d.vars ? Deep.links(id) : ''}
       ${fold('steps', d.vars ? 'The steps of the main line' : 'The steps that are new here', d.steps.length, `<section class="tsteps">${d.steps.map((s, i) => { const m = movesOf(s).length, kn = known(id, i);

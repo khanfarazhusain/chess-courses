@@ -347,7 +347,8 @@ def plans(G, p, h, hi=16):
     if len(tr) >= 2: out.append((p + 9, ['g_trade', '>'.join(tr[:3])]))
     out.sort(key=lambda x: x[0]); return [x[1] for x in out]
 
-def explain(g, meta, raw, sans, op, year, players):
+def explain(g, meta, raw, sans, op, year, players, upto=None):
+    """upto: an opening line ends at this half-move (openlab.py): the only chapter is the board there"""
     h = raw['h'] == 'w'; Q = raw['p']; b = chess.Board(); B, M = [b.copy()], []
     for s in sans: M.append(b.push_san(s)); B.append(b.copy())
     G = {'b': B, 'm': M, 's': sans}; n = len(M); sign = lambda p: 1 if (p % 2 == 0) == h else -1                 # score for the side to move -> hero
@@ -425,6 +426,7 @@ def explain(g, meta, raw, sans, op, year, players):
                     k2 = next((j for j in range(k + 1, min(len(line), k + 3) + 1) if calm(x, line, j)), None)
                     if k2: k = k2; d, w = total(k)
                     else: d, w = 0, ''
+                if d <= -2 and v > -90 or d >= 2 and v < 90 and abs(v) < 9000: d, w = 0, ''                   # the piece comes back after the end of the line
                 fc = F if line[0] == u else facts(x, mm, z, last, tm, None, (), end, book, None, h)[0]; idea = [list(f[1:]) for f in pick(fc, 2, ('threat', 'threatmate', 'route', 'prepare', 'matein'))]
                 vd = [level(v)]
                 if w and d and abs(v) < 9000: vd.append([('r_win' if v > 35 else 'r_hcomp') if d > 0 else 'r_lose' if v < -35 else 'r_comp', w])
@@ -516,6 +518,8 @@ def explain(g, meta, raw, sans, op, year, players):
         for q in mine[:3]:
             if q[0] == 'g_route': w = q[3].split('>'); ars += [(w[i], w[i + 1], 'line') for i in range(len(w) - 1)]
         return t, list(dict.fromkeys(mk))[:6], ars[:5]
+    if upto is not None:
+        t, mk, ar = survey(upto, ['c_mid']); return {'h': raw['h'], 'ev': [e * (1 if h else -1) for e in ev], 'ch': [{'at': upto, 'f': 1, 'h': 'The opening is over: read the board', 't': t, 'm': mk, 'ar': ar}], 'mv': moves}
     if midp is not None and midp < n - 3:
         home = at_home(B[midp], h); t, mk, ar = survey(midp, ['c_mid'])
         if home: t.insert(1, ['c_notall', '|'.join(at(B[midp], s) for s in home)])
