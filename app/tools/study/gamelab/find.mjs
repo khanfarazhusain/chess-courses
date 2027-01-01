@@ -6,6 +6,7 @@ const labs = store[KEY] ? JSON.parse(store[KEY]).labs || [] : [];
 Object.defineProperty(globalThis, 'navigator', { value: { onLine: true }, configurable: true });
 Object.assign(globalThis, { window: globalThis, RECENT_MAKER: true, location: { hash: '', hostname: 'maker' }, document: { hidden: true }, localStorage: { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; } } });
 (0, eval)(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../../study/recent.js'), 'utf8'));
+const ask = globalThis.fetch; globalThis.fetch = async (u, o) => { const t = Date.now(), r = await ask(u, o).catch(e => { console.log(u, e.message); throw e; }); console.log(r.status, Date.now() - t, 'ms', String(u).replace('https://lichess.org/api/broadcast', '')); return r; };
 const end = Date.now() + 60e3 * (process.env.MINUTES || 20); let before;
 while (Date.now() < end) {                                   // a few looks: each one goes on where Lichess asked for a wait
   before = store[KEY]; await Recent.refresh(true); const s = JSON.parse(store[KEY] || '{"games":[]}'), o = before ? JSON.parse(before) : { done: {} };

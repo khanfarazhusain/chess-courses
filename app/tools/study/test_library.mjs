@@ -52,6 +52,10 @@ if (LIVE) {
   down = true; await p.click('[data-recent=now]'); await p.waitForFunction(() => /could not be reached/.test(document.getElementById('main').innerText));
   ok((await rows()).length === 5, 'without Lichess the saved games stay');
   await p.click('[data-recent=seen]'); ok(!/NEW/.test((await rows()).join()), 'mark all as seen');
+  await p.click('[data-recent=pick]'); await p.click('.strow'); await p.click('[data-recent=del]'); await p.waitForFunction(() => /MB/.test(document.querySelector('.card').innerText)); await p.screenshot({ path: '/tmp/delete.png' }); await p.click('[data-recent=yes]');
+  const left = await rows(); await p.click('[data-recent=pick]'); down = false; await p.evaluate(() => { const k = 'chesscourse.recent.v3', x = JSON.parse(localStorage.getItem(k)); x.done = {}; x.at = 0; localStorage.setItem(k, JSON.stringify(x)); });
+  await p.reload(); await p.waitForSelector('[data-recent=now]'); await p.click('[data-recent=now]'); await p.waitForFunction(() => /Checked/.test(document.getElementById('main').innerText));
+  ok(left.length === 4 && (await rows()).length === 4, 'a deleted game is gone and does not come back');
 }
 await p.click('.strow'); await p.waitForSelector('#stboard .board'); await p.waitForSelector('.steval', { timeout: 60000 });
 ok(await p.$$eval('.stmoves button', l => l.length) >= 20, 'a recent game opens with its moves'); ok(!!(await strip()), 'with the strip');
