@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      matrix: { part: [test_cm, test_places] }
+      matrix: { part: [test_cm, test_places, test_strip] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
