@@ -116,5 +116,43 @@
    "c5 and b4 and b5 come slowly but surely."
   ]
  ],
- "end": "After a trade of queens on b6 you are equal. The a-file and the break ...b6 or ...b5 help you."
+ "end": "After a trade of queens on b6 you are equal. The a-file and the break ...b6 or ...b5 help you.",
+ "game": {
+  "n": 29662,
+  "t": "Open the centre when his pieces hang",
+  "intro": "The Baltic bishop on f5 is outside the pawns. White plays e4, and Black uses the opened d-file.",
+  "stops": [
+   [
+    17,
+    "You are solid. What is still missing?",
+    "...O-O. White prepares e4. Your king should not be on e8 when it comes."
+   ],
+   [
+    19,
+    "Here it is. Take?",
+    "...dxe4. Yes. The d-file opens towards his pawn on d4."
+   ],
+   [
+    21,
+    "Use the file.",
+    "...Rd8. The rook looks at d4, and his queen has to help there."
+   ],
+   [
+    23,
+    "Ask the bishop that guards d4.",
+    "...Ng4. The knight attacks the bishop on e3. If it goes, d4 is weak."
+   ],
+   [
+    29,
+    "Your queen on c7 is attacked through f4. Block with profit.",
+    "...e5. The pawn closes the bishop's line and attacks it. The pawn on d4 is attacked too."
+   ],
+   [
+    41,
+    "Material is yours. Put the rook on the open file.",
+    "...Rab8. b2 is the next target."
+   ]
+  ],
+  "last": "With the bishop already outside, you have no bad piece. So open the position early."
+ }
 }

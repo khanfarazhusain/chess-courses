@@ -31,7 +31,9 @@
   const top = id => id.split('-')[0];                          // the opening a variation belongs to
   const entry = id => LIST.find(x => x[0] === top(id) && (x[0] === id || x[4].includes(id.slice(x[0].length + 1))));
   const titleOf = id => { const x = entry(id); return !x ? '' : x[0] === id ? x[1] : DATA[x[0]].vars.find(v => v[0] === id)[1]; };
-  const load = id => fetch(`learn/repertoire/${id}.json`).then(r => { if (!r.ok) throw new Error(id); return r.json(); }).then(d => { DATA[id] = d; });
+  const MASTERS = {};                                         // learn/repertoire/masters/<ID>.json, made by tools/opening_replies/plans.py: what grandmasters do from the end of each line
+  const load = id => Promise.all([fetch(`learn/repertoire/${id}.json`).then(r => { if (!r.ok) throw new Error(id); return r.json(); }),
+    id === top(id) ? fetch(`learn/repertoire/masters/${id}.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({})) : null]).then(([d, m]) => { DATA[id] = d; if (m) MASTERS[id] = m; });
   const loadCoach = id => fetch(`learn/repertoire/coach/${id}.json`).then(r => { if (!r.ok) throw new Error(id); return r.json(); }).then(d => { COACH[id] = d; });
   const saved = id => (P.rep && P.rep[id]) || { r: {}, m: {} };
   const state = id => { P.rep = P.rep || {}; return (P.rep[id] = P.rep[id] || { r: {}, m: {} }); };
@@ -230,6 +232,16 @@
   }
   const planHTML = d => `<section class="card repg"><p class="rept"><b>After the opening: your plan</b></p><p class="repl">${esc(d.plan)}</p><p class="rept"><b>Their plan</b></p><p class="repl">${esc(d.their)}</p>${d.vars ? `<p class="rept"><b>Watch</b></p><p class="repl">${esc(d.key)}</p>` : ''}
     <div class="tnav"><a class="btn ghost" href="#learn/${top(d.id)}">Open the lesson</a><a class="btn ghost" href="#learn/trainer/${top(d.id)}/${d.side}">All lines (Trainer)</a></div></section>`;
+  /* what grandmasters do from the last position of this line */
+  function mastersHTML(id) {
+    const d = DATA[id], m = (MASTERS[top(id)] || {})[id.slice(top(id).length + 1)]; if (!m) return '';
+    const [n, ply, win, pc, pw, hpc, hpw, games] = m, piece = { N: 'knight', B: 'bishop', R: 'rook', Q: 'queen', K: 'king' };
+    const pieces = l => l.map(([x, p]) => `${piece[x[0]]} to ${x.slice(-2)} (${p}%)`).join(', '), pawns = l => l.map(([x, p, at]) => `${x} (${p}%, about move ${at})`).join(', ');
+    const at = ply === d.line.length ? 'this position' : `the position after ${no(ply - 1, d.line[ply - 1])}`, row = (t, x) => (x ? `<p class="repl"><b>${t}</b> ${x}.</p>` : '');
+    return `<h3 class="tgh">What grandmasters do here</h3><section class="card repg"><p class="repr">${n} master games reached ${at}. ${sideName(d.side)} won ${win[0]}%, draw ${win[1]}%, lost ${win[2]}%. What they played in the next 12 moves:</p>
+      ${row('Your pieces:', pieces(pc))}${row('Your pawns:', pawns(pw))}${row(`${other(d.side)}'s pieces:`, pieces(hpc))}${row(`${other(d.side)}'s pawns:`, pawns(hpw))}
+      ${games.length ? `<p class="repl"><b>Games to play through:</b> ${games.map(([i, t, y]) => `<a href="#study/game/${i}">${esc(t)}, ${y}</a>`).join(' · ')}</p>` : ''}</section>`;
+  }
   /* ---------- the coach's page: what the position is about ---------- */
   function coach(id) {
     M = null; const d = DATA[id], c = COACH[id], list = l => l.map(([b, t]) => `<p class="rept"><b>${esc(b)}</b></p><p class="repl">${esc(t)}</p>`).join('');
@@ -270,7 +282,7 @@
     redraw();
   }
   /* run on to half-move `to`, one move after the other */
-  function run(to) { const me = M, n = M.n; if (M.ply >= to) return; M.ply++; M.say = null; M.slide = true; M.n = ++serial; redraw(); const k = M.n; setTimeout(() => { if (M === me && M.n === k) run(to); }, 650); }
+  function run(to) { const me = M, n = M.n; if (M.ply >= to) return; M.ply++; M.say = null; M.slide = true; M.n = ++serial; redraw(); const k = M.n; setTimeout(() => { if (M === me && M.n === k) run(to); }, to - M.ply > 20 ? 300 : 650); }
 
   /* the variations of an opening, in three groups */
   function varsHTML(d) {
@@ -293,7 +305,7 @@
       ${d.vars ? Deep.links(id) : ''}
       <h3 class="tgh">${d.vars ? 'The steps of the main line' : 'The steps that are new here'}</h3>
       <section class="tsteps">${d.steps.map((s, i) => { const m = movesOf(s).length, kn = known(id, i);
-      return `<div class="tstep ${kn === m ? 'done' : i === next ? 'now' : ''}"><span class="tic">${kn === m ? '✓' : i + 1}</span><a class="tn" href="#${START}/${id}/read/${i}"><b>${esc(after(d, s))}</b><small>${esc(s.lead)}</small><small>${kn} / ${m} answers known</small></a><a class="tgo" href="#${START}/${id}/drill/${i}">Drill</a></div>`; }).join('')}</section>${d.vars ? varsHTML(d) : ''}${planHTML(d)}`, 'topen');
+      return `<div class="tstep ${kn === m ? 'done' : i === next ? 'now' : ''}"><span class="tic">${kn === m ? '✓' : i + 1}</span><a class="tn" href="#${START}/${id}/read/${i}"><b>${esc(after(d, s))}</b><small>${esc(s.lead)}</small><small>${kn} / ${m} answers known</small></a><a class="tgo" href="#${START}/${id}/drill/${i}">Drill</a></div>`; }).join('')}</section>${d.vars ? varsHTML(d) : ''}${planHTML(d)}${mastersHTML(id)}`, 'topen');
   }
 
   /* the lesson: the usual answer first, then the exceptions; tap a Black move to see it on the board */
@@ -442,7 +454,7 @@
   window.Repertoire = {
     view, click,
     card: () => `<a class="card trow tcard" href="#${START}"><span class="tpc">📒</span><span class="tn"><b>Opening Repertoire</b><small>An answer to every move, in 87 openings with their variations</small></span><span class="tst">›</span></a>`,
-    files: () => (LIST ? Promise.resolve() : loadList()).then(() => ['learn/repertoire/index.json', ...LIST.flatMap(x => [x[0], ...x[4].map(v => `${x[0]}-${v}`)]).map(x => `learn/repertoire/${x}.json`), 'learn/repertoire/coach/index.json', ...PAGES.map(x => `learn/repertoire/coach/${x}.json`), ...Deep.files()]),
+    files: () => (LIST ? Promise.resolve() : loadList()).then(() => ['learn/repertoire/index.json', ...LIST.flatMap(x => [x[0], ...x[4].map(v => `${x[0]}-${v}`)]).map(x => `learn/repertoire/${x}.json`), ...LIST.map(x => `learn/repertoire/masters/${x[0]}.json`), 'learn/repertoire/coach/index.json', ...PAGES.map(x => `learn/repertoire/coach/${x}.json`), ...Deep.files()]),
     state: () => ({ D, L, F, M, W: Deep.state(), DATA, COACH, TREE: Deep.TREE }),                            // read by the tests
   };
 })();

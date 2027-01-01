@@ -111,5 +111,43 @@
    "Chasing is fine when he weakens himself, not when you do."
   ]
  ],
- "end": "With a closed centre and a knight on c5 you are good. With open lines his bishops are better. Keep pawns on the board."
+ "end": "With a closed centre and a knight on c5 you are good. With open lines his bishops are better. Keep pawns on the board.",
+ "game": {
+  "n": 11770,
+  "t": "White forgets his king",
+  "intro": "Black gives White the two bishops and the centre. Then he throws every pawn on the king's side forward.",
+  "stops": [
+   [
+    11,
+    "White asked your bishop. What now?",
+    "...Bxc3+. Trade, and then prepare ...e5. Your pawns go to dark squares."
+   ],
+   [
+    19,
+    "Everything is ready. Break.",
+    "...e5. This is the move of the Black Knights' Tango. d4 has to decide."
+   ],
+   [
+    25,
+    "You have not castled. Then the pawns may run.",
+    "...g5. His bishop has to go back to g3."
+   ],
+   [
+    29,
+    "And the next one?",
+    "...h5. The threat is ...h4, and the bishop on g3 is nearly lost."
+   ],
+   [
+    35,
+    "He took on g4. Take back with the piece or the pawn?",
+    "...Bxg4. The bishop attacks the knight on f3, and your h-pawn stays free to run."
+   ],
+   [
+    37,
+    "Your pawn stands on h4. Open the king.",
+    "...h3. The pawn hits g2. His king has nowhere to hide."
+   ]
+  ],
+  "last": "When the centre is closed and he castled short, your king may stay in the middle and the pawns become the attack."
+ }
 }

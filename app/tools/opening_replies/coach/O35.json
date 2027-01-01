@@ -116,5 +116,43 @@
    "Keep d3 or a knight that can go to d4."
   ]
  ],
- "end": "Good for you: the c-file, the bishop on g2 and the pawns a3-b4-b5 are all queenside trumps. Trade queens without fear."
+ "end": "Good for you: the c-file, the bishop on g2 and the pawns a3-b4-b5 are all queenside trumps. Trade queens without fear.",
+ "game": {
+  "n": 4442,
+  "t": "The English with pieces on the c-file",
+  "intro": "Both sides play on the queenside. White's knight on c5 is the best piece of the game.",
+  "stops": [
+   [
+    28,
+    "Your centre pawn on e4 needs support.",
+    "d3. It guards e4 and opens your bishop on c1."
+   ],
+   [
+    36,
+    "His bishop attacks the one on c1. What now?",
+    "Rb1. Let him trade. Dark bishops go and the c5-square is yours."
+   ],
+   [
+    40,
+    "He attacked your pawn with ...c6. Keep the tension?",
+    "bxc6. Take. His new c-pawn stands alone on the half-open file."
+   ],
+   [
+    42,
+    "Your knight on f3 is not near the action.",
+    "Nfd2. On the way to c4. Every knight wants to see c5 and c4."
+   ],
+   [
+    46,
+    "The square you worked for.",
+    "Nc5. It attacks e6 and b7, and no pawn can chase it away."
+   ],
+   [
+    56,
+    "His knight on a3 has no way home.",
+    "Qxa3. He takes your knight on d2, but then your rook comes to b1 and his back row is weak."
+   ]
+  ],
+  "last": "In the English you have no attack, but a plan: open the c-file, then a knight to c5."
+ }
 }

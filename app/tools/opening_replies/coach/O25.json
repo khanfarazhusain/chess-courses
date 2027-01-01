@@ -111,5 +111,43 @@
    "The queen on b3 looks at it after your bishop has gone."
   ]
  ],
- "end": "With knights against bishops you want fixed pawns. His doubled f-pawns are a target only if you can reach them."
+ "end": "With knights against bishops you want fixed pawns. His doubled f-pawns are a target only if you can reach them.",
+ "game": {
+  "n": 14967,
+  "t": "Play with pieces, not pawns",
+  "intro": "Black gives the bishop early, but White's king side pawns are broken and the queen stands strong on d5.",
+  "stops": [
+   [
+    7,
+    "White took on d5 with the pawn. What first?",
+    "...Bxf3. Take the knight that guards d4, then your queen takes on d5 with no problem."
+   ],
+   [
+    9,
+    "Which piece takes on d5?",
+    "...Qxd5. No white knight is on c3 yet, and c2-c4 is gone. The queen is strong in the centre."
+   ],
+   [
+    13,
+    "White's knight came to c3 to chase the queen. Your answer?",
+    "...Bb4. The pin. The queen can stay where she is."
+   ],
+   [
+    35,
+    "He checks on the e-file. How do you answer?",
+    "...Qe6. Offer queens. In the endgame his doubled f-pawns are the weak ones."
+   ],
+   [
+    47,
+    "Where should your rook be active?",
+    "...Rh5. The rook guards h4 and can swing along the fifth row to the other wing."
+   ],
+   [
+    61,
+    "His c-pawn is gone. What about yours?",
+    "...c4. A passed pawn must run. His rook has to stay in front of it."
+   ]
+  ],
+  "last": "The Chigorin is about time. Bishop for knight, queen in the centre, long castling or a quick endgame."
+ }
 }

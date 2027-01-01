@@ -116,5 +116,48 @@
    "Look at ...Nc6-d4 when the pawn is not on d4."
   ]
  ],
- "end": "Good for you with two bishops and the centre, if the c4 and d4 pawns are guarded."
+ "end": "Good for you with two bishops and the centre, if the c4 and d4 pawns are guarded.",
+ "game": {
+  "n": 3198,
+  "t": "Uhlmann closes and then breaks",
+  "intro": "White plays Qc2, a3 and takes back on c3 with the queen. So his pawns stay whole and he keeps both bishops.",
+  "stops": [
+   [
+    10,
+    "He took on c3. Which piece takes back?",
+    "Qxc3. That was the point of Qc2. No doubled pawns."
+   ],
+   [
+    24,
+    "The centre is closed with pawns on d5 and e5. Where is your play?",
+    "Nh4. The knight goes to f5 and the f-pawn is free."
+   ],
+   [
+    28,
+    "His knight on c5 attacks b3, and his rook is ready for ...e4.",
+    "Qc2. The queen guards b3 and e4."
+   ],
+   [
+    30,
+    "Now the jump.",
+    "Nf5. It attacks the queen and g7."
+   ],
+   [
+    32,
+    "Support the attack.",
+    "f4. It opens the f-file and the diagonal of the bishop on b2."
+   ],
+   [
+    42,
+    "He attacked your bishop on e3. Take something.",
+    "Bxb6. Trade the knight that attacks c4 and d5."
+   ],
+   [
+    56,
+    "Bring her next to the king.",
+    "Qg5. With the knight on f5 and the rook on the f-file this is too much for him."
+   ]
+  ],
+  "last": "Two bishops, whole pawns and f4: a slow start with a strong end."
+ }
 }

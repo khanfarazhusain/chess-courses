@@ -116,5 +116,43 @@
    "Look at his discovered attack on your bishop first."
   ]
  ],
- "end": "The most equal endgame of all. Healthy pawns on both sides. Activity on the c- and d-files decides."
+ "end": "The most equal endgame of all. Healthy pawns on both sides. Activity on the c- and d-files decides.",
+ "game": {
+  "n": 3052,
+  "t": "One sacrifice on f2",
+  "intro": "Smyslov keeps his pieces near the centre. When White's pieces lose contact, f2 falls.",
+  "stops": [
+   [
+    13,
+    "White has the centre. Which square is yours?",
+    "...Ne4. In the Queen's Indian this square is the centre of everything."
+   ],
+   [
+    27,
+    "His bishop on e5 is strong. What calm move helps you?",
+    "...Re8. The rook stands behind your bishop on e7. When this bishop moves, the rook attacks e5."
+   ],
+   [
+    37,
+    "His queen stands on the c-file. Gain time.",
+    "...Rc8. The rook attacks the queen through the bishop on c5: a threat of a discovered attack."
+   ],
+   [
+    41,
+    "He took the knight on f2. What was the idea?",
+    "...Bxf3. The queen on f2 is tied to your bishop on c5, and a second piece falls."
+   ],
+   [
+    47,
+    "You have pawns for the exchange. Bring the queen.",
+    "...Qe8. She looks at e3 and defends the eighth row."
+   ],
+   [
+    49,
+    "White defended badly. What falls?",
+    "...Rxe3. The bishop on c5 stands behind it. A discovered check is in the air."
+   ]
+  ],
+  "last": "Pieces on b7, c5 and e4 all point at f2 and g2. Keep that in mind in every Queen's Indian."
+ }
 }

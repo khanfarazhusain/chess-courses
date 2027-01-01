@@ -120,5 +120,48 @@
    "Look at the clock of the race."
   ]
  ],
- "end": "Good if the d-pawn is well supported and e5 is back. Otherwise you have a pawn less."
+ "end": "Good if the d-pawn is well supported and e5 is back. Otherwise you have a pawn less.",
+ "game": {
+  "n": 14692,
+  "t": "Morozevich trades into a better endgame",
+  "intro": "The d-pawn on d4 is strong enough, even without early tricks.",
+  "stops": [
+   [
+    7,
+    "White attacks d4.",
+    "...Nc6. Guard it and look at e5."
+   ],
+   [
+    11,
+    "White is slow with b4. Attack the pawn on e5.",
+    "...Ng6. Two knights look at it."
+   ],
+   [
+    15,
+    "b5 attacks your knight. Move it with a capture.",
+    "...Ncxe5. You have your pawn back, and d4 still stands."
+   ],
+   [
+    21,
+    "He took d4. What do you take?",
+    "...Nxc4. His bishop on d4 stands alone in the middle and your knight hits e3 and a3."
+   ],
+   [
+    33,
+    "Your queen and knight are active. Your king?",
+    "...O-O-O. The rook comes to d8 with an attack on the bishop."
+   ],
+   [
+    41,
+    "His knight attacks your queen. Is there something better than moving?",
+    "...Nxe3. Attack back! Queens go and you take a pawn on the way."
+   ],
+   [
+    53,
+    "Your two bishops see his king.",
+    "...Bc5+. Bishops and a rook against a king in the middle. He has no good square."
+   ]
+  ],
+  "last": "The Albin is not only a trap. Win back e5, castle long, and use the open d-file."
+ }
 }

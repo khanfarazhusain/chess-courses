@@ -116,5 +116,43 @@
    "He will press on d5 for fifty moves."
   ]
  ],
- "end": "Avoid it while the pawn is still isolated on d5. If you must, keep rooks: an active rook on c8 or e8 makes up for the pawn."
+ "end": "Avoid it while the pawn is still isolated on d5. If you must, keep rooks: an active rook on c8 or e8 makes up for the pawn.",
+ "game": {
+  "n": 2723,
+  "t": "The d-pawn is a soldier, not a weakness",
+  "intro": "Black has pawns on c5 and d5 that hang side by side. He uses them to attack.",
+  "stops": [
+   [
+    17,
+    "White pins your knight. Instead of holding d5, go forward.",
+    "...c4. You gain space and his b-pawn has a problem."
+   ],
+   [
+    23,
+    "He took your knight on c6. How do you take back?",
+    "...bxc6. The pawn supports d5 and the b-file is open for your rook."
+   ],
+   [
+    29,
+    "Your centre is fixed. Free it.",
+    "...c5. Now two pawns stand side by side and every white piece needs care."
+   ],
+   [
+    33,
+    "White took on c4 and attacks your queen. What is stronger than moving her?",
+    "...cxd4. If he takes your queen, the c-file opens and your rook takes his. So you win a pawn on the way."
+   ],
+   [
+    37,
+    "Queens are gone. Where does your knight belong?",
+    "...Ne4. In the centre. It attacks d2 and blocks his bishop on g2."
+   ],
+   [
+    47,
+    "His pawn on b5 stands alone.",
+    "...Rxb5. You win it, because his rook is tied to the first row."
+   ]
+  ],
+  "last": "With an isolated or hanging pawn you must play for activity: ...Ne4, open files, threats."
+ }
 }

@@ -111,5 +111,43 @@
    "Count the e-file first."
   ]
  ],
- "end": "An isolated black pawn on d5 is your target in the endgame. Trade knights and dark bishops and put a piece in front of it on d4."
+ "end": "An isolated black pawn on d5 is your target in the endgame. Trade knights and dark bishops and put a piece in front of it on d4.",
+ "game": {
+  "n": 443,
+  "t": "Morozevich wins a small endgame",
+  "intro": "No attack this time. White wins one pawn, keeps his pieces active and never hurries.",
+  "stops": [
+   [
+    14,
+    "Both sides castled. Which file is open for your rook?",
+    "Re1. The e-file. Black's king side has no time for ...e4 now."
+   ],
+   [
+    28,
+    "A piece of his holds d4 and looks at f2. Trade it.",
+    "Na4. It attacks the queen and the bishop on c5. Without that bishop the dark squares are yours."
+   ],
+   [
+    36,
+    "The queens were traded on d3. Take back.",
+    "Rxd3. The rook is already active and can go to b3."
+   ],
+   [
+    44,
+    "One of his pawns has no guard. Which one?",
+    "Bxa7. His rook has to take on c2, and your passed a-pawn starts to run."
+   ],
+   [
+    52,
+    "His rook attacks a4. Guard it in the best way.",
+    "b3. The pawn guards a4 and chases the rook. Passed pawns like a friend behind them."
+   ],
+   [
+    58,
+    "His knight is in the middle of your position. Ask it a question.",
+    "Rd4. It attacks the knight and there is no good square for it. You win a piece."
+   ]
+  ],
+  "last": "Most games are won like this: a better rook, one extra pawn and no hurry."
+ }
 }

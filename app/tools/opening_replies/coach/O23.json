@@ -117,5 +117,48 @@
    "Look at Ng5 and the queen's road to h5 first."
   ]
  ],
- "end": "Your queenside pawns are more than his. With queens off and ...c5 played you can make a passed pawn. He has the centre majority: keep his king away from it."
+ "end": "Your queenside pawns are more than his. With queens off and ...c5 played you can make a passed pawn. He has the centre majority: keep his king away from it.",
+ "game": {
+  "n": 16046,
+  "t": "The Meran race",
+  "intro": "Both sides push in the centre. Black's bishop on b7 and his c- and b-pawns are the trumps.",
+  "stops": [
+   [
+    13,
+    "You took on c4 and his bishop came back. Gain time.",
+    "...b5. The bishop has to move again, and b7 is free for yours."
+   ],
+   [
+    19,
+    "The typical break of the Meran.",
+    "...c5. You attack d4 before he can use his centre."
+   ],
+   [
+    23,
+    "He took on e6. Which way do you take back?",
+    "...fxe6. Your pawn on e6 covers d5 and f5, and you get the f-file."
+   ],
+   [
+    27,
+    "His knight on g5 looks at e6 and f7. Hold.",
+    "...Nf8. It looks passive, but everything is guarded and now you can castle long."
+   ],
+   [
+    31,
+    "White wants e5. Stop it.",
+    "...e5. Your pawn takes the square first. His bishop on c1 is closed in."
+   ],
+   [
+    43,
+    "His knight jumped to d5. Take?",
+    "...Nbxd5. Yes. After exd5 your e-pawn is a passed pawn with support."
+   ],
+   [
+    47,
+    "Use the e-pawn.",
+    "...e4. It chases the knight and opens your bishop on d6."
+   ]
+  ],
+  "last": "Your plan in the Meran is always: ...b5, ...Bb7, ...c5. After that the centre pawns decide."
+ }
 }

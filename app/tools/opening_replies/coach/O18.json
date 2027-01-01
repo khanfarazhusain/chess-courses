@@ -116,5 +116,43 @@
    "Keep one piece on it."
   ]
  ],
- "end": "Equal if ...e5 worked. Your bishop on g7 is a bad piece when your own pawn is on e5: bring it to f8 or h6."
+ "end": "Equal if ...e5 worked. Your bishop on g7 is a bad piece when your own pawn is on e5: bring it to f8 or h6.",
+ "game": {
+  "n": 30954,
+  "t": "Queen for a whole army? No, just a better count",
+  "intro": "Svidler lets White attack pieces everywhere, because his own threats are bigger.",
+  "stops": [
+   [
+    17,
+    "Your pieces are ready. Which pawn attacks the centre?",
+    "...e5. In the Classical line this is the first break. d4 has to decide."
+   ],
+   [
+    19,
+    "White left the tension. Open the long diagonal.",
+    "...exd4. The bishop on g7 wakes up, and the knight can use c5 and e5."
+   ],
+   [
+    29,
+    "His pawn attacks your knight on c5. Instead of moving it, what do you take?",
+    "...Bxc4. A piece for a piece. First count all captures, then move away."
+   ],
+   [
+    31,
+    "He took your knight. Now guard the bishop.",
+    "...b5. Your bishop on c4 stands on a strong square, and his pawns on a5, c5 are split."
+   ],
+   [
+    35,
+    "A quiet jump with two threats.",
+    "...Ng4. It attacks the queen and opens the bishop on g7 against d4."
+   ],
+   [
+    39,
+    "The last move of the combination.",
+    "...Nxf2. The knight attacks queen and rook. That is why the order of captures mattered."
+   ]
+  ],
+  "last": "Count the whole exchange before you move a piece that is attacked. The Pirc lives from such moments."
+ }
 }

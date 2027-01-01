@@ -117,5 +117,48 @@
    "Look at f3 after the trade."
   ]
  ],
- "end": "With your dark bishop alive you are fine. With only the light bishop against a knight on e5, you suffer."
+ "end": "With your dark bishop alive you are fine. With only the light bishop against a knight on e5, you suffer.",
+ "game": {
+  "n": 7217,
+  "t": "The wall falls, the pieces dance",
+  "intro": "Black's Stonewall gets broken by White. Then Ivanchuk's pieces jump into the holes near the white king.",
+  "stops": [
+   [
+    11,
+    "The bishop's best square in this structure?",
+    "...Bd6. It fights for e5, the hole in your wall."
+   ],
+   [
+    13,
+    "White wants to trade this bishop with Ba3. Stop it.",
+    "...Qe7. A small move with one clear job."
+   ],
+   [
+    19,
+    "Your hole is e5, his hole is ...?",
+    "...Ne4. Your knight takes the square that your pawns on d5 and f5 own."
+   ],
+   [
+    21,
+    "Your light bishop needs a life.",
+    "...b6. It goes to b7 or a6."
+   ],
+   [
+    29,
+    "He pushed c5. Take?",
+    "...bxc5. Yes. If he takes with the knight, you trade your bishop for it and get ...e5."
+   ],
+   [
+    33,
+    "He has no knight on e5 any more. Play the move he always prevented.",
+    "...e5. With both pawns on d5 and e5 the wall moves forward."
+   ],
+   [
+    39,
+    "He attacks d5 and e5. Push or take?",
+    "...d4. A passed pawn with support. His bishop on g2 looks at nothing now."
+   ]
+  ],
+  "last": "The Stonewall waits for one thing: the moment when ...e5 or ...c5 is possible."
+ }
 }

@@ -151,6 +151,8 @@ another order of moves gives the same position; a whole line played against the 
 **Understand it** (`/<ID>/coach`, `/<ID>/game`): plans of both sides, pawn breaks, where the pieces belong, the problem piece, trades, usual mistakes, the endgame, and a model game with
 questions. The texts are written by hand in `tools/opening_replies/coach/<ID>.json`; `plans.py` gives the facts from the game library (what masters play from there),
 `coach.py --engine SF` checks lines and questions with Stockfish and writes `learn/repertoire/coach/`.
+**What grandmasters do here**, at the end of every line: where their pieces and pawns go in the next 12 moves and how the games ended, from the game library
+(`plans.py --app` writes `learn/repertoire/masters/`).
 
 ## Learn like Adam (`learn/adam-course.js`, route `#learn/adam`)
 

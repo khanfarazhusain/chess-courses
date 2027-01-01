@@ -111,5 +111,53 @@
    "The open e-file will decide."
   ]
  ],
- "end": "Often level with opposite chances: you have two bishops, he has better pawns."
+ "end": "Often level with opposite chances: you have two bishops, he has better pawns.",
+ "game": {
+  "n": 21567,
+  "t": "The sharpest Jaenisch",
+  "intro": "Both kings are in danger and the queens stand close. Black castles long and is a little faster.",
+  "stops": [
+   [
+    11,
+    "He took on e5. What now?",
+    "...dxe4. Take the knight. He takes on c6, and you attack two things at once."
+   ],
+   [
+    13,
+    "His knight is on c6. Your active answer?",
+    "...Qg5. It attacks g2 and the bishop on b5."
+   ],
+   [
+    15,
+    "He guarded with Qe2.",
+    "...Nf6. Guard e4 and develop. Do not take g2 in a hurry."
+   ],
+   [
+    17,
+    "He offers f4 to win time. Take?",
+    "...Qxf4. Yes. You get a pawn and your queen stays active."
+   ],
+   [
+    19,
+    "A discovered check by the knight. How do you block?",
+    "...c6. The pawn blocks and attacks the bishop."
+   ],
+   [
+    21,
+    "He attacked your queen with d4. Move with time.",
+    "...Qh4+. First the check. He has to play g3."
+   ],
+   [
+    27,
+    "Development is equal. Your king?",
+    "...O-O-O. The rook attacks d4 at once."
+   ],
+   [
+    31,
+    "His knight forks the rooks.",
+    "...Bxf7. Take it. He has the two bishops now, but your e-pawn is a strong passed pawn."
+   ]
+  ],
+  "last": "Learn these first 14 moves well. After that your passed pawn on e4 and the open files play for you."
+ }
 }

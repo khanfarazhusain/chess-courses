@@ -110,5 +110,43 @@
    "After ...d5 in the third move Black's queen comes to d5 and you have no Nc3 to chase her, because your pawn is there."
   ]
  ],
- "end": "Endgames are about equal. Your space on the queenside with c4 and b4 is a small plus if d5 is guarded."
+ "end": "Endgames are about equal. Your space on the queenside with c4 and b4 is a small plus if d5 is guarded.",
+ "game": {
+  "n": 14021,
+  "t": "A pawn that takes the centre apart",
+  "intro": "White starts slowly and lets Black attack b5. Then he opens everything at one moment.",
+  "stops": [
+   [
+    26,
+    "Black took the knight on b5. Which way do you take back?",
+    "axb5. The a-file opens for your rook on a1, and his pawn on a5 becomes weak."
+   ],
+   [
+    28,
+    "Your pieces are ready. Hit the centre.",
+    "d4. When it opens, your rook on e1 and the bishop on f1 start to work."
+   ],
+   [
+    30,
+    "He took on d4. Take back, or something stronger?",
+    "e5. It attacks the knight on f6 and opens the diagonal to h7. The pawn on d4 can wait."
+   ],
+   [
+    34,
+    "Your f2 is under fire from the bishop and the knight. Solve it.",
+    "Be3. It blocks the diagonal. He can trade, and then your rook comes to e3."
+   ],
+   [
+    48,
+    "Put your knight in the middle.",
+    "Nd4. It looks at c6 and f5, and the queen on d2 guards it."
+   ],
+   [
+    50,
+    "His queen on d7 is tied to d8. Which bishop move attacks her?",
+    "Bg4. The diagonal c8-h3 is yours. After e6 his position falls apart."
+   ]
+  ],
+  "last": "The Ponziani is about c3 and d4. Even if you play d4 late, play it at the moment when it hits something."
+ }
 }

@@ -117,5 +117,43 @@
    "It gives him d5 for the rest of the game."
   ]
  ],
- "end": "Good when one of the breaks was played. If not, guard d6 and b6 and keep rooks active on the c-file."
+ "end": "Good when one of the breaks was played. If not, guard d6 and b6 and keep rooks active on the c-file.",
+ "game": {
+  "n": 30887,
+  "t": "Tal keeps the Hedgehog alive",
+  "intro": "White has space. Black stands on the third row and waits for ...d5.",
+  "stops": [
+   [
+    15,
+    "He took on d4 with the knight and opened your bishop. What now?",
+    "...Bxg2. Trade. With less space you need fewer pieces, and his king loses a guard."
+   ],
+   [
+    23,
+    "Develop or push?",
+    "...O-O. First the king. The Hedgehog never hurries."
+   ],
+   [
+    29,
+    "One small pawn move completes the setup.",
+    "...a6. Nothing can come to b5, and you can think of ...b5."
+   ],
+   [
+    31,
+    "And the other one?",
+    "...d6. Pawns on a6, b6, d6 and e6: that is the Hedgehog."
+   ],
+   [
+    43,
+    "You played ...d5 and he took. Is there something better than taking back?",
+    "...Bb4. Attack first. The knight on c3 is pinned against the rook on e1."
+   ],
+   [
+    49,
+    "He took back on c3. Where does your knight belong?",
+    "...Ne4. In the centre, where it attacks the bishop on c3."
+   ]
+  ],
+  "last": "Ask on every move: does ...d5 or ...b5 work now? Tal waited twenty moves for it."
+ }
 }

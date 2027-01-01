@@ -116,5 +116,43 @@
    "Nxe4, Rxe4, and then what stands on e4? Check to the end."
   ]
  ],
- "end": "With your queenside pawns moving, the endgame is good for you. His passed pawn on d5 must be blocked by a knight on d6 or your king."
+ "end": "With your queenside pawns moving, the endgame is good for you. His passed pawn on d5 must be blocked by a knight on d6 or your king.",
+ "game": {
+  "n": 8381,
+  "t": "Nunn burns the bridges",
+  "intro": "Black lets White break his king side pawns, because the g-file and the dark squares are worth more.",
+  "stops": [
+   [
+    21,
+    "Put your knight in the middle.",
+    "...Ne5. It holds c4 and looks at g4. White needs f4 to chase it, and that weakens e4."
+   ],
+   [
+    25,
+    "He took your knight on h5. Ugly pawns. Take?",
+    "...gxh5. Yes. You have the g-file, the two bishops and the square g4."
+   ],
+   [
+    31,
+    "He chases the knight with f4. Where?",
+    "...Ng4. Forward, next to his king. The queen on h4 helps."
+   ],
+   [
+    33,
+    "He attacked your queen. Find the check.",
+    "...Bd4+. The dark diagonal! His king goes to the corner and your knight comes to f2."
+   ],
+   [
+    39,
+    "His king sits in the corner. Shut the door.",
+    "...Bh3. Threat: mate on g2. He must use his rook for defence."
+   ],
+   [
+    47,
+    "Which capture opens the e-file for your rooks?",
+    "...Rxe4. The rook comes with the threat on e1, where his king has no air."
+   ]
+  ],
+  "last": "In the Benoni broken pawns do not matter when your pieces get open lines to the king."
+ }
 }

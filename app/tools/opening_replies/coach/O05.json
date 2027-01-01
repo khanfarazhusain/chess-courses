@@ -114,5 +114,43 @@
    "If f5 and more pawns are needed to hold it, your king becomes weak. Go back instead."
   ]
  ],
- "end": "The endgame is about equal. With White's isolated d-pawn it is better for you: block it on d5, trade minor pieces and attack it."
+ "end": "The endgame is about equal. With White's isolated d-pawn it is better for you: block it on d5, trade minor pieces and attack it.",
+ "game": {
+  "n": 13081,
+  "t": "One loose bishop",
+  "intro": "Karpov has the white pieces, but he gives you time for one clean tactic in the centre.",
+  "stops": [
+   [
+    25,
+    "White attacks the knight on b4. Where does it belong?",
+    "...Nc6. Back to the centre, where it attacks d4 again. The pawn on c4 is gone from White's centre."
+   ],
+   [
+    31,
+    "White pinned your knight. Use your other pieces.",
+    "...Re8. The rook takes the open e-file. Calm development is enough, d5 will become weak."
+   ],
+   [
+    37,
+    "The pawn on d5 is attacked and the bishop on h4 has only your queen's diagonal. What can you take?",
+    "...Nxd5. When White takes back, your bishop takes on h4. You win a pawn."
+   ],
+   [
+    41,
+    "White gave up his rook on e8. How do you take back?",
+    "...Bxe8. Only this. The queen must keep the bishop on h4."
+   ],
+   [
+    47,
+    "White's queen went for your king. Is the pawn or piece on d5 free?",
+    "...Qxd5. Yes. Your king on f8 has enough guards, so take and bring the queen to the centre."
+   ],
+   [
+    57,
+    "His knight took on d4. Take back with what?",
+    "...Bxd4. The bishop takes and looks at f2. Now you have an extra piece and your king can walk."
+   ]
+  ],
+  "last": "In the Petroff you do not wait for a draw. When White plays carelessly in the centre, the knight on d5 and the bishop on e7 hit together."
+ }
 }

@@ -116,5 +116,43 @@
    "His bishop on g2 waits for the long diagonal."
   ]
  ],
- "end": "Equal. Your good bishop is the light one when pawns are on d6 and e5. Trade his knight that could reach d5."
+ "end": "Equal. Your good bishop is the light one when pawns are on d6 and e5. Trade his knight that could reach d5.",
+ "game": {
+  "n": 8124,
+  "t": "Adams out-calculates Anand",
+  "intro": "The Bogo-Indian is quiet. Here one long calculation decides everything.",
+  "stops": [
+   [
+    17,
+    "White has a big centre. Which pawn stops it?",
+    "...e5. You fix the centre on dark squares after you traded your dark bishop."
+   ],
+   [
+    23,
+    "How do you take back on d6?",
+    "...cxd6. The c-file is open for both, and c5 is a good square for your knight."
+   ],
+   [
+    31,
+    "His queen attacks b7. Instead of guarding, what do you attack?",
+    "...Nc5. The knight attacks the queen and the pawn on e4."
+   ],
+   [
+    33,
+    "Queen moved to b6. Is e4 free?",
+    "...Ncxe4. Yes. If queens go, your knight comes back in time."
+   ],
+   [
+    39,
+    "He took on d6. Which move attacks two things?",
+    "...Nd3. It attacks both rooks and b2. That was the end of the calculation."
+   ],
+   [
+    59,
+    "Your rooks are on his side. Take the next one.",
+    "...Rxb3. Rooks on the other side of the board eat pawns from behind."
+   ]
+  ],
+  "last": "A solid opening gives you time to calculate. Look at captures that attack something at the same time."
+ }
 }

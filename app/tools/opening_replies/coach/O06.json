@@ -109,5 +109,43 @@
    "Without ...d5 or ...c5 White brings all pieces and attacks. Have the plan ready by move 10."
   ]
  ],
- "end": "If you got ...d5 in, the endgame is equal. If d6 is still weak, keep a knight on c5 or e5 in front of it and avoid trading all the minor pieces."
+ "end": "If you got ...d5 in, the endgame is equal. If d6 is still weak, keep a knight on c5 or e5 in front of it and avoid trading all the minor pieces.",
+ "game": {
+  "n": 13806,
+  "t": "Carlsen attacks the long castle",
+  "intro": "Both kings are on different sides. Black pushes his pawns first and asks about his own king later.",
+  "stops": [
+   [
+    25,
+    "A knight sits on f5. Keep it there?",
+    "...Bxf5. No. This knight is the strongest attacker on the board. Trade it and his pawns lose their shape."
+   ],
+   [
+    53,
+    "White attacks your rook with a3. Go back or go on?",
+    "...Rb3. The rook stays near the king. Going home would end the attack."
+   ],
+   [
+    57,
+    "White opens the centre with e5. How do you answer?",
+    "...dxe5. Open lines help you, because your bishop on f6 sees the long diagonal to b2."
+   ],
+   [
+    61,
+    "White took your rook. Take back.",
+    "...Bxe5. You gave a rook for a knight and a pawn, but this bishop now looks at b2 and his king has no cover."
+   ],
+   [
+    73,
+    "Everything points at b2. What do you do?",
+    "...Rxb2+. The rook opens the last door. His king must take and then your d-pawn comes with check."
+   ],
+   [
+    75,
+    "Open one more line.",
+    "...d3+. A discovered check from the bishop. The king has to run into the queen."
+   ]
+  ],
+  "last": "The Philidor looks quiet, but when White castles long, ...a5, ...b5 and the bishop on f6 give you a real attack."
+ }
 }

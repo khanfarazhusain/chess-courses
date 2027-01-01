@@ -107,5 +107,43 @@
    "The trick ...Nxe4 and ...d5 wins the piece back. Look for it after Bc4."
   ]
  ],
- "end": "You often have the better bishop or the open a-file. A knight on d5 in an endgame is worth more than a small pawn weakness."
+ "end": "You often have the better bishop or the open a-file. A knight on d5 in an endgame is worth more than a small pawn weakness.",
+ "game": {
+  "n": 478,
+  "t": "The f-file decides",
+  "intro": "White gives his light bishop for a knight, but gets the f-file and a fast attack.",
+  "stops": [
+   [
+    10,
+    "Black pushed ...d5. What do you do?",
+    "exd5. Open the centre: you will castle next move and his king is still on e8."
+   ],
+   [
+    16,
+    "How do you take back on c3?",
+    "bxc3. Towards the centre. You get the b-file and the pawn on c3 guards d4."
+   ],
+   [
+    30,
+    "Your queen can go to the kingside with two threats.",
+    "Qg3. It looks at g7 and at c7 at the same time."
+   ],
+   [
+    34,
+    "Black attacks along the diagonal to g2. What is stronger than defence?",
+    "d4. Your queen already guards g2. So take the centre, and d5 can close his diagonal later."
+   ],
+   [
+    36,
+    "One bishop move wins material. Look at the rook on f8.",
+    "Bd6. The rook is attacked and cannot be saved without loss. The bishop did its work on c7 and goes on."
+   ],
+   [
+    48,
+    "His king has lost the f-pawn and stands open. Keep checking.",
+    "Qb4+. Each check brings your queen or rook closer. Do not stop to take a pawn."
+   ]
+  ],
+  "last": "The Bishop's Opening keeps f4 possible, because the knight is not on f3. Remember this plan."
+ }
 }

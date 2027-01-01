@@ -116,5 +116,43 @@
    "In the line 4...Nd7, a white queen on e2 pins your e-pawn. Look at d6 before you play ...Ngf6."
   ]
  ],
- "end": "Your structure is perfect for endgames. The pawn on h5 is often a target, and d4 can be attacked with both rooks."
+ "end": "Your structure is perfect for endgames. The pawn on h5 is often a target, and d4 can be attacked with both rooks.",
+ "game": {
+  "n": 1546,
+  "t": "Leko waits for the mistake",
+  "intro": "White has more space and the bishop pair is gone. Black develops, and answers one careless rook move.",
+  "stops": [
+   [
+    11,
+    "Your bishop is in danger after h4-h5. What first?",
+    "...h6. It gives the bishop the square h7."
+   ],
+   [
+    17,
+    "White offers a trade of bishops. Accept?",
+    "...Bxd3. Yes. Less space means: trade a piece."
+   ],
+   [
+    23,
+    "White blocked your check with c3. Where does the bishop go?",
+    "...Be7. Near the king. The check made him play c3, which is a small gain for you."
+   ],
+   [
+    31,
+    "He took on d7. Which piece takes back?",
+    "...Nxd7. Only the knight: the queen on a5 stays active and the knight guards e5 and f6."
+   ],
+   [
+    37,
+    "His g-pawn attacks your queen. Where can she hide?",
+    "...Qh7. It looks strange, but she guards g7 and h6 and keeps looking at e4 and b1."
+   ],
+   [
+    43,
+    "His rook went into g6. What hits two things?",
+    "...Ne5. The knight attacks the queen on d3 and the rook on g6. This was worth waiting for."
+   ]
+  ],
+  "last": "The Caro-Kann has no weak point. White had to take risks, and the risk was the mistake."
+ }
 }

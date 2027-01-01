@@ -120,5 +120,48 @@
    "In an ending it runs."
   ]
  ],
- "end": "His a- and b-pawns are a danger. You need active rooks and the centre pawns moving forward."
+ "end": "His a- and b-pawns are a danger. You need active rooks and the centre pawns moving forward.",
+ "game": {
+  "n": 496,
+  "t": "Mamedyarov gives everything for the king",
+  "intro": "Black gets his centre and then sacrifices twice on the f- and h-files.",
+  "stops": [
+   [
+    9,
+    "White took on e6. Which pawn?",
+    "...fxe6. The f-file opens, and ...d5 comes."
+   ],
+   [
+    11,
+    "Now the move you gave the pawn for.",
+    "...d5. A wall of pawns on c5, d5 and e6."
+   ],
+   [
+    21,
+    "Take back on a6 now?",
+    "...Bxa6. Yes. Your bishop looks down the diagonal to e2 and f1, and the rook on a8 is active."
+   ],
+   [
+    27,
+    "Your queen came to e8. Why?",
+    "...Qh5. From here she sees h2 and the knight on f3."
+   ],
+   [
+    35,
+    "He attacks your bishop on e7. Attack something bigger.",
+    "...Ng4. It looks at h2 and f2. Your rook on f8 stands behind."
+   ],
+   [
+    37,
+    "Two guards of h2: the knight and the king. Remove one.",
+    "...Rxf3. A rook for a knight, and h2 has no guard any more."
+   ],
+   [
+    41,
+    "Your rook is on f2. One more pawn.",
+    "...Rxh2. Rook, queen and knight are on his king. He has to give pieces back."
+   ]
+  ],
+  "last": "A strong centre gives you time. Use this time to bring the queen and the knight to the king's side."
+ }
 }

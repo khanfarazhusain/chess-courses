@@ -117,5 +117,43 @@
    "Bishop d3, queen c2 and Ng5 look at it."
   ]
  ],
- "end": "If he has doubled or isolated pawns, trade pieces and attack them. If he has two bishops and a moving centre, keep the game closed."
+ "end": "If he has doubled or isolated pawns, trade pieces and attack them. If he has two bishops and a moving centre, keep the game closed.",
+ "game": {
+  "n": 12149,
+  "t": "A poisoned attack",
+  "intro": "White leaves his queenside and runs at the king. Black takes what is offered and defends with few, exact moves.",
+  "stops": [
+   [
+    21,
+    "The knight on e5 is strong. Ask it.",
+    "...Nxe5. Trade it. After dxe5 his pawns on c3 and e5 are weak, and your knight goes to d7."
+   ],
+   [
+    31,
+    "White attacks h7 with two pieces. Move your king away, or take on a4?",
+    "...Bxa4. Take. After Bxh7+ you play ...Kh8 and his bishop is not really dangerous alone."
+   ],
+   [
+    37,
+    "He wants to bring the rook to h3. What do you do?",
+    "...g6. You close the bishop on h7 in. Now it has no way out."
+   ],
+   [
+    39,
+    "The king can do some work himself.",
+    "...Kg7. He attacks the bishop and leaves the h-file in time."
+   ],
+   [
+    49,
+    "You have extra material. What is the simplest help for your king?",
+    "...Rd1+. Check first. His king comes out and your queen comes to d4 with another check."
+   ],
+   [
+    57,
+    "He took on g6. Take back with what?",
+    "...fxg6. The pawn takes. Your king has squares on e7 and e6."
+   ]
+  ],
+  "last": "In the Nimzo White has the two bishops and the attack. You need weak pawns to take and calm nerves."
+ }
 }

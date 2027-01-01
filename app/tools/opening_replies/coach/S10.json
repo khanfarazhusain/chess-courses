@@ -116,5 +116,48 @@
    "It does not work: the knight covers h7 and g4."
   ]
  ],
- "end": "Equal. With dark bishops traded and pawns on dark squares, your light bishop is better than his."
+ "end": "Equal. With dark bishops traded and pawns on dark squares, your light bishop is better than his.",
+ "game": {
+  "n": 28923,
+  "t": "The queen on the fourth row",
+  "intro": "Not the quiet Torre: White plays Nc3 and takes on d4 with the queen. Ideas with the bishop on g5 stay the same.",
+  "stops": [
+   [
+    8,
+    "He took on d4. Take back with the queen?",
+    "Qxd4. Here yes. If he wins a move with ...Nc6, she goes to h4 and helps the pin."
+   ],
+   [
+    10,
+    "The knight attacks her.",
+    "Qh4. Queen and bishop both look at the pinned knight."
+   ],
+   [
+    14,
+    "He traded on c3.",
+    "bxc3. Your centre is strong and you have the b-file and the d-file."
+   ],
+   [
+    28,
+    "His queen attacks the pawn on c3. Push it or guard it?",
+    "c4. The pawn guards d5 and his bishop on e6 sees nothing."
+   ],
+   [
+    30,
+    "Your king?",
+    "O-O. His king is still in the middle. Yours is safe now."
+   ],
+   [
+    44,
+    "Your knight is on d2. Where is the hole?",
+    "Nf1. On the way to e3 and then to f5 or d5. A knight on f5 is worth a rook here."
+   ],
+   [
+    60,
+    "The h-file is open.",
+    "Rh6. The rook attacks g6 and prepares Qh1. All heavy pieces come."
+   ]
+  ],
+  "last": "With the bishop on g5 you have the pin. With the knight on f5 you have the attack."
+ }
 }
