@@ -1,0 +1,534 @@
+## iqp
+y Only the move f7-f6 could chase it, and that makes e6 and his king weak. From e5 it hits f7 and g6, so his king side is under pressure all the time.
+y The pawn gives you more room and open lines, so your pieces reach the king faster than his. Each trade takes one attacker away, and then only the weak pawn is left.
+y There are no own pawns on these two files, so the rooks see far into his position. On the e-file the rook looks at e6 and e7, and it stands ready for the push.
+y The pawn is weak only as long as it stands still. When it goes forward, your bishops, rooks and queen get open lines at once, and the weakness is gone.
+h A pawn that cannot move is an easy target, and the pieces behind it stay closed in. No pawn can chase your knight, because he has no pawn on the c-file or the e-file.
+h His pieces use the open lines to attack. With fewer pieces there is no attack any more, but the pawn is still weak.
+h No pawn can guard d4, so he must guard it with pieces. Then his pieces stand still and you choose where to play next.
+h When the pawn leaves d4, the line behind it opens for his pieces. He often gives the pawn to get exactly that.
+p As long as the pawn stays on d4, he can block it and attack it. After the push his blocking piece is gone and your pieces come to life. If you push too early, you only lose the pawn.
+s Your plus is activity, and activity needs pieces. When they are gone, he walks his king to the pawn and wins it.
+## hang
+y Side by side none of them has a weak square in front. He can put no piece on c5 or d5, and your pieces get all the room behind the pawns.
+y No pawn guards these two pawns, so the rooks must do it. From there they are also ready for the moment when a pawn goes forward and the file opens.
+y A push changes the structure for ever. It is good only if you get something at once: an attack on a piece or an open line for your bishop.
+h On half-open files your rooks see the pawns directly. He must guard them with pieces, and these pieces can then not attack.
+h If he takes, one pawn is left alone. If he pushes, the other one stays behind and gets a weak square in front. Both are good for you.
+h No pawn can chase your piece from there, and the pawn behind it can no longer move. It becomes a fixed target.
+p d4-d5 opens the diagonal and the files for your active pieces. c4-c5 leaves d4 without help and gives him the square d5 for a knight.
+s The two pawns are strong because they guard the squares next to each other. When one goes, the other has no helper.
+## minor
+y Your two pawns cannot win the wing, but they can break his chain. The rook on b1 supports the push and has the b-file when it opens.
+y He takes back with the b-pawn, and then c6 has no pawn beside it. If he takes back with a piece, d5 loses its guard. Both ways he gets a weak pawn that he must guard for the rest of the game.
+y The weak pawn stands on or near the c-file, so your rooks hit it from the front. The knight on c5 cannot be chased by a pawn once his b-pawn is gone.
+y Your pieces go to the queenside, so few are left near your king. He has nothing to win on the queenside, so he will try for mate.
+h The e-file is your half-open file, and no white pawn can easily chase a knight from e4. From there it looks at f2, c3 and g5.
+h He needs many moves for his plan on the other wing. An attack on the king is faster and more dangerous than a weak pawn.
+h If b5 never comes, his whole plan is stopped. After b7-b5 your pawn on c6 is backward, but a knight on c4 covers it and shuts the c-file.
+p b4-b5 creates the weak pawn. e3-e4 opens the centre for both sides, so the side with the better placed pieces wins from it.
+s While you win a pawn on the queenside, he can give mate on the other side. Mate counts more than a pawn.
+## french
+y Your pawn on e5 takes f6 away from his knight, and his pieces have no room to come over. So your pieces reach his king first.
+y The closed centre means that he cannot hit back in the middle quickly. A pawn that goes forward opens a file or a diagonal to his king.
+y If d4 falls, the pawn on e5 has no guard and falls next. Then your extra room is gone.
+h The front pawn stands only because the pawn behind guards it. If you break the lower pawn, the whole chain gets weak.
+h When e5 goes, your pieces get the squares d6 and f6 back and the f-file opens for your rook.
+h Three pieces against one pawn are more than he likes to guard. His pieces stand tied to d4 and cannot attack your king.
+h Your own pawns on e6 and d5 stand on its colour, so it has no open diagonal. Traded for his good bishop, your problem becomes his.
+p A chain is attacked where it starts, so c5 comes first. f4-f5 is the other side's way to open lines to the king.
+s There he has more room and more pieces, so each line that opens works for him.
+## kid
+y Your chain points to the queenside, so there you have more room. c4-c5 hits d6, the foot of his chain, and opens the c-file for your rooks.
+y The rooks must stand behind the pawns before the lines open, so that they can enter first. From c4 the knight hits d6, from b5 it also hits c7.
+y Both sides attack, so one slow move can decide. His attack ends with mate, yours ends with material, so f3 and g2 must hold.
+h Your chain points to the kingside. Each pawn step takes squares from his pieces near the king and opens a file for you.
+h From g6 the knight goes to h4 or f4, next to his king. The rook on g7 stands on the file that opens after g4.
+h It is blocked by your pawns on d6 and e5. But without it d6 can become weak, so trade it only for something useful.
+p The pawns behind your chain's head are the ones that can open lines on the side where you have room. Pushes on the other wing help the enemy.
+s He has more pieces there, so an open line on that side is his line.
+## maroczy
+y With little room his pieces stand in each other's way, and each trade helps him. d5 and b5 are the only pawn moves that give him air.
+y From d5 it hits e7, b6 and f6, and he has no easy way to chase it. If he takes, your new pawn on d5 presses his position even more.
+y They guard c4 and the square d5 from behind and watch the files that open after b5 or d5.
+h Pieces need squares. With fewer pieces on the board the little room is enough, and his extra room has no target.
+h These two moves attack the chain c4 and e4. When one of its pawns goes, his extra room goes too.
+h His c-pawn stands on c4 and his d-pawn is gone, so only b2-b4 can chase the knight, and a pawn on a5 stops that. From c5 the knight hits e4.
+p The pawns hold the squares b5 and d5. If they go forward too early, they leave these squares and he gets his break.
+s Your plus is only room. Without pieces to fill it, room is worth nothing, and his break comes for free.
+## stone
+y Your pawns on d4 and f4 both guard e5, so the knight stands there like a rock. It looks at f7 and g6, next to his king.
+y The closed centre gives you time. The bishop on d3 looks at h7, and the rook on h3 hits the same square: two attackers on one point.
+y It stands on the colour of your own pawns and sees nothing. Over e1 it comes outside the chain and joins the attack on the king.
+h No white pawn can guard e4 or chase your knight from there, because his pawns on d4 and f4 have passed it. It also blocks the e-pawn.
+h It is the piece that covers the holes of the wall and looks at the king. Without it the light squares belong to you.
+h On the kingside he is stronger, so you need your own play. On the queenside no wall stops you, and your rooks get a file.
+p The attack needs an open file for the rook. With a closed centre he cannot use your open king quickly.
+s It means that you play with one piece less. His attackers and guards are then more than yours.
+## hedge
+y Your pawns on the third rank guard all entry squares. His big centre needs care, and each step forward leaves a square behind.
+y Without a break your pieces stay closed in. When one of these pawns goes, lines open at a moment that you have chosen, and your pieces are ready.
+y After b4 the c-file opens, after d4 the d-file. The rooks that stand there first own the file.
+h With more room your pieces move faster from side to side. But pawns cannot go back, and a pawn too far forward becomes a target.
+h These two moves are his only way out. If they never come, he can only move to and fro.
+h It is the only pawn that no other pawn can guard easily and that stands on an open line. Everything else is covered.
+p The break opens the game for both sides. If he has more pieces on the landing square, you lose the pawn and the lines are his.
+s His room grows with time. If you do not break at all, he prepares everything and then opens the game himself.
+## dopen
+y It is the only way for the rooks into the other half. If you trade all of them, the file has no value any more.
+y These squares lie deep in his half, and the knight hits many points from there. Over e3 it can choose between d5 and f5.
+y The pawns are equal and stand still, so only the pieces decide. One bad piece is enough to lose.
+h A knight that a pawn can take never comes there. One small pawn move takes the best square from him.
+h If he is alone on the file, his rook enters on the seventh rank. Two rooks against two hold each other.
+h This knight is his best attacker. Without it there is nobody for the strong square.
+p A pawn that guards d4 and d5 keeps the knights out for the rest of the game. Kingside pawns open your own king, so they can wait.
+s After that the winning chances are gone with the rooks, and a small plus is not enough.
+## open
+y With open lines the pieces meet at once, and the side with one more piece in play wins the fight.
+y The queens and rooks reach the king in one move. Without a way out a check on the last rank is mate.
+y One attacker is met by one guard. With two he needs two guards, and in an open position he often has only one.
+h The most active piece makes his threats. Without it you get the time to finish your own work.
+h On open lines a queen can hit two loose pieces in one move. If all are guarded, such moves do nothing.
+p There is no centre to win with pawns. But a king without air can be mated on the last rank, so this one move is never wasted for long.
+s In an open position he finds a fork or a check at once. You do not get time for five quiet moves.
+## passed
+y The further it goes, the fewer squares his pieces have and the closer it is to a queen. But without a guard it is only a gift.
+y With each step of the pawn the rook gets more room. In front of the pawn a rook would stand in its way.
+y Only pieces can stop a passed pawn. Each trade takes one of them away.
+y The piece that must watch the pawn cannot help on the other side. There you have one piece more.
+h A knight loses nothing by standing still: it jumps over the pawn and still hits many squares. A rook or a queen would be wasted there.
+h The pawn needs quiet moves. If he must answer checks and threats, it does not get one step further.
+h In front of the pawn your piece would only block. From behind or from the side it attacks and still keeps its freedom.
+p The pawn is strong when it can go on, and weak when it stands and needs guards. That is why the piece that blocks it is the first target.
+s Too far from its helpers it has more attackers than guards, and your big plus is gone.
+## opp
+y Pawns are the cheapest attackers: he cannot take them with good pieces without losing something. On the other side your own king stays covered.
+y Rooks and the queen can reach the king only on an open line. The traded pawn is exactly the one that covered him.
+y Both sides attack at the same time. One move ahead is often the whole difference between mate and being mated.
+y Mate ends the game, so one pawn does not matter. An open file one move earlier matters a lot.
+h Without queens the attack is mostly over. And an open centre brings your pieces to his king without pawn moves.
+h A pawn on its first square is hard to reach. If it moves, his pawn can touch it at once, and the file opens one or two moves earlier.
+p The running pawn opens a file to the king, and that is worth more than a pawn. Each step in front of your own king does this work for him.
+s A passive move costs one tempo, and in a race he uses it for the line that decides.
+## storm
+y Your own king loses its cover when the pawns go. If the centre opens then, his pieces come straight to your king.
+y Pawns only open the door, pieces have to go through. Without them the pawns are far forward and nobody guards them.
+y A king is mated by rooks and the queen, and these need an open file. Three half steps on three files open nothing.
+h The attacker's pieces and pawns look at one wing. An open centre cuts them off and shows his own open king.
+h Each pawn step gives his pawns something to touch. Without contact he cannot open a file.
+h The storm has made his own king open. Without the strong attacker only this weakness is left.
+p h5 forces a trade or a hole next to the king. g5 drives the best guard away and wins a move while you do it.
+s Then your king is as open as his, and his pieces are nearer through the centre.
+## pieces
+y Each guard can stop one attacker. Only the extra ones can break in, and two extra pieces are usually enough to pay for a sacrifice.
+y After a sacrifice you have no time to bring help. The piece that is missing now will be missing at the end too.
+y One knight on f6 guards h7, g8, g4 and h5 at the same time. When it goes, four doors open with one move.
+y When you know the final picture, you know which guard is in the way and which piece is still missing.
+h The attack works by number. One attacker less, and the count is even again.
+h On f8 a knight guards h7 and g6, a bishop guards g7 and h6. These are the squares where most mates happen.
+h The attacker has paid for the attack. If you return a part of it, the attack ends and you are still not worse.
+p Your pieces are already there. What they need is a line, not a pawn somewhere else.
+s Two attackers are met by two guards. You have shown your idea, and he gets time to bring more help.
+## centre
+y His king stands in the middle of the lines that open, yours does not. One pawn is a small price for an attack on a king without cover.
+y There the rook looks at his king through the pieces in between. Each of them is then pinned or stuck.
+y Castling takes one move and ends all his problems. If you hold one square that the king must cross, it is not allowed.
+y Your plus is only time, and time runs out. What works today does not work after he has castled.
+h The danger comes from the lines in the centre. On the wing behind three pawns the king is out of them.
+h Without queens there are few mates, and a king in the centre is close to the squares it wants in an endgame.
+h As long as the pawns stand, no rook and no bishop can reach the king. Each open line helps only him.
+p The open centre hurts only the king that lives there. In five moves it is gone, and then the same break is only a trade.
+s Each quiet move gives him one of the two or three moves that he needs to be safe.
+## mgreek
+y The bishop only opens the door. Knight and queen must give the mate, and a fourth helper takes the last squares from the king.
+y After the sacrifice the queen must come to h5 and h7. A knight on f6 covers both squares, and a knight on f8 covers h7.
+y These are the three places where the king can go. If only one of them is good for him, the sacrifice is wrong.
+p f6 is the square from which a knight would guard h7 and h5. With your pawn on e5 it cannot stand there.
+s Out in the open the king looks weak, but if no piece can follow with checks, you have only lost a bishop.
+## mksac
+y You have paid three points. They must come back as open lines and time, and time means pieces that arrive at once.
+y The first two give check, the third one closes the last exit. If he gets one quiet move, he brings a guard.
+y An attack without mate must still bring something. With the piece back and some pawns more you are better even without mate.
+p It opens one more line or takes one more square from the king, and he cannot win anything by taking it.
+s It looks the same on the board when one helper is missing, but then the king walks out and you are a piece down.
+## mlift
+y The rook needs a free way along the rank. One piece in between, and the whole idea takes two moves more.
+y Behind your pawns the rook does not see his king. In front of them it stands on the file next to him, and your pawns do not have to move.
+y Two heavy pieces on one line: the first one can take or give check, the second one guards it.
+p If these pawns go to the third rank, they close the way for the rook. At home they also cover your own king.
+s In front of its pawns the rook has few squares. One attack by a bishop, and you lose time or the rook.
+## mbattery
+y The piece in front lands next to the king, the one behind guards it. A guarded queen gives mate, a bishop in front can be given to open the king.
+y The line alone is not enough: one guard on the last square stops everything. Without that guard the threat cannot be met.
+y A pawn in front of the king cannot go back. The squares that it guarded before are now free for your pieces.
+p After g6 no pawn guards f6 and h6 any more. After h6 the pawn stands within reach, and taking it opens the king.
+s He answers with one useful pawn move or a good guard, and you have helped him.
+## pair
+y Bishops work on long lines. Each pawn that goes gives them a new one, and step by step means that the knights get no fixed square.
+y A knight needs a guarded square in the centre. If pawns cover all of them, it has nowhere to stand.
+y Together they cover both colours. One bishop alone sees only half of the board, and your plus is gone.
+y He has no bishop on that colour, so he cannot offer a trade or block it well. It rules its colour.
+h Behind closed pawns a bishop is no better than a pawn. Knights jump over the pawns.
+h On such a square a knight is as strong as a bishop, and it stands in the way of their lines.
+h After that trade he has an ordinary position, and your other pieces are not worse than his.
+p These pawns push the knights back. But each push leaves a square behind, and a knight needs only one.
+s You shut your own best pieces in.
+## goodn
+y A bishop can hit only one colour. Pawns on the other colour need no guard, and his own pawns still close its lines.
+y In front of his pawns no pawn can chase it, and the bishop is on the wrong colour. So the knight stays there.
+y The bishop is bad only because of the pawns. When they go, it becomes a long range piece, and the knight is slower.
+y The bishop then has work and cannot move. That means you play with one active piece more.
+h An open line turns the bishop into a strong piece. That is often worth a pawn.
+h Then the bishop sees through its own pawns, and it can attack instead of guarding.
+h Your worst piece goes for his best one. The bad structure alone is much easier to hold.
+p Fixed pawns on that colour are walls for the bishop and targets for you. A move in the centre could open its line.
+s The bishop has waited for exactly that. On open lines it is faster than your knight.
+## oppb
+y His bishop can never guard the squares of your bishop. In the attack you have one piece more there.
+y All your pieces then hit squares that his bishop cannot cover. He has to guard them with the king or the queen.
+y The same rule works for both sides: the attacker always has the extra piece. So the first one to attack gets all the good of it.
+h Without queens there is no attack on the king. Then the bishops block the pawns on their own colour, and nobody can break through.
+h There your bishop can guard the squares around the king. On the other colour it can only look on.
+h The bishop is his extra attacker. If its line is closed, the count is even again.
+p The bishop is the piece that he cannot oppose. Each line that it gets is a line that he cannot close.
+s With queens the extra attacker decides many games. He attacks while you wait for the draw.
+## outpost
+y One piece makes threats only when a second one uses them. The knight holds the square, the others bring the attack.
+y Only a knight or a bishop of that colour can remove it. When they are gone, it stays until the end.
+y The knight stands on the file and closes it, so he cannot offer a trade of rooks. You double in peace and move the knight when you want the file.
+h In that place it is often worth more than a bishop and sometimes as much as a rook. So you lose nothing by the trade.
+h It covers up to eight squares near it. On the other wing it does nothing, and it needs time to come over.
+h If all your pieces suffer from this knight, they get free by the sacrifice. That can be worth more than the two points.
+p This pawn is the reason why nobody can take the knight for free. If it goes, the square goes too.
+s You give up something for the whole game to win something small, and he puts his own piece on that square.
+## file
+y One rook can be met by one rook. With a second piece behind it you win the file when he trades.
+y The file itself wins nothing. The rook does damage only when it stands between his pawns or next to his king.
+y Without a guard he takes the rook when it arrives, or he chases it back at once.
+h If he is alone there, he enters. If you stand there too, he can only trade, and then the file has no owner.
+h A file without an entry square is an empty road. He can double there and still do nothing.
+h He needs his rooks on his own file. On a second one you come first, and he must come back.
+p They keep the door open for your rook. If one of them goes, he can cover the square with his own pieces.
+s With the rooks the file loses its value, and you had no second plan.
+## seventh
+y Pawns guard forwards. From the side each of them stands alone, and the rook can take one after the other.
+y The king on the last rank cannot pass the rook. One more piece close to it is often enough.
+y They guard each other, take everything on that rank and can give check again and again.
+h As long as it stands there, your king and your pawns are tied. Nearly every price is smaller than that.
+h On the last rank the king has no second row to go to. Two steps earlier it is free and can even attack the rook.
+h If you only guard, pawns fall one after the other. A threat makes him use his moves too.
+p When the rook leaves, nobody guards your first rank any more. One free square for the king stops the mate there.
+s The rook does its work by staying. For one pawn he gets his king and his pieces free.
+## space
+y His pieces want the same few squares and stand in each other's way. Each trade solves this problem for him.
+y Your pieces have a short way through the centre, his must go around. After two or three changes he comes too late.
+y Room alone does not win. The break opens the game when his pieces stand badly, and only you can choose when.
+h Fewer pieces need fewer squares. With each trade you can breathe more.
+h Pawns far forward have no pawns behind them to help. One hit, and he must guard them with pieces.
+h No pawn can cover these squares any more, because pawns do not go back. A piece there cuts his position in two.
+p The square that a pawn leaves can never be guarded by it again. A knight on such a square is worth more than the room.
+s Each step takes them further from their guards, until he can simply collect them.
+## mworst
+y The answer shows which piece plays and which one only stands there. You cannot see it by feeling.
+y One bad piece means that you play with one less. To improve it brings more than to make a good piece a little better.
+y A move without a goal is only a move. If you know the square, you also know if three moves are worth it.
+y In a quiet position nothing runs away. But if he has a threat, his three moves count more than yours.
+p The piece can be good and still have no way out. One pawn step opens the line, and it plays again.
+s The good piece gets hardly better, and the bad one still does nothing.
+## mprevent
+y Most losses come from a move that one did not see. This question takes ten seconds and shows it before it is played.
+y He has spent time to prepare it. One small move makes that work useless, and now he must find a new plan.
+y If you stop every small thing, you never do anything yourself. Then he chooses what happens in the game.
+p A pawn move never comes back and can even become a target. So it must take away something that he really wants.
+s You lose a move, and the pawn on h3 gives him something to hit.
+## mxsac
+y The value of a piece depends on its work. If the knight or the bishop held everything, his position is worth less than the rook without it.
+y You are two points down. A pawn and a square that lasts for many moves pay for that, one check does not.
+y Rooks are strong only on open lines. If your pieces have the better squares and the lines are closed, he cannot use his rook.
+p An open file turns the plus of two points into a real one. On closed files his rooks only look at pawns.
+s The nice move is over after one turn, the missing rook stays missing.
+## mbreak
+y Breaks are the only moves that change the structure. Who knows them knows where the game will open, and where the rooks belong.
+y When the line opens, the pieces that are already there get it. If they come later, he has the line.
+y He will take it if he has more pieces on that square. Then you have lost a pawn and opened nothing.
+y An open line has no owner by itself. The same break can win for you or for him, and the pieces decide which.
+p Both sides can use an open line. It helps the side that is ready first.
+s One move earlier his piece is still on the line, and the work of the whole plan is his.
+## mfile
+y One rook can be met by one guard. Two in a row make him bring a second one, and that piece is then missing elsewhere.
+y It cannot run, because your rook looks at it from the front. So the number of guards decides if it falls.
+y In each round both sides take once. With one piece more you take last, and that wins the pawn.
+p The pawn next to the target can guard it. When it is traded, only pieces are left as guards.
+s Pressure needs a target. Without one your two rooks stand on a nice road that leads nowhere.
+## mfork
+y He has only one move. The king must be saved first, and an unguarded piece is lost at once if it stays.
+y Most forks are missed because one looks at the move and not at the two targets. From the targets the square is easy to find.
+y If he can take the forking piece, there is no fork. He saves both with one move.
+y With a check he wins a move, and with this move he saves the second piece too.
+p A pawn is the cheapest piece, so everything that it touches must run. Two cannot run at the same time.
+s The check comes first. After it your fork is over, and perhaps your piece as well.
+## mpin
+y It does not run away. If you take, you get an even trade, but a second attacker wins the whole piece.
+y It may not leave the line, so it cannot take back on other squares. Things that look guarded are free.
+p The piece is worth more than the pawn, and it cannot move. He can only lose it or give something else.
+s You take the pressure away yourself, and his king is free again.
+## mdisc
+y This line is easy to miss, because your own piece hides it. If you know the three points of the line, the move comes by itself.
+y The threat of the back piece must be answered first. So the front piece gets one move for free.
+y After a check he must save the king. He has no time to take back.
+p It goes one step and the bishop or the rook behind it hits at once. The pawn itself can make the second threat.
+s One threat can be answered with one move. Only two at the same time win something.
+## msac
+y If you cannot name it, you have only lost a piece. With a clear goal you also know what to look for in the line.
+y He is not forced to take. Many sacrifices work in one line and fail in the quiet one.
+y In the middle of the exchanges each count is wrong. Only a quiet position can be judged.
+p They stay on the board when the attack is over. An open file and a pawn on the way to a queen pay for the piece later.
+s The last move of the line often changes everything: a check, or a capture that you did not count.
+## xqb
+y The queen alone next to the king would be taken. With the bishop behind her on the same line the king may not take her.
+y On f6 or f8 it covers h7. As long as it is there, he takes the queen with the knight.
+p The pawn leaves the squares beside it without cover. Your two pieces can change to the other diagonal and land there.
+s One pawn or piece on the diagonal, and the queen stands next to the king without a guard.
+## xqn
+y From there it covers the square where the queen lands, and nobody can block a knight.
+y If the queen comes with a threat, he has no time for a guard. Without a threat he gets one free move, and one is enough.
+p If he takes the knight, your pawn takes back and the h-file is open. The queen and the rook on that file can be worth more than the knight.
+s He sees the idea and covers the square before the knight arrives.
+## xqp
+y The pawn guards g7, and he cannot block or chase it. It also takes squares from the king.
+y The mate comes on g7. From these two files she reaches that square in one move.
+y It is the only guard of your queen on g7. If it falls one move before, the king takes the queen.
+p It takes g7 and e7 from him for the whole game, and a knight could be traded or chased.
+s It is your strongest attacker. Without it there is no mate picture on that side.
+## xqr
+y The first piece lands next to the king, the second guards it from far. They need the same line for that.
+y With the queen in front it is often mate at once. With the rook in front the queen keeps more squares afterwards. Only the line tells you which.
+p Two heavy pieces are strong only on an open line. The pawn trade next to the king makes it.
+s Each check moves the king. If it runs to the side where you have nothing, your attack is over.
+## xladder
+y Without that the king walks out toward the middle. One piece holds the fence, the other drives.
+y The king can attack a rook that stands next to it. From the other end of the rank it cannot.
+p When both heavy pieces leave, your own first rank is empty. One check there, and he is the one who gives mate.
+s The king takes the piece or wins a move by attacking it.
+## xbackrank
+y If there are more attackers than guards on that rank, one of them gives mate at the end. So it is a simple count.
+y A guard has two jobs then: to take your piece, and to watch the rank. He can do only one.
+p One free square is enough, and the check on the first rank is only a check.
+s Your rook leaves to attack, and then the same mate comes against you one move earlier.
+## xhfile
+y The pawn on h7 or g6 closes the file. A trade or a sacrifice removes it, and the king stands on an open line.
+y A check on the file is mate only if the king has no square beside it. These two are its only exits.
+p After hxg6 the pawn from h5 is gone, and your rook on h1 looks straight at h7 and h8.
+s An open file without a heavy piece does nothing. He uses the time to put his own rook there.
+## xanastasia
+y The check drives the king to the corner file, and from e7 the knight covers g8 and g6. So the king cannot come back.
+y The king must take and stands on the open file. What you give does not matter, because mate follows.
+y The king on the edge has only this file, and the knight holds the other squares. The check by the rook ends the game.
+p On g7 it takes the last free square from its king. If it moves, the king has a way out.
+s If the knight is taken, nothing covers g8 and g6, and the king walks away.
+## xarabian
+y From there it covers g8 and h7, the two squares around a king in the corner. So it guards the rook and closes the exit at the same time.
+y The rook must land on h7, next to the king. It can come along the seventh rank or down the h-file.
+p Without a guard the knight on f6 would be taken by a pawn or a queen. The pawn on e5 keeps it there.
+s Each move for a pawn gives the king time to leave the corner, and then the picture is gone.
+## xopera
+y Your rook needs a free road to the king. In the centre the king has its own pieces around it, and they block its way out.
+y Only one piece stops the mate. If it must take the queen, it has left its place, and the mate is there.
+p As long as the king has not castled, these two files lead straight to it. After castling they lead nowhere.
+s The bishop guards the rook from far. One piece in between, and the king simply takes the rook.
+## xrook7
+y In the middle a king has eight squares, on the edge five, in the corner three. Your rook cannot cover eight.
+y A rook beside the king is taken if nobody guards it. With a guard the check is mate, without one it is a gift.
+p It guards g7 and stands so close that no piece of his can come between.
+s The king takes the rook and the whole attack is over.
+## xknight
+y The knight gives check but covers only few squares near it. So the king must have no square left before it comes.
+y Each quiet move that closes a door is stronger than a check that lets the king out.
+p A pawn in front of the king covers two squares and is hard to take. Then your pieces are free for the others.
+s A check forces the king to move, and it chooses the square that you have not covered yet.
+## xopenking
+y Each check lets the king choose a new square. A quiet move that takes the last exit cannot be answered.
+y There it runs into pieces that are already waiting. In the other direction it runs home to its own guards.
+p A king cannot pass your pawns. They close two squares each without using a piece.
+s At home it has pawns and pieces again, and you have given material for nothing.
+## pawn
+y The king is the only piece that can attack and guard. In front of the pawns it holds the squares that they need to go forward.
+y Where you have one pawn more, one of them will be left without an opponent. Only such a pawn can become a queen.
+y He must catch the passed pawn, so his king goes away. His other pawns then have no guard.
+y At some point the one who has to move must give up a square. With a spare pawn move it is he and not you.
+h Then he has to step aside or cannot pass. The king that does not have to move holds the way.
+h Inside the square your king reaches the pawn in time. One step outside it is too late, and nothing else can stop it.
+h The king in the corner cannot be driven out without stalemate. So the extra pawn does not win.
+p One move decides if a pawn becomes a queen first. By feeling you are wrong by one, by counting you are not.
+s There is no piece that repairs a mistake later. One tempo turns a win into a draw or a loss.
+## rook
+y An active rook wins pawns by itself, and it ties his rook to them. A passive one only waits.
+y With each step of the pawn your rook gets more room. In front of the pawn it stands in its way.
+y The king is the best piece against a passed pawn. If it cannot come near, his rook alone must stop it.
+y Rook and pawn alone do not win, because the rook of the other side gives checks. The king hides from them and supports the pawn.
+h It makes threats and gives checks, so he has no free move for his plan. That is worth more than a pawn.
+h With this distance the king cannot hit the rook and also cannot hide quickly. Too near, and it wins a move by attacking your rook.
+h On the third rank your rook keeps his king from coming forward. When the pawn steps there to drive it off, his king has lost its shelter, and checks from behind hold the draw.
+p A passive rook loses pawn after pawn. An active one gets them back.
+s The rook is then worth no more than a pawn. You have five points on the board that only guard one.
+## rooks2
+y The file is the way in, the seventh rank is where the pawns stand. Who comes first ties the other one down.
+y They guard each other, so the king cannot chase them. Each pawn there is hit from the side.
+y He needs both rooks to guard the first pawn. Your rooks change the target in one move, his are too slow.
+h His plus is activity, and it needs both rooks. With one pair less your king is also in less danger.
+h There it hits your pawns from the side and locks your king in. It is much easier to stop it before than to chase it out.
+p Two rooks give a mate with no other help. So the king may not walk freely as in other endings.
+s In the middle of the board two rooks find it with checks, and it has no cover there.
+## queen
+y The queen needs no help from the king to bring it forward: she covers the next square alone. So one pawn near the end beats three at home.
+y From there she reaches every side and covers checks. At the edge she sees half as much.
+y His queen checks as long as she finds a square. Near his king your checks or trades answer his, and his checks run out.
+h He cannot win as long as he must move the king. With a queen on an open board there are often enough checks for a draw.
+h A pinned pawn cannot move without losing the queen or the king's cover. And a blocked one needs a helper first.
+p One open check can save him or even win for him. If you look before each move, he gets no free check.
+s The pawn costs time and opens your king. The endless checks end the game with a draw, however many pawns you have.
+## knight
+y A knight is slow and cannot pass the move to the other side. So king and pawn count decide, as in a pawn ending.
+y At the edge the knight has only half of its squares. It needs many moves to get there and cannot get away.
+y Without knights nothing can stop the king and the extra pawn. Count first, then trade.
+h A knight alone cannot give mate. If his last pawn is gone, the game is a draw.
+h A knight works only near its place. On one side it can guard everything, on two it comes too late.
+p Next to it or two steps away on a diagonal, the king is hard to check. Use these squares when you need quiet moves.
+s A knight changes the colour with each move, so it can never wait. If you need to lose one move, only the king or a pawn can do it.
+## bishop
+y Then bishop and pawns cover both colours, and the pawns do not close its lines.
+y Only these pawns can be hit by your bishop. He must guard them with his own, and that ties it down.
+y His bishop has to guard pawns on two sides. When it must move, one of them falls.
+h What his bishop cannot hit needs no guard. Your king and your bishop are free.
+h Neither bishop nor pawn can drive the king away from there, because they never reach that colour.
+p Your bishop then has free lines and targets, his has walls and work.
+s They close your own bishop in, and his can attack them all.
+## oppbish
+y His bishop blocks one on its own colour. The second must be stopped by the king, and with enough distance one of them cannot do both.
+y Your bishop never reaches the square where his stands. Only the king can drive it away.
+y His bishop and king stand in front of that pawn on their own colour. Nothing of yours can chase them from there.
+h His bishop can never hit your bishop or your pawns on that colour, and his king alone cannot chase them away. You only move to and fro.
+h Your plus is that he cannot break the block. So it can save games that are lost in every other ending.
+p The further apart they are, the longer is the way for king and bishop. Side by side one blocker stops both.
+s The block costs him nothing, and you have traded the pieces that could have broken it.
+## bvn
+y The bishop crosses the board in one move, the knight needs three or four. On two sides the knight is always late.
+y At the edge a knight has two to four squares, and a bishop can cover them all. Then it is out of the game or lost.
+y The bishop cannot hit the squares in front of these pawns, so your king walks in there. And its own pawns close its lines.
+h There the long range of the bishop is worth nothing, and the knight reaches both colours.
+h Then they close its lines, and the knight and the king sit on the other colour in front of them.
+p Distance helps the bishop, closeness helps the knight. The pawns decide which one you have.
+s If you have the bishop and trade everything on one wing, the other wing is the only one left, and the knight likes that.
+## rbsame
+y Each piece alone can be met by its opposite. On the same target they are two attackers, and the bishop also covers the entry square for the rook.
+y A weak pawn falls when the last guard is gone. The trade does that without a loss.
+y The two endings can have different results with the same pawns. After the trade you cannot change it any more.
+h Without rooks nobody breaks in. If your pawns stand on the right colour, one bishop holds them all.
+h A passive rook only guards, and his pair then attacks with one piece more.
+p Each trade changes the kind of ending. The pawns stay, so they decide which one is good.
+s You can go from a win to a draw in one move, and he only has to take back.
+## rbopp
+y The rook can hit both colours, and your bishop hits the one that he cannot guard. So you have one attacker more.
+y His bishop cannot help there. King and rook must do all the work, and they cannot be everywhere.
+h With only these bishops nobody can break a block on the other colour. So even a pawn less is often enough for the draw.
+h The bishop then guards them alone, and your rook and king are free.
+p Rooks give the attack its second piece. Without them both bishops just look past each other.
+s You take your own winning chance off the board and give him the block that he wants.
+## rn
+y The knight covers the squares that the rook cannot. At the edge the king has few squares, and these two can take them all.
+y There it reaches both wings in two moves, and nobody can chase it for free.
+y With fewer pieces there are fewer forks and checks against you. But count first, because you cannot go back.
+h Active pieces work only together. After one trade the other one has no helper.
+h In the middle it has eight ways out. At the edge the knight takes the exits and the rook gives mate.
+p A knight hits without warning, because nothing can stand in between. One fork of king and rook ends the game.
+s The next check wins the rook, and you cannot block a knight.
+## rbn
+y Both pieces work at long range and change the wing in one move. The knight has to choose one side.
+y On this square it is as strong as the bishop, and closed pawns take the lines from rook and bishop.
+h He plays with two pieces that help each other. Without the better one the other is easy to meet.
+h The knight then reaches everything, and the bishop has no second wing to use.
+p Long lines are good for the long pieces. One strong square is all that a knight needs.
+s You give the bishop the lines that it waits for, and your knight comes too late everywhere.
+## minor2
+y Without rooks and queens there is hardly any mate. The king is worth about a piece, and each move at home is a move with one piece less.
+y Together they cover both colours, and the knight needs a square. If it has none, he plays with one piece less.
+y His pieces can hold one weak point. With a second one far away they have to run between them.
+h The two bishops are strong only as a pair. With one of them gone his plus is gone too.
+h Side by side they guard each other, and your pieces do not have to.
+p There it reaches both wings, and it guards and attacks at the same time.
+s The other king arrives first and takes the squares in front of your pawns.
+## rvm
+y The rook is stronger only on long lines. Behind closed pawns it is no better than the small piece.
+y The bishop hits only one colour, and the knight comes late. What they cannot guard, the king must guard.
+y The king holds his whole position together. Without it piece and pawns fall one by one.
+h Then the king has time, and the rook finds no target. The attacker has to bring his own king and give something.
+h On one side the small piece guards everything. On two sides the rook changes faster.
+h There is no pawn to win and no easy mate: the king stays near its piece, and the piece blocks the checks.
+p The rook earns its two extra points only by going in. On closed lines it stands outside.
+s The mate by force does not exist here. Only an extra pawn that becomes a queen wins.
+## rvp
+y The king covers the next square of the pawn, and the rook cannot chase it away alone. You need two against two.
+y From behind you hit it with each step. And without its king beside it the pawn cannot go on and falls.
+h Then the rook cannot take the pawn, and his king cannot reach the square in front of it. Both together keep the pawn alive.
+h When the rook takes one or stops one, the other one becomes a queen. The rook can cover only one of them in time.
+p If the king arrives, the pawn falls and you win. If it does not, you must give the rook for it. One move decides.
+s Each check moves it one step nearer to the goal. He gets his king move for free.
+## mvp
+y The bishop stops them from far with one move and nobody can hit it. Near the pawns the king attacks it and wins time.
+y A bishop or a knight alone cannot give mate. Only a new queen wins.
+h Without pawns he cannot win. So each trade brings you nearer to the draw.
+h One piece cannot stop two pawns at two places. It must be given for one, and the other runs.
+p The side with the last pawn can still win, the other one can at most draw.
+s You still have the piece more, but the game is a draw at once.
+## qvr
+y The queen alone cannot break king and rook that stand together. A check at the right moment splits them, and then a double attack wins the rook.
+y She cannot take all squares from the king. The second king covers the rest, so that he has to move and must leave his place.
+h Then each check is answered by one that guards the other. And the pawn gives the king a place where no check reaches it.
+h He is so strong that your king often has no move. If you can then give the rook, the game is a draw.
+p As long as the king guards it, no fork can win it. Alone it is lost in a few checks.
+s The next check hits both, and the rook is gone.
+## tking
+y In the middlegame the king needed cover. Without queens hardly anyone can mate it, so the reason to stay at home is gone.
+y From there it hits the pawns and stops them at the same time. Behind them it can only look on.
+y The king can do the work that would tie your rook. So you have one free piece more.
+p Only few pieces are left, and it is one of them. A king at home means you play with one piece less.
+s The safety is no longer needed, and the other king takes the good squares in the meantime.
+## toutside
+y He cannot let it become a queen. Someone must go there, and that one is then missing on the other side.
+y The way back is long. In this time his pawns have no guard and your king takes them.
+y Its value is the time that he loses. What you win on the other side decides the game.
+p Each file more is one move more for his king. Often one is enough to win.
+s If you also send a piece to it, you lose the plus: both sides then have someone there.
+## tconnected
+y When one stands one step ahead, the other guards it. Side by side they also cover both squares in front of them.
+y It clears the way and guards them, so the pieces that block must go.
+y When the rook stops or takes one, the other goes to the seventh and then becomes a queen.
+p A blocked pawn stops both, because the other one goes on without its guard.
+s Alone in front nobody guards it. It falls, and then the second is only one normal pawn.
+## tprotected
+y He cannot take it, because the other pawn guards it. And if he goes too far, it runs and becomes a queen.
+y Your king can go wherever it wants, his cannot. So you have one king more on the other wing.
+p A pawn guards it for free, so no piece is tied to it. That is why it is better than a normal passed pawn.
+s Then pieces must guard it, and his king is free again.
+## tbehind
+y The rook stays in place and still gets better. The rook in front must step back, until it has no move.
+y On each other move it leaves the pawn. So he has no piece for the other side, and your king wins there.
+p From behind the rook helps the pawn on all squares to the end. Against his pawn it also keeps the attack from there.
+s From the side it loses its line when the pawn moves on, and in front it blocks its own pawn.
+## tcut
+y The king is his best piece against the pawn. On the wrong side of this line it cannot help any more.
+y The line holds only while the rook stands on it. Each rook move opens the door again.
+y His king cannot come, so you have all the time. With the king beside it, the pawn goes through.
+p From there the king needs too many moves, and the rook alone cannot stop a pawn with its king.
+s A check makes it move, and it goes to the side it wanted. You open your own fence.
+## tseventh
+y From the side no pawn guards the next one. And a king on the last rank cannot take part in the game.
+y All his pieces have to guard as long as it is there. When it leaves, they get free at the same moment.
+p The plus lasts for many moves, so it is worth a small price.
+s His king comes out and his rook gets active. That costs you more than the pawn has brought.
+## ttwo
+y At the start he has enough guards. But all of them then stand on one side, and that is what you want.
+y Your pieces stand in the middle and have a short way, his are tied. He is one move late, and this move wins the pawn.
+y One point can often be held by exact play. Two far apart are too much for the same pieces.
+p For one point he needs as many guards as you have attackers, and he has them. For two he would need them twice.
+s He brings one guard for each attacker, and after that nothing happens any more.
