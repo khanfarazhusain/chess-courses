@@ -246,6 +246,36 @@
     return [{ step: 5, rule1: wait ? 'wait' : ready.length ? '' : 'none', kind: '5 Improve: pawn or piece?', head: wait ? 'Pawn moves wait now' : 'Pawn move or piece move?', rows: wait ? [FIRST[0]] : FIRST, m: [], ar: ready.map((x, i) => [x.from, x.to, wait ? 'his' : 'move', i + 1]), key: { 'a.his': 'pawn moves that wait', 'a.move': 'pawn moves with a reason' }, list: ready.length ? ready.map(x => [x.san, `It ${x.why}.${wait ? ' It can wait.' : ''}`]) : null,
       t: [wait ? `${k === 0 ? 'CCT' : 'Burger'} has already given you a move. Calculate that one first.` : ready.length ? `<b>On this board</b> Burger and CCT gave nothing. ${good ? 'These pawn moves have a reason, and the engine agrees.' : 'These pawn moves have a reason by counting.'} Compare them with the piece move of your plan.` : '<b>On this board</b> Burger and CCT gave nothing, and no pawn move has a clear reason by counting. So look for a piece move first.'], go: wait ? 'Go to Move. Come back to the pawns only if that move does not work.' : 'Ask for each pawn move: is it better than my piece move, or can it wait? Then go on.' }];
   }
+  /* which pawn structure is on the board? The same signs as in tools/study/gamelab/midscan.py, seen from the side that has it. Then what grandmasters play in it
+     (numbers of study/mid/index.json, counted over all library games) and can play on this board. use(index) comes from study/lab.js */
+  let MID = null; const use = j => { MID = new Map(j.topics.map(t => [t.id, t])); }, flip = (q, c) => (c === 'w' ? q : q.replace(/\d/, d => 9 - d));
+  function structures(b, c) {
+    const P = x => new Set(b.map((p, i) => (p && p.t === 'p' && p.c === x ? flip(sq(i), c) : '')).filter(Boolean)), m = P(c), o = P(opp(c)), has = (S, ...q) => q.every(x => S.has(x)), on = (S, ...f) => f.some(x => [...S].some(y => y[0] === x)), out = [];
+    if (on(m, 'd') && !on(m, 'c', 'e') && (m.has('d4') || m.has('d5')) && !on(o, 'd')) out.push('iqp');
+    if (has(m, 'c4', 'd4') && !on(m, 'b', 'e') && !on(o, 'c', 'd')) out.push('hang');
+    if (has(m, 'd4', 'e3') && !on(m, 'c') && has(o, 'c6', 'd5') && !on(o, 'e')) out.push('minor');
+    if (has(m, 'd4', 'e5') && has(o, 'd5', 'e6')) out.push('french');
+    if (has(m, 'd5', 'e4') && has(o, 'd6', 'e5')) out.push('kid');
+    if (has(m, 'c4', 'e4') && !on(m, 'd') && o.has('d6') && !on(o, 'c')) out.push('maroczy');
+    if (has(m, 'f4', 'd4', 'e3') && o.has('d5')) out.push('stone');
+    if (has(m, 'd3', 'e3') && ['a3', 'b3', 'b4', 'a2'].some(x => m.has(x)) && !on(m, 'c') && has(o, 'c5', 'e5') && !on(o, 'd')) out.push('hedge');
+    if (!on(m, 'd') && !on(o, 'd') && m.has('e4') && o.has('e5')) out.push('dopen');
+    if (!on(m, 'd', 'e') && !on(o, 'd', 'e')) out.push('open');
+    if ([...m].some(x => +x[1] >= 5 && ![...o].some(y => Math.abs(y.charCodeAt(0) - x.charCodeAt(0)) <= 1 && +y[1] > +x[1]))) out.push('passed');
+    return out;
+  }
+  const ORDER = ['iqp', 'hang', 'minor', 'french', 'kid', 'maroczy', 'stone', 'hedge', 'dopen', 'open', 'passed'];
+  function masters(fen, me, o = {}) {                          // o.no: moves that are wrong on this board by the engine, o.mem: what was shown before
+    if (!MID) return []; const b = read(fen), my = structures(b, me), his = structures(b, opp(me)), id = ORDER.find(x => my.includes(x) || (his.includes(x) && MID.get(x).st['-'])); if (!id) return [];
+    const T = MID.get(id), plus = my.includes(id), z = T.st[plus ? '+' : '-'], legal = new Chess(fen).moves({ verbose: true }), no = o.no || [];
+    const find = ([s, p, good, badly]) => { const pc = /^[A-Z]/.test(s) ? s[0].toLowerCase() : 'p', to = flip(s.slice(-2), me), x = legal.find(v => v.piece === pc && v.to === to && !!v.captured === s.includes('x')); return x && { san: x.san.replace(/[+#]/, ''), u: x.from + x.to, p, good, badly, safe: net(b, x.from + x.to) >= 0 }; };
+    const pw = z.pawn.map(find).filter(Boolean).slice(0, 3), ri = z.risky.map(find).filter(Boolean).slice(0, 1), pc = z.piece.map(find).filter(Boolean).slice(0, 3), all = [...pw, ...ri, ...pc]; if (!all.length) return [];
+    const k = `${id}${plus}${all.map(x => x.u)}`; if (o.mem) { const was = o.mem.gm || ''; if (was === k || (o.wait && was.startsWith(`${id}${plus}`))) return []; o.mem.gm = k; }   /* when Burger or CCT has the move: only the first time the structure is there */
+    const wrong = x => !x.safe || no.includes(x.u), say = x => `${ri.includes(x) ? 'Often wrong. ' : ''}Played in ${Math.round(x.p) || "fewer than 1"} of 100 games, right ${x.good} of 100 times${x.badly ? `, a big mistake ${x.badly} times` : ''}.${!x.safe ? ` Not now: by counting you lose something on ${x.u.slice(2)}.` : no.includes(x.u) ? ' Not now: on this board it is wrong.' : ''}`;
+    return [{ step: 5, kind: '5 Improve: what grandmasters play', head: `${T.t}: what do grandmasters play?`, ar: all.map((x, i) => [x.u.slice(0, 2), x.u.slice(2), wrong(x) || ri.includes(x) ? 'hit' : pc.includes(x) ? 'line' : 'move', i + 1]), key: { 'a.move': 'pawn moves of grandmasters', 'a.line': 'piece moves of grandmasters', 'a.hit': 'often wrong, or wrong now' },
+      list: all.map(x => [x.san, say(x), pc.includes(x) ? 'piece' : 'pawn']),
+      t: [o.wait ? 'You already have a move to calculate first. <b>These ideas are for later in this structure.</b>' : '', `<b>${['dopen', 'open'].includes(id) ? 'You know this structure from the step Read.' : plus ? 'You have this structure.' : 'He has this structure, you play against it.'}</b> Counted over ${z.n} library games with it. Only moves that are possible on this board are shown.`, 'Numbers give you ideas, they do not choose the move. Ask for each idea: does it fit my aim, and does it work on this board? Then calculate it.'].filter(Boolean), go: `<a href="#study/lab/mid/${id}">Learn this structure in the Middlegame Lab</a>` }];
+  }
   /* the four questions for a pawn move */
   function pawn(fen, u) {
     const b = read(fen), a = ix(u), z = ix(u.slice(2)), c = b[a].c, he = opp(c), n = after(b, u), up = c === 'w' ? 1 : -1, touch = hits(n, z).filter(j => n[j] && n[j].c === he), old = hits(b, a), lost = old.filter(j => !b.some((p, i) => p && p.c === c && p.t === 'p' && i !== a && Math.abs((i & 7) - (j & 7)) === 1 && ((j >> 3) - (i >> 3)) * up > 0)), k = b.findIndex(p => p && p.t === 'k' && p.c === c), near = Math.abs((k & 7) - (a & 7)) <= 1 && Math.abs((k >> 3) - (a >> 3)) <= 2, v = worth(b, u), g = on(n, z, c).length, h = on(n, z, he).length, opens = b.map((p, i) => i).filter(i => b[i] && b[i].c === c && 'brq'.includes(b[i].t) && hits(n, i).length > hits(b, i).length + 1);
@@ -314,5 +344,5 @@
     const C = k === 1 ? [] : cct(fen, me, { good, best: u }), at = C.findIndex(f => k === 0 && new RegExp(word).test(f.kind)), K = at < 0 ? C : C.slice(0, at + 1), B = burger(fen, me, { best: u }); B[B.length - 1].go = k === 1 ? '<b>Stop. Burger finds it.</b>' : 'None of them is the move here. Go on to CCT.'; if (K.length) K[K.length - 1].go = k === 0 ? '<b>Stop. CCT finds it.</b>' : 'None of them wins at once. So you need a plan.';
     return [...safety(fen, me, {}), ...B, ...K, end];
   }
-  window.Walk = { method, brief, legend, TONE, answer, inCheck, start, soon, routine, ROUTINE, fixed, safety, cct, burger, power, strategy, middle, ending, pawn, choose, FIRST, each, why: homes, timing, WHEN, TOOL, worth, trade, read, ix };
+  window.Walk = { use, masters, structures: (fen, c) => structures(read(fen), c), method, brief, legend, TONE, answer, inCheck, start, soon, routine, ROUTINE, fixed, safety, cct, burger, power, strategy, middle, ending, pawn, choose, FIRST, each, why: homes, timing, WHEN, TOOL, worth, trade, read, ix };
 })();

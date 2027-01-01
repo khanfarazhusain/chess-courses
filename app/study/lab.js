@@ -10,6 +10,7 @@
   let topic = '', ids = [], main = null, L = null, id = '', F = [], i = 0, sel = null, said = null, auto = false, timer = 0, ready = () => {};
   let S = { me: true, at: {}, ok: {}, no: {} }; try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY))); } catch (e) { /* first time */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
+  let MIDX = null;                                             // numbers of the pawn structures (Walk.masters)
   const index = fetch('study/labs/index.json').then(r => r.json()).then(j => { ids = j; ready(); }).catch(() => {});
   const on = () => /^#?\/?study\/lab\//.test(location.hash);
   const mk = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }), arrow = (u, k, n) => [u.slice(0, 2), u.slice(2, 4), k, n];
@@ -155,6 +156,7 @@
           const good = m.c.filter(x => x.e == null || (m.c[0].e - x.e) * (L.hero === 'w' ? 1 : -1) < 35).map(x => x.u[0].slice(0, 4)); put0(Walk.safety(fen, L.hero, { what: w })); put0(Walk.burger(fen, L.hero, { k, mem, best: m.c[0].u[0] })); put0(Walk.cct(fen, L.hero, k === 0 || k === 2 ? { k, play: true, skip, good, best: m.c[0].u[0], ply: p } : { k, good, best: m.c[0].u[0], look: k === 1 ? 'Burger has already found the move.' : 'You take back first.' }));
           if (k === 2) put(op ? Walk.start(fen, L.hero, {}) : Walk.routine(fen, L.hero, { end, mem, ply: p, air: end ? [] : mates(fen), good })); else put(Walk.brief(fen, L.hero, { why: { 0: 'cct', 1: 'burger', 3: 'back' }[k], end, op, mem, good }));
           put0(Walk.choose(fen, L.hero, k, good));
+          if (!end) put(Walk.masters(fen, L.hero, { mem, wait: k !== 2, no: [...(m.pp ? pawns(fen, m.pp).filter(x => !x.good).map(x => x.u) : []), ...(m.w ? [m.w.u[0]] : [])] }));   /* the numbers of the pawn structure: after Read and Aim, before the move is chosen */
           if (m.pp && k === 2) F.push(...pawnSteps(fen, m, p, prev)); F.push(ask);
         }
         const st = () => 6, say = x => `6 Move: ${x[0].toLowerCase()}${x.slice(1)}`;
@@ -363,7 +365,7 @@
     if (L && id === want) return paint();
     const from = +r[1] || 0; topic = r[2] || '';
     L = null; id = want; auto = false; el.innerHTML = '<p class="muted">Opening the lab…</p>';
-    index.then(() => fetchLab(want)).then(j => { if (id !== want) return; L = j; build(); if (from) { i = Math.max(0, F.findIndex(f => f.ply >= from)); return paint(); } i = Math.min(S.at[id] == null && L.start ? Math.max(0, F.findIndex(f => f.ply === L.start)) : S.at[id] || 0, F.length - 1); paint(); })
+    Promise.all([index, MIDX = MIDX || fetch('study/mid/index.json').then(r => r.json()).then(Walk.use).catch(() => { MIDX = null; })]).then(() => fetchLab(want)).then(j => { if (id !== want) return; L = j; build(); if (from) { i = Math.max(0, F.findIndex(f => f.ply >= from)); return paint(); } i = Math.min(S.at[id] == null && L.start ? Math.max(0, F.findIndex(f => f.ply === L.start)) : S.at[id] || 0, F.length - 1); paint(); })
       .catch(() => { if (on()) el.innerHTML = '<div class="stack"><button class="stback" data-go="study">‹ Study</button><p class="muted">The Game Lab of this game could not be loaded. The labs of library games come from the internet the first time.</p><button class="btn main" type="button" data-netretry>Try again</button></div>'; });
   }
   function click(e) {
