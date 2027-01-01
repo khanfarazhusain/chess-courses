@@ -41,7 +41,7 @@ def pick(files):
             lists[r] = got
         z = S.get(t[0]); st = z and {'n': z['n'], 'up': {k: [v[0], round(100 * v[1] / v[0]), round(100 * v[2] / v[0])] for k, v in sorted(z['up'].items()) if v[0] >= 10}, 'win': [z['win'][0], round(100 * z['win'][1] / max(1, z['win'][0]))], 'what': {k: [v[0], round(100 * v[1] / v[0]), round(100 * v[2] / v[0])] for k, v in z['what'].items() if v[0] >= 30}}
         out.append({'id': slug(t[0]), 'g': t[1], 't': t[2], 'sign': t[3], 'you': t[4], 'he': t[5], 'pawns': t[6], 'tool': t[7], 'slip': t[8], 'all': n.get(t[0], 0), 'games': lists, 'st': st}); print(t[0], {r: len(l) for r, l in lists.items()}, n.get(t[0], 0))
-    os.makedirs(END, exist_ok=True); json.dump({'groups': GROUPS, 'topics': out, 'games': len(G), 'theory': [dict(zip(('id', 'g', 't', 'fen', 'win', 'steps', 'rule'), x)) for x in TH]}, open(f'{END}/index.json', 'w'), separators=(',', ':'), ensure_ascii=False)
+    os.makedirs(END, exist_ok=True); json.dump({'groups': GROUPS, 'topics': out, 'games': len(G), 'theory': [dict(zip(('id', 'g', 't', 'fen', 'win', 'steps', 'rule'), x)) for x in TH]}, open(f'{END}/index.json', 'w'), separators=(',', ':'), ensure_ascii=False); import why; why.add('end')
     print(len({i for t in out for l in t['games'].values() for i, *_ in l}), 'different games')
 FORCE = {'phil': 'Rg3 Rb2 Rh3 e3 Rh8 Kd3 Rd8+ Ke4 Re8+ Kf3 Rf8+', 'lucena': 'Rd1+ Ke7 Rd4 Ra1 Kc7 Rc1+ Kb6 Rb1+ Kc6 Rc1+ Kb5 Rb1+ Rb4'}         # the line every book shows, then Stockfish goes on
 def theory(job):

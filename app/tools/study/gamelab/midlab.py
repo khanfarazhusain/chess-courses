@@ -53,7 +53,7 @@ def pick(files):
             st[r] = {'n': z['n'], 's': round(100 * z['s'] / z['n']), 'tool': [round(100 * x / max(1, sum(z['tool']))) for x in z['tool']], 'pawn': by(pa, 8), 'risky': sorted([x for x in pa if x[2] < 78 and x not in by(pa, 8)], key=lambda x: x[2])[:4], 'piece': by([x for x in P if not isp(x[0])], 8)}
         out.append({'id': slug(t[0]), 'g': t[1], 't': t[2], 'sign': t[3], 'you': t[4], 'he': t[5], 'pawns': t[6], 'tool': t[7], 'slip': t[8], 'all': sum(t[0] + r in g[4] for g in G.values() for r in L), 'games': lists, 'st': st})
         print(t[0], {r: len(l) for r, l in lists.items()}, out[-1]['all'])
-    os.makedirs(MID, exist_ok=True); json.dump({'groups': GROUPS, 'topics': out, 'games': len(G)}, open(f'{MID}/index.json', 'w'), separators=(',', ':'), ensure_ascii=False)
+    os.makedirs(MID, exist_ok=True); json.dump({'groups': GROUPS, 'topics': out, 'games': len(G)}, open(f'{MID}/index.json', 'w'), separators=(',', ':'), ensure_ascii=False); import why; why.add('mid')
     ids = {i for t in out for l in t['games'].values() for i, *_ in l}; Q = quiz(ids); json.dump(Q, open(f'{MID}/quiz.json', 'w'), separators=(',', ':')); print(len(ids), 'different games,', len(Q), 'questions')
 def names(i): g = meta['games'][i]; return ' – '.join(meta['players'][x].split(',')[0] for x in g[2:4])
 def quiz(ids):
