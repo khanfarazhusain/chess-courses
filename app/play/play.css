@@ -309,6 +309,8 @@ html:has(.pgame){scrollbar-gutter:stable;overflow-anchor:none}
 
 /* "Add position to play from" (play/position.js) */
 .ppos>.pfbody{max-height:none}
+.ppos textarea.linput{resize:vertical;min-height:0}
+.ppos .pnav{margin:0 0 10px}
 .ppos .linput{box-sizing:border-box;margin:4px 0 8px}
 .ppos .perr{margin:0 0 8px}
 .pprev{width:min(100%,260px);margin:0 auto 10px;pointer-events:none}

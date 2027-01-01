@@ -38,8 +38,18 @@ ok('a real en passant stays', (await P('4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2')).fen
 for (const [n, t] of [['no rows', 'hello'], ['no king', '8/8/8/8/8/8/4P3/4K3 w - - 0 1'], ['short row', '7/8/8/4k3/8/8/4P3/4K3 w'], ['pawn on row 1', '4k3/8/8/8/8/8/8/P3K3 w'], ['king can be taken', '4k3/8/8/8/8/8/8/4RK2 w'], ['checkmate', 'R5k1/5ppp/8/8/8/8/8/6K1 b'], ['bad letter', 'x7/8/8/4k3/8/8/4P3/4K3 w']])
   ok('refused, with the reason: ' + n, !!(await P(t)).err && !(await P(t)).fen, JSON.stringify(await P(t)));
 
+// the moves of a game instead of a FEN, one word on each line as a website's move list gives them
+const GAME = `1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 Nf6 5. O-O O-O 6. Bg5 h6 7. Bh4 Be7 8. Bg3 d6 9. a4 a5 10. c3 g6 11. h3 Nh5 12. Nbd2 Kg7 13. Bh2 Bg5 14. Re1 Bf4 15. Nf1 Bxh2+ 16. Kxh2 Nf4 17. Ne3 f5 18. Nd5 fxe4 19. Rxe4 g5 20. d4 Bf5 21. Re3 g4 22. hxg4 Bxg4 23. Qd2 Nxd5 24. Bxd5 Ne7 25. dxe5 dxe5 26. Bxb7 Qxd2 27. Nxd2 Rab8 28. Bf3 Bxf3 29. Nxf3 Rxb2 30. Rf1 Nd5 31. Rxe5 Nxc3 32. Rxa5 Ne4 33. Kg1 Ra2 34. Re5 Rxa4 35. Re1 Nd6 36. Rc1 Rf7 37. Rec5 Ne8 38. Re5 Nd6 39. Rec5 Ne8 40. Ne5 Re7 41. R1c3 Re4 42. Nf3 Rd7 43. g3 Rde7 44. Kg2 Rd7 45. Nh4 Rf7 46. Nf5+ Kh7 47. Ne3 Rd4 48. Nd5 Rd2 49. Nf4 Rd6 50. Rc1 Rdd7 51. Ne6 Rde7 52. Nf4 Nf6 53. Rc6 Ng4 54. R1c2`.replace(/ /g, '\n');
+let r = await P(GAME); ok('the moves of a game: its last position', r.fens?.length === 108 && r.sans.at(-1) === 'R1c2' && r.fen.split(' ')[1] === 'b' && r.fen.endsWith(' 54'), JSON.stringify(r).slice(0, 300));
+ok('a PGN with tags, comments and side lines', (await P('[Event "x"]\n[Result "1-0"]\n\n1. e4 {best} e5 (1... c5 2. Nf3) 2. Nf3!? Nc6 $1 3. Bc4 1-0')).sans?.join() === 'e4,e5,Nf3,Nc6,Bc4');
+ok('a PGN from its own position', (await P(`[SetUp "1"]\n[FEN "${END}"]\n\n40... Ke4 41. Kd2 *`)).sans?.join() === 'Ke4,Kd2');
+ok('a game that ends in mate: the position before it', (await P('1. f3 e5 2. g4 Qh4#')).fens?.length === 4);
+ok('an impossible move is named', /2\. Nf6/.test((await P('1. e4 e5 2. Nf6')).err));
+
 // you v computer: Black to move in the position
 await openMode('human'); await openCard();
+await page.locator('[data-pfen]').fill(GAME); ok('the last position of the game is shown', /After 54\. R1c2/.test(await page.locator('[data-ppos]').innerText())); await shot('moves');
+await page.locator('[data-ppos] [data-pfat]').nth(1).click(); ok('one move back', /After 53… Ng4/.test(await page.locator('[data-ppos]').innerText()) && await page.evaluate(() => PlayFrom.fen.split(' ')[1]) === 'w');
 await page.locator('[data-pfen]').fill('8/8/8'); ok('a bad FEN shows the reason', await page.locator('[data-ppos] .perr').count() === 1);
 await page.locator('[data-pa="start"]').click(); ok('and no game starts', (await st()).view === 'setup');
 await page.locator('[data-pfen]').fill(MID); ok('a good FEN shows its board', await page.locator('.pprev .pc').count() === 32); await shot('human');
