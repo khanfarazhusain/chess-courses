@@ -31,7 +31,7 @@
   }
   const redo = () => { const l = document.getElementById('aglist'); if (l) l.innerHTML = listHTML(); };
   function paint() {
-    came = A.key;
+    came = A.key; GameLab.pin();
     const cnt = new Map(); A.rows.forEach(r => { const o = meta.games[r.g][0]; cnt.set(o, (cnt.get(o) || 0) + 1); });
     const chips = [['', 'All'], ...(A.two ? [['with', 'The side that has it won'], ['against', 'The other side won']] : [['white', 'White won'], ['black', 'Black won']]), ['draw', 'Draw']];
     el.innerHTML = `<div class="stack an mid allg"><div class="phead"><button class="btn ghost" data-go="study/lab/${A.key}" aria-label="Back">←</button><h2>${h(A.t.t)}: all games</h2></div>

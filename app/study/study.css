@@ -76,3 +76,12 @@
 
 .lbboth{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--p)}.strow,a.strow{text-decoration:none;color:inherit}.lbt dd small{color:var(--muted)}
 .lblearn{display:inline-block;margin:0 0 6px;font-size:13px;color:var(--muted)}
+
+/* Labs: the board and its buttons stay, the text moves under them */
+.an:not(.allg)>.anleft:has(.lbnav,.midnav){position:sticky;top:var(--labtop,0px);z-index:4;background:var(--bg)}
+.an .annav.lbnav{grid-template-columns:1fr 1fr 2.2fr 1fr}
+.lbmore{margin:8px 0;border-top:1px solid var(--line)}.lbmore summary{display:flex;align-items:baseline;gap:8px;min-height:44px;padding:10px 0;cursor:pointer;color:var(--accent);list-style:none}.lbmore summary::-webkit-details-marker{display:none}
+.lbmore summary::after{content:'▾';margin-left:auto}.lbmore[open] summary::after{content:'▴'}.lbmore summary small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.lbmore[open] summary small{display:none}
+@media(max-width:899px){.an>.anleft:has(.lbnav,.midnav):not(#agboard){margin:0 -16px;padding:4px 16px 8px;box-shadow:0 8px 10px -8px rgba(0,0,0,.35)}.an>.anleft:has(.lbnav,.midnav):not(#agboard) .bwrap{width:min(100%,42vh);margin-inline:auto}.an .anleft:has(.lbnav,.midnav) .bturn{margin-top:4px}}
+@media(max-width:899px) and (orientation:landscape){.an>.anleft:has(.lbnav,.midnav){position:static!important}}
+@media(min-width:900px){.an>.anleft:has(.lbnav,.midnav){position:sticky;top:calc(var(--labtop,0px) + 12px)}.an .anright{position:relative;z-index:1}}

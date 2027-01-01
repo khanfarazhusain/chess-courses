@@ -408,3 +408,6 @@ AGPL-3.0 (`app/LICENSE`) because it ships GPL/AGPL engines.
 
 ## What to learn first (Opening Phase)
 `learn/order.js` shows it, `learn/order.json` holds it: for each opening, system and gambit the place in the order to learn, a label (Learn first, Learn next, Later, Just for fun), the number of grandmaster games and one sentence why. The order is written by hand in `tools/study/gamelab/learnorder.py`; the counts come from `mostplayed.py`. After new games: `python mostplayed.py > list.md; python learnorder.py list.md`.
+
+## Labs: the board stays in view
+In the three labs the board and its buttons stay on the screen (`study/study.css`, the last block) and the text moves under them. A long step shows its first paragraphs; the rest is under "Details" (`words2` in `study/lab.js`), which stays open or closed for every step.
