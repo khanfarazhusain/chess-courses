@@ -95,3 +95,5 @@
 .lbtools{display:flex;gap:6px;margin:2px 0 10px}.lbtools button{flex:1;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.lbtools .on{border-color:var(--p);background:color-mix(in srgb,var(--p) 20%,var(--base))}
 
 .midone { margin-right: 10px; font-weight: 700; white-space: nowrap; color: var(--muted); }
+
+.midsub{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.midsub button{min-height:34px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:none;color:inherit;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.midsub .done{border-color:color-mix(in srgb,var(--p) 50%,var(--base))}.midsub .on{border-color:var(--p);background:color-mix(in srgb,var(--p) 20%,var(--base))}
