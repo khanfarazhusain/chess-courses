@@ -89,3 +89,6 @@
 }
 @media(min-width:900px){.an>.anleft:has(.board),.stack.rep>.bwrap{position:sticky;top:calc(var(--labtop,0px) + 12px)}.stack.rep>.bwrap{align-self:start}.an .anright{position:relative;z-index:1}}
 .midq .btn{width:auto;flex:1 1 auto;margin:0}
+
+/* what the colours on the board mean in this step (legend in study/walk.js) */
+.lbkeys{list-style:none;margin:10px 0 0;padding:8px 10px;border-radius:10px;background:var(--surface2);display:grid;gap:5px;font-size:13px;line-height:1.35}.lbkeys li{display:flex;gap:8px;align-items:flex-start}.lbkeys i{flex:none;width:13px;height:13px;margin-top:2px;border-radius:3px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 22%,transparent)}.lbkeys i.ar{height:5px;width:15px;margin:6px 0 0 -1px;border:0;border-radius:3px;background:var(--c)}

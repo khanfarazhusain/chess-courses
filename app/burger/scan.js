@@ -171,10 +171,16 @@
   const sameCard = () => `<section class="card" style="grid-column:1/-1"><h3>🔗 Learn once, use in both: Burger and calculation</h3><p>The burger and the calculation are one way of thinking. These five steps are the same in both.</p><dl class="lbt">${SAME.map(([a, b, c, d], i) => `<div><dt>${i + 1}. ${a}</dt><dd>${b}<br><small>${c}. ${d}.</small></dd></div>`).join('')}</dl><p><b>What is only Burger?</b> The count and the five fingers. They find the target fast.</p><p><b>What is only calculation?</b> How deep you go, and how: Adam plays one move to the end, FHK compares all moves round by round.</p></section>`;
   const score = (b, me) => [winnable(b, me).length, winnable(b, opp(me)).length];
 
+  /* could side c give mate with its next move? A quick look without move names, so that the slow list of all moves is made only when the answer is yes */
+  function mating(b, c) {
+    const he = opp(c), tries = s => all(b, s).flatMap(i => { const p = b[i]; if (p.t === 'k') return [...DIAG, ...STR].map(d => step(i, d)).filter(j => j >= 0 && !(b[j] && b[j].c === s)).map(j => [i, j]); if (p.t !== 'p') return goes(b, i).map(j => [i, j]); const u = s === 'w' ? 8 : -8, o = [], r = i >> 3; if (!b[i + u]) { o.push([i, i + u]); if (r === (s === 'w' ? 1 : 6) && !b[i + 2 * u]) o.push([i, i + 2 * u]); } for (const x of [-1, 1]) { const j = on((i & 7) + x, r + (s === 'w' ? 1 : -1)); if (j >= 0 && b[j] && b[j].c !== s) o.push([i, j]); } return o; });
+    const play = (x, [i, j], types) => types.map(t => { const n = x.slice(); n[j] = { c: x[i].c, t: t || x[i].t }; n[i] = null; return n; }), K = kingOf(b, he);
+    return tries(c).some(m => play(b, m, b[m[0]].t === 'p' && (m[1] < 8 || m[1] > 55) ? ['q', 'n'] : ['']).some(n => { if (!hitters(n, K, c).length) return false; const k = kingOf(n, c); if (k >= 0 && hitters(n, k, he).length) return false; const was = b; b = n; const out = tries(he).some(r => { const z = play(n, r, [''])[0]; return !hitters(z, kingOf(z, he), c).length; }); b = was; return !out; }));
+  }
   function does(fen, uci, next) {
     const c = new Chess(fen), me = c.turn(), he = opp(me), b0 = read(fen), from = ix(uci.slice(0, 2)), to = ix(uci.slice(2, 4)), m = c.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || 'q' }); if (!m) return [];
     const b = read(c.fen()), out = [], T = uci.slice(2, 4), N = (x, i) => `${NAME[x[i].t]} on ${sq(i)}`, add = (k, t, s, ar) => out.push({ k, t, sq: s || [T], ar: ar || [] }), k = kingOf(b, he);
-    if (c.in_checkmate()) { add('mate', `${m.san} is mate.`, [sq(k)], hitters(b, k, me).map(j => [sq(j), sq(k), 'hit'])); return out; }
+    if (/#/.test(m.san)) { add('mate', `${m.san} is mate.`, [sq(k)], hitters(b, k, me).map(j => [sq(j), sq(k), 'hit'])); return out; }
     if (m.captured) { const i = m.flags.includes('e') ? on(to & 7, from >> 3) : to, d = hitters(b0, i, he).length, a = hitters(b0, i, me).length;
       add('take', d ? `It takes the ${NAME[m.captured]} (${a} attacker${a === 1 ? '' : 's'}, ${d} defender${d === 1 ? '' : 's'}).` : `It takes the unprotected ${NAME[m.captured]}: nobody protects it.`); }
     if (m.flags.includes('p')) add('queen', `The pawn becomes a ${NAME[m.promotion]}.`);
@@ -203,7 +209,7 @@
     // a trapped piece
     if (!checks.length) for (const i of mine.filter(i => !'p'.includes(b[i].t))) { if (!goes(b, i).some(j => { const x = b[j], p = b[i]; b[j] = p; b[i] = null; const bad = wins(b, j, me) > (x ? VAL[x.t] : 0); b[j] = x; b[i] = p; return !bad; })) { add('trap', `The ${N(b, i)} has no safe square left. It is trapped.`, [sq(i)]); break; } }
     if (!out.length) {
-      const f = new Chess(c.fen().replace(/ [wb] /, ` ${me} `).replace(/ \S+ (\d+) (\d+)$/, ' - $1 $2')), mt = c.in_check() ? null : f.moves({ verbose: true }).find(x => x.san.includes('#'));
+      const mt = checks.length || !mating(b, me) ? null : new Chess(c.fen().replace(/ [wb] /, ` ${me} `).replace(/ \S+ (\d+) (\d+)$/, ' - $1 $2')).moves({ verbose: true }).find(x => x.san.includes('#'));
       if (mt) add('threat', `A quiet move with a big threat: ${mt.san} comes next.`, [mt.to], [[mt.from, mt.to, 'hit']]);
       const ok = b[ix(T)], f0 = room(b0, he), f1 = room(b, he), k1 = kingOf(b, me), dk = Math.abs((k & 7) - (k1 & 7)), dr = Math.abs((k >> 3) - (k1 >> 3)), ends = b.every(x => !x || 'kp'.includes(x.t));
       const lost = f0.filter(j => !f1.includes(j));

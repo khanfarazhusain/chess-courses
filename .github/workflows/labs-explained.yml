@@ -1,0 +1,29 @@
+name: Labs explained
+# Opens every lab of the app on 20 machines and checks every picture: is each colour and arrow explained, does each move have all steps (app/tools/study/gamelab/explain.mjs). By hand only.
+on:
+  workflow_dispatch:
+    inputs:
+      step: { description: 'Every n-th library game (1: all)', required: false, default: '1' }
+  push:
+    branches: ['claude/project-thread-2kbh76']
+    paths: ['.github/workflows/labs-explained.yml', 'app/tools/study/gamelab/explain.step']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      - env:
+          STEP: ${{ inputs.step }}
+        run: |
+          python3 -m http.server 8013 -d app >/dev/null 2>&1 &
+          sleep 2; R="node app/tools/study/gamelab/explain.mjs http://127.0.0.1:8013/"; S=${STEP:-$(cat app/tools/study/gamelab/explain.step)}
+          set +e; $R rest ${{ matrix.k }} 20; a=$?; $R all ${{ matrix.k }} 20 "$S"; b=$?; exit $((a + b))
