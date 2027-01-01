@@ -31,6 +31,7 @@
     if (tk.length) out.push({ step: 2, kind: '2 CCT: captures', head: `Your captures: ${tk.length}`, list: tk.slice(0, 5).map(x => { const z = ix(x.to), g = on(b, z, he).length; return [x.san, `Takes the ${NAME[x.captured]}, guarded ${many(g, 'time')}. ${x.v > 0 ? `By counting you win ${pts(x.v)}.` : x.v < 0 ? `By counting you lose ${pts(-x.v)}.` : 'An even trade.'}`]; }), m: [], ar: tk.slice(0, 5).map((x, k) => [x.from, x.to, x.v > 0 ? 'move' : x.v < 0 ? 'hit' : 'his', k + 1]), t: ['Green wins something by counting, grey is even, red loses.'] });
     if (th.length) out.push({ step: 2, kind: '2 CCT: threats', head: 'Your threats', list: th.map(x => [x.san, `Attacks the ${NAME[b[x.t].t]} on ${sq(x.t)}.`]), m: th.map(x => [sq(x.t), 'hit']).filter((x, k, a) => a.findIndex(y => y[0] === x[0]) === k), ar: th.map((x, k) => [x.from, x.to, 'line', k + 1]), t: ['A threat is good only if his best answer does not help him.'] });
     if (!out.length) out.push({ step: 2, kind: '2 CCT', head: 'No check, no capture, no threat', t: ['Look over the whole board once. There is nothing forcing.'], m: [], ar: [] });
+    if (o.k !== undefined) out[0].rows = [TOOL[0]];
     out[out.length - 1].go = o.k === 0 ? '<b>Stop. CCT is your tool here:</b> one of these checks or captures is clearly the best move. Skip Burger and plan, go to step 6 and calculate.' : o.k === 3 ? '<b>Stop. He has just taken something.</b> First see if you can take back. Go to step 6.' : o.k == null ? 'If one of them wins something, stop and calculate it. If not, go on to Burger.' : 'None of them wins here. Go on to Burger.';
     return out;
   };
@@ -40,6 +41,7 @@
       return { step: 3, kind: '3 Burger', head: `Target ${n + 1}: ${say(b, t.i)}`, rows: [['Attackers (green)', t.a.length ? `${t.a.length}: ${list(t.a.map(i => say(b, i)))}.` : 'None yet.'], ['Guards (blue)', t.d.length ? `${t.d.length}: ${list(t.d.map(i => say(b, i)))}.` : 'None. It is loose.'], ['Count', t.v > 0 ? `If you take with the cheapest piece first, you win ${pts(t.v)}.` : t.a.length ? 'Not enough yet. He takes back each time.' : 'Loose, but nobody attacks it.'], more.length && ['One attacker more', `${few(more.map(x => x.san))} ${more.length === 1 ? 'hits' : 'hit'} it too. Purple arrows.`]].filter(Boolean),
         m: [[sq(t.i), 'hit']], ar: [...t.a.map(i => [sq(i), sq(t.i), 'move']), ...t.d.map(i => [sq(i), sq(t.i), 'guard']), ...more.slice(0, 2).map(x => [x.from, x.to, 'line'])], t: [] }; });
     if (!out.length) out.push({ step: 3, kind: '3 Burger', head: 'No target', t: ['Every piece and every pawn of his has more guards than you have attackers.'], m: [], ar: [] });
+    if (o.k !== undefined) out[0].rows = [...(out[0].rows || []), TOOL[1]];
     out[out.length - 1].go = o.k === 1 ? '<b>Stop. Burger is your tool here:</b> the best move goes at a target. Go to step 6 and calculate his answers.' : o.k == null ? 'Is there one attacker more than guards? Then calculate. If not, make a plan.' : 'No target falls in this move. Go on to the plan.';
     return out;
   };
@@ -64,6 +66,7 @@
     out.push({ ...pieces(fen, me), head: '6 of 6: where could each piece go?' });
     const good = S.brk.find(x => x.v >= 0), pick = S.att.length >= 2 && S.att.length > S.gd.length ? ['your attack on the king', 'bring one more piece to it, or open a line there.', [[sq(S.K), 'hit']], []] : S.weak.length ? [`his weak pawn on ${sq(S.weak[0])}`, 'bring a rook or the queen against it, and stop it from moving.', [[sq(S.weak[0]), 'hit']], []] : good ? [`the break ${good.san}`, 'check if it works now. If not, prepare it with a rook or a piece behind it.', [], [[good.from, good.to, 'move']]] : ['your worst piece', 'bring it to a better square.', S.W ? [[sq(S.W.i), 'own']] : [], S.way ? S.way.p.slice(1).map((z, k) => [sq(S.way.p[k]), sq(z), 'line']) : []];
     out.push({ step: 4, kind: '4 Plan', head: 'Put it together', t: [`The strongest sign on this board: <b>${pick[0]}</b>.`, `So a plan for the next three moves: ${pick[1]}`, 'Say your own plan in one sentence before you go on.'], m: pick[2], ar: pick[3], go: 'Now look at the pawns, then choose your move.' });
+    if (!o.short) out[0].rows = [TOOL[2]];
     return o.short ? [{ ...out[out.length - 1], head: 'Your plan goes on', go: 'If nothing has changed, make the next move of your plan.' }] : out;
   }
   function ending(fen, me, o) {
@@ -76,8 +79,9 @@
     if (S.W) add('4 of 6: your piece', [`The ${say(b, S.W.i)} can go to ${many(S.spot(b, S.W.i, me), 'square')}.`, S.way && S.way.n > S.spot(b, S.W.i, me) ? `<b>A more active place:</b> ${S.way.p.map(sq).join(' to ')}.` : 'It stands well.', b[S.W.i].t === 'r' ? 'Rooks belong behind passed pawns, yours and his.' : ''].filter(Boolean), [[sq(S.W.i), 'own']], S.way && S.way.n > S.spot(b, S.W.i, me) ? S.way.p.slice(1).map((z, k) => [sq(S.way.p[k]), sq(z), 'line', k + 1]) : []);
     out.push(pieces(fen, me));
     const n = S.mine.length - S.his.length; add('6 of 6: trades', [rest ? `If all pieces go, you have ${many(S.mine.length, 'pawn')} against ${S.his.length}. ${n > 0 ? 'Trades help you, if the kings allow it.' : n < 0 ? 'Keep the pieces: trades help him.' : 'Count the kings before you trade.'}` : 'Only pawns are left: count every line to the end.'], [], []);
-    out[out.length - 1].go = 'Say your plan in one sentence. Then choose your move.'; return o.short ? [out[1]].map(x => ({ ...x, head: 'Pawns that can run', go: 'If nothing has changed, go on with your plan.' })) : out;
+    out[out.length - 1].go = 'Say your plan in one sentence. Then choose your move.'; if (!o.short) out[0].rows = [TOOL[2]]; return o.short ? [out[1]].map(x => ({ ...x, head: 'Pawns that can run', go: 'If nothing has changed, go on with your plan.' })) : out;
   }
+  const TOOL = [['When CCT?', 'When one of your checks or captures wins something, or forces his king. Also when he has just taken something: first see if you can take back.'], ['When Burger?', 'When CCT wins nothing, but he has a loose piece, a pinned piece or a pawn that you can hit one time more than he guards it.'], ['When a plan?', 'When CCT wins nothing and no target can fall. Then improve: weak pawns, his king, open files, your worst piece, a pawn break.']];
   /* where each piece goes: every square it reaches in one or two moves, with a reason that can be seen on the board */
   const COL = ['move', 'line', 'guard', 'move', 'line', 'guard', 'move', 'line'];
   function homes(fen, me, at) {
@@ -123,5 +127,5 @@
     return { when: [['When is it right?', `${when[0].toUpperCase()}${when.slice(1)}.`], ['When is it wrong?', `When ${not.join(', or when ')}.`]], here, rows: [['1. What does it do?', `${touch.length ? `It attacks the ${list(touch.map(i => say(n, i)))}.` : `It takes ${list(hits(n, z).map(sq))} away from his pieces.`}${opens.length ? ` It opens the way for your ${list(opens.slice(0, 2).map(i => say(b, i)))}.` : ''}`], ['2. What does it leave behind?', lost.length ? `No pawn of yours can guard ${list(lost.map(sq))} any more. Can his knight or bishop use ${lost.length > 1 ? 'them' : 'it'}?` : 'Nothing. Another pawn still covers these squares.'],
       ['3. Is the pawn safe there?', h ? `He attacks it ${many(h, 'time')}, you guard it ${many(g, 'time')}. ${v < 0 ? `By counting you lose ${pts(-v)}.` : 'By counting it holds.'}` : 'Nobody attacks it.'], ['4. Is your king still safe?', near ? 'Careful: this pawn stands in front of your king.' : 'Yes, it is far from your king.']], m: [...touch.map(i => [sq(i), 'hit']), ...lost.map(i => [sq(i), 'own'])] };
   }
-  window.Walk = { safety, cct, burger, middle, ending, pawn, each, why: homes, timing, WHEN, read, ix };
+  window.Walk = { safety, cct, burger, middle, ending, pawn, each, why: homes, timing, WHEN, TOOL, worth, trade, read, ix };
 })();
