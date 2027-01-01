@@ -570,12 +570,13 @@ def show(E, sans):
     return '\n'.join(L)
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('raw', nargs='+'); a.add_argument('--out'); a.add_argument('--games'); a.add_argument('--show', action='store_true'); o = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('raw', nargs='+'); a.add_argument('--out'); a.add_argument('--games'); a.add_argument('--show', action='store_true'); a.add_argument('--few', type=int, default=0); o = a.parse_args()
     meta = json.load(open(f'{APP}/study/data/meta.json')); want = set(o.games.split(',')) if o.games else None; n = bad = size = 0; chunk = {}
     for f in sorted(x for r in o.raw for x in glob.glob(r)):
         res = {}
         for i, raw in json.load(gzip.open(f)).items():
             if want and i not in want: continue
+            if o.few and n >= o.few: break
             g = meta['games'][int(i)]; c = int(i) // meta['chunk']
             if c not in chunk: chunk.clear(); chunk[c] = json.load(open(f'{APP}/study/data/moves/{c:02d}.json'))
             sans = chunk[c][int(i) - c * meta['chunk']][3].split(' ')
