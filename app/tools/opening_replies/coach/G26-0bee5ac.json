@@ -1,0 +1,169 @@
+{
+ "pos": {
+  "t": "Rousseau with active pieces",
+  "line": "e4 e5 Nf3 Nc6 Bc4 f5 d3 Nf6 Nc3 Bb4",
+  "marks": [
+   "c3",
+   "e4",
+   "e7",
+   "e6",
+   "g4"
+  ],
+  "p": [
+   "Here you have fast pieces: knight on f6 and bishop on b4. His centre is under fire.",
+   "Take on c3 and then on e4, and his pawns are weak.",
+   "He is only slightly better."
+  ]
+ },
+ "you": [
+  [
+   "...Bxc3+",
+   "Doubles his pawns."
+  ],
+  [
+   "...fxe4",
+   "Opens the f-file for your rook."
+  ],
+  [
+   "...Qe7",
+   "Guards e5, and then ...Be6."
+  ],
+  [
+   "...d6",
+   "Holds e5."
+  ],
+  [
+   "...Na5",
+   "At the bishop on c4."
+  ],
+  [
+   "...Bg4",
+   "At f3."
+  ]
+ ],
+ "them": [
+  [
+   "O-O",
+   "Now ...d6 or ...Bxc3."
+  ],
+  [
+   "Nh4",
+   "To f5. ...Bg4 or ...g6."
+  ],
+  [
+   "Ba3",
+   "After bxc3. It stops castling: ...Qf7 or ...d6 and ...Be6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "When c4 must move and e5 is safe.",
+   "Not when e5 falls."
+  ],
+  [
+   "...fxe4",
+   "Before he can take on f5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on e6",
+   "Against c4. Then you can castle."
+  ],
+  [
+   "Queen on e7",
+   "e5 and the king."
+  ],
+  [
+   "Rook on f8",
+   "The open file."
+  ]
+ ],
+ "bad": [
+  "The king",
+  "Castling needs the line c4-g8 to be closed."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on c4",
+   "You can castle and play on f2."
+  ],
+  [
+   "bad",
+   "Your knight on f6",
+   "It guards h7, d5 and e4."
+  ]
+ ],
+ "slips": [
+  [
+   "Leaving e5 alone",
+   "The fight is about it."
+  ],
+  [
+   "Castling into the c4 line",
+   "Look at Ng5 and f7."
+  ]
+ ],
+ "end": "Good for you: doubled pawns on c3 and c2 and the f-file.",
+ "game": {
+  "auto": 1,
+  "t": "Requejo Cotrina, Oswaldo Valentin plays your side",
+  "who": [
+   "Duran Lopez, Arlesc",
+   "Requejo Cotrina, Oswaldo Valentin",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/feria-de-manizales-2025--blitz-nro-1/round-1/g5ciH76D/UAi8o7u0",
+  "ev": "Feria de Manizales 2025 | Blitz Nro. 1",
+  "m": "e4 e5 Nf3 Nc6 Bc4 f5 d3 Nf6 O-O d6 Nc3 Na5 Nd5 Nxc4 Nxf6+ Qxf6 dxc4 f4 b3 g5 Bb2 g4 Nd2 Be6 Qe2 f3 Qd3 O-O-O a4 Bh6 a5 Bf4 gxf3 Qh6 Rfd1 Qxh2+ Kf1 g3 fxg3 Bh3+ Ke1 Bxg3#",
+  "intro": "Requejo Cotrina, Oswaldo Valentin (2232) wins with this line. The game follows it for 4 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    7,
+    "The pawn went to d3. What do you play?",
+    "...Nf6. Develops the knight to f6 and attacks the pawn on e4. The engine goes on 4...Nf6 5. O-O Bc5 6. Nc3 fxe4.",
+    [
+     "Be7"
+    ]
+   ],
+   [
+    13,
+    "The knight went to d5. What do you play?",
+    "...Nxc4. Takes the bishop on c4.",
+    []
+   ],
+   [
+    17,
+    "The pawn took on c4. What do you play?",
+    "...f4. Fights for the centre from the side. The engine goes on 9...f4 10. Qd5 g5 11. b4 g4.",
+    [
+     "fxe4"
+    ]
+   ],
+   [
+    23,
+    "The knight went to d2. What do you play?",
+    "...Be6. Develops the bishop to e6. It looks at d5. The engine goes on 12...Be6 13. c5 f3 14. Nc4 O-O-O.",
+    []
+   ],
+   [
+    35,
+    "The rook went to d1. What do you play?",
+    "...Qxh2+. Takes the pawn on h2 and gives check. Everything else is much weaker. The engine goes on 18...Qxh2+ 19. Kf1 g3 20. Bd4 exd4.",
+    []
+   ],
+   [
+    41,
+    "The king went to e1. Your bishop on f4 is attacked. What do you play?",
+    "...Bxg3#. Checkmate.",
+    [
+     "Qxg3+"
+    ]
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Bxc3+. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

@@ -116,5 +116,48 @@
    "Look at this before you put it there."
   ]
  ],
- "end": "With hanging or isolated black pawns on c5 and d5 the endgame is yours. Put a rook opposite each pawn."
+ "end": "With hanging or isolated black pawns on c5 and d5 the endgame is yours. Put a rook opposite each pawn.",
+ "game": {
+  "n": 2781,
+  "t": "Miles waits and then breaks in",
+  "intro": "White gives Black the centre for a while. Then the g-pawn and the h-pawn start to run.",
+  "stops": [
+   [
+    16,
+    "Black pushed ...d4. Close or open?",
+    "exd4. Open the e-file. Your rook comes to e1 and his pawn on d4 needs guards."
+   ],
+   [
+    30,
+    "He traded your bishop on f3. Take back.",
+    "Qxf3. The queen joins the king side. You will need her there."
+   ],
+   [
+    32,
+    "Your knight was attacked by ...h6. A strong square?",
+    "Nge4. In the centre in front of his e-pawn. No pawn can chase it."
+   ],
+   [
+    48,
+    "He opened the b-file. Take back.",
+    "bxc4. Your pawn on c4 holds d5 and b5."
+   ],
+   [
+    50,
+    "He takes pawns on the other side. What is your plan?",
+    "Rg1. The rook goes behind the g-pawn. It is a race, and your target is the king."
+   ],
+   [
+    56,
+    "All is ready.",
+    "g5. The pawn opens the g-file. His queen came too late."
+   ],
+   [
+    58,
+    "Strike.",
+    "Nf6+. He has to take, and then the rook and the h-pawn mate him in the corner."
+   ]
+  ],
+  "last": "The Réti is patient. Let him show his plan, and attack where his pieces are not."
+ }
 }

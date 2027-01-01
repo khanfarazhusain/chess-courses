@@ -1,0 +1,155 @@
+{
+ "pos": {
+  "t": "No queens, his king on d1",
+  "line": "d4 d5 c4 Nc6 cxd5 Qxd5 Nf3 e5 Nc3 Bb4 dxe5 Qxd1+ Kxd1 Be6",
+  "marks": [
+   "e5",
+   "d1",
+   "c8",
+   "e7",
+   "b4"
+  ],
+  "p": [
+   "The queens went early. White has an extra pawn on e5, but his king stands on d1 and your rook comes to d8 with check.",
+   "You have a big lead in development. You will win the pawn back or get strong pressure.",
+   "He has a small plus if he gets his king away. Hurry."
+  ]
+ },
+ "you": [
+  [
+   "...Nge7",
+   "The knight goes to g6 and hits e5."
+  ],
+  [
+   "...O-O-O+",
+   "The rook attacks with check and your king is safe."
+  ],
+  [
+   "...Ng6",
+   "Attacks e5 a second time."
+  ],
+  [
+   "...Rhe8",
+   "And a third time."
+  ],
+  [
+   "...Bc4 or ...Bd5",
+   "Trade his active pieces."
+  ]
+ ],
+ "them": [
+  [
+   "Bd2 and Ke1",
+   "He hides the king. Win e5 in the meantime."
+  ],
+  [
+   "a3",
+   "He asks your bishop. Take on c3: his knight guarded d5 and e4."
+  ],
+  [
+   "e4",
+   "He holds more space. Then d4 and d3 are homes for your knight."
+  ]
+ ],
+ "breaks": [
+  [
+   "...f6",
+   "To open more lines against his king if he keeps e5.",
+   "Not when exf6 helps him to develop."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on d8",
+   "With check."
+  ],
+  [
+   "Knight on g6",
+   "Against e5."
+  ],
+  [
+   "Bishop on e6",
+   "Towards c4 and a2."
+  ]
+ ],
+ "bad": [
+  "The knight on g8",
+  "The last piece at home. ...Nge7 first."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on b4 for the knight on c3",
+   "d4 and d5 are then free for your pieces."
+  ],
+  [
+   "bad",
+   "Rooks before e5 has fallen",
+   "You stay a pawn down."
+  ]
+ ],
+ "slips": [
+  [
+   "...Ba5 or ...h6",
+   "One slow move and his king is home."
+  ],
+  [
+   "Forgetting e5",
+   "The whole plan is to win this pawn."
+  ]
+ ],
+ "end": "You are in it: equal when e5 falls, a bit worse if it stays.",
+ "game": {
+  "auto": 1,
+  "t": "Kupervaser, Erez plays your side",
+  "who": [
+   "Ben Artzi, Ido",
+   "Kupervaser, Erez",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/israeli-championship-round-6/-/bWCO3WJr/Nrc93Cvl",
+  "ev": "Israeli Championship - Round 6",
+  "m": "d4 d5 c4 Nc6 cxd5 Qxd5 Nf3 e5 Nc3 Bb4 Bd2 Bxc3 Bxc3 e4 Nd2 e3 fxe3 Nf6 Qb3 Qg5 e4 O-O d5 Ne7 g3 Ng4 Bb4 Re8 Bg2 Ng6 Bc5 c6 Nf3 Qd8 O-O b6 Ba3 cxd5 Nd4 Qg5 Qxd5 Qe3+ Kh1 Be6 Nxe6 fxe6 Qd3 Rad8 Qxe3 Nxe3 Rf3 Nxg2 Kxg2 Ne5 Rc3 Rd4 Rac1 Rxe4 Rc8 Rxc8 Rxc8+ Kf7 Rc7+ Kg6 Rxa7 Rxe2+ Kf1 Rxh2 Bf8 Kf5 Bxg7 Nf3 Rf7+ Ke4 Rf6 e5 Rxb6 Nd2+ Ke1 Nc4 Rb4 Kd3 Rb3+ Ke4 Rb5 Kf3 Kd1 Nxb2+ Kc1 Nd3+ Kb1 e4 Bd4 e3 Bxe3 Kxe3 a4 Kd4 a5 Kc3 a6 Rh1+ Ka2 Rh6 Rb3+ Kc2",
+  "intro": "Kupervaser, Erez (2371) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    11,
+    "The bishop went to d2. Your queen on d5 is attacked. What do you play?",
+    "...Bxc3. Takes the knight on c3, pins the bishop on d2 and attacks the pawn on b2. Everything else is much weaker.",
+    []
+   ],
+   [
+    43,
+    "The king went to h1. Your rook on a8 is attacked. What do you play?",
+    "...Be6. Develops the bishop to e6 and attacks the queen on d5. The engine goes on 22...Be6 23. Nxe6 fxe6 24. Qd3 Qh6.",
+    []
+   ],
+   [
+    65,
+    "The rook took on a7. What do you play?",
+    "...Rxe2+. Takes the pawn on e2 and gives check. The engine goes on 33...Rxe2+ 34. Kf1 Rxh2 35. Bf8 Nf3.",
+    []
+   ],
+   [
+    93,
+    "The bishop went to d4. What do you play?",
+    "...e3. Supports the centre and opens a line for a bishop. The engine goes on 47...e3 48. Bc3 e2 49. a4 Ke3.",
+    []
+   ],
+   [
+    101,
+    "The pawn went to a6. What do you play?",
+    "...Rh1+. Brings the rook to h1 and gives check. Everything else is much weaker. The engine goes on 51...Rh1+ 52. Ka2 Rh6 53. Kb1 Rxa6.",
+    []
+   ],
+   [
+    105,
+    "You are in check. What is the best answer?",
+    "...Kc2. Moves the king away from the attack, to c2. Everything else is much weaker. The engine goes on 53...Kc2 54. Rxd3 Kxd3 55. a7 Ra6+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nge7. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

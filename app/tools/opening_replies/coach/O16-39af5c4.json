@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "The Icelandic after the queens meet",
+  "line": "e4 d5 exd5 Nf6 c4 e6 dxe6 Bxe6 d4 Bb4+ Bd2 Qe7 Bxb4 Qxb4+ Qd2",
+  "marks": [
+   "d2",
+   "b4",
+   "c4",
+   "d8",
+   "e6"
+  ],
+  "p": [
+   "You gave a pawn for development. White took the calm way and offers queens.",
+   "You are a pawn down, but your pieces come out with tempo and c4 and d4 need guards.",
+   "Keep up the speed: the engine gives you full play when you are exact."
+  ]
+ },
+ "you": [
+  [
+   "...Nc6",
+   "Attacks d4 and allows long castling. This is the strongest move."
+  ],
+  [
+   "...O-O-O",
+   "The rook comes to d8 against d4 and d2."
+  ],
+  [
+   "...Ne5",
+   "After d5 the knight jumps and hits c4 and d3."
+  ],
+  [
+   "...Bg4 or ...Bf5",
+   "Open lines to e2 and d1."
+  ],
+  [
+   "...Rhe8",
+   "The last piece: on the e-file his king feels it."
+  ]
+ ],
+ "them": [
+  [
+   "d5",
+   "He hits two pieces. Castle long: the pin on the d-file answers it."
+  ],
+  [
+   "Qxb4",
+   "If he trades, take back with the knight: c2 and d3 hang."
+  ],
+  [
+   "Nc3 and e-pawn moves",
+   "He wants to castle. Every move of yours should attack something."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "To break d4 when the rook is on d8.",
+   "Not when d5 passes and closes the file."
+  ],
+  [
+   "...b5",
+   "To open the c4 pawn.",
+   "Not with your king on c8 and nothing in return."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on d8",
+   "Against d4 and the queen on d2."
+  ],
+  [
+   "Knight on e5 or b4",
+   "Towards d3 and c2."
+  ],
+  [
+   "Bishop on g4",
+   "Against d1 and e2."
+  ]
+ ],
+ "bad": [
+  "The king on e8",
+  "Until long castling the e-file works for him too."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens with ...Nxb4",
+   "Your knight lands with a double threat."
+  ],
+  [
+   "bad",
+   "Queens with ...Qxd2+ Nxd2",
+   "He develops for free and keeps the pawn."
+  ]
+ ],
+ "slips": [
+  [
+   "Trading on d2 yourself",
+   "It gives him time."
+  ],
+  [
+   "Slow moves",
+   "After two calm moves from White you are just a pawn down."
+  ]
+ ],
+ "end": "A pawn down without play is bad. If you win c4 or d4 back, equal.",
+ "game": {
+  "auto": 1,
+  "t": "Saric, Ante plays your side",
+  "who": [
+   "Lajbl, Jan",
+   "Saric, Ante",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/european-blitz-championship-2022/round-4/1p8D2n2c/LxW5l0IW",
+  "ev": "European Blitz Championship 2022",
+  "m": "e4 d5 exd5 Nf6 c4 e6 dxe6 Bxe6 d3 Nc6 Nf3 Qd7 Be2 O-O-O a3 Bf5 O-O Bxd3 Bxd3 Qxd3 Qxd3 Rxd3 Nc3 Bc5 Ng5 h6 Nge4 Bd4 Nxf6 Bxf6 Nd5 Bd4 Re1 Ne5 Bf4 f6 Re2 Rb3 Ne7+ Kb8 Nf5 Rd8 Nxd4 Rxd4 Bxe5 fxe5 Rxe5 b6 Re8+ Kb7 Re7 g5 Re6 Rxc4 Rxh6 Rxb2 Rg6 Ra2 Rf1 Rc5 f4 gxf4 h4 Rxa3 Rxf4 a5 g4 a4 h5 Ra2 h6 Rc1+ Rf1 Rcc2 Rb1 a3 h7 Rg2+ Kf1 Rh2 Kg1 Rxh7 g5 Rhh2 Rc1 Rag2+ Kf1 Rh1+ Kxg2 Rxc1",
+  "intro": "Saric, Ante (2603) wins with this line. The game follows it for 4 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    17,
+    "The other king castled. What do you play?",
+    "...Bxd3. Takes the pawn on d3 and attacks the pawn on c4. The engine goes on 9...Bxd3 10. Nc3 Qf5 11. Nh4 Bxe2.",
+    []
+   ],
+   [
+    39,
+    "You are in check. What is the best answer?",
+    "...Kb8. Moves the king away from the attack, to b8. The engine goes on 20...Kb8 21. Bxe5 fxe5 22. Nf5 a5.",
+    []
+   ],
+   [
+    63,
+    "The pawn went to h4. What do you play?",
+    "...Rxa3. Takes the pawn on a3. The engine goes on 32...Rxa3 33. Rxf4 a5 34. Rfg4 a4.",
+    []
+   ],
+   [
+    77,
+    "The pawn went to h7. What do you play?",
+    "...Rg2+. Brings the rook to g2 and gives check. The engine goes on 39...Rg2+ 40. Kf1 Rh2 41. Kg1 Rag2+.",
+    []
+   ],
+   [
+    85,
+    "The rook went to c1. What do you play?",
+    "...Rag2+. Brings the rook to g2 and gives check. The engine goes on 43...Rag2+ 44. Kf1 Rc2 45. Rxc2 Rxc2.",
+    []
+   ],
+   [
+    89,
+    "The king took on g2. Your rook on h1 is attacked. What do you play?",
+    "...Rxc1. Takes the rook on c1. Everything else is much weaker. The engine goes on 45...Rxc1 46. Rf6 a2 47. Kg3 a1=Q.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nc6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "pos": {
+  "t": "Blumenfeld idea against 3.g3",
+  "line": "d4 Nf6 c4 e6 g3 c5 d5 b5",
+  "marks": [
+   "e6",
+   "d5",
+   "g2",
+   "b5",
+   "c6"
+  ],
+  "p": [
+   "His bishop goes to g2, so your centre pawns meet it head on.",
+   "After the trade on e6 you get pawns on c5 and d5.",
+   "He is a bit better, but your centre is real."
+  ]
+ },
+ "you": [
+  [
+   "...fxe6",
+   "Take with the f-pawn: the file and the centre are yours."
+  ],
+  [
+   "...d5",
+   "At once."
+  ],
+  [
+   "...Nc6 or ...Na6-c7",
+   "Hold d5."
+  ],
+  [
+   "...Bd6 and ...O-O",
+   "At g3, rook on the f-file."
+  ],
+  [
+   "...Bb7",
+   "Behind d5."
+  ],
+  [
+   "...d4",
+   "When e3 or c3 gets cramped."
+  ]
+ ],
+ "them": [
+  [
+   "Bg2 and Nh3-f4",
+   "At d5. Guard it twice."
+  ],
+  [
+   "cxd5",
+   "...exd5 and the centre stands."
+  ],
+  [
+   "a4",
+   "At b5. ...b4 and keep the chain."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d4",
+   "When your pieces are behind it.",
+   "Not when the long diagonal to a8 opens."
+  ],
+  [
+   "...c4",
+   "Space, when d4 is not his square."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d6",
+   "At the king."
+  ],
+  [
+   "Rook on f8",
+   "The half-open file."
+  ],
+  [
+   "Knight on c6",
+   "d4 and e5."
+  ]
+ ],
+ "bad": [
+  "The pawn on d5",
+  "The target. Three guards are not too many."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g2",
+   "d5 is safe for good."
+  ],
+  [
+   "bad",
+   "Your knight on f6 for a knight on h3",
+   "It holds d5."
+  ]
+ ],
+ "slips": [
+  [
+   "...bxc4 first",
+   "exf7+ and your king walks."
+  ],
+  [
+   "Leaving d5 loose",
+   "The whole centre depends on it."
+  ]
+ ],
+ "end": "Good for you with the centre pawns alive.",
+ "game": {
+  "auto": 1,
+  "t": "civotnezc plays your side",
+  "who": [
+   "Lakers-77",
+   "civotnezc",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/FDkYXiX9",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "d4 Nf6 c4 e6 g3 c5 d5 exd5 cxd5 d6 Nc3 g6 Bg2 Bg7 Nf3 O-O O-O a6 a4 Nbd7 Bf4 Qe7 Nd2 Ng4 h3 Nge5 Qc2 Rb8 a5 b5 axb6 Rxb6 e4 Rb4 Be3 c4 f4 Nd3 Nxc4 Nxf4 gxf4 Rxc4 Qe2 Rb4 Ra4 Bxc3 Rxb4 Bxb4 f5 Bc5 Bxc5 dxc5 f6 Nxf6 e5 Nh5 Rd1 Nf4 Qe3 Qg5 Rd2 Nxh3+",
+  "intro": "civotnezc (2538) wins with this line. The game follows it for 4 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    13,
+    "The bishop went to g2. What do you play?",
+    "...Bg7. Develops the bishop to g7, on the long diagonal.",
+    [
+     "a6",
+     "Nbd7",
+     "h6"
+    ]
+   ],
+   [
+    25,
+    "The pawn went to h3. Your knight on g4 is attacked. What do you play?",
+    "...Nge5. Moves the knight away from the attack, to e5. The engine goes on 13...Nge5 14. Bxe5 Bxe5 15. Nc4 f5.",
+    []
+   ],
+   [
+    37,
+    "The pawn went to f4. Your knight on e5 is attacked. What do you play?",
+    "...Nd3. Moves the knight away from the attack, to d3. It looks at e5. Everything else is much weaker. The engine goes on 19...Nd3 20. Na4 Nxb2 21. Nxb2 Rxb2.",
+    []
+   ],
+   [
+    41,
+    "The pawn took on f4. What do you play?",
+    "...Rxc4. Takes the knight on c4 and attacks the pawn on e4. Everything else is much weaker.",
+    []
+   ],
+   [
+    45,
+    "The rook went to a4. Your rook on b4 is attacked. What do you play?",
+    "...Bxc3. Takes the knight on c3 and protects the rook on b4. Everything else is much weaker. The engine goes on 23...Bxc3 24. Qc2 Rxa4 25. Qxc3 Re8.",
+    []
+   ],
+   [
+    59,
+    "The queen went to e3. Your knight on f4 is attacked. What do you play?",
+    "...Qg5. Brings the queen to g5, pins the bishop on g2 and attacks the pawn on e5. Everything else is much weaker. The engine goes on 30...Qg5 31. Qd2 Bxh3 32. Rf1 Bxg2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...fxe6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

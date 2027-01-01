@@ -116,5 +116,48 @@
    "Do it only with the knight on e5."
   ]
  ],
- "end": "Fine when the centre pawns are traded and your bishops see far. Bad when you are left with a bishop behind d4 and e3."
+ "end": "Fine when the centre pawns are traded and your bishops see far. Bad when you are left with a bishop behind d4 and e3.",
+ "game": {
+  "n": 29229,
+  "t": "Kramnik's Colle",
+  "intro": "White's bishops stand on b2 and d3 and wait. When the centre opens, both are on open diagonals.",
+  "stops": [
+   [
+    14,
+    "Your light bishop is out. And the dark one?",
+    "b3. It goes to b2. This is the Zukertort setup."
+   ],
+   [
+    22,
+    "Black weakened e5 with ...f5. Use it.",
+    "Ne5. The bishop on b2 supports the knight."
+   ],
+   [
+    24,
+    "He took the knight. Take back.",
+    "dxe5. Your bishop is closed for now, but his knight loses f6 and the d-file opens."
+   ],
+   [
+    30,
+    "Your knight wants to go to d6. On the way the pawn on d5 can take it. Do you go?",
+    "Nc4. If he takes, your bishop takes back with check. So the knight reaches d6."
+   ],
+   [
+    36,
+    "He put a knight on e4. Keep the bishop?",
+    "Bxe4. No. Trade his only good piece. The square d6 is now yours."
+   ],
+   [
+    48,
+    "Your queen checks from c4, the rook stands on d1. Break in.",
+    "Rxd7. The rook takes, and after ...Rxd7 the pawn goes to e6 with check from the bishop on b2."
+   ],
+   [
+    50,
+    "Open the long diagonal.",
+    "e6+. This check is what the bishop on b2 was waiting for."
+   ]
+  ],
+  "last": "A quiet setup is not a quiet game. Both bishops point at the king: open the lines."
+ }
 }

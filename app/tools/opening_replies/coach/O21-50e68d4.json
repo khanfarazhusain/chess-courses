@@ -1,0 +1,162 @@
+{
+ "pos": {
+  "t": "The Karlsbad structure, you choose the plan",
+  "line": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nge2 Re8",
+  "marks": [
+   "d4",
+   "d5",
+   "c6",
+   "b5",
+   "e4"
+  ],
+  "p": [
+   "You traded on d5. Now you have the half-open c-file and he has the half-open e-file. This structure lives for the whole game.",
+   "With the knight on e2 you can choose between two big plans: f3 and e4 in the centre, or b4 and b5 on the queen's side.",
+   "You have a small lasting plus. He has no easy break."
+  ]
+ },
+ "you": [
+  [
+   "O-O and Qc2",
+   "Look at h7 and prepare both plans."
+  ],
+  [
+   "f3",
+   "Prepares e4. Your knight on e2 guards d4 and e3 during this plan."
+  ],
+  [
+   "Rad1 and e4",
+   "Push when it is guarded enough. Then your centre rolls."
+  ],
+  [
+   "Rab1, b4 and b5",
+   "The minority attack against c6, if you prefer calm."
+  ],
+  [
+   "Ng3 and Nf5",
+   "More pieces to the king."
+  ]
+ ],
+ "them": [
+  [
+   "...Nf8 and ...Ne6",
+   "He guards h7 and hits d4. Keep e3 guarded before you push."
+  ],
+  [
+   "...c5",
+   "He opens the centre. Take it: then d5 is alone."
+  ],
+  [
+   "...Nh5",
+   "He trades the dark bishops. That is fine for you, c6 and d6 get weaker."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "With f3, a rook on d1 or e1 and d4 guarded.",
+   "Not when ...dxe4 fxe4 and ...c5 breaks you."
+  ],
+  [
+   "b5",
+   "After b4, with a rook behind it.",
+   "Not if ...c5 answers in one move."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d3",
+   "Against h7."
+  ],
+  [
+   "Knight on e2",
+   "Behind the centre, towards g3."
+  ],
+  [
+   "Queen on c2",
+   "Both sides of the board."
+  ]
+ ],
+ "bad": [
+  "The bishop on g5",
+  "After ...h6 go to h4, then f2 is its home when f3 is played."
+ ],
+ "trades": [
+  [
+   "good",
+   "Dark bishops",
+   "His dark squares around c5 and d6 become weak."
+  ],
+  [
+   "bad",
+   "The bishop on d3 for his on f5 when you plan an attack",
+   "Your best attacker is gone."
+  ]
+ ],
+ "slips": [
+  [
+   "e4 too early",
+   "One unprepared push and d4 is weak for ever."
+  ],
+  [
+   "Mixing both plans",
+   "Choose one and put all pieces behind it."
+  ]
+ ],
+ "end": "If you got b5 in, his c6 is a target for the rooks. Good for you.",
+ "game": {
+  "auto": 1,
+  "t": "Iturrizaga Bonelli, Eduardo plays your side",
+  "who": [
+   "Iturrizaga Bonelli, Eduardo",
+   "Favaloro, Andrea",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/italian-team-championship-2026--group-b/round-2/l6CwxYmV/pqWscoei",
+  "ev": "Italian Team Championship 2026 | Group B",
+  "m": "c4 e6 Nc3 d5 d4 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Re8 Nge2 Nbd7 O-O c6 a4 a5 f3 Nf8 Bh4 Ng6 Bf2 Bd7 Qb3 Bb4 Kh1 Nh5 Qc2 Rc8 Rad1 Nf6 Qb3 c5 dxc5 Bxc5 Bxg6 hxg6 Nf4 Bxe3 Bxe3 Rxe3 Nfxd5 Be6 Nxf6+ Qxf6 Qxb7 Qe5 Qb6 Kh7 f4 Qc5 Qxc5 Rxc5 Rfe1 Rxe1+ Rxe1 Bf5 g3 Bc2 Re2 Bb3 Kg1 f6 Re7 Rc4 Ra7 Bxa4 Rxa5 Bc6 Ra6 Kh6 Kf2 g5 fxg5+ Kxg5 Ke3 Bh1 Ra4 Rxa4 Nxa4 Kg4 Kf2 f5 Nc5 g5 b4 f4 b5 Kh3 Ne6 Kg4 b6 Ba8 Nc5 Kh3 Nd3 Kg4 gxf4 gxf4 Kg1 Bb7 Nc5",
+  "intro": "Iturrizaga Bonelli, Eduardo (2575) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    44,
+    "The rook took on e3. What do you play?",
+    "Nfxd5. Takes the pawn on d5 and attacks the rook on e3. The engine goes on 23. Nfxd5 Nxd5 24. Qxd5 Re7 25. Qxb7.",
+    []
+   ],
+   [
+    48,
+    "The queen took on f6. Your queen on b3 is attacked. What do you play?",
+    "Qxb7. Takes the pawn on b7. The engine goes on 25. Qxb7 Qe5 26. Qb6 g5 27. Rd8+.",
+    [
+     "Qb6"
+    ]
+   ],
+   [
+    68,
+    "The rook went to c4. What do you play?",
+    "Ra7. Brings the rook to a7 and attacks the pawn on a5. The engine goes on 35. Ra7 Bxa4 36. Rxa5 Bc6 37. Ra6.",
+    []
+   ],
+   [
+    72,
+    "The bishop went to c6. What do you play?",
+    "Ra6. Brings the rook to a6, on the open file. The engine goes on 37. Ra6 Kh6 38. Rb6 g5 39. fxg5+.",
+    []
+   ],
+   [
+    84,
+    "The king went to g4. What do you play?",
+    "Kf2. Brings the king to f2 and guards g3. The engine goes on 43. Kf2 Bc6 44. Nc5 g5 45. b4.",
+    []
+   ],
+   [
+    104,
+    "The bishop went to b7. What do you play?",
+    "Nc5. Brings the knight to c5 and attacks the bishop on b7. Everything else is much weaker. The engine goes on 53. Nc5 Bc8 54. b7 Bxb7 55. Nxb7.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with O-O and Qc2. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

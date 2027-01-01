@@ -1,0 +1,169 @@
+{
+ "pos": {
+  "t": "You gave a bishop and got the h-file",
+  "line": "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6 Nxg6 hxg6 Bd3 Nbd7 O-O Bd6",
+  "marks": [
+   "g6",
+   "h2",
+   "e5",
+   "d6",
+   "c4"
+  ],
+  "p": [
+   "White spent time to take your bishop on g6. He has two bishops. You have a compact structure and a half-open h-file.",
+   "Your bishop on d6 already looks at h2. So he has to play g3.",
+   "The game is equal. Your break is ...e5."
+  ]
+ },
+ "you": [
+  [
+   "...e5",
+   "The central break. It makes the knight on d7 and the bishop on d6 strong."
+  ],
+  [
+   "...dxc4 first",
+   "Win a move: his bishop moved already to d3."
+  ],
+  [
+   "...Qe7",
+   "Supports ...e5 and allows both castles."
+  ],
+  [
+   "...Kf8 or ...O-O-O",
+   "The rook stays on the h-file."
+  ],
+  [
+   "...Rc8",
+   "If the c-file opens."
+  ]
+ ],
+ "them": [
+  [
+   "g3",
+   "He closes your diagonal. Then f3 and h3 are weak. Play ...e5."
+  ],
+  [
+   "f4",
+   "He stops ...e5. Then e4 is a wonderful square for your knight."
+  ],
+  [
+   "c5",
+   "He chases the bishop. Go to c7 and answer with ...e5."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "Now or next move.",
+   "Not when dxe5 and d5 falls."
+  ],
+  [
+   "...c5",
+   "The other lever when d5 is guarded.",
+   "Not with your king in the centre against two bishops."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d6",
+   "Against h2."
+  ],
+  [
+   "Rook on h8",
+   "On the half-open file."
+  ],
+  [
+   "Knight on e4",
+   "When f3 is not possible."
+  ]
+ ],
+ "bad": [
+  "The pawn on f7 with g6 and g7",
+  "Doubled, but strong near the king. Do not push them without need."
+ ],
+ "trades": [
+  [
+   "good",
+   "A knight for one of his bishops",
+   "The pair is gone."
+  ],
+  [
+   "bad",
+   "Your bishop on d6 for his dark one without a gain",
+   "Dark squares and h2 are lost as targets."
+  ]
+ ],
+ "slips": [
+  [
+   "Castling short by habit",
+   "The h-file was the payment. Use the rook first."
+  ],
+  [
+   "Keeping the game closed for ever",
+   "White then slowly uses his two bishops."
+  ]
+ ],
+ "end": "A knight on a strong square equals a bishop here. Keep pawns on light squares away from his light bishop.",
+ "game": {
+  "auto": 1,
+  "t": "Ibrahimli, Murad plays your side",
+  "who": [
+   "Mustafazade, Yusif",
+   "Ibrahimli, Murad",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/chessbattle-summer-cup-rapid/round-4/ouVQ0WU4/UIo8NLlS",
+  "ev": "Chessbattle Summer Cup | Rapid",
+  "m": "Nf3 d5 e3 Nf6 d4 Bf5 Bd3 Bg6 Ne5 Nbd7 Nxg6 hxg6 c4 e6 Nc3 c6 e4 dxe4 Nxe4 Bb4+ Bd2 Bxd2+ Qxd2 Nxe4 Bxe4 Nf6 Bf3 Qd6 g3 O-O-O O-O-O Kb8 Qe3 Qb4 Qc3 Qxc3+ bxc3 g5 h3 Kc7 Kc2 g6 Rde1 Nd7 a4 Rde8 Bg2 e5 Kb3 f5 c5 Re7 Kc4 Rhe8 d5 cxd5+ Bxd5 e4 Rb1 b6 c6 Ne5+ Kb5 a6+ Kb4 Nd3+ Kc4 Nxf2 Rhf1 e3 Kd4",
+  "intro": "Ibrahimli, Murad (2462) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    29,
+    "The pawn went to g3. What do you play?",
+    "...O-O-O. Castles: the king is safer and the rook joins the game. The engine goes on 15...O-O-O 16. O-O-O e5 17. Qa5 e4.",
+    [
+     "e5"
+    ]
+   ],
+   [
+    37,
+    "The pawn took on c3. What do you play?",
+    "...g5. Moves the pawn to g5 and takes space on the king's side.",
+    [
+     "c5",
+     "Rh3",
+     "Rd7"
+    ]
+   ],
+   [
+    43,
+    "The rook went to e1. What do you play?",
+    "...Nd7. Brings the knight to d7. It looks at e5. The engine goes on 22...Nd7 23. Bg2 e5 24. Re2 f5.",
+    [
+     "Rde8",
+     "Rdg8"
+    ]
+   ],
+   [
+    59,
+    "The rook went to b1. What do you play?",
+    "...b6. Moves the pawn to b6. The engine goes on 30...b6 31. a5 bxc5 32. Rb5 Kd6.",
+    []
+   ],
+   [
+    65,
+    "The king went to b4. What do you play?",
+    "...Nd3+. Brings the knight to d3, gives check and attacks the pawn on f2. The engine goes on 33...Nd3+ 34. Ka3 Nxf2 35. Rhg1 e3.",
+    []
+   ],
+   [
+    69,
+    "The rook went to f1. Your knight on f2 is attacked. What do you play?",
+    "...e3. Supports the centre and opens a line for a bishop and protects the knight on f2. The engine goes on 35...e3 36. a5 b5+ 37. Kd4 e2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...e5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

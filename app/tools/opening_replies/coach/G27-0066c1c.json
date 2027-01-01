@@ -1,0 +1,171 @@
+{
+ "pos": {
+  "t": "Jaenisch: the knights are traded",
+  "line": "e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4 Nf6 Nxf6+ Qxf6",
+  "marks": [
+   "e7",
+   "d4",
+   "d5",
+   "f6",
+   "e5"
+  ],
+  "p": [
+   "You have your queen on f6 and the f-file. He has a move more and attacks e5.",
+   "Develop and castle. Then your centre is fine.",
+   "Nearly level."
+  ]
+ },
+ "you": [
+  [
+   "...Be7",
+   "Ready to castle, the best move."
+  ],
+  [
+   "...Nd4",
+   "Trade the knight that attacks e5."
+  ],
+  [
+   "...O-O",
+   "Rook at f2 and f3."
+  ],
+  [
+   "...c6",
+   "At the bishop on b5, after ...Nd4."
+  ],
+  [
+   "...d6 or ...d5",
+   "The centre."
+  ],
+  [
+   "...Qg6",
+   "At g2 and c2."
+  ]
+ ],
+ "them": [
+  [
+   "Re1",
+   "At e5. ...Nd4 or give it for development."
+  ],
+  [
+   "Bxc6",
+   "...dxc6 and your bishops are free, but e5 hangs: count."
+  ],
+  [
+   "Qe2",
+   "The same. ...Be7 and ...O-O."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "After castling.",
+   "Not when e5 falls at once."
+  ],
+  [
+   "...e4",
+   "When the knight has to go and your file works."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on f6 or g6",
+   "At f2 and g2."
+  ],
+  [
+   "Rook on f8",
+   "The file."
+  ],
+  [
+   "Knight on d4",
+   "At c2 and f3."
+  ]
+ ],
+ "bad": [
+  "The king on e8",
+  "The e-file will open. Castle now."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f3",
+   "f2 and e5."
+  ],
+  [
+   "bad",
+   "Your active queen",
+   "Your attack."
+  ]
+ ],
+ "slips": [
+  [
+   "...a6 or ...h6",
+   "He takes c6 and e5 and you have nothing."
+  ],
+  [
+   "Saving e5 at any price",
+   "Castling is worth a pawn."
+  ]
+ ],
+ "end": "Even. The f-file is your plus.",
+ "game": {
+  "auto": 1,
+  "t": "Schulze, Lara plays your side",
+  "who": [
+   "Braeutigam, Katerina",
+   "Schulze, Lara",
+   "2024",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/womens-bundesliga-202324/round-9/YqkUuZt4/LA8DtPD3",
+  "ev": "Women's Bundesliga 2023/24",
+  "m": "e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4 Nf6 Nxf6+ Qxf6 Qe2 Be7 Bxc6 bxc6 Qxe5 O-O Qxf6 Bxf6 d4 Ba6 Be3 c5 c3 Rab8 b3 cxd4 cxd4 c5 Rc1 cxd4 Nxd4 Rfe8 Kd1 Rb4 Nf3 Rg4 Rg1 Bb7 Ne1 Bc6 f3 Rg6 Kd2 Bd8 Rf1 Ba5+ b4 Bxb4+ Ke2 Rge6 Nc2 Bc5 Kf2 Rxe3 Nxe3 Bxe3+",
+  "intro": "Schulze, Lara (2313) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    13,
+    "The queen went to e2. What do you play?",
+    "...Be7. Develops the bishop to e7. Now nothing stands between king and rook.",
+    []
+   ],
+   [
+    27,
+    "The pawn went to b3. What do you play?",
+    "...cxd4. Takes the pawn on d4 and attacks the bishop on e3.",
+    [
+     "Bb7",
+     "d6",
+     "Rbc8"
+    ]
+   ],
+   [
+    31,
+    "The rook went to c1. What do you play?",
+    "...cxd4. Takes the pawn on d4 and attacks the bishop on e3. The engine goes on 16...cxd4 17. Nxd4 Rb4 18. Rd1 Re8.",
+    []
+   ],
+   [
+    35,
+    "The king went to d1. What do you play?",
+    "...Rb4. Brings the rook to b4, against the pawn on the b-file.",
+    [
+     "Rb6",
+     "Bb7",
+     "Re4"
+    ]
+   ],
+   [
+    39,
+    "The rook went to g1. What do you play?",
+    "...Bb7. Brings the bishop to b7. It looks at e4 and d5. The engine goes on 20...Bb7 21. Ne1 a5 22. g3 a4.",
+    []
+   ],
+   [
+    53,
+    "The knight went to c2. Your bishop on b4 is attacked. What do you play?",
+    "...Bc5. Moves the bishop away from the attack, to c5 and protects the pawn on a7. The engine goes on 27...Bc5 28. Rfd1 Bxe3 29. Nxe3 Rxe3+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Be7. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

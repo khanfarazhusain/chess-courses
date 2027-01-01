@@ -1,0 +1,162 @@
+{
+ "pos": {
+  "t": "Solid and waiting for ...c5",
+  "line": "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 Bxf6 Nf3 O-O Qd2 Nd7 O-O-O Be7",
+  "marks": [
+   "e6",
+   "d4",
+   "e4",
+   "c8",
+   "h4"
+  ],
+  "p": [
+   "You gave up the centre for a healthy, tight position. White castled long and has more space.",
+   "You castled short, so both will attack. His pawns start with h4. Yours start with ...c5 and the b-pawn.",
+   "He stands a little better. Your bishop pair gives you good chances if the position opens."
+  ]
+ },
+ "you": [
+  [
+   "...b6 and ...Bb7",
+   "The bishop gets the long diagonal to e4."
+  ],
+  [
+   "...c5",
+   "The freeing move. It opens the c-file to his king."
+  ],
+  [
+   "...Nf6",
+   "Trades his strong knight on e4 or moves it away."
+  ],
+  [
+   "...Rb8 and ...b5",
+   "The faster attack, if you leave the bishop at home."
+  ],
+  [
+   "...Qc7 or ...Rc8",
+   "Heavy pieces to the c-file."
+  ]
+ ],
+ "them": [
+  [
+   "h4, Neg5 and Bd3",
+   "He looks at h7. Answer ...Nf6 and keep the bishop on e7."
+  ],
+  [
+   "d5",
+   "He opens the centre when your bishop comes to b7. Count the trades on d5 before ...Bb7."
+  ],
+  [
+   "g4 and g5",
+   "The pawn storm. Open the c-file before it arrives."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When d4xc5 opens the file to his king.",
+   "Not when d5 gives him a strong passed pawn."
+  ],
+  [
+   "...b5",
+   "With the rook on b8.",
+   "Not when the squares c5 and a5 then belong to his knights."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b7",
+   "Against e4."
+  ],
+  [
+   "Bishop on e7",
+   "It covers g5 and later looks at a3."
+  ],
+  [
+   "Rook on c8",
+   "On the file to his king."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "...b6 solves it. Do not delay."
+ ],
+ "trades": [
+  [
+   "good",
+   "Knights on e4",
+   "His space loses its point."
+  ],
+  [
+   "bad",
+   "The dark bishop for his knight on g5 without reason",
+   "You lose the pair, that was your compensation."
+  ]
+ ],
+ "slips": [
+  [
+   "...h6 as first answer to h4",
+   "It gives him g4 and g5 with an open file."
+  ],
+  [
+   "Passive waiting",
+   "White's plan is easy. You must be first with ...c5."
+  ]
+ ],
+ "end": "Good when the bishop pair has open lines. Equal pawns, no weaknesses.",
+ "game": {
+  "auto": 1,
+  "t": "Bluebaum, Matthias plays your side",
+  "who": [
+   "Svane, Frederik",
+   "Bluebaum, Matthias",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/fide-world-rapid--blitz-championships-2024--blitz-open-31/round-9/pS3qsgsJ/LOgSOHPV",
+  "ev": "FIDE World Rapid & Blitz Championships 2024 | Blitz Open 31+",
+  "m": "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 Bxf6 Nf3 Nd7 Qd2 Be7 O-O-O O-O h4 c5 h5 h6 Kb1 cxd4 Nxd4 Nf6 Nxf6+ Bxf6 Be2 Qb6 Qe3 Rd8 c3 e5 Nc2 Bf5 Qxb6 axb6 Bf3 Bd3 Bxb7 Ra7 Be4 Bxe4 f3 Bf5 b4 Rad7 Rxd7 Rxd7 g4 Bh7 Rh2 Rd3 Kb2 Rxf3 Na3 e4 Nb5 e3 Kb3 Bd3 a4 e2 Rxe2 Bxe2 Nd6 Rxc3+ Ka2 Bxg4 Ne4 Be6+ Kb1 Bf5 Ka2 Bxe4 a5 Bd5+ Kb1 bxa5 bxa5 Ra3 a6 Be4+ Kc1 Bc3",
+  "intro": "Bluebaum, Matthias (2621) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    21,
+    "The pawn went to h5. What do you play?",
+    "...h6. Moves the pawn to h6, so that his knight cannot go to g5. The engine goes on 11...h6 12. g4 Nf6 13. Nxf6+ Bxf6.",
+    []
+   ],
+   [
+    53,
+    "The rook went to h2. What do you play?",
+    "...Rd3. Brings the rook to d3 and attacks the pawn on f3. The engine goes on 27...Rd3 28. a4 Rxc3 29. a5 bxa5.",
+    [
+     "Rc7"
+    ]
+   ],
+   [
+    59,
+    "The knight went to b5. What do you play?",
+    "...e3. Supports the centre and opens a line for a bishop. The engine goes on 30...e3 31. Rh1 Bd3 32. Nd4 Rf2+.",
+    []
+   ],
+   [
+    63,
+    "The pawn went to a4. What do you play?",
+    "...e2. Moves the pawn to e2 and takes space on the king's side. The engine goes on 32...e2 33. Rxe2 Bxe2 34. Nd6 Rxc3+.",
+    []
+   ],
+   [
+    71,
+    "The knight went to e4. Your rook on c3 is attacked. What do you play?",
+    "...Be6+. Brings the bishop to e6 and gives check. The engine goes on 36...Be6+ 37. Kb2 Rb3+ 38. Kc2 Rb2+.",
+    []
+   ],
+   [
+    75,
+    "The king went to a2. Your rook on c3 is attacked. What do you play?",
+    "...Bxe4. Takes the knight on e4. Everything else is much weaker. The engine goes on 38...Bxe4 39. b5 Rc8 40. a5 bxa5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...b6 and ...Bb7. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

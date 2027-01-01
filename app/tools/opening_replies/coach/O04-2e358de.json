@@ -1,0 +1,159 @@
+{
+ "pos": {
+  "t": "The pawn on d4 as a thorn",
+  "line": "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O Bc5 d3 c6 Ba4 Ne7 Nd2 d5 exd5 Nxd5",
+  "marks": [
+   "d4",
+   "d5",
+   "c5",
+   "a4",
+   "f4"
+  ],
+  "p": [
+   "His knight jumped to d4 and was traded, so now a black pawn stands there. It takes c3 and e3 from your pieces, but it also needs guards.",
+   "You are ahead in development: he has not castled. The centre is half open.",
+   "You keep a small plus if you bring pieces quickly against d5 and his king."
+  ]
+ },
+ "you": [
+  [
+   "Ne4",
+   "Attacks the bishop on c5 and heads for the king's side."
+  ],
+  [
+   "Bb3",
+   "The bishop on a4 looks at nothing. On b3 it attacks d5 and, behind it, f7."
+  ],
+  [
+   "Qf3 or Qh5",
+   "The queen hits d5 or f7 with a threat."
+  ],
+  [
+   "Re1",
+   "The e-file while his king is on e8."
+  ],
+  [
+   "c3",
+   "Later, to trade or win the pawn on d4."
+  ]
+ ],
+ "them": [
+  [
+   "...O-O and ...Be6",
+   "He completes his development. Trade on e6 if it leaves him with a weak pawn there."
+  ],
+  [
+   "...f5",
+   "He chases the knight from e4 and weakens e6 and e5. Go to g5 or back to d2, then use e6."
+  ]
+ ],
+ "breaks": [
+  [
+   "c3",
+   "When your pieces are developed and the c-file helps you.",
+   "Not when ...dxc3 bxc3 only frees his bishop."
+  ],
+  [
+   "f4",
+   "To keep his pieces from e5 and prepare f5.",
+   "Not when the line from c5 to your king opens: first Kh1."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e4",
+   "Strong and central."
+  ],
+  [
+   "Bishop on b3",
+   "Against d5 and f7."
+  ],
+  [
+   "Rook on e1",
+   "On the open file."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "d4 takes e3 from it. Use g5 or f4."
+ ],
+ "trades": [
+  [
+   "good",
+   "The knight on e4 for the bishop on c5",
+   "d4 loses its best friend."
+  ],
+  [
+   "bad",
+   "The bishop on b3 for the knight on d5 if his pawn takes back",
+   "His pawns become healthy and d4 is guarded by nothing but also attacked by nothing."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing d3 and then sitting",
+   "The plus is time. It disappears after his castling."
+  ],
+  [
+   "Forgetting ...Nf4 or ...Nb4",
+   "The knight on d5 has good jumps. Look at g2 and d3."
+  ]
+ ],
+ "end": "The pawn on d4 is far from home. In endgames you can attack it with king and rook.",
+ "game": {
+  "auto": 1,
+  "t": "Veress, Armand plays your side",
+  "who": [
+   "Veress, Armand",
+   "Koellner, Ruben Gideon",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/grand-prix-romania-2024--arad/round-8/h0iFfmEw/ImJd8cku",
+  "ev": "Grand Prix Romania 2024 | Arad",
+  "m": "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O Bc5 d3 c6 Bc4 d5 exd5 cxd5 Bb5+ Bd7 Bxd7+ Qxd7 Nd2 Ne7 a4 a5 c3 dxc3 bxc3 O-O Rb1 Rfc8 Rb5 Bd6 Qb3 Qc7 c4 Bb4 g3 b6 cxd5 Nf5 Nf3 Qb7 Be3 Rc3 Qb1 Rd8 Bxb6 Rxd5 Bc5 Qa8 Bxb4 Rxb5 axb5 axb4 Qxb4 Rxd3 Ne5 Rd4 Qc3 Rd5 Ra1 Qd8 Qf3 g6 Nc6 Qd6 Ra8+ Kg7 Rd8 Nd4 Qxd5",
+  "intro": "Veress, Armand (2097) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    28,
+    "The other king castled. What do you play?",
+    "Rb1. Brings the rook to b1, against the pawn on the b-file. The engine goes on 15. Rb1 Rac8 16. Nf3 b6 17. Rb5.",
+    [
+     "Qb3",
+     "Re1"
+    ]
+   ],
+   [
+    38,
+    "The pawn went to b6. What do you play?",
+    "cxd5. Takes the pawn on d5. The engine goes on 20. cxd5 Nf5 21. Nf3 Qb7 22. Be3.",
+    []
+   ],
+   [
+    42,
+    "The queen went to b7. What do you play?",
+    "Be3. Develops the bishop to e3. It looks at d4. The engine goes on 22. Be3 Nxe3 23. fxe3 Rc3 24. Qb1.",
+    []
+   ],
+   [
+    46,
+    "The rook went to d8. What do you play?",
+    "Bxb6. Takes the pawn on b6 and attacks the rook on d8.",
+    []
+   ],
+   [
+    66,
+    "The queen went to d6. What do you play?",
+    "Ra8+. Brings the rook to a8 and gives check. Everything else is much weaker. The engine goes on 34. Ra8+ Kg7 35. Rd8 Qxd8 36. Nxd8.",
+    []
+   ],
+   [
+    70,
+    "The knight went to d4. Your queen on f3 is attacked. What do you play?",
+    "Qxd5. Takes the rook on d5, attacks the queen on d6 and protects the pawn on b5. Everything else is much weaker. The engine goes on 36. Qxd5 Ne2+ 37. Kf1 Qxd5 38. Rxd5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Ne4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

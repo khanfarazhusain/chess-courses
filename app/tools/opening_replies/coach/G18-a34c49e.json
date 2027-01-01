@@ -1,0 +1,168 @@
+{
+ "pos": {
+  "t": "Budapest declined: a single pawn on d4",
+  "line": "d4 Nf6 c4 e5 e3 exd4 exd4 d5 Nc3 Be7 Nf3 O-O Bd3 dxc4 Bxc4",
+  "marks": [
+   "d4",
+   "b6",
+   "g4",
+   "d5",
+   "c5"
+  ],
+  "p": [
+   "He said no and now has a single pawn on d4. You have normal development and the square d5.",
+   "Play against that pawn with pieces first.",
+   "Equal."
+  ]
+ },
+ "you": [
+  [
+   "...Bg4",
+   "At f3, the guard of d4."
+  ],
+  [
+   "...Nbd7 and ...Nb6",
+   "Win time on c4 and take d5."
+  ],
+  [
+   "...a6 and ...b5",
+   "Chase the bishop and get ...Bb7."
+  ],
+  [
+   "...c6 and ...Nbd5",
+   "The blockade."
+  ],
+  [
+   "...Nc6",
+   "Straight at d4."
+  ],
+  [
+   "...Re8",
+   "The open file."
+  ]
+ ],
+ "them": [
+  [
+   "O-O and Ne5",
+   "The active plan of the single pawn. Trade on e5."
+  ],
+  [
+   "h3",
+   "Against ...Bg4. Then ...Nbd7-b6."
+  ],
+  [
+   "d5",
+   "He gets rid of it. Trade all and you are equal."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When d4xc5 gives you free pieces.",
+   "Not when d5 then runs."
+  ],
+  [
+   "...b5",
+   "After ...a6."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d5",
+   "The blockade."
+  ],
+  [
+   "Bishop on g4 or e6",
+   "At f3, or behind d5."
+  ],
+  [
+   "Rook on e8 or d8",
+   "The open lines."
+  ]
+ ],
+ "bad": [
+  "The bishop on e7",
+  "Quiet. d6 or f6 makes it active."
+ ],
+ "trades": [
+  [
+   "good",
+   "Small pieces",
+   "Each trade makes d4 weaker."
+  ],
+  [
+   "bad",
+   "Your knight on d5",
+   "The cork in the bottle."
+  ]
+ ],
+ "slips": [
+  [
+   "Attacking d4 and forgetting f7",
+   "Ne5 and Qb3 look there."
+  ],
+  [
+   "Letting d5 come with time",
+   "Keep two pieces on it."
+  ]
+ ],
+ "end": "Good for you: d4 is a target.",
+ "game": {
+  "auto": 1,
+  "t": "Lingineni, Khushal plays your side",
+  "who": [
+   "Tai, Ethan",
+   "Lingineni, Khushal",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/2026-melbourne-international-open--amateurs/round-2/Be8foNQz/WRbG2da7",
+  "ev": "2026 Melbourne International Open | Amateurs",
+  "m": "e4 e6 d4 d5 exd5 exd5 c4 Nf6 Nc3 Be7 Nf3 O-O Be2 dxc4 Bxc4 Bg4 O-O Nbd7 h3 Bh5 Be3 c6 Be2 Bd6 Nh4 Bg6 Nxg6 hxg6 Bf3 Nb6 Qd3 Bc7 Rfd1 Qd6 g3 Qe6 Bg2 Rfe8 d5 Nbxd5 Nxd5 cxd5 Bxd5 Qxh3 Bxf7+ Kxf7 Qc4+ Qe6 Qxc7+ Re7 Qd6 Qh3 Qf4 Rh8 Qf3 Rh5 Qg2 Qf5 Rd4 Qb5 b3 Rhe5 Rad1 Qe2 R4d2 Qh5 Rd4 Re4 g4 Rxg4 Rxg4 Nxg4 Qf3+ Nf6 Qxh5 gxh5 Bxa7 Re2 a4 g5 Rd3 h4 Be3 Kg6 Rd6 Kf5 Rb6 Re1+ Kg2 g4 Rb5+ Kg6 Rb6 h3+ Kh2 Kf5 Rb5+ Ke4 Rb6 Nd5 Rxb7 Nxe3 Re7+ Kf3 Rxe3+ Rxe3 fxe3 g3+",
+  "intro": "Lingineni, Khushal (1997) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    49,
+    "You are in check. What is the best answer?",
+    "...Re7. Brings the rook to e7 and attacks the queen on c7. The engine goes on 25...Re7 26. Qf4 Rh8 27. Rac1 Qh3.",
+    []
+   ],
+   [
+    53,
+    "The queen went to f4. What do you play?",
+    "...Rh8. Brings the rook to h8, on the open file. The engine goes on 27...Rh8 28. Qf3 Qh2+ 29. Kf1 Qh3+.",
+    [
+     "g5"
+    ]
+   ],
+   [
+    63,
+    "The rook went to d1. What do you play?",
+    "...Qe2. Brings the queen to e2 and attacks the pawn on a2. The engine goes on 32...Qe2 33. Qf1 Qxa2 34. Qc4+ R5e6.",
+    []
+   ],
+   [
+    87,
+    "The rook went to b6. What do you play?",
+    "...Re1+. Brings the rook to e1 and gives check. The engine goes on 44...Re1+ 45. Kg2 Nd5 46. Rb5 Rd1.",
+    [
+     "Nd5",
+     "Ng4"
+    ]
+   ],
+   [
+    99,
+    "The rook went to b6. Your knight on f6 is attacked. What do you play?",
+    "...Nd5. Moves the knight away from the attack, to d5 and attacks the rook on b6. Everything else is much weaker.",
+    []
+   ],
+   [
+    107,
+    "The pawn took on e3. What do you play?",
+    "...g3+. Moves the pawn to g3 and gives check. Everything else is much weaker. The engine goes on 54...g3+ 55. Kxh3 g2 56. Kh2 Kf2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Bg4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

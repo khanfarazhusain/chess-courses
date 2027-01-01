@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "Vienna: a king on f1 and an open g-file",
+  "line": "d4 d5 c4 e6 Nc3 Nf6 Nf3 dxc4 e4 Bb4 Bg5 c5 Bxc4 cxd4 Nxd4 Bxc3+ bxc3 Qa5 Bb5+ Nbd7 Bxf6 Qxc3+ Kf1 gxf6",
+  "marks": [
+   "c3",
+   "f6",
+   "h4",
+   "a6",
+   "f1"
+  ],
+  "p": [
+   "Both sides took everything. His queen on c3 is far away from home, his pawns on f6 and f7 are doubled and his king has no safe side.",
+   "Your king walked to f1. That is fine: it is safe there if you bring the rook out with h4 and Rh3.",
+   "You are a pawn down. Time and his king give you more than enough."
+  ]
+ },
+ "you": [
+  [
+   "h4",
+   "The rook comes over h3. This is the key idea."
+  ],
+  [
+   "Rh3",
+   "Chases the queen from c3 and joins the attack."
+  ],
+  [
+   "Be2",
+   "After ...a6 the bishop goes back. It can come to f3 or h5."
+  ],
+  [
+   "Rb1 or Rc1",
+   "The queen has to move again and b7 is a target."
+  ],
+  [
+   "Nf3 or Nb3",
+   "Trade his knight on e5."
+  ]
+ ],
+ "them": [
+  [
+   "...a6",
+   "Do not trade on d7 for free. Keep the bishop."
+  ],
+  [
+   "...Ne5 and ...Bd7",
+   "He centralises. f4 chases the knight, when your king is safe."
+  ],
+  [
+   "...Ke7",
+   "His king is well guarded there. Open the d-file or c-file."
+  ]
+ ],
+ "breaks": [
+  [
+   "f4",
+   "To chase e5 and open f6.",
+   "Not when e4 and g3 then become weak."
+  ],
+  [
+   "e5",
+   "To break f6.",
+   "Not when his knight gets e5 for ever."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on h3",
+   "Third row, towards d3, g3 or c3."
+  ],
+  [
+   "Bishop on e2",
+   "Safe and flexible."
+  ],
+  [
+   "Rook on b1",
+   "Against b7."
+  ]
+ ],
+ "bad": [
+  "The king on f1",
+  "It blocks the rook on h1. h4 and Rh3 solve it, or g3 and Kg2."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens, when b7 falls",
+   "His pawns are broken and your pieces active."
+  ],
+  [
+   "bad",
+   "The light bishop for the knight on d7",
+   "His bishop on c8 comes out with time."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing for a quick mate",
+   "There is none. Play against weak pawns."
+  ],
+  [
+   "Learning only half of this line",
+   "It is forced and sharp. If you dislike it, choose 5.e3 instead of 5.e4."
+  ]
+ ],
+ "end": "Good for you: his pawns on f6, f7 and h7 are three islands.",
+ "game": {
+  "auto": 1,
+  "t": "Kantor, Gergely plays your side",
+  "who": [
+   "Kantor, Gergely",
+   "Loiseau, Quentin",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/40th-benasque-open/round-9/S3AKQQ5n/8YwJ93LM",
+  "ev": "40th Benasque Open",
+  "m": "d4 Nf6 c4 e6 Nf3 d5 Nc3 dxc4 e4 Bb4 Bg5 c5 Bxc4 cxd4 Nxd4 Bxc3+ bxc3 Qa5 Bb5+ Nbd7 Bxf6 Qxc3+ Kf1 gxf6 h4 a6 Rh3 Qb4 Be2 Ne5 Rb1 Qd6 Rc3 Bd7 Rxb7 Rd8 Rb1 Ke7 f4 Ng6 g3 Rb8 Rd3 Rxb1 Qxb1 Rb8 Qc1 Rc8 Qa3 Qxa3 Rxa3 e5 Nf5+ Kf8 fxe5 Nxe5 Rxa6 Bc6 Kf2 Bb7 Rb6 Bc6 Ke3 Nd7 Rb4 Ra8 Bc4 Re8 Bxf7 Kxf7 Nd6+ Ke7 Nxe8 Kxe8 a4 Ke7 a5 Nc5 a6 Kd6 a7 Kc7 Rb8 Nxe4 Kf4 Nc3 a8=Q Ne2+ Kg4 f5+ Kxf5 Nxg3+ Kf4 Ne2+ Kg5",
+  "intro": "Kantor, Gergely (2527) wins with this line. The game follows it for 12 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    58,
+    "The bishop went to c6. What do you play?",
+    "Kf2. Brings the king to f2. The engine goes on 30. Kf2 Rb8 31. Ke3 Rb2 32. Nd4.",
+    []
+   ],
+   [
+    66,
+    "The rook went to a8. What do you play?",
+    "Bc4. Brings the bishop to c4 and protects the pawn on a2. The engine goes on 34. Bc4 Ne5 35. Bd5 h5 36. Kd4.",
+    []
+   ],
+   [
+    70,
+    "The king took on f7. What do you play?",
+    "Nd6+. Brings the knight to d6, gives check and attacks the rook on e8. Everything else is much weaker.",
+    []
+   ],
+   [
+    74,
+    "The king took on e8. What do you play?",
+    "a4. Moves the pawn to a4 and takes space on the queen's side. The engine goes on 38. a4 Kd8 39. a5 Kc7 40. a6.",
+    []
+   ],
+   [
+    78,
+    "The knight went to c5. What do you play?",
+    "a6. Moves the pawn to a6 and takes space on the queen's side. The engine goes on 40. a6 Kd6 41. a7 Kc7 42. Rb8.",
+    []
+   ],
+   [
+    82,
+    "The king went to c7. What do you play?",
+    "Rb8. Brings the rook to b8, on the open file. The engine goes on 42. Rb8 Nxe4 43. a8=Q Bxa8 44. Rxa8.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with h4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

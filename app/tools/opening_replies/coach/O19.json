@@ -116,5 +116,43 @@
    "b6 is a square far from your king. Go there only when you must."
   ]
  ],
- "end": "You have no weak pawn. His d4 pawn can become weak after c4. That is a good endgame for you."
+ "end": "You have no weak pawn. His d4 pawn can become weak after c4. That is a good endgame for you.",
+ "game": {
+  "n": 59,
+  "t": "A cramped position that holds",
+  "intro": "Black gives White the centre. All his pieces stand behind the wall, and White overreaches.",
+  "stops": [
+   [
+    9,
+    "The knight on e5 is strong. What is your setup?",
+    "...c6. It guards d5, and ...Nd7 will ask the knight to leave."
+   ],
+   [
+    13,
+    "White's g-pawn chases your bishop. Where?",
+    "...Be6. It stays near the centre. White's king side is now weaker than yours."
+   ],
+   [
+    21,
+    "White attacks d5 with another piece. Keep it.",
+    "...e6. Your pieces get the square e7, and d5 is guarded again."
+   ],
+   [
+    31,
+    "White is developed. What about your king?",
+    "...O-O. Now, while the centre is closed."
+   ],
+   [
+    47,
+    "He took on e6 with the knight. Before you take, what is the best move?",
+    "...Bf5. The bishop attacks the knight a second time, and it cannot go back. His f-pawn is stopped too."
+   ],
+   [
+    49,
+    "White's knight sits alone. Take it.",
+    "...Rxe6. You get two pieces for a rook, and his king is open."
+   ]
+  ],
+  "last": "In the Alekhine you let him push. The more he pushes, the more squares behind the pawns are yours."
+ }
 }

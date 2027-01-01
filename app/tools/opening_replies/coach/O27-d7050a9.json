@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "The pin against the centre",
+  "line": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 cxd5 exd5 Bg5 h6 Bh4 c5",
+  "marks": [
+   "c3",
+   "d4",
+   "c5",
+   "h4",
+   "e4"
+  ],
+  "p": [
+   "White pinned your knight, you pinned his. With ...c5 you attack d4 before his king has castled.",
+   "His queen guards c3 and e4. His king's side is not developed: that is your time.",
+   "The engine calls it almost equal."
+  ]
+ },
+ "you": [
+  [
+   "...g5 after dxc5",
+   "Break the pin and jump with the knight to e4."
+  ],
+  [
+   "...Ne4",
+   "Attacks c3, g3 and c5."
+  ],
+  [
+   "...Qa5",
+   "A third attacker on c3."
+  ],
+  [
+   "...Nc6",
+   "Against d4 when he plays e3."
+  ],
+  [
+   "...O-O",
+   "When the centre is clear."
+  ]
+ ],
+ "them": [
+  [
+   "e3 and Bd3",
+   "He develops. Take on d4 or keep the tension with ...Nc6."
+  ],
+  [
+   "Nf3",
+   "d4 is guarded. ...g5 and ...Ne4 again."
+  ],
+  [
+   "Bxf6",
+   "He gives the bishop. Take with the queen: she looks at d4 and f2."
+  ]
+ ],
+ "breaks": [
+  [
+   "...cxd4",
+   "When he takes with the e-pawn or loses time with the queen.",
+   "Not when Qxd4 or exd4 opens e5 for him."
+  ],
+  [
+   "...g5",
+   "With the knight ready for e4.",
+   "Not when h4 opens your king and you have no threat."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e4",
+   "The key."
+  ],
+  [
+   "Queen on a5",
+   "Against c3."
+  ],
+  [
+   "Bishop on f5",
+   "Behind the knight, against his queen."
+  ]
+ ],
+ "bad": [
+  "The king",
+  "After ...g5 it is not safe on g8. Castle long or trade queens."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on b4 for the knight on c3",
+   "Right after ...Ne4, when c5 or c3 falls."
+  ],
+  [
+   "bad",
+   "The knight on e4 without a gain",
+   "All your threats came from it."
+  ]
+ ],
+ "slips": [
+  [
+   "...O-O at once with no follow-up",
+   "e3 and he is a bit better for free."
+  ],
+  [
+   "Fear of ...g5",
+   "Here it is the normal move."
+  ]
+ ],
+ "end": "Good if you have c-file and the knight on e4. d5 is isolated, so keep active pieces.",
+ "game": {
+  "auto": 1,
+  "t": "Gukesh D (IND) plays your side",
+  "who": [
+   "Wang Hao (CHN)",
+   "Gukesh D (IND)",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/fide-world-cup-2023-open-section/round-5-game-1/0hqUx1AP/L6WfJaik",
+  "ev": "FIDE World Cup 2023 Open Section",
+  "m": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 cxd5 exd5 Bg5 h6 Bh4 O-O e3 c5 dxc5 Be6 Nf3 Nbd7 c6 bxc6 Be2 Qa5 O-O Bxc3 bxc3 Ne4 Rfc1 c5 c4 Rab8 Ne1 Qa3 cxd5 Bxd5 Qd3 Qxd3 Bxd3 g5 Bxe4 Bxe4 Bg3 Rb7 f3 Bg6 Rd1 Rc8 e4 c4 Nc2 c3 Rd6 Nf8 Rc1 f5 Rd4 Ne6 Rb4 Rd7 Ne3 fxe4 fxe4 Rd3 Bf2 Nf4 Rc2 Rd2 h3 Nd3 Rxd2 cxd2 Rd4 Rc1+ Kh2 Nxf2",
+  "intro": "Gukesh D (IND) (2744) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    51,
+    "The knight went to c2. What do you play?",
+    "...c3. Supports the centre square d5. The engine goes on 26...c3 27. Rd6 Nf8 28. Rc1 f5.",
+    []
+   ],
+   [
+    55,
+    "The rook went to c1. What do you play?",
+    "...f5. Fights for the centre from the side and attacks the pawn on e4. The engine goes on 28...f5 29. Be5 Re7 30. exf5 Bxf5.",
+    []
+   ],
+   [
+    61,
+    "The knight went to e3. What do you play?",
+    "...fxe4. Takes the pawn on e4.",
+    []
+   ],
+   [
+    65,
+    "The bishop went to f2. What do you play?",
+    "...Nf4. Brings the knight to f4. It looks at d5. The engine goes on 33...Nf4 34. Kf1 Rf8 35. Rc4 Rd2.",
+    []
+   ],
+   [
+    69,
+    "The pawn went to h3. What do you play?",
+    "...Nd3. Brings the knight to d3 and attacks the rook on b4. The engine goes on 35...Nd3 36. Rb1 Bxe4 37. Bg3 Nf4.",
+    []
+   ],
+   [
+    73,
+    "The rook went to d4. Your knight on d3 is attacked. What do you play?",
+    "...Rc1+. Brings the rook to c1 and gives check. Everything else is much weaker. The engine goes on 37...Rc1+ 38. Kh2 Nxf2 39. Rd7 Rh1+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...g5 after dxc5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

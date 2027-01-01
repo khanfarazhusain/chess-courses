@@ -111,5 +111,38 @@
    "As long as a bishop or queen can reach f7, look at Nxf7 before you chase the knight."
   ]
  ],
- "end": "Your a-pawn and c-pawn are alone, so an endgame with a pawn less is hard. Go into it only when you have won the pawn back."
+ "end": "Your a-pawn and c-pawn are alone, so an endgame with a pawn less is hard. Go into it only when you have won the pawn back.",
+ "game": {
+  "n": 9451,
+  "t": "Every move hits something",
+  "intro": "Black gave a pawn, but each of his moves attacks a piece. White never finds time to finish his development.",
+  "stops": [
+   [
+    23,
+    "The bishop on d3 holds White's position together. How do you attack it?",
+    "...Nb4. The knight came to d5 and goes on to b4 with a threat. White must let you take the bishop or lose more time."
+   ],
+   [
+    25,
+    "The knight on f5 attacks your bishop on e7. Move it to an active square.",
+    "...Bg5. The bishop leaves the attack and looks at c1 and d2, where White's pieces still sleep. Never just step back if you can go forward."
+   ],
+   [
+    31,
+    "Queens can be traded. Is this good for you, a pawn down?",
+    "...Qxf3. Yes, here: White must take with the g-pawn and his pawns are broken on d2, d3, f2, f3. Your two bishops like an open board."
+   ],
+   [
+    51,
+    "White has pawns without a guard. Take one.",
+    "...Nxd3. The doubled pawns fall one after the other. First break the pawns, then pick them up."
+   ],
+   [
+    59,
+    "Your rook is on the second row. What does it allow?",
+    "...Nxf2+. Rook and knight work together around the king. The pawn falls with check."
+   ]
+  ],
+  "last": "You gave one pawn on move 5 and got back a whole position. Activity first, pawns later."
+ }
 }

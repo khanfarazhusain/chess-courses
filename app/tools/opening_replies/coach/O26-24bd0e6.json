@@ -1,0 +1,173 @@
+{
+ "pos": {
+  "t": "The closed Catalan: prepare e4",
+  "line": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O c6 Qc2 b6",
+  "marks": [
+   "c4",
+   "d5",
+   "e4",
+   "b7",
+   "g2"
+  ],
+  "p": [
+   "Black built a solid wall with c6, d5, e6. His bishop on b7 stands behind it and does nothing yet.",
+   "You have more space and the long diagonal. Your plan is e4. His plan is ...c5.",
+   "You keep a small and safe plus."
+  ]
+ },
+ "you": [
+  [
+   "Rd1",
+   "Behind the d-pawn, useful against ...c5."
+  ],
+  [
+   "Nc3 or Nbd2",
+   "Support for e4."
+  ],
+  [
+   "b3 and Bb2",
+   "Holds c4, and the bishop goes to the long diagonal."
+  ],
+  [
+   "e4",
+   "The main break."
+  ],
+  [
+   "Ne5",
+   "Takes the centre and opens your bishop."
+  ]
+ ],
+ "them": [
+  [
+   "...Ba6",
+   "He attacks c4. b3 or Nbd2."
+  ],
+  [
+   "...c5",
+   "He frees himself. With a rook on d1 the trades help you."
+  ],
+  [
+   "...dxc4",
+   "He takes at a moment when you lose time. After bxc4 or Qxc4 you have the whole centre."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "When two knights or queen and knight guard it.",
+   "Not when ...dxe4 and ...c5 solve his problems."
+  ],
+  [
+   "c5",
+   "To gain space when ...b6 is gone.",
+   "Not when ...b6xc5 opens the b-file for him."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g2",
+   "It presses d5 and c6."
+  ],
+  [
+   "Rook on d1",
+   "The future open file."
+  ],
+  [
+   "Bishop on b2",
+   "Helps e5 and d4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "b2 or f4, do not forget it."
+ ],
+ "trades": [
+  [
+   "good",
+   "One knight, when e4 follows",
+   "Your space remains."
+  ],
+  [
+   "bad",
+   "The bishop on g2 for the one on b7 when your king is then open",
+   "Check light squares f3 and h3."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting too long",
+   "After ...Nbd7, ...Rc8 and ...c5 he is equal."
+  ],
+  [
+   "Losing c4 without play",
+   "Guard it or get the centre for it."
+  ]
+ ],
+ "end": "Slightly better: more space and the better bishop.",
+ "game": {
+  "auto": 1,
+  "t": "Sevian, Samuel plays your side",
+  "who": [
+   "Sevian, Samuel",
+   "Dominguez Perez, Leinier",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/aimchess-rapid-play-in/round-2/KV0TLIIu/MP1TjGn4",
+  "ev": "Aimchess Rapid Play-In",
+  "m": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O Qc2 c6 O-O b6 b3 Bb7 Nc3 Nbd7 Rd1 c5 cxd5 exd5 Bb2 Rc8 Rac1 Re8 e3 Bf8 Qb1 c4 Nd2 cxb3 axb3 a6 Nf3 Bd6 Ne2 Qe7 Nf4 Ne4 Nd3 a5 Nfe5 f6 Nf3 Qf7 Nd2 Rxc1 Qxc1 Rc8 Qb1 Nxd2 Rxd2 f5 Rc2 Nf6 Ne5 Qe8 Bf1 Rxc2 Qxc2 Qc8 Qd1 Ba6 Bxa6 Qxa6 Qc2 g6 Qc6 Qe2 Qxd6 Ne4 Qe6+ Kg7 Qe7+ Kh6 Nf7+ Kg7 Ng5+ Kh6 Qxh7+",
+  "intro": "Sevian, Samuel (2690) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    18,
+    "The knight went to d7. What do you play?",
+    "Rd1. Brings the rook to d1, on the file of his queen. The engine goes on 10. Rd1 c5 11. cxd5 Nxd5 12. Nxd5.",
+    [
+     "Bb2"
+    ]
+   ],
+   [
+    44,
+    "The pawn went to f6. Your knight on e5 is attacked. What do you play?",
+    "Nf3. Moves the knight away from the attack, to f3. It looks at d4 and e5. The engine goes on 23. Nf3 Nb8 24. Nd2 Rxc1 25. Qxc1.",
+    [
+     "Rxc8",
+     "Nxd7"
+    ]
+   ],
+   [
+    54,
+    "The pawn went to f5. What do you play?",
+    "Rc2. Brings the rook to c2, on the open file. The engine goes on 28. Rc2 Qe8 29. Rxc8 Qxc8 30. Ne5.",
+    [
+     "Bf1",
+     "Rd1",
+     "Ne5"
+    ]
+   ],
+   [
+    68,
+    "The pawn went to g6. What do you play?",
+    "Qc6. Brings the queen to c6 and attacks the bishop on d6. Everything else is much weaker. The engine goes on 35. Qc6 Ne4 36. Qxd5+ Kg7 37. Nc4.",
+    []
+   ],
+   [
+    74,
+    "The king went to g7. Your bishop on b2 is attacked. What do you play?",
+    "Qe7+. Brings the queen to e7 and gives check. Everything else is much weaker. The engine goes on 38. Qe7+ Kh6 39. Nf7+ Kg7 40. Ng5+.",
+    []
+   ],
+   [
+    78,
+    "The king went to g7. Your bishop on b2 is attacked. What do you play?",
+    "Ng5+. Brings the knight to g5 and gives check. The engine goes on 40. Ng5+ Kh6 41. Qxh7+ Kxg5 42. Qh4#.",
+    [
+     "Nd6+",
+     "Nd8+",
+     "Ne5+"
+    ]
+   ]
+  ],
+  "last": "Your plan on this page starts with Rd1. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

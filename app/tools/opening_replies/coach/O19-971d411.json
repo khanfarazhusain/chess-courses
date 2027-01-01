@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "A pawn on c5 you may take, with care",
+  "line": "e4 Nf6 e5 Nd5 c4 Nb6 c5 Nd5 Bc4 e6 Nc3 Nxc3 dxc3 Nc6 Bf4 Bxc5",
+  "marks": [
+   "c5",
+   "g7",
+   "f4",
+   "e6",
+   "d5"
+  ],
+  "p": [
+   "White gave the c-pawn for speed. He has open diagonals and a pawn on e5 that takes f6 from you.",
+   "Your king is still on e8 and your queen's bishop is at home. But you have an extra pawn and no weakness.",
+   "Qg4 is coming against g7. Know your answer."
+  ]
+ },
+ "you": [
+  [
+   "...g5 after Qg4",
+   "A surprising and good counter: it hits the bishop, and after Bxg5 your rook goes to g8."
+  ],
+  [
+   "...Rg8",
+   "Gains time on the pieces on the g-file."
+  ],
+  [
+   "...d5",
+   "Opens the bishop on c8 and hits the bishop on c4."
+  ],
+  [
+   "...d6",
+   "The other way: trade e5 and free your game."
+  ],
+  [
+   "...Qe7 and ...b6",
+   "Calm development when he has no threat."
+  ]
+ ],
+ "them": [
+  [
+   "Qg4",
+   "...g5 is the active answer, ...Bf8 the calm one. ...g6 and ...d5 are weaker."
+  ],
+  [
+   "Nf3 and Ng5",
+   "He goes for f7 and h7. ...h6 in time."
+  ],
+  [
+   "O-O-O",
+   "His rook comes to d1 against d7. Play ...d5 before."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "As soon as you can afford it.",
+   "Not when exd6 opens the e-file and the d-file to your king."
+  ],
+  [
+   "...d6",
+   "When e5 is attacked twice.",
+   "Not when Bxe6 tricks work."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on c5",
+   "Against f2."
+  ],
+  [
+   "Queen on e7",
+   "Guard of f7 and g5."
+  ],
+  [
+   "Bishop on b7",
+   "After ...b6, along the long diagonal to g2."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "d7 locks it. ...d5 or ...b6 is needed soon."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "You are a pawn up and his attack is over."
+  ],
+  [
+   "bad",
+   "The bishop on c5 for the one on f4 without gain",
+   "Dark squares f6 and d6 become weak."
+  ]
+ ],
+ "slips": [
+  [
+   "Castling short too early",
+   "Qg4 and Bh6 win material."
+  ],
+  [
+   "Keeping everything",
+   "Giving back the pawn for development is fine."
+  ]
+ ],
+ "end": "An extra pawn with a healthy structure: good for you. His e5 is weak.",
+ "game": {
+  "auto": 1,
+  "t": "Sokolowski, Ryszard plays your side",
+  "who": [
+   "Shilov, Sergej",
+   "Sokolowski, Ryszard",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/rubinstein-chess-festival-2025-open-e/round-9/gcbTWgKM/JPJIbLlr",
+  "ev": "Rubinstein Chess Festival 2025 - Open E",
+  "m": "e4 Nf6 e5 Nd5 c4 Nb6 c5 Nd5 Nc3 e6 Bc4 Nxc3 dxc3 Nc6 Bf4 Bxc5 Qg4 g5 Bxg5 Rg8 f4 h6 Bxd8 Rxg4 Bxc7 Rxg2 O-O-O a6 b4 Be3+ Kb1 b5 Bd3 Ra7 Bd6 Bxf4 Nf3 f5 Rhg1 Rxg1 Rxg1 Kf7 Be2 Bb7 Bc5 Ra8 Rd1 Ke8 Rg1 Nxe5 Nd4 Be4+ Ka1 Kf7 Bd6 Bd2 Kb2 Nc4+ Bxc4 bxc4 a4 Rg8 Rxg8 Kxg8 b5 axb5 axb5 Kf7 b6 Be3 Ka3 f4 Nb5 Kf6 Bc7 f3 Bd8+ Kg6",
+  "intro": "Sokolowski, Ryszard (2041) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    19,
+    "The bishop took on g5. Your queen on d8 is attacked. What do you play?",
+    "...Rg8. Brings the rook to g8, on the file of his queen.",
+    []
+   ],
+   [
+    23,
+    "The bishop took on d8. Your rook on g8 is attacked. What do you play?",
+    "...Rxg4. Takes the queen on g4 and attacks the pawn on f4. Everything else is much weaker.",
+    []
+   ],
+   [
+    29,
+    "The pawn went to b4. Your bishop on c5 is attacked. What do you play?",
+    "...Be3+. Moves the bishop away from the attack, to e3, gives check and attacks the pawn on f4. The engine goes on 15...Be3+ 16. Kb1 Ne7 17. Bd6 b5.",
+    []
+   ],
+   [
+    41,
+    "The rook took on g1. What do you play?",
+    "...Kf7. Brings the king to f7. Everything else is much weaker.",
+    []
+   ],
+   [
+    45,
+    "The bishop went to c5. Your rook on a7 is attacked. What do you play?",
+    "...Ra8. Moves the rook away from the attack, to a8 and supports the pawn on a6. Everything else is much weaker. The engine goes on 23...Ra8 24. Rd1 Ke8 25. Bd6 Rc8.",
+    []
+   ],
+   [
+    49,
+    "The rook went to g1. What do you play?",
+    "...Nxe5. Takes the pawn on e5. Everything else is much weaker. The engine goes on 25...Nxe5 26. Nxe5 Bxe5 27. Kb2 Kd8.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...g5 after Qg4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

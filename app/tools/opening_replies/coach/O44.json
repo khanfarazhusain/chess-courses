@@ -116,5 +116,43 @@
    "The centre then rolls."
   ]
  ],
- "end": "Good for you when the centre is fixed on light squares: your knights beat his bishop."
+ "end": "Good for you when the centre is fixed on light squares: your knights beat his bishop.",
+ "game": {
+  "n": 2423,
+  "t": "The g-file for a pawn",
+  "intro": "Both queens and rooks take on the g-file. Black's bishop on b7 makes the difference.",
+  "stops": [
+   [
+    9,
+    "White blocked your check with the bishop. Keep it or trade?",
+    "...Bxd2+. Trade. You lose no time, and your other bishop still looks at e4."
+   ],
+   [
+    15,
+    "His queen attacks g7. Develop with a threat.",
+    "...Ngf6. The queen and e4 are attacked. You give g7 and get the g-file."
+   ],
+   [
+    17,
+    "He took on g7.",
+    "...Rg8. The queen must leave, and your rook sees g2."
+   ],
+   [
+    43,
+    "The knight on f3 attacks your queen on h4. Where does she go?",
+    "...Qh5. She stays on the king's side and guards f5."
+   ],
+   [
+    49,
+    "One pair of rooks leaves on e8. How do you take?",
+    "...Qxe8. The queen takes the open file and attacks along it."
+   ],
+   [
+    59,
+    "His queen took on f5 and left c4.",
+    "...Bxc4. Your light bishop, silent for a long time, finishes the game."
+   ]
+  ],
+  "last": "In Owen's Defence White has the centre, and you have the two pawns on g2 and e4 as targets. Always look at both."
+ }
 }

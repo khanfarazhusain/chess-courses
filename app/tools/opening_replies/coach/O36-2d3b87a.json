@@ -1,0 +1,167 @@
+{
+ "pos": {
+  "t": "Catalan road: the pawn on c4",
+  "line": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O d4 dxc4 Qc2 a6",
+  "marks": [
+   "c4",
+   "b7",
+   "e5",
+   "d4",
+   "g2"
+  ],
+  "p": [
+   "You gave the c-pawn for a moment. Your queen takes it back, and the bishop on g2 watches the long diagonal.",
+   "He wants ...b5, ...Bb7 and ...c5. If he gets all three he is equal.",
+   "Your small plus is the weak square c6 and the pressure on c5 and c7."
+  ]
+ },
+ "you": [
+  [
+   "Qxc4",
+   "The simple way. After ...b5 go back to c2."
+  ],
+  [
+   "a4",
+   "Stops ...b5 and then takes c4 in peace."
+  ],
+  [
+   "Bg5 or Bf4",
+   "Take a piece that guards d5 and c5, or press on c7."
+  ],
+  [
+   "Nbd2 and Nb3",
+   "Aim at c5 so that his break does not work."
+  ],
+  [
+   "Rd1 and Rc1",
+   "Rooks on the lines that open after ...c5."
+  ],
+  [
+   "Ne5",
+   "The bishop on g2 then sees everything."
+  ]
+ ],
+ "them": [
+  [
+   "...b5 and ...Bb7",
+   "He meets your bishop. Now fight for c5."
+  ],
+  [
+   "...c5",
+   "The freeing move. Make it cost a pawn or a weak square."
+  ],
+  [
+   "...Nbd7",
+   "It helps ...c5. Bg5 or Nc3 puts pressure first."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "When the centre is yours and ...c5 does not hit back.",
+   "Not when d4 then hangs."
+  ],
+  [
+   "a4",
+   "Against b5: the pawn on b5 or a6 gets weak."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g2",
+   "Your best piece in the whole opening."
+  ],
+  [
+   "Queen on c2",
+   "On the c-file, safe from the knights."
+  ],
+  [
+   "Rooks on c1 and d1",
+   "For c7 and c5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "Bring it out before the knight blocks it."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on b7",
+   "Then c6 is open."
+  ],
+  [
+   "bad",
+   "The bishop on g2 for a knight",
+   "Only with a very good reason."
+  ]
+ ],
+ "slips": [
+  [
+   "Nc3 while c4 is his",
+   "...b5 then holds the pawn with a good game for him."
+  ],
+  [
+   "Forgetting ...c5",
+   "After it you have no plus."
+  ]
+ ],
+ "end": "A little better for you: the c-file and his queen's side pawns.",
+ "game": {
+  "auto": 1,
+  "t": "Carlsen, Magnus plays your side",
+  "who": [
+   "Carlsen, Magnus",
+   "Caruana, Fabiano",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/norway-chess-2025--open/round-9/Qv9cnRyb/JYYjPPaY",
+  "ev": "Norway Chess 2025 | Open",
+  "m": "d4 d5 c4 e6 g3 Nf6 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 Rd1 b5 Ne5 Nd5 b3 cxb3 axb3 Bb7 Ba3 Bd6 Nd3 Nd7 e4 Bxa3 Rxa3 N5f6 Nd2 a5 Rda1 c5 dxc5 Qc7 b4 axb4 Rxa8 Rxa8 Rc1 Rc8 Qb2 h6 Qxb4 Bc6 Qb2 Ra8 Nb4 Ne5 f4 Nc4 Nxc4 bxc4 Nxc6 Qxc6 Rxc4 Rc8 e5 Nd5 f5 Qa6 Rc1 Qa7 fxe6 fxe6 Bxd5 exd5 Qd4 Qd7 Kg2 Qc6 h4 Kh8 Rc2 Kg8 h5 Kh8 Kh3 Kg8 Kh2 Qe6 Rd2 Rd8 Kg2 Qc6 Rd1 Qa6 Re1 Qe6 Rb1 Qf5 Rb2 Qxh5 c6 Kh7 e6 Qg6 Re2 Ra8 Qxd5 Ra3 Qe4",
+  "intro": "Carlsen, Magnus (2837) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    30,
+    "The knight went to f6. What do you play?",
+    "Nd2. Develops the knight to d2. It looks at e4. The engine goes on 16. Nd2 a5 17. Rc1 Ra6 18. b4.",
+    [
+     "Qe2"
+    ]
+   ],
+   [
+    42,
+    "The rook went to c8. What do you play?",
+    "Qb2. Brings the queen to b2 and attacks the pawn on b4. The engine goes on 22. Qb2 Nb8 23. Nxb4 Nc6 24. Nxc6.",
+    [
+     "Qb1"
+    ]
+   ],
+   [
+    50,
+    "The knight went to e5. What do you play?",
+    "f4. Fights for the centre from the side and attacks the knight on e5. The engine goes on 26. f4 Ng6 27. Nxc6 Qxc6 28. Nb3.",
+    []
+   ],
+   [
+    64,
+    "The queen went to a7. What do you play?",
+    "fxe6. Takes the pawn on e6. The engine goes on 33. fxe6 Rxc5 34. exf7+ Kf8 35. Kh1.",
+    []
+   ],
+   [
+    96,
+    "The king went to h7. What do you play?",
+    "e6. Supports the centre and opens a line for a bishop. Everything else is much weaker. The engine goes on 49. e6 Qe8 50. Rb7 Qg6 51. e7.",
+    []
+   ],
+   [
+    102,
+    "The rook went to a3. What do you play?",
+    "Qe4. Brings the queen to e4 and pins the queen on g6. The engine goes on 52. Qe4 Rxg3+ 53. Kf2 Qxe4 54. Rxe4.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Qxc4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

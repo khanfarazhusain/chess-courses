@@ -116,5 +116,48 @@
    "...e4 wins time. Play e3 and Bb5 first."
   ]
  ],
- "end": "Fine for you: no weak pawns. If he has doubled c-pawns, trade queens and attack them."
+ "end": "Fine for you: no weak pawns. If he has doubled c-pawns, trade queens and attack them.",
+ "game": {
+  "n": 12891,
+  "t": "So gains time with pawns",
+  "intro": "White's pieces look slow, but every pawn move chases something.",
+  "stops": [
+   [
+    18,
+    "He took on d4. Take back with what?",
+    "exd4. The pawn takes space and the e-file opens later. Your bishop on b2 supports it."
+   ],
+   [
+    20,
+    "His knight jumped to b4. Cover the weak squares.",
+    "Ne3. The knight goes to f5 or d5 and guards c2 and c4."
+   ],
+   [
+    26,
+    "His knight stands on e5. Attack it along your diagonal.",
+    "Qd4. Queen and bishop on one diagonal, looking at g7."
+   ],
+   [
+    32,
+    "Your h-pawn runs.",
+    "h5. The knight on g6 has to move. Each step brings new holes near his king."
+   ],
+   [
+    34,
+    "And again.",
+    "h6. The long diagonal opens towards g7. He must play ...g6 and f6 is a hole."
+   ],
+   [
+    38,
+    "Your king and the other rook?",
+    "O-O-O. One move does both: the king leaves the centre, the rook comes to d1."
+   ],
+   [
+    40,
+    "His knight held everything. Chase it.",
+    "f4. The knight on e5 was the only piece closing your diagonal."
+   ]
+  ],
+  "last": "The bishop on b2 is the soul of Larsen's Opening. Push pawns so that the diagonal opens."
+ }
 }

@@ -107,5 +107,48 @@
    "You do not have to win it back at once."
   ]
  ],
- "end": "The d-pawn alone is a small minus. With two bishops or an active knight on e5 it is level."
+ "end": "The d-pawn alone is a small minus. With two bishops or an active knight on e5 it is level.",
+ "game": {
+  "n": 8901,
+  "t": "Aronian waits for the back row",
+  "intro": "Both sides play the main ideas of the Scotch Gambit: e5, ...d5, Bb5 and a fight for d4.",
+  "stops": [
+   [
+    14,
+    "He jumped to e4. What about your centre?",
+    "cxd4. Take back. You have pawns on d4 and e5."
+   ],
+   [
+    20,
+    "The bishop pins your knight. Ask it.",
+    "h3. A cheap question. If he takes, you have the two bishops."
+   ],
+   [
+    24,
+    "He took on c3. How do you take back?",
+    "bxc3. It guards d4, and the b-file opens for your rook."
+   ],
+   [
+    26,
+    "...f6 hits e5. Take or hold?",
+    "exf6. Take. Holding e5 would give him the f-file and a target."
+   ],
+   [
+    40,
+    "He took your knight on f3. Take back with what?",
+    "Bxf3. The bishop guards g2 and looks at d5."
+   ],
+   [
+    46,
+    "He attacks your bishop on a3. Count his loose pieces.",
+    "Qd3. It attacks the rook on c4. One move with two threats."
+   ],
+   [
+    50,
+    "His pieces are far away. Look at his back row.",
+    "Re8+. The king has to move and your queen gives the next check on f5."
+   ]
+  ],
+  "last": "When the gambit pawn comes back, you have an open e-file. In the end this file won the game."
+ }
 }

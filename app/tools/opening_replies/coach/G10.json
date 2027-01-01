@@ -120,5 +120,48 @@
    "Activity is more important than this pawn."
   ]
  ],
- "end": "If the pawn on f4 falls, you have the better pawns and a small plus."
+ "end": "If the pawn on f4 falls, you have the better pawns and a small plus.",
+ "game": {
+  "n": 9502,
+  "t": "The king's file against the king",
+  "intro": "Ivanchuk plays the Bishop's Gambit, castles long and gives a piece for the g-file.",
+  "stops": [
+   [
+    10,
+    "Black hit your bishop with ...d5. What first?",
+    "exd5. Open the centre: you are faster with your pieces."
+   ],
+   [
+    12,
+    "Take the middle and attack f4.",
+    "d4. Your bishop on c1 sees f4."
+   ],
+   [
+    16,
+    "He pushed ...f3 to break your pawns. Take?",
+    "gxf3. Yes. Your pawns look bad, but the g-file is a gift for your rooks."
+   ],
+   [
+    20,
+    "Connect the rooks.",
+    "Qd2. Next you castle long, and two rooks look at his king."
+   ],
+   [
+    34,
+    "He jumps to e4 and opens his bishop against yours on h4. Take the knight?",
+    "fxe4. Yes. His bishop takes on h4, and your rook comes to g1."
+   ],
+   [
+    36,
+    "Bring the rook.",
+    "Rg1. The open file, straight to g7."
+   ],
+   [
+    44,
+    "Nothing holds g7.",
+    "Rxg7. The king must take, the second rook gives check and the knight comes to e4."
+   ]
+  ],
+  "last": "If he takes your f- and g-pawns, count the open files. Castle long and use them."
+ }
 }

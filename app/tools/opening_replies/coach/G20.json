@@ -124,5 +124,53 @@
    "Strong players defend. Then win the pawn back or hold the ending."
   ]
  ],
- "end": "A pawn less, but with two bishops and active rooks strong players draw it all the time."
+ "end": "A pawn less, but with two bishops and active rooks strong players draw it all the time.",
+ "game": {
+  "n": 20594,
+  "t": "Leko refutes a home preparation",
+  "intro": "A world championship game. Kramnik follows his home analysis and Leko finds the hole in it at the board.",
+  "stops": [
+   [
+    23,
+    "White played d4. Start the attack with time.",
+    "...Bd6. The rook on e5 is attacked."
+   ],
+   [
+    25,
+    "The rook went back to e1. The queen's turn.",
+    "...Qh4. The threat is mate on h2."
+   ],
+   [
+    27,
+    "He blocked with g3.",
+    "...Qh3. Stay near the king, never go home."
+   ],
+   [
+    33,
+    "One more piece.",
+    "...Bf5. It attacks the rook on e4 and looks at d3."
+   ],
+   [
+    39,
+    "He traded one rook. Take back.",
+    "...Rxe8. The open file is yours."
+   ],
+   [
+    43,
+    "His a-pawn is running. Do you stop it?",
+    "...Bd3. No! You are faster. The queen on f1 is attacked."
+   ],
+   [
+    45,
+    "His queen went to f2. Chase her.",
+    "...Re2. She has no good square. He has to give her for a rook."
+   ],
+   [
+    53,
+    "Finish.",
+    "...Ne4+. All pieces play. His passed pawn comes one move too late."
+   ]
+  ],
+  "last": "In the Marshall you never count pawns. Count attackers: queen, two bishops, rook, knight."
+ }
 }

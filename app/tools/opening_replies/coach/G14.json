@@ -111,5 +111,38 @@
    "Know which pieces you trade."
   ]
  ],
- "end": "With his pawns on c5 and d5 as targets you can press for a long time."
+ "end": "With his pawns on c5 and d5 as targets you can press for a long time.",
+ "game": {
+  "n": 21620,
+  "t": "Grischuk opens the g-file at once",
+  "intro": "White plays g4 against a castled king. It costs pawns, but the rook on g1 never leaves the file.",
+  "stops": [
+   [
+    20,
+    "Two knights look at d5. Can you take?",
+    "Nxd5. Yes. The queen on e7 is attacked, so you win the pawn back with time."
+   ],
+   [
+    34,
+    "Black took on e5 with the queen. What is hanging?",
+    "Bxa8. The long diagonal is open. Take the rook, his compensation is only the light squares."
+   ],
+   [
+    38,
+    "Queen and knight are in danger. Find the move that attacks back.",
+    "f4. He takes your queen, you take his. After that you have a rook for a knight."
+   ],
+   [
+    46,
+    "The file is yours. Strike.",
+    "Rxg7+. The pawn falls with check and both your rooks get active."
+   ],
+   [
+    52,
+    "Bring the knight.",
+    "Nd5. It goes to f6. Rooks on the g-file and a knight on f6 make a mating net."
+   ]
+  ],
+  "last": "An open file is worth a pawn, if the rooks get there first."
+ }
 }

@@ -116,5 +116,43 @@
    "Look at c5 every move: with Bg5, Rd1 or Be3 you make it cost something."
   ]
  ],
- "end": "The Catalan endgame is famous: your bishop presses on b7 and your rook takes the c-file. Aim for it."
+ "end": "The Catalan endgame is famous: your bishop presses on b7 and your rook takes the c-file. Aim for it.",
+ "game": {
+  "n": 30392,
+  "t": "Kramnik takes the whole centre",
+  "intro": "White wins the pawn on c4 back. Then his light bishop has no rival, and he pushes e4 and d5.",
+  "stops": [
+   [
+    10,
+    "The opening moves are done. What is missing?",
+    "O-O. Do not worry about c4: you get it back, and the long diagonal stays yours."
+   ],
+   [
+    22,
+    "He took your bishop on f4. How do you take back?",
+    "gxf4. The pawn holds e5, so his knight has no good square. Your king is safe behind the bishop on g2."
+   ],
+   [
+    26,
+    "He gave up his good bishop on f3. Take back.",
+    "Bxf3. Now nobody fights for the light squares. That is the reason to play the Catalan."
+   ],
+   [
+    34,
+    "Your pieces stand behind the centre. Push.",
+    "e4. With d4, e4 and f4 you have all the space."
+   ],
+   [
+    36,
+    "And the next one?",
+    "d5. The long diagonal opens towards b7 and c6."
+   ],
+   [
+    46,
+    "Your knight sees a hole next to his rook.",
+    "Nc6. It attacks the rook on b8 and looks at e7. This is the hole you made by taking his light bishop."
+   ]
+  ],
+  "last": "First the light squares, then the centre, then the hole on c6. That is the Catalan in three steps."
+ }
 }

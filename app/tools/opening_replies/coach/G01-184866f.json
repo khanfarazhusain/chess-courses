@@ -1,0 +1,163 @@
+{
+ "pos": {
+  "t": "Cunningham: free pieces for both",
+  "line": "e4 e5 f4 exf4 Nf3 Be7 Bc4 Nf6 e5 Ng4 O-O d5 exd6 Qxd6 d4 O-O Nc3 Be6",
+  "marks": [
+   "e4",
+   "f4",
+   "e3",
+   "d3",
+   "d6"
+  ],
+  "p": [
+   "The f4 pawn is his, his queen is on d6 and your knights have good squares.",
+   "Watch e3: his knight wants to jump in and fork queen and rook.",
+   "Almost level."
+  ]
+ },
+ "you": [
+  [
+   "Ne4",
+   "Attacks the queen."
+  ],
+  [
+   "Bxf4",
+   "Take the pawn back when e3 is covered."
+  ],
+  [
+   "Qd3",
+   "Guards e3 and looks at h7."
+  ],
+  [
+   "Bd3",
+   "Keeps the bishop, at h7."
+  ],
+  [
+   "Bxe6",
+   "Trade when ...fxe6 leaves a weak pawn."
+  ],
+  [
+   "Ne5 or Neg5",
+   "At f7 and e6."
+  ]
+ ],
+ "them": [
+  [
+   "...Ne3",
+   "Bxe3 fxe3 and his pawn on e3 is weak. Go after it."
+  ],
+  [
+   "...Nc6",
+   "At d4. Support it with c3 or Be3."
+  ],
+  [
+   "...Qb6",
+   "At d4 and b2. Bxf4 or Nc5."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "When the knight on c6 or the bishop on e6 must move.",
+   "Not when it opens a line to your king."
+  ],
+  [
+   "c4",
+   "Later, when d4 is safe."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e4",
+   "At d6, c5 and g5."
+  ],
+  [
+   "Queen on d3",
+   "Attack and defence."
+  ],
+  [
+   "Rook on e1",
+   "On the open file."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "It waits for f4. Play for that pawn."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on g4",
+   "e3 and h2 are safe."
+  ],
+  [
+   "bad",
+   "Your bishop on c4 when it has a better square",
+   "On d3 it makes threats."
+  ]
+ ],
+ "slips": [
+  [
+   "Allowing the fork on e3 without an answer",
+   "Check it on each move."
+  ],
+  [
+   "Playing for mate with f4 still his",
+   "Win the pawn first."
+  ]
+ ],
+ "end": "Even. Equal pawns when f4 is back.",
+ "game": {
+  "auto": 1,
+  "t": "Furhoff, Johan plays your side",
+  "who": [
+   "Furhoff, Johan",
+   "Ernst, Thomas",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/swedish-masters-elite/round-5/15TpsJw4/v41NJLYi",
+  "ev": "Swedish Master's Elite",
+  "m": "e4 e5 f4 exf4 Nf3 Be7 Bc4 Nf6 e5 Ng4 O-O O-O h3 Nh6 d4 d5 Bb3 g5 Nc3 c6 h4 gxh4 Bxf4 Nf5 Ne2 Na6 c3 Nc7 Bc2 f6 Qd3 Rf7 exf6 Bxf6 Ne5 Rg7 Rf3 Ne8 Raf1 Ned6 Bh2 Rg5 Nf4 Qe7 Nh3 Rh5 Ng4 Bg7 Bxd6 Nxd6 Nf6+ Bxf6 Rxf6 Ne4 Qe2 Bxh3 Bxe4 Qg7 Qxh5 dxe4 Qf7+ Qxf7 Rxf7 Be6 Re7 Bxa2 Rf4 Bd5 Rg4+",
+  "intro": "Furhoff, Johan (2324) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    20,
+    "The pawn went to c6. What do you play?",
+    "h4. Moves the pawn to h4 and takes space on the king's side. The engine goes on 11. h4 gxh4 12. Ne2 Kh8 13. c4.",
+    []
+   ],
+   [
+    24,
+    "The knight went to f5. What do you play?",
+    "Ne2. Brings the knight to e2. It looks at d4. The engine goes on 13. Ne2 Kh8 14. c3 Rg8 15. Bc2.",
+    []
+   ],
+   [
+    28,
+    "The knight went to c7. What do you play?",
+    "Bc2. Brings the bishop to c2. It looks at e4. The engine goes on 15. Bc2 Kh8 16. Qb1 Ng7 17. Bxh7.",
+    []
+   ],
+   [
+    44,
+    "The queen went to e7. What do you play?",
+    "Nh3. Brings the knight to h3 and attacks the rook on g5. The engine goes on 23. Nh3 Rg7 24. Qe2 Ng3 25. Bxg3.",
+    []
+   ],
+   [
+    58,
+    "The queen went to g7. Your bishop on e4 is attacked. What do you play?",
+    "Qxh5. Takes the rook on h5 and attacks the pawn on h4. The engine goes on 30. Qxh5 dxe4 31. Qf7+ Qxf7 32. Rxf7.",
+    []
+   ],
+   [
+    64,
+    "The bishop went to e6. Your rook on f7 is attacked. What do you play?",
+    "Re7. Moves the rook away from the attack, to e7 and attacks the bishop on e6. The engine goes on 33. Re7 Bxa2 34. Rf4 Bd5 35. Rg4+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Ne4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

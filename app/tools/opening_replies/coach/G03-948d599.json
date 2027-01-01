@@ -1,0 +1,163 @@
+{
+ "pos": {
+  "t": "Danish declined: a single pawn on d4",
+  "line": "e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6",
+  "marks": [
+   "d4",
+   "e3",
+   "c3",
+   "e5",
+   "b4"
+  ],
+  "p": [
+   "He took nothing and hit back with ...d5. Now you have a single pawn on d4 and free pieces.",
+   "His queen stands in the centre and will lose a move.",
+   "Level."
+  ]
+ },
+ "you": [
+  [
+   "Nf3",
+   "Guards d4. First of all."
+  ],
+  [
+   "Nc3",
+   "With a hit on the queen, but only when d4 is safe."
+  ],
+  [
+   "Be3",
+   "Also holds d4."
+  ],
+  [
+   "Be2 and O-O",
+   "Fast and safe."
+  ],
+  [
+   "Nb5",
+   "At c7 when his queen has left."
+  ],
+  [
+   "Rc1 and Re1",
+   "Open files."
+  ]
+ ],
+ "them": [
+  [
+   "...Bg4",
+   "He attacks d4 by the pin. Be2 and Nc3."
+  ],
+  [
+   "...Bb4+",
+   "Nc3 and he pins it. Bd2 or castle quickly."
+  ],
+  [
+   "...Qc4",
+   "He stops castling. Trade or chase with b3 and Nd2."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "When your pieces support it and his king is in the centre.",
+   "Not when it just gets lost."
+  ],
+  [
+   "h3",
+   "To ask the bishop on g4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on f3",
+   "For e5."
+  ],
+  [
+   "Rook on e1",
+   "Against his king."
+  ],
+  [
+   "Bishop on e3",
+   "The guard."
+  ]
+ ],
+ "bad": [
+  "The pawn on d4",
+  "Strong with pieces, weak without."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g4",
+   "He loses pressure."
+  ],
+  [
+   "bad",
+   "All the small pieces",
+   "Only the weak pawn stays."
+  ]
+ ],
+ "slips": [
+  [
+   "Nc3 before d4 is guarded",
+   "...Qxd4 wins a pawn."
+  ],
+  [
+   "Slow play",
+   "A single pawn needs activity."
+  ]
+ ],
+ "end": "His, a little. Keep pieces on.",
+ "game": {
+  "auto": 1,
+  "t": "Goroshkov, Maksym plays your side",
+  "who": [
+   "Goroshkov, Maksym",
+   "Sahidi, Samir",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/european-rapid-championship-2023/round-5/SbG5AJLh/izsqPOnI",
+  "ev": "European Rapid Championship 2023",
+  "m": "e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Be2 Bb4+ Nc3 Nf6 O-O Bxc3 bxc3 O-O h3 Bh5 c4 Qd6 Be3 Rad8 d5 Bxf3 Bxf3 Ne5 Bf4 Rfe8 Re1 b6 Kh1 Nfd7 Bg4 Nc5 Qd4 f6 Qc3 Re7 Bf5 g6 Qg3 Rde8 Re3 Kh8 Bc2 g5 Bxe5 Rxe5 Rae1 Rxe3 Rxe3 Rxe3 Qxe3 Qe5 Qf3 Kg7 Qh5 Ne4 Kg1 h6 h4 Qf4 Qe2 Nd6 hxg5 hxg5 Qe7+ Nf7 Bd3 Qd4 Bf1 Qe5 Qd7 Qd6 Qf5 Qe7 Bd3 Qe1+ Bf1 Qe5 Qd7 f5 Bd3 Kf6 g3 g4 Qc8 Ng5 Qh8+ Kg6 Qg8+ Kh5 Kg2 Qf6 Qe8+ Qf7 Qe5 Kg6 Qf4 Qf6 Qxg4 Qe5",
+  "intro": "Goroshkov, Maksym (2307) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    50,
+    "The pawn went to g5. Your bishop on f4 is attacked. What do you play?",
+    "Bxe5. Takes the knight on e5, pins the pawn on f6 and attacks the queen on d6. The engine goes on 26. Bxe5 Rxe5 27. Rae1 Kg7 28. Qf3.",
+    []
+   ],
+   [
+    58,
+    "The queen went to e5. What do you play?",
+    "Qf3. Brings the queen to f3 and guards d5. The engine goes on 30. Qf3 Qb2 31. Qe2 Qe5 32. Qh5.",
+    []
+   ],
+   [
+    72,
+    "The knight went to f7. What do you play?",
+    "Bd3. Brings the bishop to d3 and protects the pawn on c4. The engine goes on 37. Bd3 Qe5 38. Qd7 f5 39. Qc8.",
+    []
+   ],
+   [
+    94,
+    "The king went to g6. Your queen on h8 is attacked. What do you play?",
+    "Qg8+. Moves the queen away from the attack, to g8 and gives check. The engine goes on 48. Qg8+ Kf6 49. Qh8+ Kg6 50. Qg8+.",
+    []
+   ],
+   [
+    98,
+    "The queen went to f6. What do you play?",
+    "Qe8+. Brings the queen to e8 and gives check.",
+    []
+   ],
+   [
+    102,
+    "The king went to g6. What do you play?",
+    "Qf4. Brings the queen to f4, closer to the king. The engine goes on 52. Qf4 b5 53. Qxg4 bxc4 54. Qxc4.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Nf3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

@@ -111,5 +111,38 @@
    "The position is mirrored until move 7. The side that breaks the mirror first with a threat is better. That is you with Bg5."
   ]
  ],
- "end": "With two bishops an open endgame is good for you. In a closed endgame the knight and his healthy pawns are better. So keep the centre moving."
+ "end": "With two bishops an open endgame is good for you. In a closed endgame the knight and his healthy pawns are better. So keep the centre moving.",
+ "game": {
+  "n": 5019,
+  "t": "Short beats Anand with simple moves",
+  "intro": "A normal Four Knights game. Both sides stay equal for a long time, and White keeps the two bishops.",
+  "stops": [
+   [
+    14,
+    "Black took on c3. How do you take back?",
+    "bxc3. Towards the centre: now d4 is possible."
+   ],
+   [
+    36,
+    "The knight on f5 was taken. How do you take back?",
+    "exf5. The pawn takes space from his king, and your rook gets the e-file."
+   ],
+   [
+    50,
+    "Your queen in the centre is attacked. Where is she safe and useful?",
+    "Qg3. She guards the king and keeps an eye on the kingside."
+   ],
+   [
+    54,
+    "A pawn on c4 is free, and one of yours on f5 was lost. Take?",
+    "Bxc4. Yes. Your bishops are open now, and d5 and f7 are on this diagonal."
+   ],
+   [
+    66,
+    "Black pushed ...b5 and forgot one rule. Which one?",
+    "axb6. En passant! The a-file opens for your rook and your b-pawn is going to run."
+   ]
+  ],
+  "last": "Nothing special happened before move 33. Calm moves and two bishops were enough, because you waited for his slip."
+ }
 }

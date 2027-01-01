@@ -122,5 +122,48 @@
    "One on a8, one on b8: that is the opening."
   ]
  ],
- "end": "Surprisingly good for a pawn less: two files, a strong bishop and weak pawns on a2 and b2. Many draw or win it."
+ "end": "Surprisingly good for a pawn less: two files, a strong bishop and weak pawns on a2 and b2. Many draw or win it.",
+ "game": {
+  "n": 120,
+  "t": "Pressure that does not go away",
+  "intro": "Bareev gives the b-pawn and plays ten simple moves. White never gets out.",
+  "stops": [
+   [
+    11,
+    "He took on a6. Take back now or later?",
+    "...Bxa6. Your bishop stands on the long diagonal to f1. He cannot play e4 without losing castling."
+   ],
+   [
+    15,
+    "The heart of the opening.",
+    "...Bg7. It looks at c3 and b2. All your pressure needs this bishop."
+   ],
+   [
+    19,
+    "Where does your knight attack most?",
+    "...Nb6. It attacks d5 and looks at c4 and a4."
+   ],
+   [
+    37,
+    "His pieces are tied to c3. Is there a shot near his king?",
+    "...Nxf2. If he takes, your queen takes on c3 and the bishop follows."
+   ],
+   [
+    41,
+    "Queens are traded on c3. Take back.",
+    "...Bxc3. In the endgame your rooks and bishops are still active. The pawn does not matter."
+   ],
+   [
+    45,
+    "What falls now?",
+    "...Rxb3. The b-pawn. This file was open since move 5."
+   ],
+   [
+    61,
+    "Both rooks are on the way in.",
+    "...Raa2. Two rooks on the second row win almost every endgame."
+   ]
+  ],
+  "last": "In the Benko do not hurry. The files and the bishop on g7 work on every move."
+ }
 }

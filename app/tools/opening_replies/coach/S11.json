@@ -116,5 +116,48 @@
    "He attacks your bishop. Know Bf4 or h4."
   ]
  ],
- "end": "Try to close it or to attack g5 and h6. An open endgame against the two bishops is not what you want."
+ "end": "Try to close it or to attack g5 and h6. An open endgame against the two bishops is not what you want.",
+ "game": {
+  "n": 29121,
+  "t": "Andreikin does not need the two bishops",
+  "intro": "White gives the bishop for the knight and gets a healthy centre. Then he waits for a target.",
+  "stops": [
+   [
+    8,
+    "He answered ...c5 and attacks d4. Support it.",
+    "e3. Solid. The bishop is already outside."
+   ],
+   [
+    16,
+    "Two bishops of his look at you. Trade one.",
+    "Bxa6. His knight on a6 then stands badly."
+   ],
+   [
+    18,
+    "Your knight on d2 has a good square.",
+    "Ne4. It attacks the bishop on f6. He loses his last bishop."
+   ],
+   [
+    22,
+    "Take back on d4.",
+    "cxd4. The c-file opens for your rooks and you have the only centre pawn."
+   ],
+   [
+    42,
+    "Black weakened e6 with ...f5. Put a piece there on the way.",
+    "Nf4. It attacks e6 and d5."
+   ],
+   [
+    48,
+    "Now open the e-file.",
+    "e4. The pawn hits f5. When the e-file opens, e6 is weak."
+   ],
+   [
+    56,
+    "Your rook is on e6, his knight and king are weak on light squares.",
+    "Qg3. She attacks g7, and the rook can come to g6."
+   ]
+  ],
+  "last": "The Trompowsky is a fight of knights against bishops. Trade his bishops and keep the better pawns."
+ }
 }

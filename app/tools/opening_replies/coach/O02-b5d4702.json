@@ -1,0 +1,155 @@
+{
+ "pos": {
+  "t": "Both kings, both sides, one pawn on g7",
+  "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Bc5 e5 d5 exf6 dxc4 Re1+ Be6 Ng5 Qd5 Nc3 Qf5 Nce4 O-O-O g4 Qe5",
+  "marks": [
+   "g7",
+   "d4",
+   "c4",
+   "e6",
+   "e1"
+  ],
+  "p": [
+   "The centre is open and your king has castled long. White will take on e6 and on g7, and his pawn there is strong but alone.",
+   "Your treasure is the pair of pawns on d4 and c4. They are close to promotion and his queen's side is asleep.",
+   "The balance is almost even. You must not waste a move by taking on g7 with the queen."
+  ]
+ },
+ "you": [
+  [
+   "...Rhg8 after fxg7",
+   "The rook stands behind the pawn and attacks it. The queen stays in the centre."
+  ],
+  [
+   "...fxe6 after Nxe6",
+   "Now the f-file is half open for you and d5 is guarded."
+  ],
+  [
+   "...d3",
+   "The pawn runs, and the bishop on c5 looks at f2."
+  ],
+  [
+   "...Rd5 or ...Bb6",
+   "Bring every piece into the centre."
+  ],
+  [
+   "...Rxg7",
+   "Pick the pawn up later, when no piece of his can jump to f6 or h6 with a threat."
+  ]
+ ],
+ "them": [
+  [
+   "Nxe6 and Bh6",
+   "He guards the g7 pawn. That costs his time: use it for ...d3."
+  ],
+  [
+   "Nxc5",
+   "He trades your attacking bishop. Take back with the queen and keep her in the centre."
+  ],
+  [
+   "c3",
+   "He tries to break the pawns. Push to d3 and keep them together."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d3",
+   "As soon as the bishop on c5 is safe.",
+   "Not when he can block it forever with a knight on e4 and then eat c4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on e5 or d5",
+   "She holds the centre and watches e4."
+  ],
+  [
+   "Rook on d8",
+   "Behind the passed pawn."
+  ],
+  [
+   "Rook on g8",
+   "Against g7 and along the file to g4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c5",
+  "It hangs when the knight on e4 moves with a threat. Know before each move who guards it."
+ ],
+ "trades": [
+  [
+   "good",
+   "The rook for his knight and the g7 pawn",
+   "Your two centre pawns are then worth more than the exchange."
+  ],
+  [
+   "bad",
+   "The bishop on c5 for the knight without getting time",
+   "The pawns d4 and d3 lose their helper."
+  ]
+ ],
+ "slips": [
+  [
+   "...Qxg7",
+   "White takes on e6 and c5 and is clearly better."
+  ],
+  [
+   "...Bb6",
+   "gxh8 wins a whole rook. Watch the pawn on g7 on every move."
+  ]
+ ],
+ "end": "Connected passed pawns on d3 and c4 win endgames, also when you are an exchange down.",
+ "game": {
+  "auto": 1,
+  "t": "Valle, Efrain plays your side",
+  "who": [
+   "Toro Suarez, Frank Sebastian",
+   "Valle, Efrain",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/irt-centro-comercial-av-chile-2026--4to/round-2/X6i3ujpk/cP2a5TTd",
+  "ev": "IRT Centro Comercial AV. Chile 2026 | 4to",
+  "m": "e4 Nc6 d4 e5 Nf3 exd4 Bc4 Bc5 O-O Nf6 e5 d5 exf6 dxc4 Re1+ Be6 Ng5 Qd5 Nc3 Qf5 g4 Qg6 Nce4 Bb6 f4 O-O-O f5 Bxf5 gxf5 Qxf5 Qf3 Qxf3 Nxf3 gxf6 Nxf6 Rd6 Bg5 d3+ Kh1 Nb4 Ne5 Nxc2 Nxf7 Nxe1 Nxd6+ cxd6 Rxe1 Bd4 Re4 Bxf6 Rxc4+ Kd7 Bxf6 d2 Rd4 Rf8 Rxd2 Rxf6 Kg2 Kc6 Kg3 d5 b4 b6 Rd4 Kd6 Rh4 h6 Rh5 a5 a3 Kc6 Kg2 axb4 axb4 Rd6 Kf3 Kb5 Ke2 Kc4 Rh4+ d4 Kd2 b5 h3 Kxb4 Kd3 Ka3 Rh5 Ka4 Rc5 b4",
+  "intro": "Valle, Efrain (2095) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    19,
+    "The knight went to c3. Your queen on d5 is attacked. What do you play?",
+    "...Qf5. Moves the queen away from the attack, to f5 and attacks the pawn on f6. Everything else is much weaker.",
+    []
+   ],
+   [
+    33,
+    "The knight took on f3. What do you play?",
+    "...gxf6. Takes the pawn on f6. The engine goes on 17...gxf6 18. Bd2 d3+ 19. Kh1 dxc2.",
+    []
+   ],
+   [
+    41,
+    "The knight went to e5. What do you play?",
+    "...Nxc2. Takes the pawn on c2 and attacks the rook on e1. The engine goes on 21...Nxc2 22. Nxc4 Rc6 23. Ne5 Re6.",
+    []
+   ],
+   [
+    49,
+    "The rook went to e4. Your bishop on d4 is attacked. What do you play?",
+    "...Bxf6. Takes the knight on f6 and attacks the bishop on g5. Everything else is much weaker. The engine goes on 25...Bxf6 26. Rxc4+ Kd7 27. Bxf6 d2.",
+    []
+   ],
+   [
+    53,
+    "The bishop took on f6. Your rook on h8 is attacked. What do you play?",
+    "...d2. Moves the pawn to d2 and takes space on the queen's side. Everything else is much weaker. The engine goes on 27...d2 28. Rd4 Rf8 29. Rxd2 Rxf6.",
+    []
+   ],
+   [
+    57,
+    "The rook took on d2. What do you play?",
+    "...Rxf6. Takes the bishop on f6. Everything else is much weaker. The engine goes on 29...Rxf6 30. Kg2 Rf5 31. Rd3 Kc6.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Rhg8 after fxg7. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

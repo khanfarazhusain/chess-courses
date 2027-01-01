@@ -111,5 +111,48 @@
    "The queen joins against b5 and b2."
   ]
  ],
- "end": "If his knight is still on a6 and your centre is firm, the endgame is a bit better for you."
+ "end": "If his knight is still on a6 and your centre is firm, the endgame is a bit better for you.",
+ "game": {
+  "n": 17293,
+  "t": "Mamedyarov tears the king side open",
+  "intro": "White plays the knight to b5, back to c3, and then runs with the h- and g-pawns.",
+  "stops": [
+   [
+    8,
+    "Black defended c7 with ...Na6. What holds your centre?",
+    "e3. Your bishop on f4 is outside, so this is no problem."
+   ],
+   [
+    12,
+    "You pushed h4. What about development?",
+    "Nf3. Pieces first. The h-pawn waits for its moment."
+   ],
+   [
+    30,
+    "His knight on g4 took your pawn. Your knight on e5 and the rook on g1 look there.",
+    "Rxg4. Give the rook for the knight. After ...fxg4 your queen comes to g4 with many threats."
+   ],
+   [
+    34,
+    "Three pieces near his king. Which pawn is weak?",
+    "Bxh6. The pawn on g7 is pinned by your queen on g4, so he cannot take."
+   ],
+   [
+    40,
+    "Your king went to c1, his queen to b5. Strike again.",
+    "Bxg7. The last pawn in front of the king goes."
+   ],
+   [
+    42,
+    "Quiet but strong.",
+    "h6. The pawn attacks the bishop, and the rook comes to h1 behind it."
+   ],
+   [
+    52,
+    "You have a new queen on h8. Use the knight.",
+    "Ng6+. The knight guards your queen and gives check. The king must run into the open."
+   ]
+  ],
+  "last": "The Jobava London is a normal setup with a second plan: h4, g4 and the g-file, if Black has castled short."
+ }
 }

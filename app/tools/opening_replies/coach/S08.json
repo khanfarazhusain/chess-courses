@@ -116,5 +116,56 @@
    "With ...cxd4, exd4 and ...Qb6 it is attacked twice."
   ]
  ],
- "end": "With pawns on c6 and c5 weak after Nxc6 it is good. Otherwise equal."
+ "end": "With pawns on c6 and c5 weak after Nxc6 it is good. Otherwise equal.",
+ "game": {
+  "t": "The guard of the dark squares disappears",
+  "intro": "A tie-break game at the World Cup. White keeps a small plus in the centre and then trades the one bishop that holds Black's king.",
+  "who": [
+   "Bluebaum, Matthias",
+   "Paravyan, David",
+   "2023",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/fide-world-cup-2023-open-section/round-2-tiebreaks/8ZtBUl36/FR2UEehc",
+  "ev": "FIDE World Cup 2023 Open Section",
+  "m": "d4 Nf6 Nf3 g6 Nc3 d5 Bf4 Bg7 e3 O-O Be2 c5 O-O cxd4 exd4 Nc6 Ne5 Bf5 Re1 Ne4 Nxe4 Bxe4 c3 Nxe5 dxe5 Qb6 Qd2 Rfd8 Bf1 Rac8 Rad1 Qa5 a3 Bf5 Qe3 h5 h3 Rd7 Be2 e6 g4 Bc2 Rd2 d4 cxd4 hxg4 hxg4 Ba4 Bf3 Bc6 Bxc6 Rxc6 Bg5 Rc4 Red1 Qd5 Bf6 Rdc7 Rd3 Qc6 Bxg7 Kxg7 Qf4 Rc1 Qf6+ Kg8 Rxc1 Qxc1+ Kg2 Qc6+ Kh2",
+  "stops": [
+   [
+    16,
+    "Where does your knight belong in this system?",
+    "Ne5. The main square of the Barry. It attacks c6 and keeps his knights tied."
+   ],
+   [
+    20,
+    "He offers a knight trade on e4.",
+    "Nxe4. Take it. His pieces then stand on e4 without a base, and you gain time with f3 or Bf3."
+   ],
+   [
+    22,
+    "He attacks d4 again.",
+    "c3. Solid. If he takes on e5, your d-pawn comes to e5 and takes f6 from him."
+   ],
+   [
+    40,
+    "His bishop on f5 and his pawn on h5 stand in front of his king.",
+    "g4. The pawn attacks both. The king's side opens and your pieces are nearer."
+   ],
+   [
+    56,
+    "Which of his pieces guards the king? How do you attack it?",
+    "Bf6. You offer the trade of the bishop on g7. Without it all dark squares are weak."
+   ],
+   [
+    60,
+    "Now?",
+    "Bxg7. Trade it. After ...Kxg7 the queen comes to f4 and f6."
+   ],
+   [
+    64,
+    "He counts on ...Rc1. You have a check.",
+    "Qf6+. The queen is next to the king, and the rook on d3 is ready for h3."
+   ]
+  ],
+  "last": "The Barry does not need a fast mate. Ne5, c3, and then the trade of the bishop on g7 is a whole plan."
+ }
 }

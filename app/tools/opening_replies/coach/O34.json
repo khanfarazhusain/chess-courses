@@ -121,5 +121,51 @@
    "A wall alone does not win. Decide."
   ]
  ],
- "end": "If d6 is guarded you can hold. Trade the bad bishop first. If he has a knight on c4 or f5 and you have nothing active, it is hard."
+ "end": "If d6 is guarded you can hold. Trade the bad bishop first. If he has a knight on c4 or f5 and you have nothing active, it is hard.",
+ "game": {
+  "t": "The bishop that eats two rooks",
+  "intro": "White builds a big centre but leaves b4 and c3 loose. A grandmaster shows how quickly the Old Indian can bite.",
+  "who": [
+   "Santos, Antonio P",
+   "Strikovic, Aleksa",
+   "2024",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/2nd-lagos-chess-open/round-3/qtlXUBFW/e6ewTa41",
+  "ev": "2nd Lagos Chess Open",
+  "m": "d4 d6 Nf3 Nd7 c4 e5 Nc3 Ngf6 e4 Be7 Be2 O-O O-O c6 Re1 a6 Bf1 b5 cxb5 axb5 b4 d5 Nxe5 Nxe5 dxe5 Bxb4 exf6 Bxc3 fxg7 Re8 Bd2 Bxa1 Qxa1 dxe4 Bb4 Qd5 a3 c5 Bxb5 cxb4 Bxe8 Be6 Rd1 Rxa3 Qb1 Rd3 Rc1 Qd4 Bc6 b3 Re1 e3",
+  "stops": [
+   [
+    17,
+    "White waits with his bishop on f1. Where do you take space?",
+    "...b5. It attacks c4 and gives your bishop on c8 and your rook a job."
+   ],
+   [
+    25,
+    "His pawn attacks your knight on f6. Move the knight?",
+    "...Bxb4. No. You attack the knight on c3 and behind it the rook on e1. If he takes your knight, you take his."
+   ],
+   [
+    27,
+    "He took the knight. And now?",
+    "...Bxc3. The bishop attacks both rooks, a1 and e1. One of them will fall."
+   ],
+   [
+    29,
+    "His pawn came to g7 and attacks the rook. Take the pawn?",
+    "...Re8. The rook leaves with an attack on e4. The pawn on g7 may stay: it even covers your king. Both his rooks still hang."
+   ],
+   [
+    39,
+    "His bishop attacks your rook on e8. Save it?",
+    "...cxb4. No. You take his bishop first. When he takes on e8, you have two fast pawns and all your pieces are in play."
+   ],
+   [
+    51,
+    "Your queen and rook stand in the centre. How do you open the king?",
+    "...e3. The pawn attacks f2 and opens the long diagonal to g2 for your pieces."
+   ]
+  ],
+  "last": "The centre with d4, c4 and e4 is strong only when b4, c3 and e4 are guarded. Look for the loose piece behind it."
+ }
 }

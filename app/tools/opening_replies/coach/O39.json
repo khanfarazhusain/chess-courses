@@ -116,5 +116,51 @@
    "...Ne4 and ...Bc3+ are real threats."
   ]
  ],
- "end": "Your best phase: two centre pawns against one and an open b-file. Get there safely."
+ "end": "Your best phase: two centre pawns against one and an open b-file. Get there safely.",
+ "game": {
+  "t": "The queen on the long way to e6",
+  "intro": "White gives the b-pawn for the e-pawn, builds a calm position and waits for one tactical chance.",
+  "who": [
+   "Campora, Daniel H.",
+   "Silva, Fernando",
+   "2024",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/world-senior-championship-2024--open-65/round-5/ixoazH3a/ELcOqRBC",
+  "ev": "World Senior Championship 2024 | Open 65+",
+  "m": "b4 e5 Bb2 Bxb4 Bxe5 Nf6 Nf3 Nc6 Bb2 d5 e3 O-O Be2 Re8 O-O Bg4 h3 Bh5 d3 Qe7 Nbd2 Rad8 a3 Bd6 Re1 Ne5 Nxe5 Bxe2 Qxe2 Bxe5 d4 Bd6 c4 c6 Rec1 Bb8 a4 Ne4 Ba3 Qc7 Nf1 Re6 Bb4 f5 cxd5 Rxd5 Qa2 Qd7 Be1 Kh8 f3 Nf6 Bf2 g5 Rab1 g4 hxg4 fxg4 e4 Rh5 Rxb7",
+  "stops": [
+   [
+    8,
+    "His knight attacks your bishop on e5. Take on f6 or keep it?",
+    "Bb2. Keep it. This bishop on the long diagonal is the reason for 1.b4."
+   ],
+   [
+    10,
+    "He has a pawn on d5. How do you build your side?",
+    "e3. Small and solid. The bishop on f1 comes to e2 and you castle."
+   ],
+   [
+    32,
+    "You have more pawns in the centre, he has the better pieces. What is your break?",
+    "c4. The c-pawn attacks d5. In the Sokolsky this is how your extra centre pawn works."
+   ],
+   [
+    50,
+    "His knight on e4 is too strong.",
+    "f3. Chase it at the moment when it has only one way back."
+   ],
+   [
+    58,
+    "His pawns run at your king, but his rook on d5 is loose.",
+    "e4. The centre answers the attack on the side. The rook has to move and the lines open."
+   ],
+   [
+    60,
+    "Your queen on a2 looks at something far away. Find the shot.",
+    "Rxb7. If the queen takes, she leaves the rook on e6, and your queen takes it. If not, the seventh row is yours."
+   ]
+  ],
+  "last": "Calm centre pawns, a bishop on b2 and patience. The attack on your king came too late because the centre was not closed."
+ }
 }

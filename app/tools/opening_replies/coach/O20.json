@@ -112,5 +112,43 @@
    "Count c5, g5 and d6. If all are covered, trade it now."
   ]
  ],
- "end": "With doubled white pawns on c3 and c2, endgames are good for you: put a knight on c4 or a5 and attack them."
+ "end": "With doubled white pawns on c3 and c2, endgames are good for you: put a knight on c4 or a5 and attack them.",
+ "game": {
+  "n": 5301,
+  "t": "Morozevich attacks with pawns",
+  "intro": "Black blocks the centre, castles long and runs at the white king.",
+  "stops": [
+   [
+    11,
+    "White pushed e5. Where does the knight go?",
+    "...Ne4. Forward. It offers a trade when you have less space."
+   ],
+   [
+    13,
+    "He traded bishops. How do you take back?",
+    "...Qxe7. The queen guards the centre and you can castle long."
+   ],
+   [
+    21,
+    "Attack the base of his centre.",
+    "...f6. This is the break against e5 in every French structure."
+   ],
+   [
+    33,
+    "His pieces went back. Your centre is free. Push.",
+    "...e5. Your bad bishop is not bad any more, and his d-pawn is attacked."
+   ],
+   [
+    41,
+    "His queen and bishop attack your knight on c6. Guard it with a useful move.",
+    "...Rd6. The rook guards c6 and can swing to h6 or g6 along the row."
+   ],
+   [
+    57,
+    "Bring the last rook.",
+    "...Rg8. All your heavy pieces are on his king now."
+   ]
+  ],
+  "last": "First ...f6, then ...e5. When the French centre opens for Black, his pawns become attackers."
+ }
 }

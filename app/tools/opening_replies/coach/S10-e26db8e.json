@@ -1,0 +1,167 @@
+{
+ "pos": {
+  "t": "Torre: he asks the bishop early",
+  "line": "d4 Nf6 Nf3 e6 Bg5 h6 Bh4 c5 e3 Nc6",
+  "marks": [
+   "d4",
+   "c3",
+   "e4",
+   "h4",
+   "d3"
+  ],
+  "p": [
+   "He played ...h6 and ...c5. The pin is uncomfortable for him, the b2 pawn is a target for you to watch.",
+   "You build c3, Nbd2, Bd3 and then e4.",
+   "Level."
+  ]
+ },
+ "you": [
+  [
+   "Nbd2",
+   "Protects e4 and b3."
+  ],
+  [
+   "c3",
+   "The wall behind d4."
+  ],
+  [
+   "Bd3 and O-O",
+   "Development to the king's side."
+  ],
+  [
+   "exd4",
+   "After ...cxd4 you have the e-file."
+  ],
+  [
+   "e4",
+   "The break."
+  ],
+  [
+   "Re1 and Ne5",
+   "After exd4."
+  ]
+ ],
+ "them": [
+  [
+   "...Qb6",
+   "At b2. Answer with Qb3 or Rb1, not with a pawn grab."
+  ],
+  [
+   "...g5 and ...Nh5",
+   "He takes the bishop on h4. His king's side gets holes: f5 and h5."
+  ],
+  [
+   "...cxd4 and ...d6",
+   "He hits nothing. Go on with your plan."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "With everything ready.",
+   "Not when ...g5 and ...Nxe4 wins a pawn."
+  ],
+  [
+   "dxc5",
+   "When he has spent time on ...Qb6."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d3",
+   "Towards g6 and h7."
+  ],
+  [
+   "Knight on d2",
+   "e4, c4 or f1."
+  ],
+  [
+   "Rook on e1",
+   "On the file."
+  ]
+ ],
+ "bad": [
+  "The bishop on h4",
+  "Know whether you want g3 or the trade."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on e7",
+   "Then d6 and the dark squares count."
+  ],
+  [
+   "bad",
+   "Your bishop on h4 when he has to open his king for it",
+   "Take the squares instead."
+  ]
+ ],
+ "slips": [
+  [
+   "Ignoring b2",
+   "...Qb6 is his best move in many lines."
+  ],
+  [
+   "Be2 in a hurry",
+   "d3 is where the bishop has a job."
+  ]
+ ],
+ "end": "Even.",
+ "game": {
+  "auto": 1,
+  "t": "Fier, Alexandr plays your side",
+  "who": [
+   "Fier, Alexandr",
+   "Cunha, Lucas Aguiar",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/brasiliati-chess-open-2025/round-4/kdxLNy51/rj91P7FY",
+  "ev": "Brasilia+TI Chess Open 2025",
+  "m": "d4 Nf6 Nf3 e6 Bg5 h6 Bh4 c5 e3 Nc6 c3 d5 Nbd2 cxd4 exd4 Be7 Bd3 O-O O-O a5 Ne5 Nxe5 dxe5 Nd7 Bxe7 Qxe7 Re1 f6 exf6 Qxf6 Nf3 a4 a3 Ra5 Qe2 e5 Nxe5 Nxe5 Qxe5 Qxf2+ Kh1 Bf5 Rf1 Bxd3 Rxf2 Rxf2 Qe3 Rf1+ Rxf1 Bxf1 Qe6+",
+  "intro": "Fier, Alexandr (2565) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    12,
+    "The pawn went to d5. What do you play?",
+    "Nbd2. Develops the knight to d2. It looks at e4. The engine goes on 7. Nbd2 Qb6 8. Qc2 cxd4 9. exd4.",
+    []
+   ],
+   [
+    16,
+    "The bishop went to e7. What do you play?",
+    "Bd3. Develops the bishop to d3. It looks at e4. The engine goes on 9. Bd3 O-O 10. O-O Ne8 11. Bg3.",
+    [
+     "a4"
+    ]
+   ],
+   [
+    24,
+    "The knight went to d7. Your bishop on h4 is attacked. What do you play?",
+    "Bxe7. Takes the bishop on e7 and attacks the queen on d8. The engine goes on 13. Bxe7 Qxe7 14. Re1 Nc5 15. Bc2.",
+    [
+     "Bg3"
+    ]
+   ],
+   [
+    30,
+    "The queen took on f6. What do you play?",
+    "Nf3. Brings the knight to f3. It looks at d4 and e5. The engine goes on 16. Nf3 Nc5 17. Qd2 b6 18. Re3.",
+    []
+   ],
+   [
+    44,
+    "The bishop took on d3. Your rook on f1 is attacked. What do you play?",
+    "Rxf2. Takes the queen on f2 and protects the pawn on b2. Everything else is much weaker. The engine goes on 23. Rxf2 Rxf2 24. Qe3 Rxg2 25. Qxd3.",
+    []
+   ],
+   [
+    50,
+    "The bishop took on f1. What do you play?",
+    "Qe6+. Brings the queen to e6, gives check and attacks the pawn on d5. Everything else is much weaker. The engine goes on 26. Qe6+ Kh8 27. Qc8+ Kh7 28. Qf5+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Nbd2. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

@@ -116,5 +116,61 @@
    "Then Ng5 and O-O leave you passive."
   ]
  ],
- "end": "If you got his light bishop and e5 stands firm, it is playable, even with a pawn less."
+ "end": "If you got his light bishop and e5 stands firm, it is playable, even with a pawn less.",
+ "game": {
+  "t": "The bishop on g2",
+  "intro": "Black leaves a knight hanging and goes for the rook on h1 and the long diagonal instead.",
+  "who": [
+   "hanyabdo2",
+   "BIG_OM_NOM",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/K7X1oNfM",
+  "ev": "Lichess, Rated Rapid game 600+5",
+  "m": "e4 e5 Nf3 Nc6 Bc4 f5 d3 d6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 Nd5 Na5 Bb5+ c6 Nxf6+ Qxf6 Ba4 b5 Qd2 fxe4 dxe4 Bh3 Qxa5 Bxg2 Qc3 O-O Bb3+ Kh8 Rg1 Bxf3 Rg3 Bxe4 O-O-O Qxf2 Rdg1 Qf4+ Qd2 Qxd2+ Kxd2 g6 h4 d5 c3 Rf2+ Kc1 Raf8 Bd1 Rh2 h5 Rff2 hxg6 Rxb2 g7+ Kg8",
+  "stops": [
+   [
+    13,
+    "He traded on f6. Which piece takes back?",
+    "...Bxf6. The bishop. Your f-pawn stays ready to open the file."
+   ],
+   [
+    21,
+    "Your bishop check was answered, his bishop stands on a4.",
+    "...b5. Chase it. Your knight on a5 then has time."
+   ],
+   [
+    25,
+    "Your knight on a5 hangs. Is there something stronger than saving it?",
+    "...Bh3. The bishop attacks g2. He can take the knight, but then his king's side falls."
+   ],
+   [
+    27,
+    "He took the knight.",
+    "...Bxg2. Rook on h1 and knight on f3 are both attacked. One of them goes."
+   ],
+   [
+    29,
+    "No hurry. Who else should join?",
+    "...O-O. The rook on f8 makes the f-file deadly."
+   ],
+   [
+    35,
+    "His rook went to g3. What falls next?",
+    "...Bxe4. Another pawn, and the bishop rules the board from the centre."
+   ],
+   [
+    47,
+    "You are three pawns up. Where does the rook belong?",
+    "...Rf2+. The second row, with check."
+   ],
+   [
+    55,
+    "Trade or take?",
+    "...Rxb2. Take. His passed pawn on g7 alone is not dangerous, your king stands in front of it."
+   ]
+  ],
+  "last": "The Rousseau gives you the f-file. In this game it was worth more than a knight for three moves."
+ }
 }

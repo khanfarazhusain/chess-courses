@@ -1,0 +1,165 @@
+{
+ "pos": {
+  "t": "Albin: he has the bishop pair and a pawn",
+  "line": "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Nbd2 Bb4 a3 Bxd2+ Qxd2",
+  "marks": [
+   "e6",
+   "g4",
+   "d4",
+   "c4",
+   "e7"
+  ],
+  "p": [
+   "Your d-pawn cramps him. You gave the bishop for his knight, so you need quick play.",
+   "Hit c4 and castle long.",
+   "Honest word: he is better. Your time and the pawn d4 are what you have."
+  ]
+ },
+ "you": [
+  [
+   "...Be6",
+   "At c4."
+  ],
+  [
+   "...Bg4",
+   "At f3, the guard of d4 and the attacker of it."
+  ],
+  [
+   "...Nge7 and ...Ng6",
+   "At e5."
+  ],
+  [
+   "...Qd7 and ...O-O-O",
+   "Behind the d-pawn."
+  ],
+  [
+   "...a5",
+   "Stops b4."
+  ],
+  [
+   "...d3",
+   "Break his position when his king is in the centre."
+  ]
+ ],
+ "them": [
+  [
+   "b4 and Bb2",
+   "At d4. ...Nge7-g6 and ...Bg4."
+  ],
+  [
+   "e3",
+   "He breaks the spear. ...dxe3 and trade into an endgame, or ...Bg4."
+  ],
+  [
+   "Qg5",
+   "He attacks g7. Trade queens or ...h6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d3",
+   "With your rook on d8.",
+   "Not when the pawn is just lost."
+  ],
+  [
+   "...f6",
+   "Open the e-file when his king is on e1."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on g6",
+   "At e5 and f4."
+  ],
+  [
+   "Rook on d8",
+   "Behind the spear."
+  ],
+  [
+   "Bishop on g4",
+   "At f3."
+  ]
+ ],
+ "bad": [
+  "The pawn on d4",
+  "Strong in the middlegame. In the endgame it falls."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f3",
+   "d4 and e5."
+  ],
+  [
+   "bad",
+   "Queens",
+   "He has the bishops and the pawn."
+  ]
+ ],
+ "slips": [
+  [
+   "Castling short",
+   "e5 and the bishops look there."
+  ],
+  [
+   "Slow play",
+   "He needs three moves to be safe."
+  ]
+ ],
+ "end": "Difficult. Avoid it.",
+ "game": {
+  "auto": 1,
+  "t": "Rakotomaharo, Fy Antenaina plays your side",
+  "who": [
+   "Fomevor, Cephas Clinton",
+   "Rakotomaharo, Fy Antenaina",
+   "2024",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/13th-all-african-games--blitz-mixed-team/round-9/sKQ3gYHs/Ol82LpaB",
+  "ev": "13th All-African Games | Blitz Mixed Team",
+  "m": "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Nbd2 Qe7 Nb3 Bg4 e3 Nxe5 Nbxd4 O-O-O Qa4 Bxf3 Nxf3 Qb4+ Qxb4 Bxb4+ Ke2 Nxc4 a3 Be7 b3 Bf6 Rb1 Nd6 Bb2 Ne4 Bxf6 Ngxf6 h3 Nc3+",
+  "intro": "Rakotomaharo, Fy Antenaina (2430) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    11,
+    "The knight went to b3. What do you play?",
+    "...Bg4. Develops the bishop to g4. The engine goes on 6...Bg4 7. Nbxd4 Rd8 8. e3 Bxf3.",
+    []
+   ],
+   [
+    15,
+    "The knight took on d4. What do you play?",
+    "...O-O-O. Castles: the king is safer and the rook joins the game.",
+    [
+     "Nf6"
+    ]
+   ],
+   [
+    19,
+    "The knight took on f3. What do you play?",
+    "...Qb4+. Brings the queen to b4, gives check and attacks the queen on a4. The engine goes on 10...Qb4+ 11. Qxb4 Bxb4+ 12. Ke2 Nxc4.",
+    []
+   ],
+   [
+    23,
+    "The king went to e2. Your knight on e5 is attacked. What do you play?",
+    "...Nxc4. Takes the pawn on c4. The engine goes on 12...Nxc4 13. g3 Nf6 14. a3 Be7.",
+    []
+   ],
+   [
+    29,
+    "The rook went to b1. Your knight on c4 is attacked. What do you play?",
+    "...Nd6. Moves the knight away from the attack, to d6. It looks at e4. The engine goes on 15...Nd6 16. g3 Ne4 17. Bh3+ Kb8.",
+    []
+   ],
+   [
+    35,
+    "The pawn went to h3. What do you play?",
+    "...Nc3+. Brings the knight to c3, gives check and attacks the rook on b1. Everything else is much weaker. The engine goes on 18...Nc3+ 19. Ke1 Nxb1 20. Ne5 Rd5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Be6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

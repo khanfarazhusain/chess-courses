@@ -116,5 +116,43 @@
    "You lose the pawn that holds everything."
   ]
  ],
- "end": "Your pawns on e3 and f4 leave e4 and e3 soft. Trade into an endgame only after e4 has been played."
+ "end": "Your pawns on e3 and f4 leave e4 and e3 soft. Trade into an endgame only after e4 has been played.",
+ "game": {
+  "n": 340,
+  "t": "Nepomniachtchi opens the centre after f4",
+  "intro": "White plays a Dutch with a move more. When Black takes space, he removes the pawn on d4.",
+  "stops": [
+   [
+    12,
+    "Black pushed ...d4. Where does your knight go?",
+    "Ne4. In the centre, and then c3 attacks his pawn."
+   ],
+   [
+    14,
+    "Attack the head of his chain.",
+    "c3. His pawn on d4 is far from home. Make him decide."
+   ],
+   [
+    18,
+    "He took with the knight on d4. And you?",
+    "Nxd4. Trade. Then his bishop stands on d4 and e3 comes with time."
+   ],
+   [
+    22,
+    "You chased the bishop back. Take the centre.",
+    "d4. Now you have the better pawns in the middle and a safe king."
+   ],
+   [
+    44,
+    "Put your rook on a file.",
+    "Rc1. It looks at c6 and supports b4."
+   ],
+   [
+    48,
+    "He sacrificed a knight on d4. Take?",
+    "exd4. Yes. He gets two pawns at most, and your bishops control the board."
+   ]
+  ],
+  "last": "In Bird's Opening the break c3 (or e4) matters as much as the attack. f4 alone does not win."
+ }
 }

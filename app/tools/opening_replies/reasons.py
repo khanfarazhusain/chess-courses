@@ -1,4 +1,5 @@
-"""why(board, move): the sentence of build_trainer.why, and where that only names the square ("Develops the bishop to c4."), what the piece does there.
+"""why(board, move): the sentence of build_trainer.why, and where that only names the square ("Develops the bishop to c4.") or the capture
+("Takes back on d4."), what the piece does there, what the capture wins or what it opens.
 Every addition is checked on the board."""
 import re
 import sys
@@ -20,10 +21,91 @@ def names(s):
     return s[0] if len(s) == 1 else ', '.join(s[:-1]) + ' and ' + s[-1]
 
 
+TAKES = re.compile(r'^Takes (back on|the \w+ on) \w\d\.$')
+VALUE = {1: 1, 2: 3, 3: 3, 4: 5, 5: 9, 6: 100}
+
+
 def why(b, mv):
     t = plain(b, mv)
-    x = more(b, mv) if BARE.match(t) else ''
+    x = (more(b, mv) or other(b, mv)) if BARE.match(t) else take(b, mv, t.startswith('Takes back')) if TAKES.match(t) else ''
     return t[:-1] + x + '.' if x else t
+
+
+def take(b, mv, back):
+    """What a plain capture wins or opens."""
+    me, to, pt = b.turn, mv.to_square, b.piece_type_at(mv.from_square)
+    got = b.piece_type_at(to) or 1
+    a = b.copy(stack=False)
+    a.push(mv)
+    f0, f1 = chess.square_file(mv.from_square), chess.square_file(to)
+    if not back:
+        if not a.attackers(not me, to):
+            return ': nobody guards it' if pt != chess.KING else ': it is free'
+        if VALUE[got] > VALUE[pt] and pt != 6:
+            return f', which is worth more than the {NAME.get(pt, "pawn")}'
+    if pt == chess.PAWN:
+        out = []
+        if abs(f1 - 3.5) < abs(f0 - 3.5):
+            out.append('the pawn comes closer to the centre')
+        if not any(a.piece_at(chess.square(f0, k)) == chess.Piece(1, me) for k in range(8)) and any(
+                chess.square_file(r) == f0 for r in a.pieces(chess.ROOK, me)):
+            out.append(f'the {chess.FILE_NAMES[f0]}-file opens for the rook')
+        line = [s for s in a.pieces(chess.BISHOP, me) | a.pieces(chess.QUEEN, me) if len(a.attacks(s)) >= len(b.attacks(s)) + 2]
+        if line and len(out) < 2:
+            s = line[0]
+            out.append(f'a line opens for the {NAME[a.piece_type_at(s)]} on {sq(s)}')
+        if out:
+            return ': ' + ' and '.join(out[:2])
+    if pt in (2, 3) and chess.square_rank(mv.from_square) == (0 if me else 7):
+        return f', and the {NAME[pt]} is developed'
+    see = [s for s in a.attacks(to) if s in CENTRE]
+    if pt in (2, 3) and to in CENTRE:
+        return f', and the {NAME[pt]} stands in the centre'
+    if pt == chess.QUEEN and to in CENTRE and not any(a.attackers(not me, to)):
+        return ', and the queen is strong in the centre'
+    if pt == chess.ROOK:
+        return ', and the rook is active' if not any(a.piece_at(chess.square(f1, k)) == chess.Piece(1, me) for k in range(8)) else ''
+    if pt in (2, 3, 5) and len(see) >= 1:
+        return f'. The {NAME[pt]} now looks at {names(see)}'
+    if back and VALUE[got] == VALUE[pt] or not back and VALUE[got] == VALUE[pt]:
+        return ': an even trade'
+    return ''
+
+
+def other(b, mv):
+    """Small true reasons for a quiet move that more() has no word for."""
+    me, pt, to, frm = b.turn, b.piece_type_at(mv.from_square), mv.to_square, mv.from_square
+    a = b.copy(stack=False)
+    a.push(mv)
+    if pt == chess.KING:
+        if b.is_check():
+            return ', out of the check'
+        f = chess.square_file(frm)
+        if not any(b.piece_at(chess.square(f, k)) == chess.Piece(1, me) for k in range(8)):
+            return f', away from the open {chess.FILE_NAMES[f]}-file'
+        if chess.square_distance(to, chess.D4) < chess.square_distance(frm, chess.D4) and not a.pieces(5, not me):
+            return ', closer to the centre: without queens the king can work'
+        if chess.square_file(to) in (0, 1, 6, 7):
+            return ', where it is safer'
+        return ''
+    for s in a.pieces(chess.ROOK, me):                         # a rook or bishop behind it gets room
+        if frm in b.attacks(s) and len(a.attacks(s)) > len(b.attacks(s)):
+            return f', and the rook on {sq(s)} gets more room'
+    for s in a.pieces(chess.BISHOP, me) | a.pieces(chess.QUEEN, me):
+        if s != to and frm in b.attacks(s) and len(a.attacks(s)) > len(b.attacks(s)) + 1:
+            return f', and a line opens for the {NAME[a.piece_type_at(s)]} on {sq(s)}'
+    weak = [s for s in a.attacks(to) if a.color_at(s) == (not me) and not b.attacks(frm) & chess.SquareSet([s])]
+    if weak:
+        s = max(weak, key=lambda s: VALUE[a.piece_type_at(s)] % 100)
+        return f'. It looks at the {NAME.get(a.piece_type_at(s), "pawn" if a.piece_type_at(s) == 1 else "king")} on {sq(s)}'
+    own = [s for s in a.attacks(to) if a.color_at(s) == me and a.piece_type_at(s) in (1, 2, 3, 4) and s not in b.attacks(frm) and len(a.attackers(me, s)) == 1]
+    if own:
+        return f' and guards {sq(own[0])}'
+    if pt in (2, 3, 5) and len(a.attacks(to)) > len(b.attacks(frm)) + 2:
+        return f', where it has more squares ({len(a.attacks(to))} instead of {len(b.attacks(frm))})'
+    if pt in (3, 5) and chess.square_rank(to) <= 2 if me else pt in (3, 5) and chess.square_rank(to) >= 5:
+        return ', a safe square behind the pawns' if not any(a.attackers(not me, to)) else ''
+    return ''
 
 
 def more(b, mv):

@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "Space on the queen's side without weakness",
+  "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 a6 e3 b5 b3 Bg4 Be2 e6 h3 Bh5 O-O Nbd7",
+  "marks": [
+   "a6",
+   "b5",
+   "c4",
+   "h5",
+   "e5"
+  ],
+  "p": [
+   "With ...a6 and ...b5 you took space and attacked c4. The bishop is outside the chain.",
+   "White has a bit more centre. You have a flexible position without weak pawns.",
+   "The question is who opens the c-file and when."
+  ]
+ },
+ "you": [
+  [
+   "...Be7 and ...O-O",
+   "Finish development."
+  ],
+  [
+   "...Qb8 or ...Qc7",
+   "The queen guards b5 and looks at e5."
+  ],
+  [
+   "...bxc4",
+   "When it opens the b-file for your rook."
+  ],
+  [
+   "...c5",
+   "The second lever: it hits d4."
+  ],
+  [
+   "...Bxe2 after Ne5",
+   "Trade the light bishops. His light squares are then weaker."
+  ]
+ ],
+ "them": [
+  [
+   "Ne5",
+   "He offers trades. Two pairs off is good for you."
+  ],
+  [
+   "c5",
+   "He closes the side. Then play in the centre with ...e5 or ...Ne4."
+  ],
+  [
+   "a4",
+   "He attacks b5. ...b4 chases the knight."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "After castling.",
+   "Not when dxc5 and cxd5 leaves d5 alone."
+  ],
+  [
+   "...e5",
+   "When his knight left f3.",
+   "Not when your light squares f5 and d5 fall."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on h5 or g6",
+   "Outside."
+  ],
+  [
+   "Knight on d7",
+   "Behind both levers."
+  ],
+  [
+   "Rook on c8",
+   "Behind the c-pawn."
+  ]
+ ],
+ "bad": [
+  "The queen on d8",
+  "She needs c7 or b8, both are fine."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on h5 for the knight on f3 or the bishop on e2",
+   "Your pawns stand on light squares, so this bishop is not a loss."
+  ],
+  [
+   "bad",
+   "The dark bishop for a knight",
+   "It is your good one."
+  ]
+ ],
+ "slips": [
+  [
+   "...h6 and other spare moves",
+   "c5 then leaves you without a plan."
+  ],
+  [
+   "Taking on c4 with the d-pawn by habit",
+   "Ask which file you open."
+  ]
+ ],
+ "end": "Solid. A weak pawn on c4 or b3 in his camp is your target.",
+ "game": {
+  "auto": 1,
+  "t": "Utegaliyev, Azamat plays your side",
+  "who": [
+   "Abdurakhmonov, Mukhammadali",
+   "Utegaliyev, Azamat",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/namangan-open/round-3/glSPleu7/LutaVSqe",
+  "ev": "Namangan Open",
+  "m": "d4 d5 c4 c6 Nc3 Nf6 Nf3 a6 e3 b5 b3 Bg4 Be2 e6 h3 Bh5 O-O Bd6 Bb2 Nbd7 Nd2 Bg6 c5 Bc7 f4 b4 Na4 a5 a3 O-O Qe1 Rb8 Bc1 Ne4 axb4 Rxb4 Nxe4 Bxe4 Bd1 Rb8 Nc3 Bg6 Ne2 f6 Bd2 Ra8 Bc3 Re8 Ng3 e5 Qd2 exf4 exf4 f5 Bc2 Qf6 Kh2 h5 Nh1 Qd8 Ng3 Rf8 Rf2 h4 Nf1 Nf6 Kg1 Ne4 Bxe4 fxe4 Qe2 Rxf4 Rxf4 Bxf4 Ne3 Rb8 Bxa5 Qg5 Ng4 Rxb3 Qa6 Bf5 Qxc6 Bxg4 hxg4 Be3+ Kh1 Bxd4 Rf1 Kh7 Qc8 e3 c6 e2 Re1 Bf2 Ra1 Ra3 Rb1 Rxa5 Qf8 e1=Q+ Rxe1 Bxe1 c7 Bg3",
+  "intro": "Utegaliyev, Azamat (2440) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    21,
+    "The knight went to d2. What do you play?",
+    "...Bg6. Brings the bishop to g6. It looks at e4. The engine goes on 11...Bg6 12. Nf3 Qb8 13. c5 Bc7.",
+    []
+   ],
+   [
+    45,
+    "The bishop went to d2. What do you play?",
+    "...Ra8. Brings the rook to a8 and supports the pawn on a5.",
+    []
+   ],
+   [
+    63,
+    "The rook went to f2. What do you play?",
+    "...h4. Moves the pawn to h4 and attacks the knight on g3. The engine goes on 32...h4 33. Nf1 Nf6 34. Kg1 Ne4.",
+    []
+   ],
+   [
+    83,
+    "The queen took on c6. What do you play?",
+    "...Bxg4. Takes the knight on g4. The engine goes on 42...Bxg4 43. hxg4 Be3+ 44. Kh1 Kh7.",
+    []
+   ],
+   [
+    93,
+    "The pawn went to c6. What do you play?",
+    "...e2. Moves the pawn to e2 and attacks the rook on f1. The engine goes on 47...e2 48. Re1 Bf2 49. Bd2 Qe5.",
+    []
+   ],
+   [
+    105,
+    "The pawn went to c7. What do you play?",
+    "...Bg3. Brings the bishop to g3 and attacks the pawn on c7. The engine goes on 53...Bg3 54. Qf1 Bxc7 55. g3 Bxg3.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Be7 and ...O-O. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

@@ -117,5 +117,43 @@
    "gxf3 gives him a guard of e4 and two bishops."
   ]
  ],
- "end": "Equal. The hole on b4 and his pawn on a4 are for you. A knight on b4 or d5 is worth a lot."
+ "end": "Equal. The hole on b4 and his pawn on a4 are for you. A knight on b4 or d5 is worth a lot.",
+ "game": {
+  "n": 28049,
+  "t": "Solid pieces, one tactic",
+  "intro": "Black has less space. He trades queens, holds the light squares and waits.",
+  "stops": [
+   [
+    15,
+    "All minor pieces come out. What is next?",
+    "...Nbd7. It supports ...e5 or ...c5 and guards f6."
+   ],
+   [
+    19,
+    "White looks at b7 and b4. Guard your bishop.",
+    "...a5. The bishop on b4 stands firm and he cannot chase it with the pawn."
+   ],
+   [
+    25,
+    "Queens can go. Good for you?",
+    "...Qxb3. Yes. With less space you like trades, and White's queenside is weak on a4."
+   ],
+   [
+    29,
+    "Your bishop is attacked. Where does it do most work?",
+    "...Ba6. It holds e2 and d3, so White's king has no simple home."
+   ],
+   [
+    43,
+    "White left d4 with one guard. Calculate.",
+    "...Rxd4. You take the pawn. If he takes on a5, your bishop comes to c5, guards the rook and looks at his king."
+   ],
+   [
+    49,
+    "The bishop on d4 and the knight on b6 work together. What now?",
+    "...Bxe3+. Then the knight forks from c4. Two checks win a piece."
+   ]
+  ],
+  "last": "The Slav is not passive. When White leaves pieces without a guard, ...Nb6 and ...Bc5 come quickly."
+ }
 }

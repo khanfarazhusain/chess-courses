@@ -116,5 +116,56 @@
    "...Ng4 and ...Qb6 against f2 is a known trick."
   ]
  ],
- "end": "He is happy if he gets there. Only when d6 or the c-file brings a pawn back, it is level."
+ "end": "He is happy if he gets there. Only when d6 or the c-file brings a pawn back, it is level.",
+ "game": {
+  "t": "The rook that is taken on d7",
+  "intro": "Everything a Morra player wants: queen on e2, rooks on the open files, e5 and a shot on d7.",
+  "who": [
+   "Julian Martinez Zuluaica",
+   "Leonardo Jesus Ramirez Andrade",
+   "2023",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/ascun-national-university-games-2023-open-classic-chess/round-5/wKJwryxN/L6jXHPA6",
+  "ev": "ASCUN National University Games 2023 Open Classic Chess",
+  "m": "e4 c5 Nf3 d6 d4 cxd4 c3 dxc3 Nxc3 Nc6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 Bd7 Bf4 Qb8 e5 dxe5 Nxe5 Nxe5 Bxe5 Qc8 Bxf6 Bxf6 Ne4 Be7 Rxd7 Kxd7 Bb5+ Kc7 Rc1+ Kb6 Rxc8 Raxc8 g3 Rc1+ Kg2 Rhc8 Bd7 R8c2 Qe3+ Kc7 Ba4",
+  "stops": [
+   [
+    18,
+    "The queen on e2 and the rook on d1 are in place. Which piece is missing?",
+    "Bf4. It looks at d6. Now e5 is a threat."
+   ],
+   [
+    20,
+    "Open the centre.",
+    "e5. His king is still on e8 and the rook on d1 looks at d6 and d7."
+   ],
+   [
+    22,
+    "Take back with what?",
+    "Nxe5. Pieces in the centre. The knight attacks d7 and f7."
+   ],
+   [
+    28,
+    "Your last knight has to join.",
+    "Ne4. It attacks f6 and looks at d6. His king has no time to castle."
+   ],
+   [
+    30,
+    "There is a guard on d7 that holds everything.",
+    "Rxd7. Give the rook for the bishop. The king has to come out."
+   ],
+   [
+    32,
+    "Give a check with the next piece.",
+    "Bb5+. The king cannot go back to safety, and the c-file is open for your rook."
+   ],
+   [
+    34,
+    "He went to c7. Where is his queen?",
+    "Rc1+. King and queen stand on the same file. You win the queen."
+   ]
+  ],
+  "last": "The pattern is always the same: rooks to d1 and c1, the push e5, and a sacrifice on d7 or e6 before he castles."
+ }
 }

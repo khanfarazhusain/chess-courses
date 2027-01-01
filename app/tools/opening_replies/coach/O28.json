@@ -121,5 +121,43 @@
    "If he wins c7 and you win the king, the pawn was nothing."
   ]
  ],
- "end": "A locked endgame is bad for you: his queenside pawns break through. Keep queens and keep going forward."
+ "end": "A locked endgame is bad for you: his queenside pawns break through. Keep queens and keep going forward.",
+ "game": {
+  "n": 10769,
+  "t": "Kasparov runs on the king's side",
+  "intro": "The model of the King's Indian: White plays on the left, Black on the right, and the king is worth more.",
+  "stops": [
+   [
+    23,
+    "White plays b4. Do you answer there?",
+    "...Kh8. No. You make room for the knight and the rook on g8. Your play is on the other side."
+   ],
+   [
+    27,
+    "White brought the knight to b3. One trade on his side is useful. Which?",
+    "...axb4. After this your rook on a8 is active without moving."
+   ],
+   [
+    29,
+    "Start the attack.",
+    "...g5. The chain f4-g5-g4 is your plan in every game with a closed centre."
+   ],
+   [
+    37,
+    "His queen is far away on a7. Do it now.",
+    "...g4. The pawn opens the lines to his king. His queen needs three moves to come back."
+   ],
+   [
+    47,
+    "Your bishop on g7 was bad. How did it become good?",
+    "...Bh4. It trades for the bishop on e1, the best defender of the dark squares."
+   ],
+   [
+    53,
+    "The last attacker comes.",
+    "...Qg5. Queen, rook and knight look at g2 and h3. He has nobody left to defend."
+   ]
+  ],
+  "last": "Do not answer on the queenside. Count moves: who comes first to the king?"
+ }
 }

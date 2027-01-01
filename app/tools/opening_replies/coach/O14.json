@@ -116,5 +116,43 @@
    "Without it White has a free attack. Play it by move 5."
   ]
  ],
- "end": "If you win d4 or trade his good bishop, the endgame is good for you. If you are left with a bishop behind e6 and d5 against a knight on d4, it is hard."
+ "end": "If you win d4 or trade his good bishop, the endgame is good for you. If you are left with a bishop behind e6 and d5 against a knight on d4, it is hard.",
+ "game": {
+  "n": 5494,
+  "t": "Take on b2 and live",
+  "intro": "The queen goes alone for a pawn. This works only because every move after it has a point.",
+  "stops": [
+   [
+    11,
+    "White has a big centre. Who should attack it now?",
+    "...Nc6. Pressure on d4. The pawns c5 and the knight work together."
+   ],
+   [
+    17,
+    "The pawn on b2 has no guard. Do you dare?",
+    "...Qxb2. Yes. You calculated the way back: after Rb1 the queen goes to a3."
+   ],
+   [
+    25,
+    "He took on d7 with check. Who takes back?",
+    "...Bxd7. Your bad bishop gets a life, and the king can still castle."
+   ],
+   [
+    35,
+    "White pushes f5 against your king. What is your answer?",
+    "...Bc5. Trade his strong bishop on d4. Without it his attack has no base."
+   ],
+   [
+    39,
+    "Three of his pawns look at your king. How do you close it?",
+    "...Be6. The bishop blocks the e-file in front of your king. Now you can castle with an extra pawn."
+   ],
+   [
+    51,
+    "Queens are off. Where does your rook belong?",
+    "...Rxc2. On the second row with a pawn. Your passed d-pawn is ready to run."
+   ]
+  ],
+  "last": "A pawn on b2 may be taken, if the queen has a way home and the centre is closed."
+ }
 }

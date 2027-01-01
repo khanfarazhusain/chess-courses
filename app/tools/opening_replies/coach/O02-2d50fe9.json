@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "A knight in the centre for a queen on the loose",
+  "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4 c3 b5 Bf1 Nxd5 Ne4 Qh4 Ng3 Bg4 f3",
+  "marks": [
+   "d4",
+   "g3",
+   "e5",
+   "h4",
+   "b5"
+  ],
+  "p": [
+   "You have hit everything at once: the knight on d4, the bishop on g4 and the pawn on b5 are all attacked, and your queen pins the knight on g3.",
+   "White has not one piece developed on the queen's side and his king is on e1. You must use this now. In two quiet moves he takes everything.",
+   "You will give a piece. What you get: an open king, the e-file and quick moves with a threat."
+  ]
+ },
+ "you": [
+  [
+   "...e4",
+   "The key move. It opens the diagonal for the other bishop to g3, and the pawn on f3 loses its strength."
+  ],
+  [
+   "...Bd6",
+   "The bishop aims at g3. With the queen this is the real threat."
+  ],
+  [
+   "...exf3",
+   "Opens the e-file towards his king."
+  ],
+  [
+   "...O-O-O or ...Kd8 and ...Re8",
+   "The rook must come to e8 quickly."
+  ],
+  [
+   "...Nxc2+ only with a reason",
+   "Check first if the knight does more in the centre."
+  ]
+ ],
+ "them": [
+  [
+   "cxd4",
+   "He takes the piece. Do not take back at once. Open lines with ...exf3 or ...Bd6."
+  ],
+  [
+   "Bxb5+",
+   "He gives a check and wins a pawn. Your king goes to d8, where it is not worse than on e8."
+  ],
+  [
+   "Qb3 or Qe2",
+   "He wants to give the piece back for peace. Then count: two pawns for the piece and an attack is fine for you."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e4",
+   "At once, in this position.",
+   "Not after he has castled."
+  ],
+  [
+   "...f5",
+   "Later, to hold e4 and open the f-file.",
+   "Not while your king can get a check on h5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d6",
+   "Against g3 and h2."
+  ],
+  [
+   "Rook on e8",
+   "On the file of his king."
+  ],
+  [
+   "Queen on h4",
+   "She keeps the knight on g3 pinned."
+  ]
+ ],
+ "bad": [
+  "The bishop on g4",
+  "It is attacked by f3. Do not save it first. The attack in the centre comes before the piece."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your dark bishop for his knight on g3",
+   "His last defender goes, and the h-pawn must take."
+  ],
+  [
+   "bad",
+   "Queens",
+   "White is left with an extra piece."
+  ]
+ ],
+ "slips": [
+  [
+   "Retreating",
+   "...Bd7 or ...Nf5 looks natural, but White takes b5 with check and keeps the better game."
+  ],
+  [
+   "Using this line without knowing it",
+   "It works by memory and speed. If you like calm games, choose 5...Na5."
+  ]
+ ],
+ "end": "You do not want an endgame here. If queens leave the board, you need at least two pawns for the piece.",
+ "game": {
+  "auto": 1,
+  "t": "Priasmoro, Novendra plays your side",
+  "who": [
+   "Chakrabarty, Reyaansh",
+   "Priasmoro, Novendra",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/1st-berjaya-global-chess-open-2026-masters/round-4/fw0ddiV9/K2xaBNAw",
+  "ev": "1st Berjaya Global Chess Open 2026 - Masters",
+  "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nd4 c3 Nxd5 cxd4 Qxg5 Bxb5+ Kd8 O-O exd4 Qf3 Rb8 d3 Qf5 Qxf5 Bxf5 Bc4 Nb4 a3 Nxd3 Bxd3 Bxd3 Rd1 Bxb1 Rxb1 c5 b4 Bd6 Bb2 Re8 Kf1 Re5 Ba1 Rd5 Rbc1 Ke7 Rc4 cxb4 axb4 Rxb4 Rxb4 Bxb4 Rxd4 Rxd4 Bxd4 a5 Bxg7 Ke6 Ke2 Bd6 Kd3 Be5 Bf8 Kd5 h4 a4 h5 Bb2 h6 Bd4 f4 f5 Bg7 Bc5 Be5 Bf8 Bg7 Bd6 g3 Bc5 Kc3 Ke4 Bf6 Bf2 Kb4 Bxg3 Kxa4 Bxf4 Bg7 Be3 Kb4 Kd3",
+  "intro": "Priasmoro, Novendra (2422) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    15,
+    "The pawn took on d4. What do you play?",
+    "...Qxg5. Takes the knight on g5 and protects the pawn on e5. Everything else is much weaker.",
+    []
+   ],
+   [
+    21,
+    "The queen went to f3. What do you play?",
+    "...Rb8. Brings the rook to b8 and attacks the bishop on b5.",
+    []
+   ],
+   [
+    27,
+    "The bishop went to c4. Your knight on d5 is attacked. What do you play?",
+    "...Nb4. Moves the knight away from the attack, to b4. It looks at d5.",
+    []
+   ],
+   [
+    35,
+    "The rook took on b1. What do you play?",
+    "...c5. Fights for the centre from the side and protects the pawn on d4.",
+    []
+   ],
+   [
+    47,
+    "The rook went to c4. What do you play?",
+    "...cxb4. Takes the pawn on b4 and attacks the pawn on a3. The engine goes on 24...cxb4 25. axb4 Rxb4 26. Rxb4 Bxb4.",
+    []
+   ],
+   [
+    69,
+    "The pawn went to h6. What do you play?",
+    "...Bd4. Brings the bishop to d4 and attacks the pawn on f2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...e4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

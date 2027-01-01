@@ -117,5 +117,48 @@
    "You lose the race there anyway."
   ]
  ],
- "end": "He wins endgames, because he has gained space on the queenside. So keep queens and keep attacking."
+ "end": "He wins endgames, because he has gained space on the queenside. So keep queens and keep attacking.",
+ "game": {
+  "n": 10119,
+  "t": "Hit the centre when it is too big",
+  "intro": "Black takes all the space. White opens the game with d4 and his bishop on g2 wakes up.",
+  "stops": [
+   [
+    14,
+    "You played e4. Who supports it?",
+    "Re1. The rook stands behind the pawn."
+   ],
+   [
+    16,
+    "He takes space with ...b5 and leaves the centre. Open it?",
+    "exd5. Yes. Your bishop on g2 and the rook on e1 look down open lines."
+   ],
+   [
+    30,
+    "Your pieces are ready. His pawns are far forward. Break.",
+    "d4. Now c5, e5 and b4 are all attacked."
+   ],
+   [
+    34,
+    "Take back on d4.",
+    "cxd4. The c-file opens for your rook on c1."
+   ],
+   [
+    38,
+    "Queens have work too. Which square?",
+    "Qb3. It pins the knight on d5 to the rook on f7 and looks at b7."
+   ],
+   [
+    44,
+    "The knight on e4 can jump.",
+    "Nc5. It attacks the queen on e6 and the bishop on b7."
+   ],
+   [
+    48,
+    "Three pieces of his stand badly. Attack the rook.",
+    "Ba5. The rook on d8 has to move. You win time with every move."
+   ]
+  ],
+  "last": "The King's Indian Attack is not only e5 and h4. If Black goes too far with pawns, open the centre."
+ }
 }

@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "You invite d5",
+  "line": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O Nc6",
+  "marks": [
+   "d5",
+   "e5",
+   "c6",
+   "e6",
+   "d4"
+  ],
+  "p": [
+   "Your knight on c6 asks: what will you do with the centre? White plays d5 and your knight goes back. He wins space, you win targets.",
+   "His pawn on d5 opens the long diagonal for your bishop on g7. It also gives you something to hit.",
+   "White is somewhat better because of space. Your plan must be to trade or break his centre."
+  ]
+ },
+ "you": [
+  [
+   "...Nb8 after d5",
+   "It sounds strange but it is right. The knight comes again via d7 or a6 to c5."
+  ],
+  [
+   "...c6 or ...e6",
+   "Attack d5. Open the e-file or the c-file."
+  ],
+  [
+   "...a5",
+   "Before ...Na6-c5, so that b4 is not possible."
+  ],
+  [
+   "...Re8",
+   "After ...e6 and the trade on d5."
+  ],
+  [
+   "...Bg4",
+   "Trade it for the knight on f3, you have less room."
+  ]
+ ],
+ "them": [
+  [
+   "h3",
+   "He takes g4 away from the bishop. Use d7 and hit the centre."
+  ],
+  [
+   "Be3 and Qd2",
+   "He plans Bh6. Play ...Re8 and, if you like, keep the bishop on h8."
+  ],
+  [
+   "a4 and Nd4",
+   "He takes more space. ...c5 or ...Nc5 stops him."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e6",
+   "When you can take on d5 with a pawn or open the e-file.",
+   "Not when dxe6 leaves d6 weak with no activity."
+  ],
+  [
+   "...c6",
+   "With ...Qb6 or ...Qa5 next.",
+   "Not if dxc6 bxc6 and e5 breaks you."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c5",
+   "Against e4 and d3."
+  ],
+  [
+   "Bishop on g7",
+   "Open diagonal."
+  ],
+  [
+   "Rook on e8",
+   "Opposite e4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "It waits. g4 for a trade is its best career."
+ ],
+ "trades": [
+  [
+   "good",
+   "Any one pair of minor pieces",
+   "With less space each trade is a relief."
+  ],
+  [
+   "bad",
+   "The dark bishop",
+   "The long diagonal is your only open line."
+  ]
+ ],
+ "slips": [
+  [
+   "...Na5",
+   "b4 and the knight has a bad time."
+  ],
+  [
+   "...Nb4",
+   "a3 and it goes back with a loss of time."
+  ]
+ ],
+ "end": "Slightly worse because of space. A knight on c5 against a bad bishop behind e4 and d5 is good for you.",
+ "game": {
+  "auto": 1,
+  "t": "Bauer, Christian plays your side",
+  "who": [
+   "Kaczmarczyk, Dennis",
+   "Bauer, Christian",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/swiss-championship-2023--masters/round-6/4loDAE0j/CsI86goM",
+  "ev": "Swiss Championship 2023 | Masters",
+  "m": "e4 Nc6 Nf3 d6 d4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O d5 Nb8 Be3 c6 a4 Bg4 h3 Bxf3 Bxf3 Qa5 Qd2 Rc8 Rfe1 Nbd7 Bd4 Nb6 dxc6 bxc6 e5 Nc4 Qe2 Nxe5 Bxe5 dxe5 g3 Rab8 Nd1 Nd5 c3 f5 Qc4 e4 Bg2 Bf6 b4 Qc7 a5 Kg7 Rc1 h5 Rc2 h4 g4 Rd8 gxf5 gxf5 Ne3 Nxe3 fxe3 Qg3 Kf1 Bg5 Qc5 Rd5 Qxa7 Rbd8 Rce2 Rd2 Qa6 Bxe3",
+  "intro": "Bauer, Christian (2590) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    19,
+    "The pawn went to h3. Your bishop on g4 is attacked. What do you play?",
+    "...Bxf3. Takes the knight on f3 and attacks the pawn on e4. The engine goes on 10...Bxf3 11. Bxf3 Qa5 12. Qd2 Nbd7.",
+    []
+   ],
+   [
+    33,
+    "The queen went to e2. Your knight on c4 is attacked. What do you play?",
+    "...Nxe5. Takes the pawn on e5. Everything else is much weaker.",
+    []
+   ],
+   [
+    47,
+    "The pawn went to b4. Your queen on a5 is attacked. What do you play?",
+    "...Qc7. Moves the queen away from the attack, to c7 and guards c6. The engine goes on 24...Qc7 25. Rc1 e6 26. a5 h5.",
+    []
+   ],
+   [
+    61,
+    "The pawn took on e3. What do you play?",
+    "...Qg3. Brings the queen to g3, pins the bishop on g2 and attacks the rook on e1. The engine goes on 31...Qg3 32. Kf1 Bg5 33. Rce2 Rd6.",
+    []
+   ],
+   [
+    67,
+    "The queen took on a7. What do you play?",
+    "...Rbd8. Brings the rook to d8, on the open file. Everything else is much weaker. The engine goes on 34...Rbd8 35. a6 Rd1 36. Re2 R8d2.",
+    []
+   ],
+   [
+    71,
+    "The queen went to a6. What do you play?",
+    "...Bxe3. Takes the pawn on e3. Everything else is much weaker. The engine goes on 36...Bxe3 37. Qc4 Qf4+ 38. Bf3 Qxf3+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nb8 after d5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

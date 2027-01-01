@@ -1,0 +1,164 @@
+{
+ "pos": {
+  "t": "His queen in the centre, your knight pinned",
+  "line": "e4 e5 Nf3 Nc6 c3 d5 exd5 Qxd5 d4 Bg4",
+  "marks": [
+   "d5",
+   "d4",
+   "g4",
+   "f3",
+   "e5"
+  ],
+  "p": [
+   "Black answered at once in the centre. His queen on d5 is hard to chase: your own pawn stands on c3, so Nc3 is not possible.",
+   "He pins your knight on f3 and attacks d4 a third time. You must break the pin before anything else.",
+   "The engine calls it equal, with a tiny plus for him. So play simple moves."
+  ]
+ },
+ "you": [
+  [
+   "Be2",
+   "Unpins the knight and prepares castling."
+  ],
+  [
+   "O-O",
+   "The king goes away and the rook comes to e1 or d1."
+  ],
+  [
+   "h3",
+   "Ask the bishop. After ...Bh5 it cannot go back to e6."
+  ],
+  [
+   "cxd4 after ...exd4",
+   "Take with the pawn. Then c3 is free for your knight, which attacks the queen."
+  ],
+  [
+   "Nc3",
+   "With time on the queen. This is the reward."
+  ]
+ ],
+ "them": [
+  [
+   "...O-O-O",
+   "He presses d4 with the rook. Castle yourself and open the c-file against his king."
+  ],
+  [
+   "...e4",
+   "He pushes the knight. Go to e5 or d2 with an attack on his bishop."
+  ],
+  [
+   "...Bxf3",
+   "He gives a bishop to win d4. Take with the bishop: it hits his queen."
+  ]
+ ],
+ "breaks": [
+  [
+   "c4",
+   "To chase the queen when d4 is guarded.",
+   "Not when d4 then falls."
+  ],
+  [
+   "d5",
+   "After Nc3, to win space with time.",
+   "Not while his rook stands on d8 and wins the pawn."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on e2 then f3",
+   "Against d5 and b7."
+  ],
+  [
+   "Knight on c3",
+   "After cxd4 it hits the queen."
+  ],
+  [
+   "Queen on b3 or a4",
+   "She attacks b7 or the knight on c6 when his king is long."
+  ]
+ ],
+ "bad": [
+  "The knight on b1",
+  "c3 blocks it until you trade on d4. Nbd2 is too slow here."
+ ],
+ "trades": [
+  [
+   "good",
+   "The light bishops",
+   "His queen loses her helper and d4 is safer."
+  ],
+  [
+   "bad",
+   "Queens when he is ahead in development",
+   "Then d4 or e5 falls easily."
+  ]
+ ],
+ "slips": [
+  [
+   "Qb3 at once",
+   "...Bxf3 and your pawns are broken or b7 costs too much time."
+  ],
+  [
+   "dxe5",
+   "The queen trade on d1 leaves your king without castling."
+  ]
+ ],
+ "end": "Equal. An isolated pawn on d4 is fine with pieces on the board, weak when they are gone.",
+ "game": {
+  "auto": 1,
+  "t": "AshralievRamis plays your side",
+  "who": [
+   "AshralievRamis",
+   "Samat41",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/FcAdY8W7",
+  "ev": "Lichess, Rated Rapid game",
+  "m": "e4 e5 Nf3 Nc6 c3 d5 exd5 Qxd5 d4 e4 Ng1 Bf5 Be3 b5 Nd2 Na5 a4 b4 Ne2 Nf6 Ng3 Bg6 Be2 Bd6 O-O Rb8 c4 Qb7 c5 Be7 Nc4 Nxc4 Bxc4 O-O Re1 a5 b3 Rbd8 Qc2 Rfe8 Rad1 Nd5 h4 Nc3 h5 Nxd1 Rxd1 Qc8 hxg6 hxg6 Nxe4 Qg4 f3 Qh5 Ng3 Qh4 Qxg6 Qf6 Qxf6 Bxf6 Ne4 Be7 Bf4 c6 Kf2 Kf8 Nd6 Bxd6 Bxd6+ Kg8 Bc7 Ra8 d5 cxd5 Bxd5 Ra7 Bb6 Rae7 Bc4 Ra8 c6",
+  "intro": "AshralievRamis (2175) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    8,
+    "The queen took on d5. What do you play?",
+    "d4. Puts a pawn in the centre on d4 and attacks the pawn on e5. The engine goes on 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3.",
+    [
+     "Qb3"
+    ]
+   ],
+   [
+    44,
+    "The knight went to c3. Your rook on d1 is attacked. What do you play?",
+    "h5. Moves the pawn to h5 and attacks the bishop on g6. Everything else is much weaker. The engine goes on 23. h5 Bxh5 24. Nxh5 Qc8 25. Nf4.",
+    []
+   ],
+   [
+    48,
+    "The queen went to c8. What do you play?",
+    "hxg6. Takes the bishop on g6. Everything else is much weaker. The engine goes on 25. hxg6 hxg6 26. Qxe4 c6 27. Qf3.",
+    []
+   ],
+   [
+    56,
+    "The queen went to h4. Your knight on g3 is attacked. What do you play?",
+    "Qxg6. Takes the pawn on g6, pins the pawn on g7 and protects the knight on g3. The engine goes on 29. Qxg6 Qf6 30. Qxf6 gxf6 31. d5.",
+    []
+   ],
+   [
+    76,
+    "The rook went to a7. Your bishop on c7 is attacked. What do you play?",
+    "Bb6. Moves the bishop away from the attack, to b6 and attacks the rook on a7. The engine goes on 39. Bb6 Rae7 40. Bc4 g5 41. c6.",
+    [
+     "Bd6"
+    ]
+   ],
+   [
+    80,
+    "The rook went to a8. What do you play?",
+    "c6. Supports the centre square d4. The engine goes on 41. c6 Rc8 42. Rd8+ Rxd8 43. Bxd8.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Be2. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

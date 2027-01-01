@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "The queen on b7 in danger",
+  "line": "d4 d5 c4 dxc4 e4 e5 Nf3 exd4 Bxc4 Nc6 O-O Be6 Bxe6 fxe6 Qb3 Qd7 Qxb7 Rb8",
+  "marks": [
+   "b7",
+   "a6",
+   "d4",
+   "b8",
+   "e6"
+  ],
+  "p": [
+   "You ate on b7. His rook now attacks your queen, and only one square is good: a6.",
+   "After that you have a sound pawn structure. His pawns on e6 and d4 are weak, but his pieces get files.",
+   "You are better, if you remember the next move."
+  ]
+ },
+ "you": [
+  [
+   "Qa6",
+   "The only move. It keeps the queen safe and looks at c6 and e6."
+  ],
+  [
+   "Nbd2",
+   "Develop, the knight goes to c4 or b3."
+  ],
+  [
+   "Nb3",
+   "Attacks d4."
+  ],
+  [
+   "Bd2 or Bf4",
+   "Connect the rooks."
+  ],
+  [
+   "Rac1",
+   "Press the knight on c6."
+  ]
+ ],
+ "them": [
+  [
+   "...Nf6",
+   "He attacks e4. Nbd2 or e5 answers."
+  ],
+  [
+   "...Bd6 and ...e5",
+   "He builds a strong centre. Put a knight on c4."
+  ],
+  [
+   "...Rb6",
+   "He chases the queen. d3 or c4 are waiting for her."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When it takes f6 from his knight.",
+   "Not when d5 becomes his best square."
+  ],
+  [
+   "b4",
+   "Later, to fix his queen's side.",
+   "Not when it hangs on the b-file."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on a6 then c4 or d3",
+   "Back in time."
+  ],
+  [
+   "Knight on c4",
+   "Against d6, e5."
+  ],
+  [
+   "Rook on c1",
+   "Against c6."
+  ]
+ ],
+ "bad": [
+  "The queen",
+  "Far from home. First bring her back, then plan."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "His pawns on e6 and d4 are weak without them."
+  ],
+  [
+   "bad",
+   "Your knights for his knight on c6 when d4 then lives",
+   "Keep one to attack d4."
+  ]
+ ],
+ "slips": [
+  [
+   "Qxc6 or Qb3",
+   "Both lose the queen for too little."
+  ],
+  [
+   "Going for a7 as well",
+   "The queen gets locked out."
+  ]
+ ],
+ "end": "Good for you: three pawn islands for him.",
+ "game": {
+  "auto": 1,
+  "t": "Plischki, Sebastian plays your side",
+  "who": [
+   "Plischki, Sebastian",
+   "Smolik, Jachym",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/marienbad-open-2022/round-3/tlCynsaD/WYBSmFgR",
+  "ev": "Marienbad Open 2022",
+  "m": "d4 d5 c4 dxc4 e4 e5 Nf3 exd4 Bxc4 Nc6 O-O Be6 Bxe6 fxe6 Qb3 Qd7 Qxb7 Rb8 Qa6 Nge7 Nbd2 h6 a3 g5 b4 Bg7 Bb2 O-O Rac1 e5 Rc5 Rb6 Qc4+ Kh7 Rc1 Qd6 Qe2 Qe6 Ne1 Ng6 g3 Rf6 Nd3 Bf8 R5c2 Qe8 Kh1 a5 Nc4 Rb7 Nxa5 Nxa5 Rxc7+ Rf7 Rxf7+ Rxf7 bxa5 Qb5 Kg2 Qxa5 Rc6 Bxa3 Bxa3 Qxa3 Rxg6 Kxg6 Nxe5+ Kg7 Nxf7 Kxf7 Qc4+ Kg6 Qxd4 Qa2 Qd6+ Kg7 Qe5+ Kg6 Qf5+ Kg7 h4 gxh4 gxh4 Qd2 h5",
+  "intro": "Plischki, Sebastian (2375) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    18,
+    "The rook went to b8. Your queen on b7 is attacked. What do you play?",
+    "Qa6. Moves the queen away from the attack, to a6. Everything else is much weaker. The engine goes on 10. Qa6 Nge7 11. Nbd2 Ng6 12. Nb3.",
+    []
+   ],
+   [
+    28,
+    "The other king castled. What do you play?",
+    "Rac1. Brings the rook to c1, against the pawn on the c-file. The engine goes on 15. Rac1 g4 16. Ne1 Rb6 17. Qa4.",
+    []
+   ],
+   [
+    52,
+    "The knight took on a5. What do you play?",
+    "Rxc7+. Takes the pawn on c7 and gives check.",
+    []
+   ],
+   [
+    56,
+    "The rook took on f7. What do you play?",
+    "bxa5. Takes the knight on a5. Everything else is much weaker. The engine goes on 29. bxa5 Qa4 30. Kg2 Qxa5 31. Rc6.",
+    []
+   ],
+   [
+    60,
+    "The queen took on a5. What do you play?",
+    "Rc6. Brings the rook to c6, on the open file. The engine goes on 31. Rc6 Rg7 32. Re6 Qb5 33. Qc2.",
+    []
+   ],
+   [
+    66,
+    "The king took on g6. What do you play?",
+    "Nxe5+. Takes the pawn on e5, gives check and attacks the rook on f7. Everything else is much weaker. The engine goes on 34. Nxe5+ Kg7 35. Nxf7 d3 36. Qh5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Qa6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

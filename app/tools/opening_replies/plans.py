@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """What grandmasters do after every line of the repertoire: read from the app's own library (app/study/data, 31,520 games).
 
-    python plans.py --out plans.json
+    python plans.py --out plans.json [--app]      (--app: also app/learn/repertoire/masters/<ID>.json, what the app shows)
 
 For every line (main line and variations) the games that reach its last position the course and the library share, by any order of moves:
   {"n": games, "ply": half-moves of that position, "win": [White %, draw %, Black %],
    "w"/"b": {"piece": [[piece and square it goes to, % of games]], "pawn": [[pawn move, % of games, usual move number]], "castle": [[side, %]]},
    "model": [[game number in the library, White, Black, year, result, half-moves, half-move where the line ends]]}
 Only the next AHEAD half-moves of a game count. These numbers are the facts behind the texts in coach/*.json.
+For the app: {line id, '' for the main line: [games, half-moves of the position, [student won %, draw %, lost %], [[piece and square, %]], [[pawn move, %, move number]],
+  the same two lists for the other side, [[library number, "White – Black", year]] of games the student's side won]}
 """
 import argparse
 import json
@@ -20,7 +22,7 @@ import chess
 from engine_all import TRAIN, key
 
 DATA = TRAIN.parents[1] / 'study' / 'data'
-AHEAD, LEAST, DEEPEST = 24, 12, 40
+AHEAD, LEAST, DEEPEST, SHOW = 24, 12, 40, 5
 
 
 def walk(moves):
@@ -34,6 +36,7 @@ def walk(moves):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
+    ap.add_argument('--app', action='store_true')
     A = ap.parse_args()
     meta = json.loads((DATA / 'meta.json').read_text())
     lines, want = {}, defaultdict(list)
@@ -68,6 +71,16 @@ def main():
         out[name] = stats(hit, sans, meta, side)
         out[name]['ply'] = at + 1
     json.dump(out, open(A.out, 'w'), ensure_ascii=False)
+    if A.app:
+        folder = TRAIN.parent / 'repertoire' / 'masters'
+        folder.mkdir(exist_ok=True)
+        for x in json.loads((TRAIN / 'index.json').read_text()):
+            me, he, d = x[2], 'b' if x[2] == 'w' else 'w', {}
+            for name, v in out.items():
+                if name.split('-')[0] == x[0] and v['n'] >= SHOW:
+                    d[name[len(x[0]) + 1:]] = [v['n'], v['ply'], v['win'] if me == 'w' else v['win'][::-1], v[me]['piece'][:7], v[me]['pawn'][:5], v[he]['piece'][:5], v[he]['pawn'][:4],
+                                               [[m[0], f'{m[1]} – {m[2]}', m[3]] for m in v['model'][:4]]]
+            (folder / f'{x[0]}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     print(len(out), 'of', len(lines), 'lines;', sum(v['n'] >= LEAST for v in out.values()), 'with', LEAST, 'games or more')
 
 

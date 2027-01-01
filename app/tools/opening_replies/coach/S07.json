@@ -120,5 +120,43 @@
    "Count first."
   ]
  ],
- "end": "If his centre was traded, your bishops are good. If he has all the space and the breaks are gone, it is bad. Break in time."
+ "end": "If his centre was traded, your bishops are good. If he has all the space and the breaks are gone, it is bad. Break in time.",
+ "game": {
+  "n": 17408,
+  "t": "Carlsen's Hippo",
+  "intro": "Black makes his first ten moves on his own three rows. Then White pushes e5 and the spring jumps.",
+  "stops": [
+   [
+    11,
+    "White has the centre. What does your e-pawn do?",
+    "...e6. One step only. It guards d5 and f5."
+   ],
+   [
+    13,
+    "The knight goes to e7, not to f6. Why?",
+    "...Ne7. On f6 it could be hit by e5. On e7 it leaves the diagonal of the bishop open."
+   ],
+   [
+    23,
+    "White's bishop went to g3. Your knight has a better square.",
+    "...Ng6. It looks at f4 and h4, next to his king."
+   ],
+   [
+    25,
+    "The king was on e8 for 12 moves. Now?",
+    "...O-O. His pieces are far from your king, so it is safe."
+   ],
+   [
+    39,
+    "White gave a bishop for two pawns. Take it?",
+    "...axb5. Yes. The rook on a8 gets an open file, too."
+   ],
+   [
+    47,
+    "Queens go. Which pawn takes back?",
+    "...bxc5. Keep your bishops: the open board belongs to them."
+   ]
+  ],
+  "last": "The Hippo is no defence of fear. You wait until he pushes a pawn, and then you hit what he left behind."
+ }
 }

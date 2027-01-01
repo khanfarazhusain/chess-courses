@@ -1,0 +1,154 @@
+{
+ "pos": {
+  "t": "Muzio: a knight for the open f-file",
+  "line": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 O-O gxf3 Qxf3 d5",
+  "marks": [
+   "f4",
+   "f7",
+   "h1",
+   "c3",
+   "d4"
+  ],
+  "p": [
+   "You gave a knight for speed. Queen, rook and bishop all look at f7. His pieces are at home.",
+   "With ...d5 he gives a pawn to slow you down.",
+   "In theory about level. He has to find many moves, you have a simple plan."
+  ]
+ },
+ "you": [
+  [
+   "Qxf4",
+   "At once. The queen hits f7 and c7."
+  ],
+  [
+   "Kh1",
+   "If a check on the diagonal comes."
+  ],
+  [
+   "Bxd5",
+   "The bishop keeps f7 in sight."
+  ],
+  [
+   "Nc3",
+   "The next piece. Then Nd5 or Ne4."
+  ],
+  [
+   "d4 and Bxf4",
+   "The last pieces join."
+  ],
+  [
+   "Rae1",
+   "All pieces at the king."
+  ]
+ ],
+ "them": [
+  [
+   "...Bc5+",
+   "A check that wins time. Step to h1, do not block with a good piece."
+  ],
+  [
+   "...Nf6",
+   "He returns material. Nc3, d4 and keep the files open."
+  ],
+  [
+   "...Be6",
+   "He blocks. Trade on e6 and use e- and f-file."
+  ]
+ ],
+ "breaks": [
+  [
+   "d4",
+   "As soon as the bishop on c5 or g7 does not take with check.",
+   "Not when it costs time and no line opens."
+  ],
+  [
+   "e5",
+   "To take f6 from his knight."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on f4 or f3",
+   "At f7."
+  ],
+  [
+   "Rook on f1",
+   "Behind her."
+  ],
+  [
+   "Bishop on c4 or d5",
+   "The third attacker."
+  ]
+ ],
+ "bad": [
+  "The knight on b1",
+  "Three moves from the fight. Bring it now."
+ ],
+ "trades": [
+  [
+   "good",
+   "His pieces that guard f7",
+   "Trade guards, not attackers."
+  ],
+  [
+   "bad",
+   "Queens",
+   "You are a knight down."
+  ]
+ ],
+ "slips": [
+  [
+   "Winning back material too early",
+   "Attack first, a piece can wait."
+  ],
+  [
+   "Forgetting c5",
+   "The check can change who attacks."
+  ]
+ ],
+ "end": "Lost if the attack stops. Decide it with queens on.",
+ "game": {
+  "auto": 1,
+  "t": "alexboss1973 plays your side",
+  "who": [
+   "alexboss1973",
+   "Dazzle0007",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/qq2trHAz",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 O-O gxf3 Qxf3 Bh6 d4 Qh4 g3 Qf6 e5 Qb6 c3 Ne7 Bxf4 Bxf4 Qxf4 Qxb2 Qxf7+ Kd8 Qf8+ Rxf8 Rxf8#",
+  "intro": "alexboss1973 (2070) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    12,
+    "The bishop went to h6. What do you play?",
+    "d4. Puts a pawn in the centre on d4.",
+    [
+     "Nc3",
+     "d3"
+    ]
+   ],
+   [
+    16,
+    "The queen went to f6. What do you play?",
+    "e5. Puts a pawn in the centre on e5 and attacks the queen on f6. The engine goes on 9. e5 Qg7 10. Bxf4 Nc6 11. Nc3.",
+    []
+   ],
+   [
+    20,
+    "The knight went to e7. What do you play?",
+    "Bxf4. Takes the pawn on f4. The engine goes on 11. Bxf4 Rf8 12. Na3 a6 13. Bxh6.",
+    []
+   ],
+   [
+    24,
+    "The queen took on b2. Your rook on a1 is attacked. What do you play?",
+    "Qxf7+. Takes the pawn on f7 and gives check. Everything else is much weaker. The engine goes on 13. Qxf7+ Kd8 14. Qf8+ Rxf8 15. Rxf8#.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Qxf4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

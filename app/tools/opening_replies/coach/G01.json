@@ -108,5 +108,48 @@
    "Your own h-pawn needs a guard. The knight on d3 or the rook does it."
   ]
  ],
- "end": "Often fine for you: his pawns f4, g4 and h7 are split, yours are together. Attack g4 with the knight from f2."
+ "end": "Often fine for you: his pawns f4, g4 and h7 are split, yours are together. Attack g4 with the knight from f2.",
+ "game": {
+  "n": 9519,
+  "t": "Spassky beats Fischer with the King's Gambit",
+  "intro": "A famous game. White plays the knight back to d3, gives a pawn for lines and waits for one careless move.",
+  "stops": [
+   [
+    8,
+    "The pawn on g4 attacks your knight. Where?",
+    "Ne5. It attacks g4 and f7. Going back to g1 would be a lost opening."
+   ],
+   [
+    12,
+    "...d6 chases it again.",
+    "Nd3. Here it attacks f4. Now you get this pawn back."
+   ],
+   [
+    18,
+    "He took on c3. How do you take back?",
+    "bxc3. Towards the centre: d4 stays strong and the b-file opens."
+   ],
+   [
+    22,
+    "He takes in the centre. Take back or castle?",
+    "O-O. The f-file is your prize. A rook on f1 is worth the pawn."
+   ],
+   [
+    30,
+    "His f-pawn attacks your queen. Where?",
+    "Qg3. She stays near the king and looks at d6 and g7."
+   ],
+   [
+    38,
+    "Your bishop is on d6 and his king in the corner.",
+    "Be5+. Trade his defenders with check, then your queen comes to e5."
+   ],
+   [
+    52,
+    "The long fight is decided by one rook move. His queen is on g5.",
+    "Re5. It attacks the queen, and the bishop on e7 behind her hangs too. Two targets on one file and one row."
+   ]
+  ],
+  "last": "The King's Gambit is not only attack. Active pieces and a weak black king last until the endgame."
+ }
 }

@@ -1,0 +1,172 @@
+{
+ "pos": {
+  "t": "Two bishops aim, you build",
+  "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 Re1 Bc5 c3 d6 d4 Bb6 Bg5 h6 Bh4 Qd7",
+  "marks": [
+   "d4",
+   "e4",
+   "b6",
+   "f6",
+   "h4"
+  ],
+  "p": [
+   "His bishops on b7 and b6 look at e4 and d4. Your centre holds both, because c3 and the rook on e1 are in place.",
+   "He has not castled. The pin on f6 and the centre pawns are your chance.",
+   "Bxf6 breaks his king's side pawns. Then no side is a safe home for his king. The engine likes this for you."
+  ]
+ },
+ "you": [
+  [
+   "Bxf6 gxf6",
+   "Ruins the pawns in front of the king. f5 becomes a dream square for a knight."
+  ],
+  [
+   "Bd5",
+   "Blocks the bishop on b7 and puts pressure on c6."
+  ],
+  [
+   "a4",
+   "Attacks b5. If he castled long, this opens files at his king."
+  ],
+  [
+   "Na3 or Nbd2",
+   "Bring the last piece. From a3 it hits b5."
+  ],
+  [
+   "Qd3",
+   "Attacks b5 and a6."
+  ]
+ ],
+ "them": [
+  [
+   "...g5",
+   "If you wait, he chases the bishop and attacks with pawns. That is why Bxf6 comes at once."
+  ],
+  [
+   "...O-O-O and ...Rhg8",
+   "He uses the g-file. Hold g2 and break on the a-file first: you are faster."
+  ],
+  [
+   "...Bg4 or ...Qg4",
+   "He pins or attacks the knight on f3. Keep h3 ready."
+  ]
+ ],
+ "breaks": [
+  [
+   "a4",
+   "Always useful, strong when he castles long.",
+   "Not when e4 then hangs."
+  ],
+  [
+   "d5",
+   "To close his light bishop out.",
+   "Not if you want the knight on d4, and not when the bishop on b6 then wakes up against f2."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d5",
+   "Strong between his two pawns."
+  ],
+  [
+   "Knight on a3 or d2",
+   "Towards c4 or b5."
+  ],
+  [
+   "Queen on d3",
+   "On the light squares."
+  ]
+ ],
+ "bad": [
+  "The bishop on h4",
+  "After ...g5 it goes to g3 and is a spectator. Trade it on f6 in time."
+ ],
+ "trades": [
+  [
+   "good",
+   "The dark bishop for the knight on f6",
+   "His pawns are broken, that stays for the whole game."
+  ],
+  [
+   "good",
+   "Light bishops after Bd5",
+   "e4 is then safe."
+  ],
+  [
+   "bad",
+   "Your d4 pawn for his e5 pawn without need",
+   "The bishop on b6 becomes a monster."
+  ]
+ ],
+ "slips": [
+  [
+   "Castle thinking",
+   "You already castled, he has not. Play in the centre before he does."
+  ],
+  [
+   "h3 and waiting",
+   "...g5 and ...h5 come with speed."
+  ]
+ ],
+ "end": "With broken pawns on f6, f7 and h6 his endgame is bad. Put a knight on f5 or h4.",
+ "game": {
+  "auto": 1,
+  "t": "Kolodziejczyk, Boris plays your side",
+  "who": [
+   "Kolodziejczyk, Boris",
+   "Koyunoglu, Omer Alp",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/european-youth-chess-championship-2024--u10/round-8/N48P3eJK/ridfzrNe",
+  "ev": "European Youth Chess Championship 2024 | U10",
+  "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 Re1 Bc5 c3 d6 d4 Bb6 Bg5 h6 Bh4 g5 Bg3 Qe7 a4 O-O-O axb5 axb5 Na3 Na7 Qe2 exd4 Nxd4 b4 Nc4 Bc5 Na5 Bxd4 Nxb7 bxc3 bxc3 Bxc3 Rxa7 Bxe1 Qb5 Kb8 Na5+ Kxa7 Nc6+ Ka8 Qa6#",
+  "intro": "Kolodziejczyk, Boris (1983) wins with this line. The game follows it for 11 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    22,
+    "The pawn went to g5. Your bishop on h4 is attacked. What do you play?",
+    "Bg3. Moves the bishop away from the attack, to g3 and attacks the pawn on e5. The engine goes on 12. Bg3 O-O 13. a4 Re8 14. h4.",
+    []
+   ],
+   [
+    26,
+    "The other king castled. What do you play?",
+    "axb5. Takes the pawn on b5 and attacks the knight on c6. The engine goes on 14. axb5 axb5 15. Qd3 h5 16. h4.",
+    [
+     "Na3",
+     "Qd3"
+    ]
+   ],
+   [
+    34,
+    "The pawn went to b4. Your knight on a3 is attacked. What do you play?",
+    "Nc4. Moves the knight away from the attack, to c4. It looks at e5. The engine goes on 18. Nc4 Bxd4 19. cxd4 Kb8 20. f3.",
+    []
+   ],
+   [
+    38,
+    "The bishop took on d4. What do you play?",
+    "Nxb7. Takes the bishop on b7 and attacks the rook on d8. The engine goes on 20. Nxb7 Qxe4 21. Nxd8 Qxe2 22. Rxe2.",
+    []
+   ],
+   [
+    42,
+    "The bishop took on c3. Your rook on a1 is attacked. What do you play?",
+    "Rxa7. Takes the knight on a7 and protects the knight on b7. The engine goes on 22. Rxa7 Nd5 23. Qa6 Kd7 24. Qb5+.",
+    []
+   ],
+   [
+    50,
+    "The king went to a8. What do you play?",
+    "Qa6#. Checkmate.",
+    [
+     "e5",
+     "Kf1",
+     "Kh1"
+    ]
+   ]
+  ],
+  "last": "Your plan on this page starts with Bxf6 gxf6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

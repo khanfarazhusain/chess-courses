@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "Cambridge Springs: the trap is gone, now the centre",
+  "line": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 Nd2 Bb4 Qc2 O-O Be2 e5 O-O exd4 Nb3 Qb6",
+  "marks": [
+   "d4",
+   "b6",
+   "c3",
+   "c4",
+   "b4"
+  ],
+  "p": [
+   "You survived the pin on c3 and the attack on g5. His queen has gone back to b6.",
+   "The centre opens: you take on d4 and get an active game with an isolated pawn or a pair of bishops.",
+   "You have a small plus. His queen can be chased."
+  ]
+ },
+ "you": [
+  [
+   "exd4",
+   "Opens the e-file and the dark bishop on c1-h6."
+  ],
+  [
+   "Bxc4 after ...dxc4",
+   "Both bishops look at his king."
+  ],
+  [
+   "Nd2 or Ne4",
+   "The knights come to the centre."
+  ],
+  [
+   "h3",
+   "Takes g4 from his knight."
+  ],
+  [
+   "Rad1 and Rfe1",
+   "Behind the d-pawn and on the e-file."
+  ]
+ ],
+ "them": [
+  [
+   "...dxc4",
+   "He makes your d-pawn alone. Then play with pieces, not with the pawn."
+  ],
+  [
+   "...Bd6 and ...Qc7",
+   "He looks at h2. h3 and Kh1 are enough."
+  ],
+  [
+   "...Bxc3",
+   "He breaks your pawns but gives the dark squares: a3 is a fine place for your bishop."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "After development, to trade the isolated pawn or to open e6.",
+   "Not when it is only lost."
+  ],
+  [
+   "f4",
+   "To fight for e5.",
+   "Not when the line from b6 to g1 is open."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on c4",
+   "Against f7."
+  ],
+  [
+   "Knight on e4",
+   "Against f6 and d6."
+  ],
+  [
+   "Rook on e1",
+   "On the open file."
+  ]
+ ],
+ "bad": [
+  "The knight on b3",
+  "It was useful, now it stands aside. d2 and then f3 or e4."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your dark bishop for the knight on f6 only when his king then opens",
+   "Otherwise keep the pair."
+  ],
+  [
+   "bad",
+   "All knights",
+   "Then d4 is weak."
+  ]
+ ],
+ "slips": [
+  [
+   "Taking twice on f6 by habit",
+   "...Nxf6 develops him."
+  ],
+  [
+   "Forgetting c4",
+   "Until Bxc4 is played this pawn hangs."
+  ]
+ ],
+ "end": "Two bishops or the e-file help you. Without pieces d4 needs care.",
+ "game": {
+  "auto": 1,
+  "t": "Hamidov, Allahverdi plays your side",
+  "who": [
+   "Hamidov, Allahverdi",
+   "Tiwari Shivansh",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/sheki-open-2025--group-a/round-3/aQqy3yfA/wGHkJ5YH",
+  "ev": "Sheki Open 2025 | Group A",
+  "m": "d4 d5 c4 e6 Nc3 Nf6 Bg5 c6 e3 Nbd7 Nf3 Qa5 Nd2 Bb4 Qc2 O-O Be2 e5 O-O exd4 Nb3 Qd8 Nxd4 h6 Bh4 dxc4 Bxc4 Ne5 Bb3 c5 Nd5 cxd4 Nxb4 Qd6 Bxf6 Ng4 g3 Qxf6 Nd5 Qf3 exd4 Nf6 Qc3 Qh5 Nxf6+ gxf6 Bd1 Qg6 Bf3 Bh3 Bxb7 Rab8 Bg2 Rfc8 Qe3 Bxg2 Kxg2 Rxb2 d5 Qg5 Qf3 Rd8 Rad1 Rxa2 d6 Ra5 Rd4 Qf5 Qb7 Rd7 Qc8+ Kh7 Rfd1 Ra2 Rf4 Qe6 Qc6 Re2 Rdd4 a5 Qf3 Kg7 Rxf6 Qe5 Rg4+ Kf8 Rgf4 Rd2 Rxf7+ Rxf7 Rxf7+ Kg8 Rf8+",
+  "intro": "Hamidov, Allahverdi (2279) wins with this line. The game follows it for 11 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    38,
+    "The queen took on f6. What do you play?",
+    "Nd5. Brings the knight to d5 and attacks the queen on f6. The engine goes on 20. Nd5 Qd8 21. Qc5 dxe3 22. Ne7+.",
+    []
+   ],
+   [
+    52,
+    "The rook went to b8. Your rook on f1 is attacked. What do you play?",
+    "Bg2. Moves the bishop away from the attack, to g2, attacks the bishop on h3 and protects the rook on f1. The engine goes on 27. Bg2 Bxg2 28. Kxg2 Rfc8 29. Qf3.",
+    []
+   ],
+   [
+    60,
+    "The queen went to g5. What do you play?",
+    "Qf3. Brings the queen to f3 and protects the pawn on d5. The engine goes on 31. Qf3 f5 32. Rfb1 Rbc2 33. d6.",
+    []
+   ],
+   [
+    80,
+    "The pawn went to a5. What do you play?",
+    "Qf3. Brings the queen to f3 and guards f2. Everything else is much weaker. The engine goes on 41. Qf3 Qe5 42. Rd5 Qb2 43. Rg4.",
+    []
+   ],
+   [
+    88,
+    "The rook went to d2. What do you play?",
+    "Rxf7+. Takes the pawn on f7, gives check and attacks the rook on d7. Everything else is much weaker. The engine goes on 45. Rxf7+ Rxf7 46. Rxf7+ Ke8 47. Re7+.",
+    []
+   ],
+   [
+    92,
+    "The king went to g8. What do you play?",
+    "Rf8+. Brings the rook to f8 and gives check. Everything else is much weaker. The engine goes on 47. Rf8+ Kh7 48. Qf7+ Qg7 49. Qf5+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with exd4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

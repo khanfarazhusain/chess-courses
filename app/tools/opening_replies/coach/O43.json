@@ -116,5 +116,51 @@
    "If he guards it well, change the target to d4."
   ]
  ],
- "end": "If the c-file is yours and his bishop on d3 is gone, you are fine. His space counts less with each trade."
+ "end": "If the c-file is yours and his bishop on d3 is gone, you are fine. His space counts less with each trade.",
+ "game": {
+  "t": "From the long diagonal to the king",
+  "intro": "White has a nice centre with e5. Black breaks it with ...f5 and ...e5, and then the centre pawns march.",
+  "who": [
+   "Kljajic, Nedeljko",
+   "Shimanov, Aleksandr",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/grand-prix-pluscity--open-austrian-championship--rapid-team/round-1/QglcAX7J/zPPBCyMx",
+  "ev": "Grand Prix PlusCity | Open Austrian Championship | Rapid Team",
+  "m": "d4 e6 e4 b6 Nf3 Bb7 Bd3 c5 c3 Nf6 Qe2 d5 e5 Nfd7 O-O Nc6 Bg5 Qc7 Nbd2 h6 Be3 Be7 Rac1 O-O Rfe1 Rae8 b3 f5 exf6 Bxf6 dxc5 bxc5 Ba6 Ba8 Bb5 e5 Nf1 e4 N3d2 Kh8 Qh5 Nce5 Ng3 Bc6 Bf1 Nf7 Nf5 Kh7 Nh4 Nde5 Qf5+ Kg8 Ng6 Bd7 Qh5 Bg4 Qxg4 Nxg4 Bf4 Be5 Nxe5 Nfxe5 Bg3 Nxf2 Bxf2 Rxf2 Kxf2 Ng4+ Ke2 Qf4 Kd1 Ne3+ Ke2 Rf8",
+  "stops": [
+   [
+    11,
+    "White guards e4 with the queen. How do you hit the centre?",
+    "...d5. He has to push to e5 or trade. Both give your pieces something to attack."
+   ],
+   [
+    35,
+    "White moved his pieces to the queen's side. What is free now?",
+    "...e5. You have both centre pawns side by side. That is worth more than the bishop on b5."
+   ],
+   [
+    37,
+    "Push on or wait?",
+    "...e4. It chases the knight from f3, opens the bishop on f6 and the line from c7 to h2."
+   ],
+   [
+    55,
+    "His queen stands on h5 among your pieces. Trap her.",
+    "...Bg4. All squares are taken. She must sell herself for two pieces."
+   ],
+   [
+    67,
+    "His king took the rook. Call him out.",
+    "...Ng4+. The knight comes with check and h2 falls or the queen enters on f4."
+   ],
+   [
+    73,
+    "The king is on e2. Bring the last piece.",
+    "...Rf8. Queen, knight and rook against a king without pawns. It is over."
+   ]
+  ],
+  "last": "In Owen's Defence you let White build, then ...c5, ...d5 and ...f6 or ...f5 take the centre back. After that your bishops rule."
+ }
 }

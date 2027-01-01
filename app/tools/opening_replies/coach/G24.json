@@ -120,5 +120,61 @@
    "Your own king is on the same open file."
   ]
  ],
- "end": "He has a healthy pawn more, but d5 is often weak. Aim at it with a rook and knight."
+ "end": "He has a healthy pawn more, but d5 is often weak. Aim at it with a rook and knight.",
+ "game": {
+  "t": "The pawn is gone, the king hunt is not",
+  "intro": "The stronger player gives a pawn and stays a pawn down for a long time. In the endgame his king and knight find a mate.",
+  "who": [
+   "Kopriva, Martin",
+   "Plat, Vojtech",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/mcr-druzstev-v-rapid-a-bleskovem-sachu-2025--blesk/round-14/i2z7ZpM9/xps3NpRj",
+  "ev": "MČR družstev v rapid a bleskovém šachu 2025 | Blesk",
+  "m": "e4 e5 f4 d5 exd5 e4 d3 Nf6 Nc3 Bg4 Be2 Bxe2 Qxe2 Bb4 Bd2 O-O dxe4 Re8 e5 Bxc3 Bxc3 Nxd5 O-O-O Nxc3 bxc3 Qe7 Qc4 Nd7 Nf3 Nb6 Qb4 Qe6 Qb3 Qg4 Kb1 Qxf4 Rhf1 Qc4 Qxc4 Nxc4 Rd7 Rac8 Re1 Nb6 Rd4 h6 Red1 Kf8 Kb2 c5 Rf4 Re6 Rd6 Ke7 Rxe6+ Kxe6 Rg4 g6 Rf4 Nd7 Re4 Rd8 Re2 Nb6 Re4 Rd1 Rf4 Nd5 Rh4 h5 Ra4 a6 Re4 Nb6 Rf4 Kd5 Rf6 Nc4+ Kb3 Rb1+ Ka4 b5#",
+  "stops": [
+   [
+    7,
+    "He attacks e4 with d3.",
+    "...Nf6. Guard it and develop. The point of the gambit is time."
+   ],
+   [
+    13,
+    "Two of his pieces stand on the e-file. Increase the pressure.",
+    "...Bb4. It pins the knight on c3, the guard of e4 and d5."
+   ],
+   [
+    23,
+    "Take on c3 or protect?",
+    "...Nxc3. Take. His pawns in front of the king are broken for the rest of the game."
+   ],
+   [
+    33,
+    "He avoided the queen trade. Attack two things.",
+    "...Qg4. g2 and f4 hang at the same time."
+   ],
+   [
+    55,
+    "He traded rooks on e6. King or pawn?",
+    "...Kxe6. The king. In an endgame it is a strong piece and it attacks e5."
+   ],
+   [
+    77,
+    "His king is on b2. Do you see the net?",
+    "...Nc4+. The knight drives the king up the board."
+   ],
+   [
+    79,
+    "Go on.",
+    "...Rb1+. Now only a4 is left for the king."
+   ],
+   [
+    81,
+    "Finish.",
+    "...b5#. A pawn gives mate in the endgame."
+   ]
+  ],
+  "last": "The Falkbeer leaves White with a weak king's side and broken pawns. Play on, also when you are a pawn down."
+ }
 }

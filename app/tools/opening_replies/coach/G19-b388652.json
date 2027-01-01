@@ -1,0 +1,167 @@
+{
+ "pos": {
+  "t": "Albin declined: you have d5",
+  "line": "d4 d5 c4 e5 e3 exd4 exd4 Nf6 Nc3 Be7 Nf3 O-O Be2 dxc4 Bxc4 Nbd7 O-O Nb6 Bb3",
+  "marks": [
+   "d5",
+   "b6",
+   "c6",
+   "g4",
+   "d4"
+  ],
+  "p": [
+   "He avoided it and has a single pawn on d4. You have the best square in front of it.",
+   "Blockade first, attack later.",
+   "Equal."
+  ]
+ },
+ "you": [
+  [
+   "...Nbd5",
+   "The blockade."
+  ],
+  [
+   "...c6",
+   "Support for it."
+  ],
+  [
+   "...Be6 or ...Bg4",
+   "e6 for d5, g4 at f3."
+  ],
+  [
+   "...Re8",
+   "The file."
+  ],
+  [
+   "...a5",
+   "Space, and a4 may chase the bishop on b3."
+  ],
+  [
+   "...Nxc3",
+   "When his c-pawn then hangs on the open file."
+  ]
+ ],
+ "them": [
+  [
+   "Re1 and Bg5",
+   "Active play. ...h6 and trades."
+  ],
+  [
+   "Ne5",
+   "The post. ...Nd7 or ...Be6."
+  ],
+  [
+   "Qd3 and Bc2",
+   "A battery at h7. ...g6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When his pieces are not ready.",
+   "Not when your knight on d5 loses its base."
+  ],
+  [
+   "...a4",
+   "Chase the bishop."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d5",
+   "The cork."
+  ],
+  [
+   "Bishop on e6",
+   "Behind it."
+  ],
+  [
+   "Rook on e8",
+   "At e1 and e5."
+  ]
+ ],
+ "bad": [
+  "The knight on b6",
+  "Its job is d5. There is only one seat: trade the other knight."
+ ],
+ "trades": [
+  [
+   "good",
+   "Small pieces",
+   "d4 gets weak."
+  ],
+  [
+   "bad",
+   "The knight on d5",
+   "Hold it."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing for a quick attack",
+   "Your plus is long term."
+  ],
+  [
+   "Forgetting h7 and f7",
+   "His active pieces look there."
+  ]
+ ],
+ "end": "Good for you: d4.",
+ "game": {
+  "auto": 1,
+  "t": "Jackson, Leo Daniel Olivera plays your side",
+  "who": [
+   "Guzman Garcia, Mia Fernanda",
+   "Jackson, Leo Daniel Olivera",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/olimpiada-nacional-conade-puebla-2025--blitz-32-sub-12/ronda-6/F5BAZBIU/NCLq8VaI",
+  "ev": "Olimpiada Nacional CONADE Puebla 2025 | Blitz 3+2 Sub 12",
+  "m": "e4 e6 d4 d5 exd5 exd5 c4 Nf6 Nc3 Be7 Be2 O-O Nf3 dxc4 Bxc4 Nbd7 O-O Nb6 Bb3 c6 h3 Nbd5 Qd3 h6 Bd2 Be6 Ne2 Qb6 Ng3 Nb4 Bxb4 Bxb4 Bxe6 fxe6 Qc4 Nd5 Ne5 Rad8 Rad1 Bd6 Qe2 Nf4 Qc2 Bxe5 dxe5 Rd5 Rxd5 cxd5 Rc1 d4 Ne4 d3 Qd2 Ne2+ Kh2 Nxc1 Qxc1 Qd4 Nc5 Qxe5+ g3 Rxf2+ Kh1 Qd5+ Kg1 Qg2#",
+  "intro": "Jackson, Leo Daniel Olivera (1828) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    35,
+    "The queen went to c4. What do you play?",
+    "...Nd5. Brings the knight to d5 and guards b4. The engine goes on 18...Nd5 19. Ne5 Rad8 20. Nd3 Qb5.",
+    []
+   ],
+   [
+    41,
+    "The queen went to e2. What do you play?",
+    "...Nf4. Brings the knight to f4 and attacks the queen on e2. Everything else is much weaker. The engine goes on 21...Nf4 22. Qe3 Qxb2 23. Rb1 Qxa2.",
+    []
+   ],
+   [
+    51,
+    "The knight went to e4. What do you play?",
+    "...d3. Supports the centre and opens a line for a bishop, pins the pawn on f2 and attacks the queen on c2. Everything else is much weaker. The engine goes on 26...d3 27. Qd1 Ne2+ 28. Kh1 Qd4.",
+    []
+   ],
+   [
+    57,
+    "The queen took on c1. What do you play?",
+    "...Qd4. Brings the queen to d4 and attacks the knight on e4. The engine goes on 29...Qd4 30. f3 Qxe5+ 31. Kg1 Qd4+.",
+    []
+   ],
+   [
+    61,
+    "The pawn went to g3. What do you play?",
+    "...Rxf2+. Takes the pawn on f2 and gives check. Everything else is much weaker. The engine goes on 31...Rxf2+ 32. Kh1 Qd5+ 33. Ne4 Qxe4+.",
+    []
+   ],
+   [
+    65,
+    "The king went to g1. Your rook on f2 is attacked. What do you play?",
+    "...Qg2#. Checkmate.",
+    [
+     "Qf3",
+     "Rg2+",
+     "d2"
+    ]
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nbd5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

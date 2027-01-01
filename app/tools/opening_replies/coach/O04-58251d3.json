@@ -1,0 +1,165 @@
+{
+ "pos": {
+  "t": "More room against a solid wall",
+  "line": "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 exd4 Nxd4 O-O Bxc6 bxc6 Bg5 h6",
+  "marks": [
+   "d4",
+   "e4",
+   "d6",
+   "c6",
+   "g5"
+  ],
+  "p": [
+   "Black has given up the centre: his pawn went from e5 to d4 and disappeared. He has d6 and doubled c-pawns, and a tight but firm position.",
+   "You have a strong pawn on e4 and the better pieces. He has two bishops and the half-open b-file.",
+   "The plan is simple: keep the space and prepare e5 at the moment when it breaks his pawns."
+  ]
+ },
+ "you": [
+  [
+   "Bh4",
+   "Keep the pin. The knight on f6 is his best defender."
+  ],
+  [
+   "Qd3 or Qf3",
+   "Connect the rooks and look at the king."
+  ],
+  [
+   "Rad1",
+   "A rook against d6. Then e5 hurts."
+  ],
+  [
+   "e5",
+   "The break. After trades his c-pawns are weak and alone."
+  ],
+  [
+   "Nf5",
+   "If the bishop takes, your pawn comes to f5 and the e-file opens."
+  ]
+ ],
+ "them": [
+  [
+   "...Re8 and ...Bf8",
+   "He puts pressure on e4. Keep the rook on e1 and, if needed, f3."
+  ],
+  [
+   "...Nh7 or ...Nxe4",
+   "He wants to trade the dark bishops. Accept it: then the squares d4 and c5 are yours."
+  ],
+  [
+   "...c5 and ...Bc6",
+   "He chases the knight and attacks e4. Go to f3, then e5 is again in the air."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When the rook stands on d1 and the knight on f6 is pinned.",
+   "Not when e5 then falls after trades."
+  ],
+  [
+   "f4",
+   "To support e5.",
+   "Not while ...Qb6 pins the knight on d4 to your king."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d4",
+   "It hits c6 and f5."
+  ],
+  [
+   "Rooks on d1 and e1",
+   "Behind the break."
+  ],
+  [
+   "Bishop on h4",
+   "The pin."
+  ]
+ ],
+ "bad": [
+  "The knight on c3",
+  "d5 is guarded by his c-pawn. Bring it via e2 to g3, or open the game with e5."
+ ],
+ "trades": [
+  [
+   "good",
+   "Dark bishops",
+   "He loses one of his two bishops and c5 becomes weak."
+  ],
+  [
+   "good",
+   "Queens",
+   "Doubled c-pawns are weaker when fewer pieces are left."
+  ],
+  [
+   "bad",
+   "The pawn on e4 for his on d6 without opening a file for you",
+   "Your space is gone."
+  ]
+ ],
+ "slips": [
+  [
+   "Giving up the pin for nothing",
+   "Bd2 is playable, but then he breathes freely."
+  ],
+  [
+   "Taking on c6 twice",
+   "Nxc6 helps him: his bad bishop on d7 gets open lines."
+  ]
+ ],
+ "end": "Good for you: a healthy pawn group against doubled c-pawns on an open file.",
+ "game": {
+  "auto": 1,
+  "t": "Valcu, Lavinia plays your side",
+  "who": [
+   "Valcu, Lavinia",
+   "Carlsson, Nils",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/sallskapets-km-2025/rond-9/8FXYNDNT/zlPniHzU",
+  "ev": "Sällskapets KM 2025",
+  "m": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O d6 d4 Bd7 Re1 Be7 Nc3 exd4 Nxd4 O-O Bxc6 bxc6 f4 Qb8 e5 Nd5 Nxd5 cxd5 e6 Bc8 Nf5 Bf6 exf7+ Kh8 Re8 Bxf5 Rxb8 Raxb8 Qxd5 Bxc2 f5 c6 Qe6 Be5 Bg5 Be4 Be7 Rfc8 Bxd6 Bxd6 Qxd6 Bd5 f6 Bxf7 Rf1 Rb7 fxg7+ Kxg7 Qd4+ Kh6 Qh4+ Bh5 g4",
+  "intro": "Valcu, Lavinia (2176) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    24,
+    "The pawn took on d5. What do you play?",
+    "e6. Supports the centre and opens a line for a bishop and attacks the bishop on d7. The engine goes on 13. e6 fxe6 14. Nxe6 Re8 15. Qxd5.",
+    []
+   ],
+   [
+    28,
+    "The bishop went to f6. What do you play?",
+    "exf7+. Takes the pawn on f7 and gives check. Everything else is much weaker. The engine goes on 15. exf7+ Kh8 16. Re8 Bxf5 17. Rxb8.",
+    []
+   ],
+   [
+    32,
+    "The bishop took on f5. What do you play?",
+    "Rxb8. Takes the queen on b8 and attacks the rook on f8. Everything else is much weaker. The engine goes on 17. Rxb8 Raxb8 18. Qxd5 Bg6 19. g4.",
+    []
+   ],
+   [
+    40,
+    "The bishop went to e5. What do you play?",
+    "Bg5. Develops the bishop to g5. The engine goes on 21. Bg5 Be4 22. Be7 Rxb2 23. Rd1.",
+    []
+   ],
+   [
+    44,
+    "The rook went to c8. What do you play?",
+    "Bxd6. Takes the pawn on d6 and attacks the rook on b8. The engine goes on 23. Bxd6 Bxd6 24. Qxd6 Bd5 25. Re1.",
+    []
+   ],
+   [
+    54,
+    "The king took on g7. What do you play?",
+    "Qd4+. Brings the queen to d4, gives check and protects the pawn on b2. Everything else is much weaker. The engine goes on 28. Qd4+ Kh6 29. Qf4+ Kg7 30. Qg4+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Bh4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

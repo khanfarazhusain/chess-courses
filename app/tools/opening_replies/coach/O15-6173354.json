@@ -1,0 +1,165 @@
+{
+ "pos": {
+  "t": "An isolated pawn for each side",
+  "line": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 exd5 Bg5 O-O",
+  "marks": [
+   "d5",
+   "d4",
+   "e4",
+   "c6",
+   "g5"
+  ],
+  "p": [
+   "Both sides have only one centre pawn, on d4 and d5, and both pawns have no neighbours to guard them.",
+   "The e-file is open for both, the c-file is half open. Pieces decide, not pawns.",
+   "You are fully equal. Your pieces go to natural squares."
+  ]
+ },
+ "you": [
+  [
+   "...Nc6",
+   "Attacks d4."
+  ],
+  [
+   "...h6",
+   "Ask the bishop. If it goes to e3, it no longer pins your knight."
+  ],
+  [
+   "...Re8",
+   "The open file."
+  ],
+  [
+   "...Bd6",
+   "When the bishop on g5 has gone, yours takes the diagonal to h2."
+  ],
+  [
+   "...Bd7 and ...Rc8",
+   "Finish development, rook on the half-open file."
+  ]
+ ],
+ "them": [
+  [
+   "Bd3 and O-O",
+   "He develops with a look at h7. Put the knight on f6 and keep it guarded."
+  ],
+  [
+   "Ne5",
+   "He takes the strong square. Trade it with your knight when his d-pawn on e5 becomes weak."
+  ],
+  [
+   "Bxf6",
+   "He hits d5. Take with the bishop, which attacks d4."
+  ]
+ ],
+ "breaks": [
+  [
+   "...Ne4",
+   "Not a pawn move, but it does the same: it blocks the e-file.",
+   "Not when Nxe4 dxe4 leaves e4 weak."
+  ],
+  [
+   "...b5",
+   "To chase the knight from c3 later.",
+   "Not when c5 and c6 become holes."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c6",
+   "Against d4."
+  ],
+  [
+   "Knight on e4",
+   "A good post in front of his rook."
+  ],
+  [
+   "Rook on e8",
+   "The open file."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "Its best place depends on him. d7 is modest and always right, g4 only when h3 is not a problem."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on c3 for your knight from e4",
+   "d5 loses an attacker."
+  ],
+  [
+   "bad",
+   "All minor pieces except a bad bishop",
+   "Then d5 needs the rooks as guards."
+  ]
+ ],
+ "slips": [
+  [
+   "...Bg4 too early",
+   "h3 and g4, or Qb3 against b7 and d5."
+  ],
+  [
+   "Forgetting d5",
+   "Count: attackers on d5 against guards, each move."
+  ]
+ ],
+ "end": "Equal. A knight against a bishop is often good here, as the pawns are fixed on d4 and d5.",
+ "game": {
+  "auto": 1,
+  "t": "Jagodzinski, Piotr plays your side",
+  "who": [
+   "Osinski, Emil",
+   "Jagodzinski, Piotr",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/druzynowe-mistrzostwa-polski-ii-liga-2026-mecze-1-11/round-3/lsgDqmW3/ATNntoLr",
+  "ev": "DRUŻYNOWE MISTRZOSTWA POLSKI II LIGA 2026 - Mecze 1 - 11",
+  "m": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 exd5 Bb5+ Nbd7 O-O O-O Re1 a6 Bd3 b5 Ne5 Bb7 a3 Re8 Bf4 Nf8 g4 Ne6 Be3 Ne4 Qb3 Bf6 Nf3 Qd7 Kh1 Nf4 Bxe4 dxe4 Nd2 Nd3 Rg1 Nxf2+ Kg2 Nxg4 Ne2 Bd5",
+  "intro": "Jagodzinski, Piotr (2207) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    17,
+    "The other king castled. What do you play?",
+    "...O-O. Castles: the king is safer and the rook joins the game. The engine goes on 9...O-O 10. Re1 Nb6 11. a4 h6.",
+    [
+     "a6"
+    ]
+   ],
+   [
+    23,
+    "The knight went to e5. What do you play?",
+    "...Bb7. Develops the bishop to b7. It looks at d5. The engine goes on 12...Bb7 13. Qf3 Ne4 14. Nxd7 Qxd7.",
+    []
+   ],
+   [
+    29,
+    "The pawn went to g4. What do you play?",
+    "...Ne6. Develops the knight to e6 and attacks the bishop on f4. The engine goes on 15...Ne6 16. Bg3 Nxd4 17. g5 Ne4.",
+    [
+     "g6",
+     "Bd6"
+    ]
+   ],
+   [
+    37,
+    "The king went to h1. What do you play?",
+    "...Nf4. Brings the knight to f4 and attacks the bishop on d3. The engine goes on 19...Nf4 20. Bf1 Qxg4 21. Qd1 Nh3.",
+    []
+   ],
+   [
+    43,
+    "The rook went to g1. What do you play?",
+    "...Nxf2+. Takes the pawn on f2 and gives check. The engine goes on 22...Nxf2+ 23. Kg2 Bxd4 24. Ne2 Bxe3.",
+    []
+   ],
+   [
+    47,
+    "The knight went to e2. What do you play?",
+    "...Bd5. Brings the bishop to d5 and attacks the queen on b3. The engine goes on 24...Bd5 25. Qc3 Rac8 26. Nf1 Rxc3.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nc6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

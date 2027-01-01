@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "Hopton: he attacks before you castle",
+  "line": "d4 f5 Bg5 g6 Nc3 d5 e3 Bg7 h4 c6 Nf3 Nd7 Bd3 Ngf6",
+  "marks": [
+   "g5",
+   "h4",
+   "e4",
+   "f5",
+   "h5"
+  ],
+  "p": [
+   "White brought the bishop to g5 and the pawn to h4. He wants h5 to open your king's side.",
+   "You have a strong grip on e4. Keep your king flexible: do not castle short too early.",
+   "He has a small plus. It is a fight for e4 and e5."
+  ]
+ },
+ "you": [
+  [
+   "...Ne4",
+   "The post that stops everything."
+  ],
+  [
+   "...Ndf6",
+   "The second knight guards the first one."
+  ],
+  [
+   "...c5",
+   "Opens the centre where he has not castled."
+  ],
+  [
+   "...e6 and ...Qe7",
+   "Solid, e5 under control."
+  ],
+  [
+   "...h6",
+   "Ask the bishop when g6 stays guarded."
+  ]
+ ],
+ "them": [
+  [
+   "h5",
+   "He hits g6. Take only if your rook on h8 then works."
+  ],
+  [
+   "Bf4 and Ne5",
+   "He takes the dark squares. Trade one knight there."
+  ],
+  [
+   "f3",
+   "He chases e4. Trade on g5 or c3 first."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When e4 is firmly yours.",
+   "Not when d5 and the long diagonal open for him."
+  ],
+  [
+   "...e5",
+   "When three pieces guard it.",
+   "Not when h5 then tears your king's side."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e4",
+   "The heart."
+  ],
+  [
+   "Bishop on g7",
+   "Against d4."
+  ],
+  [
+   "King on f7 or c8",
+   "Flexible."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "...e6 locks it, ...c5 and ...b6 or ...a5-b6-a6 free it."
+ ],
+ "trades": [
+  [
+   "good",
+   "The knight on e4 for his dark bishop",
+   "Dark squares are yours."
+  ],
+  [
+   "bad",
+   "Your bishop on g7 for a knight",
+   "h5 and the dark squares are deadly."
+  ]
+ ],
+ "slips": [
+  [
+   "...O-O quickly",
+   "h5 comes with open lines."
+  ],
+  [
+   "...Qb6xb2",
+   "The queen takes a pawn and he takes the attack."
+  ]
+ ],
+ "end": "Equal. Fixed pawns on d5 and f5 make your light bishop bad, so trade it.",
+ "game": {
+  "auto": 1,
+  "t": "Alonso Rosell, Alvar plays your side",
+  "who": [
+   "Sychev, Klementy",
+   "Alonso Rosell, Alvar",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/fide-world-rapid-championship-2021/round-11/pQ9owuLp/6cCekVYv",
+  "ev": "FIDE World Rapid Championship 2021",
+  "m": "d4 f5 Bg5 g6 Nc3 d5 e3 Bg7 h4 c6 Bd3 Qb6 Rb1 Nd7 Nf3 e5 dxe5 Nxe5 Nxe5 Bxe5 h5 Be6 Ne2 Qc7 Nd4 Bf7 b4 Qd6 Nf3 Bf6 Bf4 Qe7 Kf1 g5 Bg3 Nh6 c3 O-O Qc2 Be6 Be5 Rae8 Re1 Bxe5 Nxe5 f4 exf4 gxf4 Nf3 Qg7 Qd2 Bg4 Rxe8 Rxe8 Nd4 Qf6 f3 Bd7 Kf2 Nf7 Ne2 Ne5 Re1 Qh4+ Kf1 Nxf3 Bxh7+ Kh8",
+  "intro": "Alonso Rosell, Alvar (2571) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    9,
+    "The pawn went to h4. What do you play?",
+    "...c6. Supports the centre square d5.",
+    []
+   ],
+   [
+    29,
+    "The knight went to f3. What do you play?",
+    "...Bf6. Brings the bishop to f6. It looks at e5. The engine goes on 15...Bf6 16. Be2 Bxg5 17. Nxg5 Nf6.",
+    []
+   ],
+   [
+    33,
+    "The king went to f1. What do you play?",
+    "...g5. Moves the pawn to g5 and attacks the bishop on f4. The engine goes on 17...g5 18. Bh2 Nh6 19. Nd4 Be6.",
+    []
+   ],
+   [
+    43,
+    "The rook went to e1. What do you play?",
+    "...Bxe5. Takes the bishop on e5. The engine goes on 22...Bxe5 23. Nxe5 Bc8 24. f4 Ng4.",
+    []
+   ],
+   [
+    61,
+    "The knight went to e2. What do you play?",
+    "...Ne5. Brings the knight to e5, closer to the king.",
+    []
+   ],
+   [
+    65,
+    "The king went to f1. What do you play?",
+    "...Nxf3. Takes the pawn on f3 and attacks the queen on d2. The engine goes on 33...Nxf3 34. Qd1 Nxe1 35. Qxe1 Qxh5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Ne4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

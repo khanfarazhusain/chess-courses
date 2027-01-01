@@ -107,5 +107,48 @@
    "Only with a second attacker, queen or bishop, and if ...Nh6 or ...d5 does not stop it."
   ]
  ],
- "end": "A pawn down you need activity. If you got the pawn back with a strong centre, you are fine."
+ "end": "A pawn down you need activity. If you got the pawn back with a strong centre, you are fine.",
+ "game": {
+  "n": 8933,
+  "t": "Kasparov brings the Evans back",
+  "intro": "Black returns the pawn quickly. White has space and the faster pieces.",
+  "stops": [
+   [
+    8,
+    "He took the b-pawn. Win time.",
+    "c3. The bishop has to move, and d4 comes."
+   ],
+   [
+    16,
+    "Your queen stands on d4. Use your centre.",
+    "e5. The knight on f6 must move at once."
+   ],
+   [
+    20,
+    "He attacks your queen's side with ...Nd5. Which square shows g7?",
+    "Qg3. She attacks g7 and supports e5. He has to weaken himself."
+   ],
+   [
+    22,
+    "Before you attack: your king.",
+    "O-O. And the rook comes to d1 or e1 soon."
+   ],
+   [
+    28,
+    "Black weakened the dark squares with ...g6. Use them.",
+    "Bh6. He cannot castle any more. This is the punishment for ...g6."
+   ],
+   [
+    34,
+    "Open the centre while his king is in it.",
+    "c5. The pawn hits d6 and your bishop on e2 gets the squares b5 and c4."
+   ],
+   [
+    48,
+    "His king is on f7, his queen on e7, his bishop on e6. Which file?",
+    "Re1. The rook looks through e6 at the queen and king side. Queen, knight and rook all hit the bishop on e6."
+   ]
+  ],
+  "last": "A pawn for time. Kasparov used each move: c3, d4, e5, Qg3, Bh6. None of them was a waiting move."
+ }
 }

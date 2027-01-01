@@ -1,0 +1,167 @@
+{
+ "pos": {
+  "t": "Hedgehog without the long bishops",
+  "line": "c4 c5 Nf3 Nf6 g3 b6 Bg2 Bb7 O-O e6 Nc3 Be7 d4 cxd4 Nxd4 Bxg2 Kxg2 a6",
+  "marks": [
+   "d5",
+   "b5",
+   "c4",
+   "c7",
+   "d6"
+  ],
+  "p": [
+   "The light bishops are gone. He has the big space, you have no weak pawn.",
+   "Without your bishop on b7 you need the knight and the queen to watch e4 and c4.",
+   "He has more space. You have a wall that bites at the right moment."
+  ]
+ },
+ "you": [
+  [
+   "...Nc6",
+   "After e4: trade a knight, space problems get smaller."
+  ],
+  [
+   "...d6",
+   "The wall. Then nothing enters on e5 and c5."
+  ],
+  [
+   "...O-O",
+   "First of all."
+  ],
+  [
+   "...Qc7 or ...Qb8",
+   "Behind c4 and b5."
+  ],
+  [
+   "...Rc8 and ...Rd8",
+   "Rooks wait behind the breaks."
+  ],
+  [
+   "...b5 or ...d5",
+   "The sting: one of them must come."
+  ]
+ ],
+ "them": [
+  [
+   "e4 and f4",
+   "The big centre. Trade knights, then hit c4."
+  ],
+  [
+   "g4 and g5",
+   "He runs at you. Answer in the centre with ...d5."
+  ],
+  [
+   "b3, Rc1 and Bb2",
+   "He guards everything. Wait with ...Qb7 and ...Rfd8."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "When c4 has one guard less.",
+   "Not when a knight jumps to c6."
+  ],
+  [
+   "...d5",
+   "When e4 is pinned to a loose piece."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on c7 or b7",
+   "At c4 and e4."
+  ],
+  [
+   "Knight on d7",
+   "To c5 or e5."
+  ],
+  [
+   "Rooks on c8 and d8",
+   "Behind the pawns."
+  ]
+ ],
+ "bad": [
+  "The bishop on e7",
+  "Quiet, but it guards d6. f6 is a good later post."
+ ],
+ "trades": [
+  [
+   "good",
+   "One pair of knights",
+   "You get room."
+  ],
+  [
+   "bad",
+   "Your bishop on e7",
+   "d6 then needs a piece all game."
+  ]
+ ],
+ "slips": [
+  [
+   "Staying passive for ever",
+   "The Hedgehog must sting."
+  ],
+  [
+   "...h5 or an early pawn storm",
+   "You open your own king."
+  ]
+ ],
+ "end": "Even: no weak pawns. His c4 and e4 pawns may be weak.",
+ "game": {
+  "auto": 1,
+  "t": "Serra Olives, Tomas plays your side",
+  "who": [
+   "Nieto Lopez, Francisco Ramon",
+   "Serra Olives, Tomas",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/campeonato-de-espana-veteranos-2024--supra-65/ronda-3/trFO2ejb/jGUkHQ3p",
+  "ev": "Campeonato de España Veteranos 2024 | Supra 65",
+  "m": "Nf3 Nf6 g3 b6 Bg2 Bb7 O-O c5 c4 e6 Nc3 Be7 d4 cxd4 Nxd4 Bxg2 Kxg2 a6 e4 Qc7 Qe2 d6 Be3 Qb7 f3 Nbd7 Rac1 O-O Rfd1 Rfe8 Qf2 Rac8 b3 Bf8 Nde2 b5 cxb5 axb5 a4 b4 Nb5 d5 exd5 Nxd5 Rxd5 Qxd5 Nc7 Qxb3 a5 Red8 a6 Bc5 Bxc5 Rxc7 Bb6 Nxb6 Rxc7 Nd5 Qa7 Nxc7 Qxc7 Qd5 a7 Qa8 Nc1 Rc8 Ne2",
+  "intro": "Serra Olives, Tomas (2067) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    23,
+    "The bishop went to e3. What do you play?",
+    "...Qb7. Brings the queen to b7, pins the pawn on e4 and attacks the pawn on e4.",
+    [
+     "Nbd7",
+     "O-O",
+     "Nc6"
+    ]
+   ],
+   [
+    35,
+    "The knight went to e2. What do you play?",
+    "...b5. Moves the pawn to b5 and takes space on the queen's side. The engine goes on 18...b5 19. Bf4 bxc4 20. Bxd6 cxb3.",
+    []
+   ],
+   [
+    41,
+    "The knight went to b5. What do you play?",
+    "...d5. Puts a pawn in the centre on d5 and attacks the pawn on e4. The engine goes on 21...d5 22. e5 Nxe5 23. Bf4 Nfd7.",
+    []
+   ],
+   [
+    47,
+    "The knight went to c7. Your queen on d5 is attacked. What do you play?",
+    "...Qxb3. Takes the pawn on b3 and attacks the pawn on a4. Everything else is much weaker. The engine goes on 24...Qxb3 25. Nxe8 Rxe8 26. Ra1 e5.",
+    []
+   ],
+   [
+    59,
+    "The queen went to a7. What do you play?",
+    "...Nxc7. Takes the rook on c7. The engine goes on 30...Nxc7 31. Qxc7 Qd1 32. a7 Qxe2+.",
+    []
+   ],
+   [
+    65,
+    "The knight went to c1. What do you play?",
+    "...Rc8. Brings the rook to c8 and attacks the queen on c7. The engine goes on 33...Rc8 34. Qb6 Rxc1 35. g4 b3.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nc6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

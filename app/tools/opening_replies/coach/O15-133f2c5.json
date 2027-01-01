@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "Two bishops against a wall",
+  "line": "e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 d4 Nf6 Bd3 dxe4 Nxe4 Nxe4 Qxe4 Nd7 O-O Nf6",
+  "marks": [
+   "d4",
+   "f6",
+   "c6",
+   "e4",
+   "d6"
+  ],
+  "p": [
+   "You gave your light bishop for a knight, then traded the other knights. Your pawns on c6 and e6 stand on light squares and close his bishop's view.",
+   "White has the two bishops and more space. You have no weakness at all.",
+   "He is a little better. Your plan is to keep the position closed until your pieces stand well."
+  ]
+ },
+ "you": [
+  [
+   "...Bd6",
+   "The bishop on a good diagonal. ...Be7 is equal in value and calmer."
+  ],
+  [
+   "...O-O",
+   "Simple safety."
+  ],
+  [
+   "...Qc7 or ...Qa5",
+   "Connect the rooks, look at h2 or at c3."
+  ],
+  [
+   "...Rfe8 and ...Rad8",
+   "Prepare one of the two breaks."
+  ],
+  [
+   "...c5 or ...e5",
+   "Trade his d-pawn: then his space is gone."
+  ]
+ ],
+ "them": [
+  [
+   "c3 or c4 and Rd1",
+   "He holds d4 and waits. Then your breaks come easier."
+  ],
+  [
+   "Qf3 and Bg5",
+   "He pins the knight. ...Be7 breaks it."
+  ],
+  [
+   "h4 or g4",
+   "He attacks because you have no pawn moves. Hit the centre at that moment."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When his bishop on d3 has no target on h7 and b7 is guarded.",
+   "Not when it opens lines for two bishops with your king in the centre."
+  ],
+  [
+   "...e5",
+   "With the rook on e8.",
+   "Not when f7 then becomes weak."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on f6 or d5",
+   "d5 is a perfect home: no white pawn on e4 or c4 yet."
+  ],
+  [
+   "Bishop on d6",
+   "Centre and h2."
+  ],
+  [
+   "Rook on d8",
+   "Against d4."
+  ]
+ ],
+ "bad": [
+  "The queen on d8",
+  "She has few squares. c7 or a5 first, then the rooks."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your knight for one of his bishops",
+   "The pair was his only plus."
+  ],
+  [
+   "bad",
+   "Your dark bishop for nothing",
+   "His dark bishop then has no rival."
+  ]
+ ],
+ "slips": [
+  [
+   "Opening the game early",
+   "Two bishops love open boards."
+  ],
+  [
+   "...g6 with a weak f6",
+   "It works, but f6 and h6 then need care."
+  ]
+ ],
+ "end": "Without one pair of bishops it is a draw. With knight against light bishop on a wall of light pawns, you are fine.",
+ "game": {
+  "auto": 1,
+  "t": "Bauza, Alejandro plays your side",
+  "who": [
+   "Varela, Mateo",
+   "Bauza, Alejandro",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/semifinal-del-campeonato-uruguayo-absoluto-2026/round-6/88fzLddw/mNfDjzYC",
+  "ev": "Semifinal del Campeonato Uruguayo Absoluto 2026",
+  "m": "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 d4 Nf6 Bd3 dxe4 Nxe4 Nxe4 Qxe4 Nd7 c3 Nf6 Qe2 Qc7 O-O Bd6 Qf3 h6 Re1 Qa5 a4 Qh5 Qxh5 Nxh5 g3 O-O-O Be2 Nf6 Bf3 Rhe8 a5 a6 Bd2 e5 dxe5 Bxe5 Rad1 Bc7 Rxe8 Rxe8 b4 Ne4 Bg4+ Kb8 Be1 Rd8 Rxd8+ Bxd8 Bf5 Nd6 Bd3 c5 Bd2 c4 Be2 Bf6 Bf4 Kc7 Bxc4 Bxc3 Bd5 Bxb4 Kg2 f6 g4 g5 Bg3 Kc8 Kf3 Nb5 h4 Bxa5 h5 Bc7 Be6+ Kd8 Ke4 Bxg3 fxg3 Ke7 Bg8 Nd6+ Kd5 f5 Be6 fxg4 Bxg4 a5 Bf3 a4 Kc5 a3 Bd5 Nf5 Kb4 Nxg3 Kxa3 b6 Bf3 Kd6",
+  "intro": "Bauza, Alejandro (2162) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    35,
+    "The bishop went to e2. Your knight on h5 is attacked. What do you play?",
+    "...Nf6. Moves the knight away from the attack, to f6. It looks at e4 and d5.",
+    []
+   ],
+   [
+    51,
+    "You are in check. What is the best answer?",
+    "...Kb8. Moves the king away from the attack, to b8. Everything else is much weaker.",
+    []
+   ],
+   [
+    65,
+    "The bishop went to f4. Your knight on d6 is attacked. What do you play?",
+    "...Kc7. Brings the king to c7 and protects the knight on d6. The engine goes on 33...Kc7 34. Bd2 Kc6 35. Bf3+ Kb5.",
+    []
+   ],
+   [
+    79,
+    "The pawn went to h4. What do you play?",
+    "...Bxa5. Takes the pawn on a5. Everything else is much weaker. The engine goes on 40...Bxa5 41. hxg5 hxg5 42. Be6+ Kd8.",
+    []
+   ],
+   [
+    85,
+    "The king went to e4. What do you play?",
+    "...Bxg3. Takes the bishop on g3 and attacks the pawn on f2. The engine goes on 43...Bxg3 44. fxg3 Nd6+ 45. Kd5 Ke7.",
+    []
+   ],
+   [
+    93,
+    "The bishop went to e6. What do you play?",
+    "...fxg4. Takes the pawn on g4. The engine goes on 47...fxg4 48. Bxg4 a5 49. Bd1 Nf5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Bd6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

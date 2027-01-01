@@ -1,0 +1,162 @@
+{
+ "pos": {
+  "t": "Queenless with the same pawns",
+  "line": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 dxc5 Qxd1 Rxd1 Bxc5",
+  "marks": [
+   "c5",
+   "c4",
+   "f6",
+   "e5",
+   "b6"
+  ],
+  "p": [
+   "The queens are off and the pawns are the same. You have a lead of one move because your rook is already on d1.",
+   "That one move is your whole plus. Use it to take the centre and the d-file.",
+   "Black must play some exact moves. If he does, it is a draw."
+  ]
+ },
+ "you": [
+  [
+   "Be2",
+   "Out of the way of ...b5, and the bishop goes to f3."
+  ],
+  [
+   "Nbd2 or Nc3",
+   "Development with an eye on c4, e4."
+  ],
+  [
+   "b3 and Bb2",
+   "The second bishop on the long diagonal."
+  ],
+  [
+   "Rac1",
+   "The other open file."
+  ],
+  [
+   "Ne5 and Nd3",
+   "Take squares and chase the bishop on c5."
+  ]
+ ],
+ "them": [
+  [
+   "...b5 and ...Bb7",
+   "He gets a good diagonal. Put a pawn on f3 and then e4."
+  ],
+  [
+   "...Ke7",
+   "His king is well placed. Rooks on the open files give him something to do."
+  ],
+  [
+   "...Na5 or ...Ne4",
+   "He looks for c4 and c3. Keep b3 guarded."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "With f3: it closes the diagonal of his bishop.",
+   "Not when it leaves d4 or d3 weak."
+  ],
+  [
+   "a4",
+   "Against ...b5, when it opens the a-file for you.",
+   "Not when b4 becomes his square."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on e2 or f3",
+   "Against b7."
+  ],
+  [
+   "Rooks on c1 and d1",
+   "Both open files."
+  ],
+  [
+   "Knight on c4 or b3",
+   "Against the dark squares a5, c5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "b3 and b2 give it a life."
+ ],
+ "trades": [
+  [
+   "good",
+   "One rook",
+   "When you control the other file."
+  ],
+  [
+   "bad",
+   "Your king's knight for his bad bishop",
+   "You need the knight for e5."
+  ]
+ ],
+ "slips": [
+  [
+   "Thinking it is a draw already",
+   "Small things win such endgames: one tempo, one weak pawn."
+  ],
+  [
+   "Waiting on move 9 with the bishop on c4",
+   "...b5 comes with a threat."
+  ]
+ ],
+ "end": "You are in it. Play for the c- and d-files, then bring the king to e2 or f2.",
+ "game": {
+  "auto": 1,
+  "t": "Gagunashvili, Merab plays your side",
+  "who": [
+   "Gagunashvili, Merab",
+   "Kacharava, Nikolozi",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/georgian-chess-championship-2022/round-11/3Tv6VFZ4/jWGn2AIk",
+  "ev": "Georgian Chess Championship 2022",
+  "m": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 dxc5 Qxd1 Rxd1 Bxc5 Nbd2 O-O Be2 Rd8 a3 b5 b4 Be7 Bb2 Bb7 Nb3 Bd5 Nfd4 Nc6 Nxc6 Bxc6 Na5 Bd5 f3 Rdc8 Rac1 Bd8 e4 Bxa5 bxa5 Bb7 Rd6 Rxc1+ Bxc1 Rc8 Bd2 Ne8 Rb6 Rc7 a4 bxa4 Bb4 h6 Bxa6 Bxa6 Rxa6 Kh7 Rb6 Ra7 Rc6 Rc7 Rxc7 Nxc7 Bd6 Nb5 a6 Kg6 Kf2 Kf6 Ke2 e5 Kd3 Ke6 Bb8 a3 Kc2 a2 Kb2 Nc3 Ka1 Na4 Bc7",
+  "intro": "Gagunashvili, Merab (2573) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    38,
+    "The bishop went to d8. What do you play?",
+    "e4. Puts a pawn in the centre on e4 and attacks the bishop on d5. The engine goes on 20. e4 Bb6+ 21. Kf1 Bxa5 22. Rxc8+.",
+    [
+     "Rxc8"
+    ]
+   ],
+   [
+    48,
+    "The knight went to e8. Your rook on d6 is attacked. What do you play?",
+    "Rb6. Moves the rook away from the attack, to b6 and attacks the bishop on b7. The engine goes on 25. Rb6 Rc7 26. Kf2 h5 27. Bb4.",
+    []
+   ],
+   [
+    66,
+    "The knight went to b5. Your bishop on d6 is attacked. What do you play?",
+    "a6. Moves the pawn to a6 and takes space on the queen's side. Everything else is much weaker. The engine goes on 34. a6 h5 35. Bc5 h4 36. Kf2.",
+    []
+   ],
+   [
+    74,
+    "The king went to e6. Your bishop on d6 is attacked. What do you play?",
+    "Bb8. Moves the bishop away from the attack, to b8 and attacks the pawn on e5. The engine goes on 38. Bb8 a3 39. Kc2 h5 40. a7.",
+    []
+   ],
+   [
+    78,
+    "The pawn went to a2. What do you play?",
+    "Kb2. Brings the king to b2 and attacks the pawn on a2. Everything else is much weaker. The engine goes on 40. Kb2 a1=Q+ 41. Kxa1 h5 42. a7.",
+    []
+   ],
+   [
+    82,
+    "The knight went to a4. What do you play?",
+    "Bc7. Brings the bishop to c7 and attacks the pawn on e5. The engine goes on 42. Bc7 f5 43. a7 fxe4 44. a8=Q.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Be2. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

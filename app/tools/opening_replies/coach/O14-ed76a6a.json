@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "His centre is attacked from both ends",
+  "line": "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6",
+  "marks": [
+   "d4",
+   "e5",
+   "d3",
+   "f6",
+   "e6"
+  ],
+  "p": [
+   "You attacked the chain at the base and at the head. After exf6 Nxf6 White has an isolated pawn on d4 and you have a backward one on e6.",
+   "You have active pieces: bishop to d6, knight on c6 and the open f-file.",
+   "The balance is even. Your plan is the move ...e5: if it works, all your problems are solved."
+  ]
+ },
+ "you": [
+  [
+   "...Nxf6 after exf6",
+   "Take with the knight. It looks at e4 and g4."
+  ],
+  [
+   "...Bd6",
+   "The best square. It looks at h2 and controls e5."
+  ],
+  [
+   "...O-O",
+   "The rook comes to the f-file with pressure on f3."
+  ],
+  [
+   "...Qc7 or ...Ng4",
+   "Put more weight on h2 and e5."
+  ],
+  [
+   "...e5",
+   "The freeing move, when you can answer dxe5 with a piece and a good game."
+  ]
+ ],
+ "them": [
+  [
+   "Nf3 and Bf4",
+   "He trades your good bishop on d6. Avoid it with ...Qc7 or ...Nh5."
+  ],
+  [
+   "Re1",
+   "He presses e6. Guard it with the bishop on c8 from home."
+  ],
+  [
+   "Bg5-h4-g3",
+   "Another way to trade the dark bishops. Play ...Nh5 when it comes to g3."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "When three of your pieces look at e5.",
+   "Not when d5 then falls with an attack on your king."
+  ],
+  [
+   "...Rxf3",
+   "The famous exchange sacrifice to break his king.",
+   "Only when ...Qxh2 or ...Nxd4 follows at once."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d6",
+   "Against h2."
+  ],
+  [
+   "Rook on f8",
+   "Against f3."
+  ],
+  [
+   "Knight on f6",
+   "Towards g4 and e4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "It guards e6 now. When ...e5 comes it becomes a good piece. Until then ...Bd7-e8-h5 is a plan."
+ ],
+ "trades": [
+  [
+   "good",
+   "The light bishops",
+   "h7 is then safe."
+  ],
+  [
+   "bad",
+   "Your dark bishop for his",
+   "e5 becomes his square."
+  ]
+ ],
+ "slips": [
+  [
+   "...Qxf6",
+   "It looks active, but White gains time and castles with the better game."
+  ],
+  [
+   "Leaving e6 alone",
+   "Each time a piece moves, ask who guards e6."
+  ]
+ ],
+ "end": "An isolated d4 against a backward e6. Equal, if you keep one pair of rooks and a knight on c6.",
+ "game": {
+  "auto": 1,
+  "t": "Erigaisi, Arjun plays your side",
+  "who": [
+   "Mamedov, Rauf",
+   "Erigaisi, Arjun",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/2023-fide-world-blitz-championship--boards-1-30/round-11/yem1lgfo/flBqn0hg",
+  "ev": "2023 FIDE World Blitz Championship | Boards 1-30",
+  "m": "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6 O-O O-O Bf4 Bxf4 Nxf4 Ng4 g3 g5 Ng2 e5 Nxe5 Ngxe5 dxe5 Nxe5 Be2 Bf5 Qd4 Nc6 Qd2 d4 Rad1 Qf6 h4 h6 hxg5 hxg5 f4 g4 Nh4 Rae8 Bc4+ Be6 Qe2 Kg7 Bxe6 Qxe6 Qb5 Qe3+ Kh1 Qe4+ Kg1 Qe3+ Kh1 Qxg3 Qg5+ Kf7 Qd5+ Re6 Qh5+ Ke7 f5 Re2 Ng6+ Kd8 Qh4+ Qxh4+ Nxh4 Rh8 f6 Rxh4+ Kg1 Ke8 Rf5 Kf7 Rdf1 Rhh2 R1f4 g3 Rg5 Reg2+",
+  "intro": "Erigaisi, Arjun (2729) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    27,
+    "The pawn went to g3. What do you play?",
+    "...g5. Moves the pawn to g5 and attacks the knight on f4. The engine goes on 14...g5 15. Ng2 e5 16. dxe5 Ngxe5.",
+    []
+   ],
+   [
+    51,
+    "You are in check. What is the best answer?",
+    "...Be6. Brings the bishop to e6 and attacks the bishop on c4. The engine goes on 26...Be6 27. Bd3 Bxa2 28. Rfe1 Bf7.",
+    []
+   ],
+   [
+    57,
+    "The queen went to b5. What do you play?",
+    "...Qe3+. Brings the queen to e3, gives check and attacks the pawn on g3. Everything else is much weaker. The engine goes on 29...Qe3+ 30. Kh1 Qe4+ 31. Kg1.",
+    []
+   ],
+   [
+    61,
+    "The king went to g1. What do you play?",
+    "...Qe3+. Brings the queen to e3, gives check and attacks the pawn on g3. Everything else is much weaker. The engine goes on 31...Qe3+ 32. Kh1 Qxg3 33. Qg5+ Kf7.",
+    []
+   ],
+   [
+    67,
+    "You are in check. What is the best answer?",
+    "...Re6. Brings the rook to e6, on the open file.",
+    []
+   ],
+   [
+    77,
+    "The knight took on h4. What do you play?",
+    "...Rh8. Brings the rook to h8, pins the knight on h4 and attacks the knight on h4. Everything else is much weaker. The engine goes on 39...Rh8 40. f6 Rxh4+ 41. Kg1 Rhh2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nxf6 after exf6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

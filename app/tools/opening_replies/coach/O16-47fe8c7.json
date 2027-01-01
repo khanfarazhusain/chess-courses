@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "The knight in the centre, his pawns running",
+  "line": "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6 c4 Nb6 Nc3 Bg7 c5 Nd5 Bc4",
+  "marks": [
+   "d5",
+   "d4",
+   "c5",
+   "g7",
+   "b6"
+  ],
+  "p": [
+   "White pushed his c-pawn twice to chase your knight. He has space, but d5 is now yours: no pawn of his can attack it any more.",
+   "His pawn on d4 can not be guarded by a pawn from c3 or e3 for free. Your bishop on g7 looks at it.",
+   "He is ahead in development. Be careful with f7 and d5 for two moves."
+  ]
+ },
+ "you": [
+  [
+   "...c6",
+   "Supports the knight on d5 for good."
+  ],
+  [
+   "...O-O",
+   "Right after ...c6, not before: first the knight needs its guard. Then f7 is safe too."
+  ],
+  [
+   "...b6",
+   "Attacks the head of his pawn chain on c5."
+  ],
+  [
+   "...Be6 or ...Bg4",
+   "Press d5-c4 or the guard of d4."
+  ],
+  [
+   "...Nd7 and ...Nf6",
+   "A second knight behind the first."
+  ]
+ ],
+ "them": [
+  [
+   "Qb3",
+   "He attacks d5 and b7. ...Nxc3 or ...e6 answers."
+  ],
+  [
+   "O-O and Re1",
+   "He presses e7. Keep the rook on e8."
+  ],
+  [
+   "Bg5 and Qd2",
+   "He trades your dark bishop with Bh6. Play ...h6 or keep the bishop with ...Re8 and ...Bh8."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b6",
+   "After castling.",
+   "Not when c5xb6 axb6 and Nb5 or Qb3 gives him the a-file game."
+  ],
+  [
+   "...e5",
+   "When d4 is pinned or attacked three times.",
+   "Not when f7 then falls."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d5",
+   "Your pride."
+  ],
+  [
+   "Bishop on g7",
+   "Against d4."
+  ],
+  [
+   "Bishop on e6 or g4",
+   "It depends on his knight on f3."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "It waits for ...c6 and ...b6. a6 is also a good square."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on g4 for the knight on f3",
+   "d4 becomes weak."
+  ],
+  [
+   "bad",
+   "The knight on d5 for his on c3 with a pawn back on c3",
+   "Then d4 has a guard."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nxc3 by habit",
+   "It repairs his centre."
+  ],
+  [
+   "Delay of ...c6",
+   "Nxd5 and Qb3 win time and a pawn."
+  ]
+ ],
+ "end": "If d4 falls or is blocked you are better. The pawn on c5 is far from its friends.",
+ "game": {
+  "auto": 1,
+  "t": "Bernotas, Arturs plays your side",
+  "who": [
+   "Lanka, Zigurds",
+   "Bernotas, Arturs",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/2026-gada-latvijas-cempionats-blica/round-15/MQmVRLtF/WYkW8TaO",
+  "ev": "2026. gada Latvijas čempionāts blicā",
+  "m": "e4 d5 exd5 Nf6 Nf3 Nxd5 d4 g6 c4 Nb6 Nc3 Bg7 c5 Nd5 Bc4 c6 Qb3 O-O a4 Nxc3 bxc3 b6 O-O Ba6 Ba3 Bxc4 Qxc4 Re8 Rfe1 Qd5 Qxd5 cxd5 cxb6 axb6 Bxe7 Nc6 Bd6 Rxe1+ Rxe1 Bf8 Bf4 Rxa4 h4 Be7 Bc7 Rc4 Bxb6 Rxc3 h5 gxh5 Ne5 Nxe5 Rxe5 Rc1+ Re1 Rc4",
+  "intro": "Bernotas, Arturs (2350) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    17,
+    "The queen went to b3. What do you play?",
+    "...O-O. Castles: the king is safer and the rook joins the game. The engine goes on 9...O-O 10. a4 Nxc3 11. bxc3 b6.",
+    []
+   ],
+   [
+    21,
+    "The pawn took on c3. What do you play?",
+    "...b6. Makes room for the bishop on b7.",
+    []
+   ],
+   [
+    37,
+    "The bishop went to d6. What do you play?",
+    "...Rxe1+. Takes the rook on e1, gives check and attacks the rook on a1. The engine goes on 19...Rxe1+ 20. Nxe1 b5 21. a5 Rxa5.",
+    []
+   ],
+   [
+    41,
+    "The bishop went to f4. What do you play?",
+    "...Rxa4. Takes the pawn on a4 and attacks the pawn on d4.",
+    []
+   ],
+   [
+    47,
+    "The bishop took on b6. What do you play?",
+    "...Rxc3. Takes the pawn on c3. The engine goes on 24...Rxc3 25. Kf1 f6 26. Rb1 Kf7.",
+    []
+   ],
+   [
+    53,
+    "The rook took on e5. Your bishop on e7 is attacked. What do you play?",
+    "...Rc1+. Brings the rook to c1 and gives check. Everything else is much weaker. The engine goes on 27...Rc1+ 28. Kh2 Bd6 29. f4 Bxe5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...c6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

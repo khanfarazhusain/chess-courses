@@ -116,5 +116,43 @@
    "2.e4 and 2.Nc3 are real tries. Know: take on e4 and give it back for time."
   ]
  ],
- "end": "Your king is a bit open and e6 can be weak, so keep queens while you have play. If you trade, trade after ...e5."
+ "end": "Your king is a bit open and e6 can be weak, so keep queens while you have play. If you trade, trade after ...e5.",
+ "game": {
+  "n": 2309,
+  "t": "Gelfand against the Leningrad",
+  "intro": "Black opens the centre at the right time. Small tactics on d4 and the a1-h8 diagonal decide.",
+  "stops": [
+   [
+    15,
+    "White pushed d5 to take space. Your answer?",
+    "...e5. If he takes en passant, your bishop comes to e6 and your pieces are free."
+   ],
+   [
+    17,
+    "He took. How do you take back?",
+    "...Bxe6. Developed with one move, and it looks at c4."
+   ],
+   [
+    35,
+    "Finish your development.",
+    "...Rfe8. The e-file is yours. His e2-pawn has to be watched."
+   ],
+   [
+    41,
+    "The break ...d5 worked. Take back.",
+    "...cxd5. A strong centre pawn, and the c-file opens for your queen."
+   ],
+   [
+    47,
+    "The long diagonal is open. What does your bishop see?",
+    "...Bc3. It attacks the rook on d2."
+   ],
+   [
+    57,
+    "Queens are gone and you are the exchange up. First aim?",
+    "...Rc8. Trade rooks or take the open file. With more material you want lines."
+   ]
+  ],
+  "last": "The Leningrad lives from the break ...e5. Play it when he pushes d5."
+ }
 }

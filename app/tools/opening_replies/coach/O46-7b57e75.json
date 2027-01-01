@@ -1,0 +1,161 @@
+{
+ "pos": {
+  "t": "Two pawns against your time",
+  "line": "d4 d5 c4 Bf5 Qb3 e5 Qxb7 Nd7 Nc3 exd4 Nxd5 Bd6",
+  "marks": [
+   "d4",
+   "b2",
+   "c7",
+   "f6",
+   "b8"
+  ],
+  "p": [
+   "White took b7 and d5 with the queen and a knight. You have open lines and every move of yours comes with a threat.",
+   "His king is on e1 and nothing on that side is developed.",
+   "The engine calls it level. Practically it is good for you."
+  ]
+ },
+ "you": [
+  [
+   "...Ngf6",
+   "Trade the knight on d5, his only active piece."
+  ],
+  [
+   "...Rb8",
+   "Hit the queen. Look at a7 first."
+  ],
+  [
+   "...O-O",
+   "One move and all rooks play."
+  ],
+  [
+   "...Nc5",
+   "Later, against d3 and e4, when your queen is not loose."
+  ],
+  [
+   "...Qe7",
+   "Only after the knight on d5 is gone: on the line to his king."
+  ],
+  [
+   "...c6",
+   "Chases the knight, after ...Rb8 has moved the queen."
+  ]
+ ],
+ "them": [
+  [
+   "Nf3",
+   "He wants d4 and castling. Do not save d4, save time."
+  ],
+  [
+   "Qc6",
+   "He holds on. ...Nxd5 and ...Bb4+ or ...Rb6."
+  ],
+  [
+   "g3 and Bg2",
+   "The natural home. Strike before this."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d3",
+   "When he must take with the e-pawn and his king is open.",
+   "Not when it just falls."
+  ],
+  [
+   "...c6",
+   "After ...Rb8."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on b8",
+   "Against b2 and the queen."
+  ],
+  [
+   "Bishop on d6",
+   "Checks on b4 and looks at h2."
+  ],
+  [
+   "Knight on c5 or f6",
+   "Both with threats."
+  ]
+ ],
+ "bad": [
+  "The pawn on d4",
+  "Use it as a spear. You need not keep it."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on d5",
+   "Then c7 is safe."
+  ],
+  [
+   "bad",
+   "Queens",
+   "You are a pawn down. Your plus is time."
+  ]
+ ],
+ "slips": [
+  [
+   "...c5 to hold d4",
+   "Qc6 and your pieces hang."
+  ],
+  [
+   "Chasing the queen with no goal",
+   "She goes home and he is up a pawn."
+  ]
+ ],
+ "end": "Not your wish: a pawn down. Decide the game before.",
+ "game": {
+  "auto": 1,
+  "t": "robert_precher plays your side",
+  "who": [
+   "Spaghetti55",
+   "robert_precher",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/IiOYAJgl",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "d4 d5 c4 Bf5 Qb3 e5 Qxb7 Nd7 Qxd5 Ngf6 Qa5 Rb8 Bd2 Rxb2 Nc3 Bb4 Qxa7 Rxd2 Kxd2 Ne4+ Kc2 Bxc3 Rb1 Bxd4 Qa5 Nxf2+ Kc1 Bxb1",
+  "intro": "robert_precher (2271) wins with this line. The game follows it for 4 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    7,
+    "The queen took on b7. Your rook on a8 is attacked. What do you play?",
+    "...Nd7. Develops the knight to d7 and protects the pawn on e5. Everything else is much weaker. The engine goes on 4...Nd7 5. dxe5 Ne7 6. Nf3 Rb8.",
+    []
+   ],
+   [
+    11,
+    "The queen went to a5. What do you play?",
+    "...Rb8. Brings the rook to b8, against the pawn on the b-file. The engine goes on 6...Rb8 7. a3 Be7 8. Nf3 c5.",
+    [
+     "Be7",
+     "Qb8",
+     "Bg6"
+    ]
+   ],
+   [
+    15,
+    "The knight went to c3. What do you play?",
+    "...Bb4. Develops the bishop to b4 and attacks the queen on a5. Everything else is much weaker. The engine goes on 8...Bb4 9. Qa4 exd4 10. Ne4 Bxe4.",
+    []
+   ],
+   [
+    21,
+    "The king went to c2. What do you play?",
+    "...Bxc3. Takes the knight on c3 and attacks the rook on a1. The engine goes on 11...Bxc3 12. e3 exd4 13. Bd3 Bxa1.",
+    []
+   ],
+   [
+    25,
+    "The queen went to a5. What do you play?",
+    "...Nxf2+. Takes the pawn on f2, gives check and attacks the rook on h1. The engine goes on 13...Nxf2+ 14. e4 Bxe4+ 15. Kd2 Bxb1.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Ngf6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

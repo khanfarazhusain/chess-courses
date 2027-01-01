@@ -116,5 +116,43 @@
    "Keep ...h6 and ...h5 for a real reason."
   ]
  ],
- "end": "If his centre pawns are traded, your bishop on g7 is stronger than his. Endgames with a white pawn on e5 that cannot be guarded are good for you."
+ "end": "If his centre pawns are traded, your bishop on g7 is stronger than his. Endgames with a white pawn on e5 that cannot be guarded are good for you.",
+ "game": {
+  "n": 13939,
+  "t": "Punish the big centre",
+  "intro": "White takes three pawns forward. Black attacks them with pieces and wins two.",
+  "stops": [
+   [
+    15,
+    "The pawn on e5 attacked your knight. Where to?",
+    "...Nd5. Into the centre. It offers a trade, and trades help you against a big centre."
+   ],
+   [
+    17,
+    "He took on d5. Take back.",
+    "...Qxd5. The queen stands very well here: no knight on c3 can chase her any more."
+   ],
+   [
+    23,
+    "Your queen was attacked by the bishop on d2. Go where it hurts.",
+    "...Qb6. She attacks b2 and stops him from castling short."
+   ],
+   [
+    27,
+    "Your bishop on g4 is asked. Go back or trade?",
+    "...Bxf3. Trade. His knight guarded d4 and e5, now your knight jumps in."
+   ],
+   [
+    31,
+    "White's centre stands on one leg. Hit it.",
+    "...f6. The pawn on e5 is attacked and the f-file opens towards his king."
+   ],
+   [
+    39,
+    "The bishop on c3 attacks your knight on d4, and his queen wants to check on e6. What now?",
+    "...Nc6. Back with everything guarded. You have two extra pawns, so calm moves are fine."
+   ]
+  ],
+  "last": "Against the Austrian Attack do not wait. ...Nc6, ...Bg4 and ...f6 attack the same two squares: d4 and e5."
+ }
 }

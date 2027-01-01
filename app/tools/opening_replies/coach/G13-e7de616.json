@@ -1,0 +1,157 @@
+{
+ "pos": {
+  "t": "Blackmar-Diemer against ...g6",
+  "line": "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 g6 Bc4 Bg7 O-O",
+  "marks": [
+   "e1",
+   "h4",
+   "h6",
+   "e3",
+   "f7"
+  ],
+  "p": [
+   "His bishop on g7 makes the king solid. Your attack needs the trade of that bishop.",
+   "Queen to e1 and h4, bishop to h6, rook on f1.",
+   "Honest word: he is better with a pawn more. In practice the attack is easy to play."
+  ]
+ },
+ "you": [
+  [
+   "h3",
+   "Stops ...Bg4."
+  ],
+  [
+   "Be3",
+   "Holds d4 and prepares Qd2 or Qe1."
+  ],
+  [
+   "Qe1 and Qh4",
+   "The main attack."
+  ],
+  [
+   "Bh6",
+   "Trade the guard."
+  ],
+  [
+   "Rad1",
+   "Behind d4."
+  ],
+  [
+   "Ng5",
+   "At h7 and f7."
+  ]
+ ],
+ "them": [
+  [
+   "...Bg4",
+   "The pin. Qe1 at once, or h3 earlier."
+  ],
+  [
+   "...Nc6 and ...Na5",
+   "He hunts your bishop. Bd3 or Bb3."
+  ],
+  [
+   "...c5",
+   "At d4. dxc5 or d5 and keep open lines."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "When his knight on c6 has no square.",
+   "Not when g7 gets a free diagonal and you get nothing."
+  ],
+  [
+   "Rxf6",
+   "An exchange sacrifice when h7 falls after it."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on h4",
+   "With Bh6 and Ng5."
+  ],
+  [
+   "Rook on f1",
+   "The file you paid for."
+  ],
+  [
+   "Bishop on d3",
+   "At g6 and h7."
+  ]
+ ],
+ "bad": [
+  "The bishop on c4",
+  "After ...e6 or ...Be6 it has no target. Go to d3."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g7",
+   "The king is half naked."
+  ],
+  [
+   "bad",
+   "Queens",
+   "Only the pawn stays."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting for him to make a mistake",
+   "Bring all pieces."
+  ],
+  [
+   "Sacrificing on f7 or f6 too early",
+   "Count three attackers."
+  ]
+ ],
+ "end": "A pawn down. Not your field.",
+ "game": {
+  "auto": 1,
+  "t": "evgfox7 plays your side",
+  "who": [
+   "evgfox7",
+   "AFMGeniusplaymatiz13",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/LfH7tRrW",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "d4 Nf6 f3 d5 e4 dxe4 Nc3 exf3 Nxf3 g6 Bc4 Bg7 O-O O-O Qe1 Bg4 Qh4 Nc6 Ne2 Bxf3 Rxf3 Qd6 c3 Nd5 Bh6 e6 Rh3 Nf6 Rf1 Nh5 Bxg7 Kxg7 g4 Nf6 Qxf6+",
+  "intro": "evgfox7 (2091) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    12,
+    "The bishop went to g7. What do you play?",
+    "O-O. Castles: the king is safer and the rook joins the game. The engine goes on 7. O-O O-O 8. h3 b6 9. Bg5.",
+    [
+     "h3",
+     "Bg5",
+     "Bf4"
+    ]
+   ],
+   [
+    16,
+    "The bishop went to g4. What do you play?",
+    "Qh4. Brings the queen to h4, closer to the king.",
+    []
+   ],
+   [
+    26,
+    "The pawn went to e6. What do you play?",
+    "Rh3. Brings the rook to h3. The engine goes on 14. Rh3 e5 15. Bxg7 Kxg7 16. Qxh7+.",
+    [
+     "Bxd5"
+    ]
+   ],
+   [
+    30,
+    "The knight went to h5. Your bishop on h6 is attacked. What do you play?",
+    "Bxg7. Takes the bishop on g7 and attacks the rook on f8. Everything else is much weaker. The engine goes on 16. Bxg7 Kxg7 17. Ng3 e5 18. Nxh5+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with h3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

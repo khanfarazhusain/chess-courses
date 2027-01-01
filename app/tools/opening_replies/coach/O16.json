@@ -116,5 +116,43 @@
    "Qxf3 brings his queen to a good square for nothing."
   ]
  ],
- "end": "As good as the Caro-Kann: no weak pawn, and d4 can be attacked. Trade queens whenever he attacks too early."
+ "end": "As good as the Caro-Kann: no weak pawn, and d4 can be attacked. Trade queens whenever he attacks too early.",
+ "game": {
+  "n": 21781,
+  "t": "The king in the centre is not weak",
+  "intro": "White gets a lead in development, but Black's queen and rook hit first.",
+  "stops": [
+   [
+    15,
+    "Your queen is attacked by the knight on c4. Where?",
+    "...Qd8. Back home. You lose time, but the knight also moved three times."
+   ],
+   [
+    17,
+    "White opens the position with d5. How do you answer?",
+    "...cxd5. Take. His knight has to take back later, and your c-file is open."
+   ],
+   [
+    31,
+    "He took on d7 with check. Who takes?",
+    "...Kxd7. The king! The knight on f6 must stay and guard d5. In the middle he is safe behind your pawns."
+   ],
+   [
+    35,
+    "His queen took on g5 and looks at your bishop. Guard it and attack.",
+    "...Rg8. The bishop is safe and the queen is now on a dangerous file."
+   ],
+   [
+    41,
+    "A check from f5. Go to which side?",
+    "...Kc6. Forward. On this square the king guards d5 and your rooks are free."
+   ],
+   [
+    45,
+    "The white king has no pawn on a2. Finish it.",
+    "...Qa1+. The check drives him out, then ...Rxd4+ wins a piece."
+   ]
+  ],
+  "last": "With queens in the middle, count who attacks first. Black's pieces on the c-file were faster than a safe-looking king."
+ }
 }

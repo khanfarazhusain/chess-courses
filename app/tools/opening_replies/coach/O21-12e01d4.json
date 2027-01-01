@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "The Orthodox: he frees himself with ...e5",
+  "line": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 Rxc3 e5",
+  "marks": [
+   "e5",
+   "d4",
+   "c3",
+   "b3",
+   "f7"
+  ],
+  "p": [
+   "Black traded pieces and now pushes ...e5. He wants to free his last bad piece, the bishop on c8.",
+   "You have a lead in development and a rook on c3 that can swing along the third row.",
+   "Keep your pieces active before he finishes development."
+  ]
+ },
+ "you": [
+  [
+   "Bb3",
+   "Steps away from ...b5 and ...Nb6 in advance. It still looks at f7."
+  ],
+  [
+   "exd4 after ...exd4",
+   "You get an isolated pawn but open lines for both rooks."
+  ],
+  [
+   "Re1",
+   "The open e-file against his queen."
+  ],
+  [
+   "Re3 or Rg3",
+   "The rook swing: this is why it took back on c3."
+  ],
+  [
+   "Ne5",
+   "The strong square in front of your d-pawn."
+  ]
+ ],
+ "them": [
+  [
+   "...e4",
+   "He chases the knight. Go to d2 and attack e4."
+  ],
+  [
+   "...Nf6 and ...Bf5",
+   "He develops and is nearly equal. Trade nothing that helps him."
+  ],
+  [
+   "...Be6",
+   "He wants to trade your bishop. Rxe6 tricks or a rook on e3 stop him."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "When his c-pawn is pinned or d5 opens a line for you.",
+   "Not when it only gives him e4 and c5."
+  ],
+  [
+   "f4",
+   "To fight for e5.",
+   "Not when e3 then becomes weak."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b3",
+   "Against f7."
+  ],
+  [
+   "Rook on c3 then e3 or g3",
+   "On the third row."
+  ],
+  [
+   "Knight on e5",
+   "In the centre."
+  ]
+ ],
+ "bad": [
+  "The queen on d1",
+  "She has to find a place: e2, c2 or h5. Do not leave her on the d-file against a rook."
+ ],
+ "trades": [
+  [
+   "good",
+   "His last active knight for yours",
+   "His bishop is still at home."
+  ],
+  [
+   "bad",
+   "All rooks",
+   "Then your isolated pawn on d4 is only weak."
+  ]
+ ],
+ "slips": [
+  [
+   "Taking on e5 quickly",
+   "All pieces leave the board and he is equal."
+  ],
+  [
+   "Passive defence of d4",
+   "An isolated pawn needs attack, not defence."
+  ]
+ ],
+ "end": "With all pieces gone your d4 is weak. So use the middlegame.",
+ "game": {
+  "auto": 1,
+  "t": "Charkhalashvili, Inga plays your side",
+  "who": [
+   "Charkhalashvili, Inga",
+   "Mamedjarova, Turkan",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/fide-world-rapid--blitz-championships-2024--rapid-women/round-11/0eCc1imU/1dBaUcPB",
+  "ev": "FIDE World Rapid & Blitz Championships 2024 | Rapid Women",
+  "m": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 c6 Nf3 O-O Rc1 Nbd7 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 Rxc3 e5 Qc2 e4 Nd2 Nf6 Bb3 Bg4 Re1 Rfe8 h3 Bh5 Rc5 Bg6 Rc1 Nd7 Ra5 Kh8 Nc4 b6 Ra6 f5 Qd2 Bf7 Ra3 Bd5 Qe2 Rf8 Nd2 f4 Bxd5 f3 Nxf3 cxd5 Nd2 Nf6 Rac3 Qb4 Nf1 h6 Ng3 Nh7 Rc7 Rae8 Rxa7 Re7 Rcc7 Rxc7 Rxc7 Qd6 Qc2 Qb4 Rc8 Kg8 Rxf8+ Nxf8 Qc6 Qe1+ Nf1 Qa5 a3 Kh7 h4 h5 b4 Qxa3 Qxd5 Qxb4 Qxh5+ Kg8 Qd5+ Kh8 Qxe4 b5 Qf5 Kg8 Qd5+ Kh8 Qf7 g6 Ng3 Qd6 Ne4 Qd8 Nf6",
+  "intro": "Charkhalashvili, Inga (2289) wins with this line. The game follows it for 12 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    26,
+    "The pawn went to e4. Your knight on f3 is attacked. What do you play?",
+    "Nd2. Moves the knight away from the attack, to d2 and attacks the pawn on e4. The engine goes on 14. Nd2 Nf6 15. Bb3 Bf5 16. h3.",
+    []
+   ],
+   [
+    32,
+    "The rook went to e8. What do you play?",
+    "h3. Moves the pawn to h3 and attacks the bishop on g4. The engine goes on 17. h3 Bf5 18. Rc5 Qd7 19. Rc1.",
+    []
+   ],
+   [
+    50,
+    "The rook went to f8. What do you play?",
+    "Nd2. Brings the knight to d2 and attacks the pawn on e4. The engine goes on 26. Nd2 Bxb3 27. Nxb3 Rf6 28. Nd2.",
+    []
+   ],
+   [
+    72,
+    "The queen went to d6. Your rook on c7 is attacked. What do you play?",
+    "Qc2. Brings the queen to c2, attacks the pawn on e4 and protects the rook on c7. The engine goes on 37. Qc2 Qd8 38. Qc6 Ng5 39. Qd7.",
+    []
+   ],
+   [
+    98,
+    "The king went to g8. What do you play?",
+    "Qd5+. Brings the queen to d5 and gives check. The engine goes on 50. Qd5+ Kh7 51. Qf7 Kh8 52. d5.",
+    []
+   ],
+   [
+    106,
+    "The queen went to d8. What do you play?",
+    "Nf6. Brings the knight to f6. It looks at e4 and d5. Everything else is much weaker. The engine goes on 54. Nf6 Qxf6 55. Qxf6+ Kg8 56. Kh2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Bb3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "pos": {
+  "t": "Danish classical: one pawn for two bishops",
+  "line": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Nf6 Nc3 d5 exd5 Bd6 Nf3 O-O O-O a6 Re1 Nbd7 Ne4",
+  "marks": [
+   "e4",
+   "h4",
+   "d4",
+   "b2",
+   "d5"
+  ],
+  "p": [
+   "He gave back part of the material and has a healthy game. You have a far pawn on d5 and active pieces.",
+   "The rook lands on e4 and goes to the king's side.",
+   "Honest word: he is better. Your chance is the king."
+  ]
+ },
+ "you": [
+  [
+   "Rxe4",
+   "After ...Nxe4. The rook is on its way."
+  ],
+  [
+   "Rh4",
+   "At h7."
+  ],
+  [
+   "Qd4 or Qd3",
+   "A threat on g7 or h7."
+  ],
+  [
+   "Bd3",
+   "Out of ...b5 and at h7."
+  ],
+  [
+   "Re1",
+   "The other rook on the open file."
+  ],
+  [
+   "Ng5",
+   "When h7 is already under fire."
+  ]
+ ],
+ "them": [
+  [
+   "...b5 and ...Nc5",
+   "He chases the bishop and rook. Keep the threats going."
+  ],
+  [
+   "...Nxd3",
+   "He takes an attacker. Qxd3 looks at h7 right away."
+  ],
+  [
+   "...h6",
+   "It makes a target for the rook on h4 and the queen."
+  ]
+ ],
+ "breaks": [
+  [
+   "d6",
+   "When it cuts his queen from the king.",
+   "Not when the pawn just falls."
+  ],
+  [
+   "f4",
+   "If your king is safe and e5 is needed."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b2",
+   "At g7, all game."
+  ],
+  [
+   "Rook on h4",
+   "The third row road to the king."
+  ],
+  [
+   "Queen on d4",
+   "Together with the b2 bishop."
+  ]
+ ],
+ "bad": [
+  "The pawn on d5",
+  "It blocks your c4 bishop. Move the bishop to d3."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f6 or d7",
+   "The guards of h7 and f6."
+  ],
+  [
+   "bad",
+   "The bishop on b2",
+   "Your compensation."
+  ]
+ ],
+ "slips": [
+  [
+   "Taking on e4 with anything else",
+   "It costs a piece."
+  ],
+  [
+   "Playing for the d5 pawn",
+   "Play for the king."
+  ]
+ ],
+ "end": "A pawn down with no attack: avoid it.",
+ "game": {
+  "auto": 1,
+  "t": "DaveAstator_Marine1 plays your side",
+  "who": [
+   "DaveAstator_Marine1",
+   "franzmitzka",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/BF0YKy7F",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 exd5 Nf6 Nf3 Bd6 O-O O-O Nc3 Nbd7 Qd4 Bc5 Qh4 Nb6 Bb3 Nfxd5 Nxd5 Qxh4 Nxh4 Nxd5 Bxd5 c6 Bb3 Bg4 h3 Bh5 Nf5 Bg6 g4 Rfe8 Rfe1 Bxf5 gxf5 Kf8 Rac1 Bb6 Ba3+ Kg8 Kf1 Red8 Rcd1 a5 Re7 Rxd1+ Bxd1 Rd8 Bb3 h6 Rxf7 Kh7 Bc2 Kg8 Rxb7 Rd2 Bb3+ Kh7",
+  "intro": "DaveAstator_Marine1 (2009) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    16,
+    "The other king castled. What do you play?",
+    "Nc3. Develops the knight to c3. It looks at e4 and d5. The engine goes on 9. Nc3 a6 10. Re1 Nbd7 11. Qc2.",
+    [
+     "Na3",
+     "Re1",
+     "h3"
+    ]
+   ],
+   [
+    20,
+    "The bishop went to c5. Your queen on d4 is attacked. What do you play?",
+    "Qh4. Moves the queen away from the attack, to h4, closer to the king.",
+    [
+     "Qd3",
+     "Qd2"
+    ]
+   ],
+   [
+    32,
+    "The bishop went to g4. What do you play?",
+    "h3. Moves the pawn to h3 and attacks the bishop on g4. The engine goes on 17. h3 Bd7 18. Nf3 a5 19. Ne5.",
+    [
+     "Rac1",
+     "Rfc1"
+    ]
+   ],
+   [
+    44,
+    "The bishop went to b6. What do you play?",
+    "Ba3+. Brings the bishop to a3 and gives check. The engine goes on 23. Ba3+ c5 24. Bxc5+ Bxc5 25. Rxe8+.",
+    []
+   ],
+   [
+    54,
+    "The rook went to d8. Your bishop on d1 is attacked. What do you play?",
+    "Bb3. Develops the bishop to b3 and pins the pawn on f7. The engine goes on 28. Bb3 Bd4 29. Bxf7+ Kh8 30. Rxb7.",
+    [
+     "Ba4",
+     "Be2"
+    ]
+   ],
+   [
+    62,
+    "The rook went to d2. Your bishop on c2 is attacked. What do you play?",
+    "Bb3+. Moves the bishop away from the attack, to b3 and gives check. Everything else is much weaker. The engine goes on 32. Bb3+ Kh7 33. Rxb6 a4 34. Bf7.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Rxe4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "The Karlsbad pawns with changed colours",
+  "line": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6 Ngf3 Bxf3 Nxf3 Bd6",
+  "marks": [
+   "d5",
+   "d4",
+   "b5",
+   "c3",
+   "d6"
+  ],
+  "p": [
+   "The structure is known from the Queen's Gambit: your pawn is on d5, his on d4 and c3, and you have the half-open c-file.",
+   "Your plan is the minority attack: two pawns go against three and leave him with a weak one.",
+   "The dark bishops will be traded, and that helps you: there is less to attack your king."
+  ]
+ },
+ "you": [
+  [
+   "...Qxd6 after Bxd6",
+   "Take with the queen. She looks at h2 and holds e5."
+  ],
+  [
+   "...O-O",
+   "Safe and quick."
+  ],
+  [
+   "...Rab8 and ...b5",
+   "The start of the minority attack."
+  ],
+  [
+   "...b4",
+   "Breaks the pawn on c3. Then c3 or d4 becomes a weakness."
+  ],
+  [
+   "...Na5 and ...Nc4",
+   "When b5 supports it."
+  ]
+ ],
+ "them": [
+  [
+   "Qc2",
+   "Looks at h7. Keep the knight on f6 or play ...g6."
+  ],
+  [
+   "Re1 and Ne5",
+   "He attacks on the king's side with a knight on e5. Trade it or chase it with ...Nd7."
+  ],
+  [
+   "f4",
+   "He holds e5. Then e4 is a home for your knight."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5 and ...b4",
+   "After castling with the rook on b8.",
+   "Not when a3 and axb4 opens the a-file against you first."
+  ],
+  [
+   "...e5",
+   "When all centre squares are guarded.",
+   "Not when d5 becomes weak and alone."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on d6 or c7",
+   "Centre and king."
+  ],
+  [
+   "Rooks on b8 and c8",
+   "Behind the attack."
+  ],
+  [
+   "Knight on c6 then a5",
+   "Towards c4."
+  ]
+ ],
+ "bad": [
+  "The knight on c6",
+  "It stands in front of the c-file. Move it to a5 when the rook is there."
+ ],
+ "trades": [
+  [
+   "good",
+   "Dark bishops",
+   "They are traded, and his attack is smaller."
+  ],
+  [
+   "bad",
+   "Your last knight for his bishop on d3 when his knight sits on e5",
+   "The knight then rules."
+  ]
+ ],
+ "slips": [
+  [
+   "Any other move than ...Qxd6",
+   "You must take back now."
+  ],
+  [
+   "Attacking on the king's side",
+   "Your pawns stand for the other side."
+  ]
+ ],
+ "end": "Good for you: after ...b4 his pawn on c3 or d4 is a target for the rooks.",
+ "game": {
+  "auto": 1,
+  "t": "Galyas, Miklos plays your side",
+  "who": [
+   "Nandhidhaa, P V",
+   "Galyas, Miklos",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/sixdays-budapest-one-year-gm-a/round-2/JX87cSt3/QJA0YrcP",
+  "ev": "SixDays Budapest One Year GM-A",
+  "m": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6 Ngf3 Bxf3 Nxf3 Bd6 Bxd6 Qxd6 O-O O-O Rfe1 Qc7 Qd1 a6 a4 Rab8 Re3 g6 Ng5 Qf4 Nh3 Qh4 f4 Ne7 Nf2 Nf5 Bxf5 exf5 g3 Qh6 Re5 Rfd8 Qb3 Qf8 Nd3 Qd6 a5 Ng4 Re2 Nf6 Ra4 Ne4 Rb4 Qc7 Rb6 Rd6 Rxd6 Qxd6 Qb4 Qc7 Nc5 Rc8 Nd3 Kg7 Re3 h5 Qb3 Rd8 h4 Qxa5 Qxb7 Qa4 Nf2 Qa1+ Kg2 Nd2 Nd3 Qf1+ Kh2 Re8 Ne5 Rxe5 dxe5 Qf2+ Kh3 Qxe3",
+  "intro": "Galyas, Miklos (2472) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    39,
+    "The knight went to f2. What do you play?",
+    "...Nf5. Brings the knight to f5 and attacks the rook on e3. The engine goes on 20...Nf5 21. Bxf5 exf5 22. g3 Qh6.",
+    []
+   ],
+   [
+    43,
+    "The pawn went to g3. Your queen on h4 is attacked. What do you play?",
+    "...Qh6. Moves the queen away from the attack, to h6. The engine goes on 22...Qh6 23. Re5 Rfd8 24. Qf3 Ne4.",
+    []
+   ],
+   [
+    73,
+    "The pawn went to h4. What do you play?",
+    "...Qxa5. Takes the pawn on a5. The engine goes on 37...Qxa5 38. Re1 Qc7 39. Kg2 Rd6.",
+    []
+   ],
+   [
+    77,
+    "The knight went to f2. What do you play?",
+    "...Qa1+. Brings the queen to a1 and gives check. Everything else is much weaker. The engine goes on 39...Qa1+ 40. Kg2 Nd2 41. Nd3 Qf1+.",
+    []
+   ],
+   [
+    81,
+    "The knight went to d3. What do you play?",
+    "...Qf1+. Brings the queen to f1 and gives check. Everything else is much weaker. The engine goes on 41...Qf1+ 42. Kh2 Re8 43. Qxd5 Rxe3.",
+    []
+   ],
+   [
+    87,
+    "The pawn took on e5. What do you play?",
+    "...Qf2+. Brings the queen to f2, gives check and attacks the rook on e3. Everything else is much weaker. The engine goes on 44...Qf2+ 45. Kh3 Nf1 46. Qxf7+ Kxf7.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Qxd6 after Bxd6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

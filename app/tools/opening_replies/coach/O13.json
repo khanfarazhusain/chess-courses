@@ -116,5 +116,43 @@
    "Then it is a race. Each quiet move loses it."
   ]
  ],
- "end": "Sicilian endgames are good for Black when the hole on d5 is under control: your extra centre pawn and the c-file count. With a white knight on d5 for ever, they are bad."
+ "end": "Sicilian endgames are good for Black when the hole on d5 is under control: your extra centre pawn and the c-file count. With a white knight on d5 for ever, they are bad.",
+ "game": {
+  "n": 26043,
+  "t": "The open g-file",
+  "intro": "White tries to win with a quick attack. Black takes the pawns in front of his own king apart on purpose, and uses the lines.",
+  "stops": [
+   [
+    21,
+    "White's knight came to d5. You need not take at once. What useful move?",
+    "...a5. It gains space and takes b4. If he takes on e7, your queen takes back and nothing is lost."
+   ],
+   [
+    23,
+    "How do you take back on e7?",
+    "...Qxe7. The queen guards d6 and connects the rooks."
+   ],
+   [
+    31,
+    "He took on f6. Take with the queen or the pawn?",
+    "...gxf6. Material is equal. The pawn holds e5 and g5, and your rooks get the h-file, which opened with ...hxg5."
+   ],
+   [
+    35,
+    "He traded knights. How do you take back?",
+    "...bxc6. Towards the centre, and ...d5 comes next."
+   ],
+   [
+    39,
+    "The move the whole opening dreams about.",
+    "...d5. When this break works, Black is fine in every Sicilian with ...e5."
+   ],
+   [
+    45,
+    "His rook on f5 and bishop on f3 press on d5. Turn it round.",
+    "...Be4. The bishop attacks the rook on f5 and opens your rook on d8 against his queen. Two threats at once."
+   ]
+  ],
+  "last": "A hole on d5 is no problem, if you can trade or play ...d5 yourself. That is the Najdorf in one game."
+ }
 }

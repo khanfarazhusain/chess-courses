@@ -110,5 +110,56 @@
    "Before you take the far pawn or rook, look for the way back."
   ]
  ],
- "end": "You normally win material before the endgame. If not, two or three pawns for a piece are enough only when your pawns are connected and can run."
+ "end": "You normally win material before the endgame. If not, two or three pawns for a piece are enough only when your pawns are connected and can run.",
+ "game": {
+  "t": "The king walk to h6",
+  "intro": "Black plays 2...f6, the most famous bad move in the open games. White does not hesitate.",
+  "who": [
+   "Hansson, Susanne",
+   "Eriksson, Ana",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/the-damallsvenskan-2026/round-5/NmXCiUIv/eRvF0Jqq",
+  "ev": "The Damallsvenskan 2026",
+  "m": "e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+ Kg6 Qf5+ Kh6 d4+ g5 h4 Be7 hxg5+",
+  "stops": [
+   [
+    4,
+    "The pawn on e5 is guarded by the f-pawn. Is it really?",
+    "Nxe5. If he takes, his king's side is open and the check on h5 follows."
+   ],
+   [
+    6,
+    "He took your knight. What did his f-pawn leave open?",
+    "Qh5+. After ...g6 the queen takes on e5 with check and then the rook on h8. After ...Ke7 the king walks."
+   ],
+   [
+    10,
+    "His king is on f7. Bring a second piece with check.",
+    "Bc4+. Every move is a check, so he has no time to develop. His best answer was ...d5, giving back a pawn."
+   ],
+   [
+    12,
+    "He went to g6. Keep the king in the open.",
+    "Qf5+. The king must go to h6. There are no friends around it."
+   ],
+   [
+    14,
+    "One piece of yours still sleeps, and one move wakes it with check.",
+    "d4+. The bishop on c1 sees the whole way to h6."
+   ],
+   [
+    16,
+    "The pawn on g5 is his last cover. Attack it.",
+    "h4. The rook on h1 joins without moving. Three pieces now attack g5."
+   ],
+   [
+    18,
+    "Finish the work.",
+    "hxg5+. The king must go back to g7, and then the queen on f7 is mate. Black gave up here."
+   ]
+  ],
+  "last": "Against ...f6 you do not need to remember much: take on e5, give check on h5 and keep checking until the king stands alone."
+ }
 }

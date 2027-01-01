@@ -1,0 +1,163 @@
+{
+ "pos": {
+  "t": "Tennison: his queen is out early",
+  "line": "e4 d5 Nf3 dxe4 Ng5 Qd5 d3 exd3 Bxd3 Nf6",
+  "marks": [
+   "g2",
+   "f3",
+   "c3",
+   "h5",
+   "e1"
+  ],
+  "p": [
+   "He has one pawn more, and his queen stands on d5 where everything attacks her.",
+   "Be careful: she looks at g2 and g5.",
+   "He is a bit better. You have two open files."
+  ]
+ },
+ "you": [
+  [
+   "O-O",
+   "Guards g2 and gets the rook to e1."
+  ],
+  [
+   "Nc3",
+   "Attack the queen with time."
+  ],
+  [
+   "Nf3",
+   "Bring the knight home from danger."
+  ],
+  [
+   "Be2",
+   "Against the pin from g4."
+  ],
+  [
+   "Re1",
+   "At e7."
+  ],
+  [
+   "Bf4 or Bg5",
+   "The last piece."
+  ]
+ ],
+ "them": [
+  [
+   "...Bg4",
+   "At your queen. f3 or Nf3, and after Nc3 his queen has to go."
+  ],
+  [
+   "...Nc6",
+   "Towards d4 and b4. c3 or Nb5."
+  ],
+  [
+   "...Qxg2",
+   "Only possible when you forget to castle."
+  ]
+ ],
+ "breaks": [
+  [
+   "c4",
+   "To chase the queen.",
+   "Not when d4 becomes his post."
+  ],
+  [
+   "f4",
+   "Rare: only when his king is open."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e1",
+   "The king on e8."
+  ],
+  [
+   "Knight on c3",
+   "At d5 and b5."
+  ],
+  [
+   "Bishop on d3 or c4",
+   "At h7 and f7."
+  ]
+ ],
+ "bad": [
+  "The knight on g5",
+  "A target. Bring it back or use it at f7."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g4",
+   "Your queen is free."
+  ],
+  [
+   "bad",
+   "Queens with Qf3",
+   "You are simply a pawn down."
+  ]
+ ],
+ "slips": [
+  [
+   "f3 that opens your king",
+   "Look at checks on c5."
+  ],
+  [
+   "Playing without threats",
+   "The pawn then decides."
+  ]
+ ],
+ "end": "A pawn down. Keep the pieces.",
+ "game": {
+  "auto": 1,
+  "t": "Yuriy_Kroninnen plays your side",
+  "who": [
+   "Yuriy_Kroninnen",
+   "ITHBAN",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/CnzL8r26",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "e4 d5 Nf3 dxe4 Ng5 Qd5 d3 exd3 Bxd3 h6 Nc3 Qe5+ Nge4 Nd7 O-O Ngf6 f4 Qa5 Bd2 Qb6+ Kh1 Qxb2 Rb1 Qa3 Nb5 Qxa2 Nxc7+ Kd8 Nxa8 b6 Nxf6 gxf6 Be4 Qa4 Rb4 Qa6 Qf3 e6 Rd4 f5 Bc6 Bc5 Rd3 Ke7 Nc7 Qa2 Bxd7 Bxd7 Qb7 Qxc2 Rxd7+ Kxd7 Nb5+ Ke8 Qc8+ Ke7 Qxh8 Qxd2 Qxh6 Qd3 Qg5+ Kd7 Re1 Qxb5 Rd1+ Kc6 Qd8 Qe2 Qc8+ Kb5 Qd7+ Kc4 Rc1+ Kb4 Qxa7 Qe3 Rb1+ Kc4 Qa2+ Kd4 Rd1+ Ke4 Qc4+ Bd4 Rf1 f6 Qc6+ Kd3 Rd1+ Ke2 Qc2+ Qd2 Qxd2#",
+  "intro": "Yuriy_Kroninnen (2060) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    12,
+    "You are in check. What is the best answer?",
+    "Nge4. Moves the knight away from the attack, to e4 and guards c3. Everything else is much weaker. The engine goes on 7. Nge4 Nf6 8. f4 Qa5 9. Bd2.",
+    []
+   ],
+   [
+    22,
+    "The queen took on b2. What do you play?",
+    "Rb1. Brings the rook to b1 and attacks the queen on b2. The engine goes on 12. Rb1 Qa3 13. Nb5 Qa4 14. Nxf6+.",
+    []
+   ],
+   [
+    28,
+    "The king went to d8. Your knight on c7 is attacked. What do you play?",
+    "Nxa8. Takes the rook on a8. The engine goes on 15. Nxa8 Qd5 16. Nxf6 exf6 17. Re1.",
+    []
+   ],
+   [
+    40,
+    "The pawn went to f5. Your bishop on e4 is attacked. What do you play?",
+    "Bc6. Moves the bishop away from the attack, to c6. It looks at e4. Everything else is much weaker. The engine goes on 21. Bc6 Bc5 22. Ra4 Qxa4 23. Bxa4.",
+    []
+   ],
+   [
+    44,
+    "The king went to e7. What do you play?",
+    "Nc7. Brings the knight to c7 and attacks the queen on a6. The engine goes on 23. Nc7 Qc4 24. Be1 Nf6 25. Bh4.",
+    []
+   ],
+   [
+    90,
+    "The king went to e2. Your rook on d1 is attacked. What do you play?",
+    "Qc2+. Brings the queen to c2, gives check and protects the rook on d1. Everything else is much weaker. The engine goes on 46. Qc2+ Qd2 47. Qxd2#.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with O-O. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "Doubled pawns and two bishops",
+  "line": "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 O-O O-O e4 Ng5 Bxc3 bxc3 Re8",
+  "marks": [
+   "e4",
+   "d3",
+   "f3",
+   "g5",
+   "f4"
+  ],
+  "p": [
+   "He gave the bishop on b4 for your knight and broke your c-pawns. His pawn on e4 cramps you.",
+   "Your task is to remove that pawn. Then the two bishops and the open files work.",
+   "Level, but very sharp."
+  ]
+ },
+ "you": [
+  [
+   "d3",
+   "Attack the pawn. After ...exd3 exd3 your bishops see light."
+  ],
+  [
+   "f3",
+   "The other way. After ...exf3 Nxf3 you have the f-file and the centre."
+  ],
+  [
+   "Qc2",
+   "A third attacker of e4."
+  ],
+  [
+   "d4",
+   "After f3 and Nxf3 the c-pawns turn into a strong centre."
+  ],
+  [
+   "Rb1",
+   "The b-file is open for you."
+  ]
+ ],
+ "them": [
+  [
+   "...h6",
+   "He chases the knight. You need to know the square: h3 or after f3 back to f3."
+  ],
+  [
+   "...d5",
+   "He holds e4 with a pawn. Take it: cxd5 and then d3 or f3."
+  ],
+  [
+   "...b6 and ...Ba6",
+   "He attacks c4. Guard it with d3."
+  ]
+ ],
+ "breaks": [
+  [
+   "f3",
+   "While the rook on f1 helps.",
+   "Not when your king's diagonal opens with a check."
+  ],
+  [
+   "d3",
+   "When e4 is attacked twice.",
+   "Not when ...e3 breaks your pawns."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g2",
+   "The file and the diagonal open after e4 falls."
+  ],
+  [
+   "Rook on f1",
+   "Ready for f3."
+  ],
+  [
+   "Bishop on a3 or f4",
+   "With the dark squares he has no bishop to answer."
+  ]
+ ],
+ "bad": [
+  "The doubled c-pawns",
+  "They cover d4 and d5. Do not count them as lost."
+ ],
+ "trades": [
+  [
+   "good",
+   "His pawn on e4 for your f- or d-pawn",
+   "The whole game gets free."
+  ],
+  [
+   "bad",
+   "Your dark bishop",
+   "He has none."
+  ]
+ ],
+ "slips": [
+  [
+   "Nh3 with no plan",
+   "The knight sleeps there and e4 lives."
+  ],
+  [
+   "Leaving the pawn on e4 for ten moves",
+   "It gets support and you have no space."
+  ]
+ ],
+ "end": "Even. Two bishops against better pawns.",
+ "game": {
+  "auto": 1,
+  "t": "Maghsoodloo, Parham plays your side",
+  "who": [
+   "Maghsoodloo, Parham",
+   "Puranik, Abhimanyu",
+   "2024",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/aktobe-open-2024/round-8/1dqvZDSQ/gUbaSG5N",
+  "ev": "Aktobe Open 2024",
+  "m": "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 O-O O-O e4 Ng5 Bxc3 bxc3 Re8 f3 exf3 Nxf3 Qe7 e3 d6 Nd4 Ne5 d3 c5 Nf5 Bxf5 Rxf5 d5 cxd5 c4 d4 Nd3 Bd2 Ne4 Bxe4 Qxe4 Qf3 Qxf3 Rxf3 Rad8 Rb1 Rxd5 Rxb7 f6 Kf1 Ra5 Ke2 Rxa2 Rf1 a5 Rc7 Nb2 g4 h6 h4 Re6 Rb1 Kh7 Kf3 Nd3 Be1 Ra6 Bg3 Rb2 Rxb2 Nxb2 Rb7 Nd3 Ke4 a4 Kd5 a3 Rb1 a2 Ra1 Nc1 Rxc1 a1=Q Rxa1 Rxa1 Bc7 Kg6 Kxc4 h5 gxh5+ Kxh5 d5 Kxh4 d6 Rd1 Kb3 g5 Kc2 Rd5 e4",
+  "intro": "Maghsoodloo, Parham (2732) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    24,
+    "The knight went to e5. What do you play?",
+    "d3. Supports the centre and opens a line for a bishop and protects the pawn on c4. The engine goes on 13. d3 c5 14. Nf5 Bxf5 15. Rxf5.",
+    []
+   ],
+   [
+    38,
+    "The queen took on e4. Your rook on f5 is attacked. What do you play?",
+    "Qf3. Brings the queen to f3 and protects the rook on f5. The engine goes on 20. Qf3 Qxf3 21. Rxf3 Rad8 22. Rb1.",
+    []
+   ],
+   [
+    44,
+    "The rook took on d5. What do you play?",
+    "Rxb7. Takes the pawn on b7 and attacks the pawn on a7. The engine goes on 23. Rxb7 f6 24. e4 Ra5 25. e5.",
+    []
+   ],
+   [
+    50,
+    "The rook took on a2. What do you play?",
+    "Rf1. Brings the rook to f1, against the pawn on the f-file. The engine goes on 26. Rf1 h5 27. Rc7 Nb2 28. h3.",
+    []
+   ],
+   [
+    74,
+    "The pawn went to a3. What do you play?",
+    "Rb1. Brings the rook to b1, on the open file. Everything else is much weaker. The engine goes on 38. Rb1 a2 39. Ra1 Ra4 40. h5.",
+    []
+   ],
+   [
+    94,
+    "The pawn went to g5. What do you play?",
+    "Kc2. Brings the king to c2 and attacks the rook on d1. Everything else is much weaker. The engine goes on 48. Kc2 Rd5 49. c4 Rc5 50. Kd3.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with d3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

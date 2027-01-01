@@ -1,0 +1,163 @@
+{
+ "pos": {
+  "t": "Hedgehog from the English",
+  "line": "c4 c5 Nf3 Nf6 Nc3 e6 g3 b6 Bg2 Bb7 O-O Be7 d4 cxd4 Nxd4 Bxg2 Kxg2 d6",
+  "marks": [
+   "c6",
+   "c8",
+   "a6",
+   "c4",
+   "d7"
+  ],
+  "p": [
+   "He can jump to c6 and his queen comes to f3 or d3. You must set up in the right order.",
+   "First guard c6, then build the wall.",
+   "He has a small plus in space."
+  ]
+ },
+ "you": [
+  [
+   "...Qc8",
+   "Guards b7 and c6 on the spot and looks at c4."
+  ],
+  [
+   "...a6",
+   "Takes b5 from his knights."
+  ],
+  [
+   "...Nbd7",
+   "Only after a6 and when Nc6 is no danger."
+  ],
+  [
+   "...O-O",
+   "Then ...Rd8."
+  ],
+  [
+   "...Qc7 or ...Qb7",
+   "On the light diagonal where his bishop was."
+  ],
+  [
+   "...b5 or ...d5",
+   "The break at the end of the plan."
+  ]
+ ],
+ "them": [
+  [
+   "Qd3, f4 and Qf3",
+   "He wants the long diagonal. ...Ra7 or ...Qb7 answers."
+  ],
+  [
+   "g4",
+   "The storm. ...d5 in the centre."
+  ],
+  [
+   "b3 and Bb2",
+   "Slow. Put your rooks behind the breaks."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "With ...a6 and a rook on c8.",
+   "Not when your a-pawn or c6 falls."
+  ],
+  [
+   "...d5",
+   "When e4 or c4 is not guarded twice."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on c8 or b7",
+   "Light squares."
+  ],
+  [
+   "Knight on d7",
+   "To c5."
+  ],
+  [
+   "Rooks on c8 and d8",
+   "Behind it all."
+  ]
+ ],
+ "bad": [
+  "The bishop on e7",
+  "It may look passive, but d6 needs it."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on d4",
+   "c6 is safe then."
+  ],
+  [
+   "bad",
+   "Your knights when he has all the space and you have no break",
+   "Trade one, not two."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nbd7 at once",
+   "Nc6 wins the bishop or your castling."
+  ],
+  [
+   "...Na6",
+   "The same jump hits you."
+  ]
+ ],
+ "end": "Even. His pawns are far up and need guards.",
+ "game": {
+  "auto": 1,
+  "t": "Loeffler, Markus plays your side",
+  "who": [
+   "Neininger, Ralph",
+   "Loeffler, Markus",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/djerba-international-chess-festival-2025--open-a/round-4/HznZRQkJ/jNv1ksBA",
+  "ev": "Djerba International Chess Festival 2025 | Open A",
+  "m": "Nf3 c5 c4 Nf6 Nc3 e6 g3 b6 Bg2 Bb7 O-O d6 d4 cxd4 Nxd4 Bxg2 Kxg2 Be7 e4 O-O Be3 Qc7 b3 a6 Rc1 Nbd7 Qe2 Rfe8 f3 Rac8 Rfd1 Qb7 Qf2 Ne5 a4 Nfd7 Qf1 Nc5 Rb1 Bf8 Bg1 g6 Qe2 Bg7 Qe3 Kh8 Nde2 Qc6 Nd4 Qc7 Nde2 Rcd8 h3 Kg8 Bf2 Qc6 g4 Kh8 Bh4 Rc8 Qf4 f5 Nd4 Qb7 exf5 gxf5 gxf5 Ned3 Rxd3 e5 Qd2 Nxd3 Qxd3 exd4 Nd5 Be5 f4 Bxf4 Bf6+ Kg8 Qf3 Bh6 Bxd4 Kf8 Qh5 Bf4 f6 Be5 Qh6+ Kg8 Be3 Kh8 Kf2 Rg8 Rg1 Rxg1 Kxg1 Rg8+ Kf2 b5 axb5 axb5 Ne7 Rg2+ Ke1 Bc3+",
+  "intro": "Loeffler, Markus (2232) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    61,
+    "The queen went to f4. What do you play?",
+    "...f5. Fights for the centre from the side and attacks the pawn on e4. The engine goes on 31...f5 32. Qe3 fxe4 33. fxe4 h6.",
+    []
+   ],
+   [
+    73,
+    "The queen took on d3. What do you play?",
+    "...exd4. Takes the knight on d4 and attacks the knight on c3. Everything else is much weaker. The engine goes on 37...exd4 38. Nd5 Re5 39. Rg1 Rg8.",
+    []
+   ],
+   [
+    89,
+    "You are in check. What is the best answer?",
+    "...Kg8. Moves the king away from the attack, to g8 and guards h7. Everything else is much weaker. The engine goes on 45...Kg8 46. Bxe5 Rxe5 47. Rf1 Qf7.",
+    []
+   ],
+   [
+    93,
+    "The king went to f2. What do you play?",
+    "...Rg8. Brings the rook to g8, on the open file. The engine goes on 47...Rg8 48. Rg1 Rxg1 49. Kxg1 Rg8+.",
+    []
+   ],
+   [
+    99,
+    "The king went to f2. What do you play?",
+    "...b5. Moves the pawn to b5 and takes space on the queen's side.",
+    []
+   ],
+   [
+    103,
+    "The knight went to e7. Your rook on g8 is attacked. What do you play?",
+    "...Rg2+. Moves the rook away from the attack, to g2 and gives check. Everything else is much weaker. The engine goes on 52...Rg2+ 53. Ke1 Bc3+ 54. Bd2 Qe4+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Qc8. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

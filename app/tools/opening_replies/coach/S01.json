@@ -121,5 +121,43 @@
    "You need all three."
   ]
  ],
- "end": "Solid and equal. Your structure has no hole. With the h-file open you even have play in an endgame."
+ "end": "Solid and equal. Your structure has no hole. With the h-file open you even have play in an endgame.",
+ "game": {
+  "n": 17244,
+  "t": "The London without an attack",
+  "intro": "White does not find a mate. He damages the pawns in front of the king and wins them.",
+  "stops": [
+   [
+    12,
+    "Black asks your bishop with ...Bd6. What do you do?",
+    "Bg3. Let him take: then your h-file opens. Here he does not."
+   ],
+   [
+    14,
+    "The last piece of the setup.",
+    "Bd3. It looks at h7. Now Ne5 and f4 can come."
+   ],
+   [
+    24,
+    "Your queen on b1 looks at h7. His knight f6 guards it. Press on this knight.",
+    "Bh4. The threat is Bxf6, and then h7 falls."
+   ],
+   [
+    28,
+    "He took back on f5 with the pawn. And now?",
+    "Bxf6. His pawns become f7, f6, f5: three in a row, no cover for the king."
+   ],
+   [
+    36,
+    "He took on d4. Take back.",
+    "exd4. The rook on e1 gets the open file and hits his queen on e6."
+   ],
+   [
+    48,
+    "He took your knight on h4. How do you take back?",
+    "gxh4. The g-file opens, his king is alone and your queen stands next to it on h6."
+   ]
+  ],
+  "last": "Two good bishops were traded for two knights, but at the right moment. Weak pawns near the king last the whole game."
+ }
 }

@@ -1,0 +1,165 @@
+{
+ "pos": {
+  "t": "Catalan against the Tango",
+  "line": "d4 Nf6 c4 Nc6 Nf3 e6 g3 d5 Bg2 dxc4 O-O Rb8",
+  "marks": [
+   "c4",
+   "b5",
+   "a6",
+   "e5",
+   "b4"
+  ],
+  "p": [
+   "You took c4 and the rook on b8 helps ...b5. White has the centre and the long diagonal.",
+   "Hold the pawn for some moves or give it back for free pieces.",
+   "He has easy play for the pawn. It is about equal."
+  ]
+ },
+ "you": [
+  [
+   "...b5",
+   "The reason for ...Rb8."
+  ],
+  [
+   "...a6",
+   "Help b5 first."
+  ],
+  [
+   "...Bb4",
+   "Stops e4 for one more move and trades the knight on c3."
+  ],
+  [
+   "...Be7 and ...O-O",
+   "Get the king out of the centre."
+  ],
+  [
+   "...Nb4",
+   "After d5 or a4 the square is good."
+  ],
+  [
+   "...exd5 and ...Bf5",
+   "When he opens the centre, develop with a gain."
+  ]
+ ],
+ "them": [
+  [
+   "Nc3 and e4",
+   "The big centre. ...Be7 and then hit it with ...b5 or ...Nb4."
+  ],
+  [
+   "Qa4",
+   "He wants c4. ...Bd7 or ...Bb4 and give it back."
+  ],
+  [
+   "Ne5",
+   "He opens the bishop on g2 to c6. Trade on e5."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "Now or after ...a6.",
+   "Not when a4 breaks it at once with your rook loose."
+  ],
+  [
+   "...e5",
+   "When he is slow, your whole game gets free."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on b8",
+   "Out of the long diagonal and behind b5."
+  ],
+  [
+   "Bishop on b4 or e7",
+   "b4 against c3, e7 for castling."
+  ],
+  [
+   "Knight on d5 or b4",
+   "The strong squares."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "...b5 and ...Bb7, or d7."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g2",
+   "Your queen's side breathes."
+  ],
+  [
+   "bad",
+   "Your knights for his when you have no space",
+   "Only the one on e5."
+  ]
+ ],
+ "slips": [
+  [
+   "...Bd6",
+   "e4 and e5 is then a fork."
+  ],
+  [
+   "Holding c4 at the cost of castling",
+   "The pawn is not worth your king."
+  ]
+ ],
+ "end": "Good for you if the c4 pawn lives: three pawns against two on that side.",
+ "game": {
+  "auto": 1,
+  "t": "Abdusattorov, Nodirbek plays your side",
+  "who": [
+   "Warmerdam, Max",
+   "Abdusattorov, Nodirbek",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/prague-chess-festival--challengers/round-6/wrKZuojo/b6NVCYAH",
+  "ev": "Prague Chess Festival | Challengers",
+  "m": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Nc6 O-O Rb8 b3 cxb3 axb3 Be7 Bb2 O-O Qc1 a6 Rd1 Bd7 Nc3 Nb4 e4 Rc8 Qf4 Be8 Bh3 c6 Rac1 b5 d5 cxd5 exd5 Nbxd5 Nxd5 Nxd5 Rxc8 Nxf4 Rcxd8 Nxh3+ Kg2 Bxd8 Rxd8 Bc6 Rd6 Rc8 Kxh3 Bxf3 Rxa6 h5 Bd4 f6 b4 Rc4 Bc5 g5 Ra3 Kf7 Ra1 Kg6 Re1 Rc3 Ra1 f5 Re1 Bd5 Ra1 h4 Ra7 e5 Rd7 Bf3 Be3 f4 Bd2 Rc8 g4 Rc2",
+  "intro": "Abdusattorov, Nodirbek (2661) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    29,
+    "The bishop went to h3. What do you play?",
+    "...c6. Supports the centre square d5. The engine goes on 15...c6 16. Ne2 Qc7 17. Ne5 c5.",
+    [
+     "Ra8"
+    ]
+   ],
+   [
+    39,
+    "The rook took on c8. Your queen on d8 is attacked. What do you play?",
+    "...Nxf4. Takes the queen on f4 and attacks the bishop on h3. Everything else is much weaker. The engine goes on 20...Nxf4 21. Rcxd8 Nxh3+ 22. Kg2 Bxd8.",
+    []
+   ],
+   [
+    43,
+    "The king went to g2. Your knight on h3 is attacked. What do you play?",
+    "...Bxd8. Takes the rook on d8. Everything else is much weaker. The engine goes on 22...Bxd8 23. Rxd8 Bc6 24. Rxf8+ Kxf8.",
+    []
+   ],
+   [
+    49,
+    "The king took on h3. What do you play?",
+    "...Bxf3. Takes the knight on f3. Everything else is much weaker. The engine goes on 25...Bxf3 26. Rxa6 h5 27. Rb6 Rd8.",
+    []
+   ],
+   [
+    69,
+    "The rook went to a1. What do you play?",
+    "...h4. Moves the pawn to h4 and takes space on the king's side. The engine goes on 35...h4 36. Ra7 Bf3 37. Be3 Rb3.",
+    []
+   ],
+   [
+    73,
+    "The rook went to d7. Your bishop on d5 is attacked. What do you play?",
+    "...Bf3. Moves the bishop away from the attack, to f3. It looks at d5. The engine goes on 37...Bf3 38. Be3 Be2 39. Rd6+ Kh5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...b5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

@@ -111,5 +111,38 @@
    "It looks good, but the knight is chased by ...a6 or Black simply takes on e3 and attacks your king."
   ]
  ],
- "end": "You have four pawns against three on the kingside, Black has the extra pawn on the queenside. Trade pieces when your king can walk to the centre behind the e-pawn."
+ "end": "You have four pawns against three on the kingside, Black has the extra pawn on the queenside. Trade pieces when your king can walk to the centre behind the e-pawn.",
+ "game": {
+  "n": 21882,
+  "t": "The centre runs",
+  "intro": "White puts pawns on e4 and f4, guards d4 well, and then pushes with a threat on every move.",
+  "stops": [
+   [
+    16,
+    "Black attacks e4 and g2 with the queen. What now?",
+    "O-O. The king is safe, g2 is guarded, and taking on e4 would cost Black too much time. Castle when your development is ahead."
+   ],
+   [
+    18,
+    "One piece is still at home and e4 needs a guard. What do you play?",
+    "Nd2. It does both jobs."
+   ],
+   [
+    30,
+    "Black's knight came to f5 to trade on e3 or d4. What is best?",
+    "Nxf5. You trade his active knight, and his bishop lands on a square where your other knight can attack it."
+   ],
+   [
+    34,
+    "Look at f7. Who guards it, and what is hanging on d3?",
+    "Bxf7+. First the check, then the queen takes the bishop on d3. The order matters: you win a pawn and keep the attack."
+   ],
+   [
+    46,
+    "Your pawn stands on e6. Which trade removes his last good defender?",
+    "Nxc6. His knight guards d4 and e7. Without it your pawns on e6 and f5 decide."
+   ]
+  ],
+  "last": "The Scotch gives you a free game and space. Here the pawns on e5 and f5 did the work, not a trick."
+ }
 }

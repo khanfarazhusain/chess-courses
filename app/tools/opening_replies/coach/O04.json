@@ -112,5 +112,43 @@
    "When Black has pawns on a6, b5 and c5, be sure the bishop on b3 has a way out. This trap is called the Noah's Ark."
   ]
  ],
- "end": "A closed endgame suits you if b5 is weak and your knight reaches d5 or f5. In an open endgame, the a-file decides: open it with a4 and put a rook there first."
+ "end": "A closed endgame suits you if b5 is weak and your knight reaches d5 or f5. In an open endgame, the a-file decides: open it with a4 and put a rook there first.",
+ "game": {
+  "n": 19601,
+  "t": "Three heavy pieces on the g-file",
+  "intro": "Black destroys White's pawns in front of the king. White uses the open file for his own attack.",
+  "stops": [
+   [
+    20,
+    "Black took on d4. How do you take back?",
+    "cxd4. The pawn takes, so you have two pawns in the centre. That was the reason for c3."
+   ],
+   [
+    22,
+    "Black hit your centre with ...d5. Trade or push?",
+    "e5. You win time on the knight and get space on the king's side. His bishop on g4 no longer hurts."
+   ],
+   [
+    28,
+    "Black took your knight on d2. Which piece takes back?",
+    "Qxd2. The queen guards b2 and keeps the knight on f3 protected by the pawn. The bishop on e3 stays in the centre."
+   ],
+   [
+    32,
+    "He gave a bishop to open your king. Is it safe to take?",
+    "Kxg2. Yes. Black has no pieces near you, and the g-file now belongs to your rooks."
+   ],
+   [
+    42,
+    "Your rook on g2 is ready. Who should join it?",
+    "Rcg1. Two rooks on one file, pointing at g7. Bring the last piece before you strike."
+   ],
+   [
+    50,
+    "Everything looks at g6. Break through.",
+    "Rxg6+. The pawn in front of the king goes. The second rook comes with check again, and e6 opens the last door."
+   ]
+  ],
+  "last": "An open file in front of your own king is not always weak. The side with more pieces there has the attack."
+ }
 }

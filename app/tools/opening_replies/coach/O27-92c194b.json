@@ -1,0 +1,160 @@
+{
+ "pos": {
+  "t": "The Leningrad: everything is closed",
+  "line": "d4 Nf6 c4 e6 Nc3 Bb4 Bg5 h6 Bh4 c5 d5 d6 e3 Bxc3+ bxc3 e5 f3 Bf5",
+  "marks": [
+   "d5",
+   "e5",
+   "c4",
+   "f5",
+   "h4"
+  ],
+  "p": [
+   "You built a wall on dark squares: c5, d6, e5. White's c-pawns are doubled and can never move.",
+   "His bishops have little to do. His plan is a4-a5 and a king's side push with h4 and g4.",
+   "Your knights need squares. You are slightly worse in the engine's eyes, but the position is easy for you."
+  ]
+ },
+ "you": [
+  [
+   "...Bc8 after e4",
+   "The bishop goes home. It did its job: it made him play e4, now f4 is a hole."
+  ],
+  [
+   "...g5",
+   "Closes the pin and takes f4."
+  ],
+  [
+   "...Nh5 and ...Nf4",
+   "The best square on the board."
+  ],
+  [
+   "...Qa5",
+   "Attacks c3 and holds a4."
+  ],
+  [
+   "...Nbd7 and ...Nf8-g6",
+   "Another knight towards f4 and h4."
+  ]
+ ],
+ "them": [
+  [
+   "a4 and a5",
+   "He wants the a-file. Play ...Qa5 or ...a5."
+  ],
+  [
+   "h4",
+   "He opens the h-file. Hold g5 or castle long."
+  ],
+  [
+   "g4",
+   "He stops ...f5. Then f4 is yours for ever."
+  ]
+ ],
+ "breaks": [
+  [
+   "...f5",
+   "When your knight left f6 and e4 cannot be held.",
+   "Not when it opens the game for two bishops."
+  ],
+  [
+   "...b5",
+   "To open files against c4.",
+   "Not when a4xb5 gives him the a-file."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on f4",
+   "Through h5."
+  ],
+  [
+   "Queen on a5 or e7",
+   "c3 or the king's side."
+  ],
+  [
+   "King on d8-c7 or e7",
+   "In such closed positions the king lives well in the centre."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "It does little. d7 is good, where it holds a4 and b5."
+ ],
+ "trades": [
+  [
+   "good",
+   "A knight for one of his bishops",
+   "No bishop pair, only weak pawns."
+  ],
+  [
+   "bad",
+   "Your dark squares for activity",
+   "f4 and e5 are your whole game."
+  ]
+ ],
+ "slips": [
+  [
+   "Opening the centre",
+   "...exd4 type moves free his bishops."
+  ],
+  [
+   "Castling short after ...g5",
+   "h4 comes with an attack."
+  ]
+ ],
+ "end": "Knights against bad bishops and doubled pawns: clearly good for you.",
+ "game": {
+  "auto": 1,
+  "t": "Tabatadze, Erekle plays your side",
+  "who": [
+   "Mesropian, Khachatur",
+   "Tabatadze, Erekle",
+   "2024",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/17th-poti-festival-nana-aleksandria-cup-2024/round-7/1x7GcdHU/lxg8Vmq8",
+  "ev": "17th Poti Festival Nana Aleksandria Cup 2024",
+  "m": "d4 Nf6 c4 e6 Nc3 Bb4 Bg5 c5 d5 h6 Bh4 Bxc3+ bxc3 d6 e3 e5 Bd3 e4 Bc2 g5 Bg3 Qe7 h4 Rg8 hxg5 hxg5 Rb1 Nbd7 Ba4 Kd8 Bxd7 Nxd7 Rh7 Nf6 Rh6 Kc7 Qa4 Bd7 Qa5+ Kc8 Kd2 Bf5 Ne2 Bg6 Qb5 Rb8 Rbh1 Qf8 Nc1 Ng4 R6h3 Bf5 Rh5 Qd8 f3 a6 Qa4 Nf6 Rh6 exf3 gxf3 g4 Bh4 Bg6 f4 Ne4+ Ke1 Qf8 Bf2 g3 Bg1 Qg7 Qa5 Nxc3 f5 g2 R1h4 Bxf5 Rxd6 Qg3+ Kd2 Nb1+ Ke2 Qxd6 Rf4 Bg4+ Kf2 Qc7 Qe1 Qb6 Nb3 Qh6 Qxb1 Qh4+ Kxg2 Be2+",
+  "intro": "Tabatadze, Erekle (1932) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    21,
+    "The bishop went to g3. What do you play?",
+    "...Qe7. Brings the queen to e7 and guards e4. The engine goes on 11...Qe7 12. Ne2 Nbd7 13. h3 Kd8.",
+    []
+   ],
+   [
+    37,
+    "The queen went to a4. What do you play?",
+    "...Bd7. Develops the bishop to d7 and attacks the queen on a4.",
+    []
+   ],
+   [
+    65,
+    "The pawn went to f4. What do you play?",
+    "...Ne4+. Brings the knight to e4 and gives check. The engine goes on 33...Ne4+ 34. Ke1 Qf8 35. Rxg6 fxg6.",
+    []
+   ],
+   [
+    77,
+    "The rook went to h4. Your bishop on g6 is attacked. What do you play?",
+    "...Bxf5. Takes the pawn on f5. Everything else is much weaker. The engine goes on 39...Bxf5 40. Rxd6 Qg3+ 41. Kd2 Nb1+.",
+    []
+   ],
+   [
+    81,
+    "The king went to d2. Your knight on c3 is attacked. What do you play?",
+    "...Nb1+. Moves the knight away from the attack, to b1 and gives check. The engine goes on 41...Nb1+ 42. Ke2 Qxd6 43. Nd3 b6.",
+    []
+   ],
+   [
+    93,
+    "The queen took on b1. What do you play?",
+    "...Qh4+. Brings the queen to h4 and gives check. Everything else is much weaker. The engine goes on 47...Qh4+ 48. Kxg2 Be2+ 49. Qg6 Rxg6+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Bc8 after e4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

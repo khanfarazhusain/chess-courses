@@ -117,5 +117,56 @@
    "If he puts a knight there for ever, you have the worse position."
   ]
  ],
- "end": "Bad for you with the prisoner on c1 and a hole on e4. Win in the middlegame, or trade this bishop."
+ "end": "Bad for you with the prisoner on c1 and a hole on e4. Win in the middlegame, or trade this bishop.",
+ "game": {
+  "t": "The dark bishop breaks out",
+  "intro": "The Stonewall bishop on b2 sleeps behind its own pawns until White gives a rook to wake it.",
+  "who": [
+   "Lundin, Jan",
+   "Shi, Sebastian",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/stockholm-summer-nights-open/round-5/w4Fn0cuf/d4y3mZ8l",
+  "ev": "Stockholm Summer Nights Open",
+  "m": "f4 d5 Nf3 Nf6 e3 e6 d4 c5 c3 Nc6 Bd3 Be7 Nbd2 Ng4 Qe2 f5 b3 O-O Bb2 b6 O-O-O Qc7 Kb1 a5 a4 Nf6 Ne5 Nxe5 dxe5 Ne4 c4 Bb7 Rhg1 Rad8 g4 Nxd2+ Rxd2 dxc4 Bxc4 Be4+ Ka2 Qc6 Rd6 Bxd6 exd6 Qxd6 gxf5 Rxf5 Rxg7+ Kf8 Qg4 Re8 Rxh7 Rd8 Qg7+ Ke8 Qg6+ Kf8 Bg7+",
+  "stops": [
+   [
+    26,
+    "Which square did your pawns on d4 and f4 make for you?",
+    "Ne5. The Stonewall knight. If he takes, the d-pawn or f-pawn opens lines for you."
+   ],
+   [
+    30,
+    "His knight came to e4. What breaks his centre?",
+    "c4. You attack d5, the pawn that holds the knight."
+   ],
+   [
+    34,
+    "Both kings are behind pawns. Yours is safe. Open the other one.",
+    "g4. The rook stands on g1 already. Each trade on f5 opens the g-file."
+   ],
+   [
+    42,
+    "The bishop on b2 is blocked by your own pawn on e5. How do you free it?",
+    "Rd6. The rook goes to d6. When he takes, your pawn goes from e5 to d6 and the long diagonal is open to g7."
+   ],
+   [
+    46,
+    "Your attack needs one more line.",
+    "gxf5. The g-file is open, and the bishop on b2 and the rook on g1 both look at g7."
+   ],
+   [
+    48,
+    "Strike.",
+    "Rxg7+. The rook is guarded by the bishop on b2. The king has to run."
+   ],
+   [
+    54,
+    "Drive the king.",
+    "Qg7+. Queen, rook and bishop play together and mate follows in a few moves."
+   ]
+  ],
+  "last": "In the Stonewall the bishop on c1 or b2 looks bad all game. Plan the moment when one pawn move opens it."
+ }
 }

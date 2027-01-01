@@ -115,5 +115,56 @@
    "You must make a threat each move."
   ]
  ],
- "end": "Even material is fine, your bishop is good. A pawn down is bad. So win the pawn back or keep queens on."
+ "end": "Even material is fine, your bishop is good. A pawn down is bad. So win the pawn back or keep queens on.",
+ "game": {
+  "t": "The bishop from g2 eats its way",
+  "intro": "Black takes on g4 and then wants to keep everything. The Grob lives from exactly this: b7 and d5 are weak.",
+  "who": [
+   "Loschoux",
+   "blitzmenow",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/G4Ahxg5p",
+  "ev": "Lichess, Rated Blitz game 180+0",
+  "m": "g4 d5 Bg2 Bxg4 c4 c6 Qb3 Bc8 cxd5 cxd5 Bxd5 e6 Bxb7 Bxb7 Qxb7 Nd7 Nc3 Qc8 Qxc8+ Rxc8 d4 Ngf6 Nf3 Bb4 Bd2 Nb6 a3 Bxc3 Bxc3 Nbd5 Rc1 Ne4 Rg1 g6 Bd2 O-O Ne5 Nxd2 Kxd2 Rxc1 Rxc1 Rb8 b4 a5 bxa5 Ra8 Rc5 Ra6 Nd3 Kf8 Nb4 Nxb4 axb4 Ke7 Kc3 Kd6 Kc4 f5 Kb5 Ra7 a6 h5 Ka5 g5 b5 g4 b6 Ra8 b7 Rb8 Kb6 h4 a7",
+  "stops": [
+   [
+    8,
+    "He went back to guard b7. What about d5?",
+    "cxd5. Open the diagonal of the bishop on g2."
+   ],
+   [
+    10,
+    "He took back. Look at d5 and behind it.",
+    "Bxd5. The bishop attacks f7 and b7. You got the pawn back with interest."
+   ],
+   [
+    12,
+    "He attacks the bishop with ...e6. Where to?",
+    "Bxb7. Do not step back. After ...Bxb7 your queen takes back and attacks the rook on a8."
+   ],
+   [
+    18,
+    "He offers queens. You are a pawn up.",
+    "Qxc8+. Yes. An extra pawn is worth more with every trade, and his attack is gone."
+   ],
+   [
+    36,
+    "His knight on e4 and his rook stand well. What is the active move?",
+    "Ne5. The knight stands in the centre and takes c6 and f7. His trades now only help you."
+   ],
+   [
+    50,
+    "Which move attacks two pieces?",
+    "Nb4. The rook on a6 and the knight on d5. He has to trade, and your pawns become passed."
+   ],
+   [
+    72,
+    "Two pawns on the seventh row.",
+    "a7. One pawn is enough to hold the rook, the other one becomes a queen."
+   ]
+  ],
+  "last": "The Grob is risky, but when Black gives you b7 and d5, the endgame plays itself."
+ }
 }

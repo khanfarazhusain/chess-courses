@@ -116,5 +116,56 @@
    "It is the pawn that holds everything."
   ]
  ],
- "end": "You have three or four pawns on one side against a piece. Keep them together and push slowly with the king behind."
+ "end": "You have three or four pawns on one side against a piece. Keep them together and push slowly with the king behind.",
+ "game": {
+  "t": "The king on f7 never rests",
+  "intro": "A grandmaster gives a knight for two pawns and a king in the open. He keeps his pawns moving until the lines open.",
+  "who": [
+   "GABUZYAN CHESSMOOD",
+   "Suleymanli, Aydin",
+   "2023",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/aimchess-rapid--division-3/day-2/lrWNrBFd/SYVPq9el",
+  "ev": "Aimchess Rapid | Division 3",
+  "m": "e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 Kxf7 d4 c6 Nc3 Be6 Bd3 Be7 f4 Bg4 Qd2 Rf8 h3 Bc8 Qe2 g6 g4 Qb6 f5 Qxd4 Bh6 Nbd7 O-O-O Ne5 Rhf1 Ke8 Bxf8 Bxf8 fxg6 Nxg6 e5 Nf4 Qe1 Qxe5 Qh4 Be7 Rde1 Qd4 Qh6 N6d5 Nxd5 Nxd5 c4 Qxd3 cxd5 Kd8 Qg7 Be6 dxe6",
+  "stops": [
+   [
+    14,
+    "You have two pawns for the piece. What do they do?",
+    "f4. They walk. Pawns on e4, d4 and f4 take all the centre."
+   ],
+   [
+    22,
+    "Your pieces are ready. Push again.",
+    "g4. Space and lines towards the king. He has no square for his pieces."
+   ],
+   [
+    28,
+    "His queen took on d4.",
+    "O-O-O. Castle. The rook attacks the d-file and your king is safer than his."
+   ],
+   [
+    32,
+    "Take the rook now?",
+    "Bxf8. Yes. Your attack stays and the material is back."
+   ],
+   [
+    36,
+    "Open the last line.",
+    "e5. The pawn opens the e-file and the bishop on d3, and the knight on f6 is attacked."
+   ],
+   [
+    44,
+    "The queen looks for a way in.",
+    "Qh6. She attacks f6 and h7 and looks at f8."
+   ],
+   [
+    52,
+    "Where does the queen win most?",
+    "Qg7. She attacks e7. Rooks on e1 and f1 do the rest."
+   ]
+  ],
+  "last": "In the Cochrane your pawns are your extra piece. Do not rush the mate, push him back first."
+ }
 }

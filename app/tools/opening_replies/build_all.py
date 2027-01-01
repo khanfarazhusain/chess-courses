@@ -273,6 +273,12 @@ def add_variations(C, main, known):
         for w in where:
             if w[2]:
                 leads.setdefault(w, C.name)
+        if not steps and l['k'] == 'var' and not l['n'].startswith('Main line') and where:
+            b = chess.Board()                                 # every answer is known from other lines: the last one again, so that the variation has its page
+            at = max(p for p in range(len(line)) if (p % 2 == 0) != me)
+            for san in line[:at]:
+                b.push_san(san)
+            steps.append(step(C, b, at, line)[0])
         if not steps:
             continue
         i = next((i for i, (x, y) in enumerate(zip(line, main)) if x != y), min(len(line), len(main)))
@@ -352,6 +358,10 @@ def main():
         f.unlink()
     index, bad = [], []
     var = [(o, l) for o, l in variations() if not A.variations or o in A.variations.split(',')]
+
+    for _, l in var:                                          # the course leaves out some of the + signs
+        b = chess.Board()
+        l['m'] = ' '.join(b.san_and_push(b.parse_san(s)) for s in l['m'].split())
 
     def finish(C, d, known):
         C.lines = var
