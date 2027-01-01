@@ -82,7 +82,7 @@ function tabHero(cls, ic, eyebrow, title, sub) {
   return `<section class="thero ${cls}"><span class="tic" aria-hidden="true">${ic}</span><div><span class="eyebrow">${esc(eyebrow)}</span><h1>${esc(title)}</h1><p>${esc(sub)}</p></div></section>`;
 }
 function emptyCard(ic, title, text) {
-  return `<section class="empty"><div class="eic" aria-hidden="true">${ic}</div><h3>${esc(title)}</h3><p>${esc(text)}</p></section>`;
+  return `<section class="empty"><div class="eic" aria-hidden="true">${ic}</div><h3>${esc(title)}</h3><p>${esc(ic === '📡' && window.Net ? Net.text : text)}</p>${ic === '📡' ? '<button class="btn main" type="button" data-netretry>Try again</button>' : ''}</section>`;
 }
 function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
 

@@ -108,7 +108,7 @@
       <details class="card acpart bwords" ${s.n < 3 ? 'open' : ''}><summary><span><b>💡 ${d.how.t}</b><small>Tips, tricks and patterns</small></span></summary><p>🧠 <b>Remember: ${MEM[id][0]}</b></p><ul>${d.how.l.map(x => `<li>${x}</li>`).join('')}</ul><p><b>Patterns that come again and again:</b></p><ul>${MEM[id][1].map(x => `<li>${x}</li>`).join('')}</ul></details></div>`;
   }
   async function next() {
-    const t = ++turn, kind = id; let q; try { q = await make(kind); } catch (e) { console.error(e); if (main && t === turn) main.innerHTML = '<div class="card"><p>Open this once with internet so the positions can be saved on this device.</p></div>'; return; }
+    const t = ++turn, kind = id; let q; try { q = await make(kind); } catch (e) { console.error(e); if (main && t === turn) main.innerHTML = `<div class="card"><p>${Net.text}</p><button class="btn main" type="button" data-netretry>Try again</button></div>`; return; }
     if (t !== turn || kind !== id) return; Q = q; Q.t0 = Date.now(); draw();
   }
   function judge(ok, answer) {

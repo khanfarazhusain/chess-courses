@@ -22,7 +22,7 @@
       fetch('study/data/meta.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
       fetch('course/index.json').then(r => r.json()).catch(() => ({ parts: [] })),
     ]).then(([m, c]) => { meta = m; lessons = c.parts.flatMap(p => p.lessons); redraw(); })
-      .catch(() => { loading = null; main.innerHTML = '<p class="muted">The game library could not be loaded. Check the connection and open this tab again.</p>'; }));
+      .catch(() => { loading = null; main.innerHTML = `<p class="muted">The game library could not be loaded. ${Net.text}</p><button class="btn main" type="button" data-netretry>Try again</button>`; }));
   }
 
   // one game's header, from the library (a number) or from the recent games (r...)
