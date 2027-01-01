@@ -141,7 +141,7 @@
   function build0() {
     const mem = {};                                          // Read and Aim stay fixed from move to move (Walk.routine)
     const c = L.fen ? new Chess(L.fen) : new Chess(); F = []; L.fens = [c.fen()]; L.sans = [];
-    const chapter = p => L.chapters.filter(x => x.at === p).forEach(x => F.push({ ply: p, kind: 'Plan', head: x.h, fen: c.fen(), last: L.ucis[p - 1], m: x.m, ar: x.ar, key: { 'm.hit': 'a point to attack or to stop', 'm.ok': 'a strong point or a good square', 'm.own': 'a weak point, or a piece with little to do', 'a.line': 'a good way for a piece', 'a.move': 'a good way for a piece' }, t: x.t, cp: L.ev[p] }));
+    const chapter = p => L.chapters.filter(x => x.at === p).forEach(x => F.push({ ply: p, kind: 'Plan', head: x.h, fen: c.fen(), last: L.ucis[p - 1], m: x.m, ar: x.ar, key: { 'm.hit': 'a point to attack or to stop', 'm.ok': 'a strong point or a good square', 'm.own': 'a weak point, or a piece with little to do', 'a.line': 'a good way for a piece', 'a.move': 'a good way for a piece' }, t: x.t.map(y => (y === 'Even.' ? 'Even. When the pieces are gone, nobody is better. So trade a piece only when his piece is better than yours.' : y)), cp: L.ev[p] }));
     L.ucis = [];
     L.moves.forEach((m, p) => {
       chapter(p);
