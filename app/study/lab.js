@@ -155,9 +155,10 @@
   /* ---------- page ---------- */
   function overlay(ar = [], m = [], flip) {
     const xy = q => { const f = q.charCodeAt(0) - 97, r = +q[1]; return flip ? [7.5 - f, r - .5] : [f + .5, 8.5 - r]; };
-    return `<svg class="lbov" viewBox="0 0 8 8" aria-hidden="true">${m.map(([q, k]) => { const [x, y] = xy(q); return `<rect x="${x - .46}" y="${y - .46}" width=".92" height=".92" rx=".12" fill="${COL[k]}" fill-opacity=".16" stroke="${COL[k]}" stroke-width=".08"/>`; }).join('')}${ar.map(([a, b, k, n]) => {
-      const [x1, y1] = xy(a), [x2, y2] = xy(b), t = Math.atan2(y2 - y1, x2 - x1), p = d => `${x2 - .42 * Math.cos(t + d)},${y2 - .42 * Math.sin(t + d)}`, q = Math.min(.85, .45 * Math.hypot(x2 - x1, y2 - y1)), mx = x2 - q * Math.cos(t), my = y2 - q * Math.sin(t);   // near the end: two arrows can share a line
-      return `<g opacity=".86"><line x1="${x1}" y1="${y1}" x2="${x2 - .25 * Math.cos(t)}" y2="${y2 - .25 * Math.sin(t)}" stroke="${COL[k]}" stroke-width=".12" stroke-linecap="round"/><polygon points="${x2},${y2} ${p(.5)} ${p(-.5)}" fill="${COL[k]}"/>${n ? `<circle cx="${mx}" cy="${my}" r=".22" fill="${COL[k]}" stroke="#fff" stroke-width=".04"/><text x="${mx}" y="${my + .1}" font-size=".28" font-weight="700" text-anchor="middle" fill="#fff">${n}</text>` : ''}</g>`; }).join('')}</svg>`;
+    const used = [];
+    return `<svg class="lbov" viewBox="0 0 8 8" aria-hidden="true">${m.map(([q, k]) => { const [x, y] = xy(q); return `<rect x="${x - .46}" y="${y - .46}" width=".92" height=".92" rx=".12" fill="${COL[k]}" fill-opacity=".16" stroke="${COL[k]}" stroke-width=".08"/>`; }).join('')}${numbersOnTop(ar.map(([a, b, k, n]) => {
+      const [x1, y1] = xy(a), [x2, y2] = xy(b), t = Math.atan2(y2 - y1, x2 - x1), p = d => `${x2 - .42 * Math.cos(t + d)},${y2 - .42 * Math.sin(t + d)}`, long = Math.hypot(x2 - x1, y2 - y1), at = d => [x2 - d * Math.cos(t), y2 - d * Math.sin(t)], [mx, my] = [.64, 1.12, 1.6].filter(d => d < long).map(at).find(z => used.every(u => Math.hypot(u[0] - z[0], u[1] - z[1]) > .44)) || at(.64); if (n) used.push([mx, my]);   // the number always sits right behind the head; only when two arrows share a line it moves one step back
+      return `<g opacity=".86"><line x1="${x1}" y1="${y1}" x2="${x2 - .25 * Math.cos(t)}" y2="${y2 - .25 * Math.sin(t)}" stroke="${COL[k]}" stroke-width=".12" stroke-linecap="round"/><polygon points="${x2},${y2} ${p(.5)} ${p(-.5)}" fill="${COL[k]}"/>${n ? `<circle cx="${mx}" cy="${my}" r=".22" fill="${COL[k]}" stroke="#fff" stroke-width=".04"/><text x="${mx}" y="${my + .1}" font-size=".28" font-weight="700" text-anchor="middle" fill="#fff">${n}</text>` : ''}</g>`; }).join(''))}</svg>`;
   }
   const asks = f => f.ask && S.me && !auto && !said;
   function panel(f) {

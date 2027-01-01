@@ -67,7 +67,7 @@
     const defs = `<defs>${KINDS.map(k => `<marker id="cwh-${k}" class="a-${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker>`).join('')}</defs>`;
     const turn = st.fen.split(' ')[1] === 'b' ? 'Black' : 'White';
     const sw = window.Board ? Board.switchHTML() : '';
-    return `<div class="bwrap"><div class="board lpboard cwboard" role="img" aria-label="Chess board"${mv ? ` data-mv="${mv.slice(0, 4)}" data-pos="cw${esc(st.fen)}"` : ''}>${h}<svg class="lparrows" viewBox="0 0 8 8" aria-hidden="true">${defs}${arrows}</svg></div>` +
+    return `<div class="bwrap"><div class="board lpboard cwboard" role="img" aria-label="Chess board"${mv ? ` data-mv="${mv.slice(0, 4)}" data-pos="cw${esc(st.fen)}"` : ''}>${h}<svg class="lparrows" viewBox="0 0 8 8" aria-hidden="true">${defs}${numbersOnTop(arrows)}</svg></div>` +
       `<div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${turn} to move${sw}${window.Calc ? Calc.btn(st.fen, flip) : ''}</div></div>`;
   }
 
