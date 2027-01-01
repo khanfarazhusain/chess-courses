@@ -44,4 +44,17 @@
 .lbln b{padding:2px 6px;border-radius:6px;color:var(--muted)}
 .lbln b.on{background:var(--hl);color:color-mix(in srgb,var(--p) 23%,#000)}
 .lbrule{border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--p) 16%,var(--base))}
+.lbst{display:flex;gap:4px;margin:8px 0}
+.lbst button{flex:1;min-width:0;min-height:44px;padding:4px 1px;border:0;border-top:4px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.lbst i{display:block;font-style:normal;font-size:13px}
+.lbst .done{border-color:color-mix(in srgb,var(--p) 50%,var(--base))}
+.lbst .on{border-color:var(--p);color:var(--text)}
+.lbt{margin:8px 0;display:grid}
+.lbt div{padding:8px 0;border-top:1px solid var(--line)}
+.lbt dt{font-size:13px;font-weight:700;color:var(--muted)}
+.lbt dd{margin:2px 0 0;line-height:1.5}
+@media(min-width:900px){.lbt div{display:grid;grid-template-columns:150px 1fr;gap:12px}.lbt dd{margin:0}}
+.lbl em{float:right;font-style:normal;font-size:13px;font-weight:700;color:var(--muted)}
 .lbkey{font-size:12.5px;color:var(--muted)}
+
+.stpick{outline:2px solid var(--p);outline-offset:-2px}

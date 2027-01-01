@@ -1,0 +1,36 @@
+name: New big tournament games with Game Lab
+# Every 3 hours: finds the finished games of big tournaments on lichess.org (the app's own study/recent.js), lets Stockfish and the generator explain
+# every move, and saves app/study/recent/ in main. FARAZ allowed these commits to main on 2027-01-01; only files in app/study/recent/ are saved.
+# GitHub runs a schedule only from the default branch of the repository.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
+permissions:
+  contents: write
+concurrency: gamelab-recent
+jobs:
+  games:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install chess==1.11.1
+      - name: Stockfish 18
+        run: |
+          curl -sSL --retry 4 -o /tmp/sf.tar https://github.com/official-stockfish/Stockfish/releases/download/sf_18/stockfish-ubuntu-x86-64-avx2.tar
+          tar xf /tmp/sf.tar -C /tmp
+      - run: node app/tools/study/gamelab/find.mjs app/study/recent/games.json
+      - run: python app/tools/study/gamelab/recent.py --engine /tmp/stockfish/stockfish-ubuntu-x86-64-avx2 --minutes 60 --max 400
+      - name: Save in main
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A app/study/recent
+          if git diff --cached --quiet; then echo 'nothing new'; exit 0; fi
+          git commit -qm "New tournament games with Game Lab"
+          for i in 1 2 3 4; do git push origin HEAD:main && exit 0; git pull --rebase origin main; done; exit 1
