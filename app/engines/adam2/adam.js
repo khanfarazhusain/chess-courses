@@ -225,7 +225,8 @@
     let prev = null, last = null;
     if (moves.length) {
       try {
-        const c2 = new Chess(opts.startFen || undefined);
+        // a game from the player's own position: the first of its positions is where the moves begin
+        const c2 = new Chess(opts.startFen || (opts.fens && opts.fens.length === moves.length && opts.fens[0]) || undefined);
         for (let i = 0; i < moves.length - 1; i++) { const u = moves[i]; c2.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); }
         if (keyOf(c2.fen()) !== keyOf(fen)) {
           const u = moves[moves.length - 1];
