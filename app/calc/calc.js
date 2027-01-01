@@ -11,9 +11,9 @@
 
   /* ---------- the two methods ---------- */
   const METHODS = {
-    adam: { name: 'Adam', long: 'Calculate like Adam', steps: ['Guard', 'Strike', 'Read', 'Aim', 'Calculate', 'Move'],
-      about: ['<b>Guard:</b> what did his move attack? Is something of mine loose?', '<b>Strike:</b> his weak pieces, then my checks, captures and threats.', '<b>Read:</b> who has more material? How are the kings?', '<b>Aim:</b> choose one target.', '<b>Calculate:</b> my move, his best reply, my move, until the position is quiet.', '<b>Move:</b> look once more at his best reply, then play.'],
-      from: 'Course lessons M77 to M89B and M152 to M158.' },
+    adam: { name: 'Adam', long: 'Calculate like Adam', steps: ['Guard', 'Strike', 'Read', 'Aim', 'Improve', 'Move'],
+      about: ['<b>Guard:</b> what did his move attack? Is something of mine loose?', '<b>Strike:</b> his weak pieces, then my checks, captures and threats.', '<b>Read:</b> who has more material? How are the kings?', '<b>Aim:</b> choose one target.', '<b>Improve:</b> is there no target? Then wake up my least active piece. With a target, go on at once.', '<b>Move:</b> calculate my move, his best reply, my move, until the position is quiet. Look once more, then play.'],
+      from: 'Course lessons M77 to M89B and M152 to M158. The same six steps as in the Middlegame Lab.' },
     fhk: { name: 'FHK', long: 'Calculate like FHK', steps: ['Threat', 'Tactics', 'Pawns', 'Plan', 'Calculate', 'Move'],
       about: ['<b>Threat:</b> what does he want? Pretend you pass: what would he play?', '<b>Tactics:</b> loose pieces, pins, weak back rank: what is already there?', '<b>Pawns:</b> passed pawns and weak pawns.', '<b>Plan:</b> what do the pieces and pawns ask for?', '<b>Calculate:</b> every candidate gets his best answer. Then one half-move deeper at a time.', '<b>Move:</b> say the reason in one sentence, then move.'],
       from: 'The FHK method of the Puzzle Lab.' },
@@ -154,6 +154,7 @@
         frame('Strike: his weak pieces', [his.length ? `His weak spots: ${his.slice(0, 4).map(x => x.sq).join(', ')} (red).` : 'None of his pieces is loose.', 'Next, one kind at a time: your <b>checks</b>, then your <b>captures</b>, then your <b>threats</b>.'], { sq: his.slice(0, 6).map(x => [x.sq, 'hit']) }),
         frame('Read: the position', [`Material: ${matWords(d)}.`, d < 0 ? 'You are behind, so you need something strong: mate, a big gain or a draw.' : d > 0 ? 'You are ahead: the safe winning line is good enough.' : 'Equal material: one target decides.']),
         ...aim(p),
+        frame('Improve: not needed here', ['You have a target, so you calculate now. Without a target you would wake up your least active piece.']),
       ].reduce((L, x, i) => L.concat(x, i === 1 ? lines(p) : []), []);
     }
     let threat = ['You are in check, so his threat is already on the board: answer the check.'], tar = lastAr;
@@ -211,9 +212,10 @@
       step(3); target(3);
       step(4);
     }
-    out.push({ type: 'list', step: 4, checks, caps, thr });
-    out.push({ type: 'calc', step: 4 });
-    step(5);
+    if (m === 'adam') step(5); const at5 = m === 'adam' ? 5 : 4;
+    out.push({ type: 'list', step: at5, checks, caps, thr });
+    out.push({ type: 'calc', step: at5 });
+    if (m !== 'adam') step(5);
     out.push({ type: 'final', step: 5 });
     return out;
   }
@@ -280,9 +282,9 @@
   const open = m => (P.unlockAll ? LEVELS.length : (store().done[m] || 0) + 1);
   function home() {
     page('How to Calculate', 'learn', `<section class="card acpanel"><p><b>Calculating means:</b> see my move, find his best reply, see my next move, and judge the end. One <b>half-move (ply)</b> is one move by one side. You go from 1 half-move to 15 and more.</p><p>Long lines work when his replies are forced. Nobody sees 17 half-moves in every position.</p></section>
-      ${row('learn/calc/adam', '🧠', 'Calculate like Adam', `Guard, Strike, Read, Aim, Calculate, Move. ${store().done.adam || 0} of 8 passed.`)}
+      ${row('learn/calc/adam', '🧠', 'Calculate like Adam', `Guard, Strike, Read, Aim, Improve, Move. ${store().done.adam || 0} of 8 passed.`)}
       ${row('learn/calc/fhk', '⚙️', 'Calculate like FHK', `Threat, Tactics, Pawns, Plan, Calculate, Move. ${store().done.fhk || 0} of 8 passed.`)}
-      ${row('learn/calc/lab', '🧮', 'Calculation Lab', 'Puzzles without end. Solve them yourself or watch them step by step.')}`);
+      ${row('learn/calc/lab', '🧮', 'Calculation Lab', 'Puzzles without end. Solve them yourself or watch them step by step.')}${window.BurgerScan ? BurgerScan.sameCard() : ''}`);
   }
   function section(m) {
     const M = METHODS[m];

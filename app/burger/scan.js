@@ -164,6 +164,11 @@
     const r = { me, he, mat: material(b, me), his: targets(b, me, fen), own: targets(b, he, fen), score: score(b, me) };
     if (cache.size > 300) cache.clear(); cache.set(fen, r); return r;
   }
+  /* what the burger and the calculation have in common: learn it once. Shown in the burger course, the calculation course and the Middlegame and Endgame Lab; the labs mark these steps with a link */
+  const SAME = [['Look for his threat', 'Which of my pieces can he hit? What are his checks and captures?', 'Burger 2: look from his side', 'Calculation: Guard, or Threat'], ['Find the targets', 'Five fingers: loose pieces, lines, guards, king, squares.', 'Burger 2: the targets', 'Calculation: the signs, before any move'],
+    ['List two or three moves', 'First the moves that hit a target. Then checks, captures, threats.', 'Burger 3: the moves', 'Calculation: the list'], ['His best reply', 'Play the line in your head. After every move of yours ask: what is his best answer?', 'Burger 3: the threat score', 'Calculation: play it out'],
+    ['Safety check', 'Can he give a check? Can he take something? Which of my pieces is left unprotected after my move?', 'Burger: the safety check', 'Calculation: safety, then judge']];
+  const sameCard = () => `<section class="card" style="grid-column:1/-1"><h3>🔗 Learn once, use in both: Burger and calculation</h3><p>The burger and the calculation are one way of thinking. These five steps are the same in both.</p><dl class="lbt">${SAME.map(([a, b, c, d], i) => `<div><dt>${i + 1}. ${a}</dt><dd>${b}<br><small>${c}. ${d}.</small></dd></div>`).join('')}</dl><p><b>What is only Burger?</b> The count and the five fingers. They find the target fast.</p><p><b>What is only calculation?</b> How deep you go, and how: Adam plays one move to the end, FHK compares all moves round by round.</p></section>`;
   const score = (b, me) => [winnable(b, me).length, winnable(b, opp(me)).length];
 
   function does(fen, uci, next) {
@@ -235,6 +240,6 @@
   /* really free: a legal capture of a piece (not a pawn) that cannot legally be taken back and does not walk into mate */
   const freeSquares = fen => { const c = new Chess(fen), out = new Set(); for (const m of c.moves({ verbose: true })) { if (!m.captured || m.captured === 'p') continue; c.move(m); const re = c.moves({ verbose: true }); if (!re.some(x => (x.to === m.to && x.captured) || /#/.test(x.san))) out.add(m.to); c.undo(); } return [...out]; };
 
-  const api = { stuck, freeSquares, scan, does, key, read, hitters, wins, winnable, sq, ix, NAME, VAL, list, score: fen => { const b = read(fen); return score(b, fen.split(' ')[1]); }, kingOf };
+  const api = { sameCard, stuck, freeSquares, scan, does, key, read, hitters, wins, winnable, sq, ix, NAME, VAL, list, score: fen => { const b = read(fen); return score(b, fen.split(' ')[1]); }, kingOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.BurgerScan = api;
 })(typeof window !== 'undefined' ? window : globalThis);
