@@ -29,7 +29,6 @@
            'nodes' = search size (Lc0), not an Elo
            'imit'  = the rating of the players the model copies (a model input), not a measured Elo   */
   const ADAM_LV = [[1, 'Verify only'], [2, 'Short lines'], [3, 'Full loop'], [4, 'Deep'], [5, 'Max']];
-  const ADAM3_LV = [[1, 'Sharp reply'], [2, 'All replies'], [3, 'Until quiet'], [4, 'Second look'], [5, 'Three moves ahead']];
   const FHK_LV = [[1, 'depth 2'], [2, 'depth 4'], [3, '0.3 s'], [4, '1 s'], [5, '3 s']];
   const ENG = [
     { id: 'adam2', name: 'Adam 2.0', ic: '🧑‍🏫', tag: 'Rule-based coach · built in · explains every move',
@@ -37,12 +36,8 @@
       def: { level: 3, method: 'engine' },
       opts: (s, G) => ({ level: s.level, method: s.method || 'engine', opening: s.opening || '', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level} · ${(ADAM_LV.find(x => x[0] === s.level) || ADAM_LV[2])[1]}${s.method === 'course' ? ' · course method' : ''}`, eloOf: () => null },
-    { id: 'adam4', name: 'Adam 4.0', ic: '🎓', tag: 'Course method only · you can repeat every step',
-      note: 'Adam 4.0 calculates only the way the course teaches: checks, captures, threats and one safe move, their every reply, checks and captures until quiet, then a second look. It is weaker than Adam 2.0. Each level adds one step of the method. Games do not change your rating.',
-      def: { level: 5 }, opts: (s, G) => ({ level: s.level || 5, opening: s.opening || '', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
-      level: s => `Level ${s.level || 5} · ${ADAM3_LV[(s.level || 5) - 1][1]}`, eloOf: () => null },
     { id: 'fhk', name: 'FHK', ic: '🚀', tag: 'Own engine · built in · strong, and says why',
-      note: 'FHK is our own engine with its own neural network. Levels 1 and 2 look only a few half-moves ahead; levels 3 to 5 think for a fixed time and are very strong. After each move it gives its reasons (in Hinglish). It has no measured Elo here, so games do not change your rating.',
+      note: 'FHK is our own engine with its own neural network. Levels 1 and 2 look only a few half-moves ahead; levels 3 to 5 think for a fixed time and are very strong. After each move it gives its reasons. It has no measured Elo here, so games do not change your rating.',
       def: { level: 5 }, opts: (s, G) => ({ level: s.level, moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level} · ${FHK_LV[s.level - 1][1]}`, eloOf: () => null },
     { id: 'stockfish', name: 'Stockfish 19', ic: '🐟', tag: 'Engine · very strong',
@@ -87,8 +82,9 @@
     const me = clamp(myElo(), 1000, 2500), eng = s.elo;
     return { moves: G.moves.slice(), whiteElo: G.color === 'w' ? me : eng, blackElo: G.color === 'w' ? eng : me, timeControl: 'rapid', temperature: temp(s) };
   }
-  const isAdam = id => id === 'adam2' || id === 'adam4';
-  const explains = id => isAdam(id) || id === 'fhk';      // engines that give reasons for their moves
+  const isAdam = id => id === 'adam2';
+  const deep = CoachPick.deep;                             // FHK: the move first, then the reasons from their own coach
+  const explains = id => isAdam(id) || deep(id);      // engines that give reasons for their moves
   const E = id => ENG.find(e => e.id === id) || ENG[0];
   const LC0_NODES = [[1, 'instant'], [10, 'about 0.5 s'], [50, 'about 3 s'], [150, 'about 8 s'], [400, 'about 20 s']];
 
@@ -100,8 +96,8 @@
   let D = loadP();
   D.set = Object.assign({ eng: 'adam2', color: 'w', s: {}, mode: 'human', speed: 'normal' }, D.set);
   D.set.cvc = Object.assign({ w: { eng: 'adam2', ss: {} }, b: { eng: 'stockfish', ss: { stockfish: { mode: 'skill', skill: 3 } } } }, D.set.cvc || {});
-  // the first Adam is no longer in the app: saved settings and a saved game move to Adam 2.0
-  const toAdam2 = o => { if (o && o.eng === 'adam') o.eng = 'adam2'; };
+  // the first Adam, Adam 4.0 and Horizon are no longer in the app: saved settings and a saved game move to Adam 2.0
+  const toAdam2 = o => { if (o && (o.eng === 'adam' || o.eng === 'adam4' || o.eng === 'horizon')) o.eng = 'adam2'; };
   [D.set, D.set.cvc.w, D.set.cvc.b, D.game, D.game && D.game.sides && D.game.sides.w, D.game && D.game.sides && D.game.sides.b].concat(D.hist).forEach(toAdam2);
   // FHK used to start at level 2 (only 4 half-moves deep). A saved level 2 goes to full strength once; a level chosen after that stays.
   if (!D.set.fhkFull) { D.set.fhkFull = 1; [D.set.s, D.set.cvc.w.ss, D.set.cvc.b.ss].forEach(s => { if (s && s.fhk && s.fhk.level === 2) s.fhk.level = 5; }); }
@@ -266,32 +262,32 @@
     think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); });
   }
 
-  // Adam 4.0 and FHK: the reasons for the move just played, worked out once it is on the board
+  // FHK: the reasons for the move just played, worked out once it is on the board
   function explainAfter(eng, fen, o, g, ply) {
     const uci = g.moves[ply];
-    (eng === 'fhk' ? Engines.fhk.coach(fen, Object.assign({}, o, { uci, level: 5 })) : Engines.bestMove(eng, fen, o)).then(r => {
+    (deep(eng) ? Engines[eng].coach(fen, Object.assign({}, o, { uci, level: 5 })) : Engines.bestMove(eng, fen, o)).then(r => {
       if (!r.reasons || g.moves[ply] !== uci) return;       // taken back meanwhile
-      if (eng === 'fhk') (g.whys = g.whys || {})[ply] = { uci, san: r.san, reasons: r.reasons };   // the reason of every FHK move stays with the game
+      if (deep(eng)) (g.whys = g.whys || {})[ply] = { uci, san: r.san, reasons: r.reasons, eng };   // the reason of every such move stays with the game
       if (G !== g) return saveP();
       if (g.moves.length !== ply + 1) { saveP(); draw(); return; }
       g.why2 = { who: E(eng).name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine, coach: r.coach, line: r.line, depth: r.depth };
-      saveP(); draw(); if (eng === 'fhk') fillWhys();
+      saveP(); draw(); if (deep(eng)) fillWhys();
     }).catch(() => { /* the game goes on without the reasons */ });
   }
 
-  // FHK moves without a reason yet (engine games run faster than the reasons, or the page was closed): one after another, newest first
+  // moves of FHK without a reason yet (engine games run faster than the reasons, or the page was closed): one after another, newest first
   let filling = false;
   async function fillWhys() {
     if (filling || !G) return; filling = true;
     const g = G, by = p => (g.mode === 'cvc' ? g.sides[(START_TURN(g) === 'w') === (p % 2 === 0) ? 'w' : 'b'].eng : (p % 2 === 0) === (START_TURN(g) === g.color) ? null : g.eng), bad = new Set();
     try {
       while (G === g) {
-        let p = g.moves.length - 1; while (p >= 0 && (by(p) !== 'fhk' || bad.has(p + g.moves[p]) || ((g.whys || {})[p] || {}).uci === g.moves[p])) p--;
+        let p = g.moves.length - 1; while (p >= 0 && (!deep(by(p)) || bad.has(p + g.moves[p]) || ((g.whys || {})[p] || {}).uci === g.moves[p])) p--;
         if (p < 0) break;
         const uci = g.moves[p], cut = g.mode === 'cvc';
         try {
-          const r = await Engines.fhk.coach(g.fens[p], Object.assign({ uci, moves: g.moves.slice(0, p), fens: g.fens.slice(0, p) }, cut ? { level: 5, time: 500 } : { level: 5 }));
-          if (g.moves[p] === uci && r.reasons) { (g.whys = g.whys || {})[p] = { uci, san: r.san, reasons: r.reasons }; saveP(); if (G === g) draw(); } else bad.add(p + uci);
+          const r = await Engines[by(p)].coach(g.fens[p], Object.assign({ uci, moves: g.moves.slice(0, p), fens: g.fens.slice(0, p) }, cut ? { level: 5, time: 500 } : { level: 5 }));
+          if (g.moves[p] === uci && r.reasons) { (g.whys = g.whys || {})[p] = { uci, san: r.san, reasons: r.reasons, eng: by(p) }; saveP(); if (G === g) draw(); } else bad.add(p + uci);
         } catch (e) { bad.add(p + uci); }
       }
     } finally { filling = false; }
@@ -308,11 +304,10 @@
     try {
       const o = eng.opts(pl.s, G);
       if (G.clock) { const c = ch.turn(); o.clock = { me: left(c), him: left(c === 'w' ? 'b' : 'w'), inc: G.clock.inc }; }   // Adam shortens its thinking in time trouble
-      const later = pl.eng === 'adam4' || (pl.eng === 'fhk' && !cvc());
-      if (later || pl.eng === 'fhk') o.moveOnly = true;                                 // the move first, the reasons after it
+      const later = deep(pl.eng) && !cvc();
+      if (later || deep(pl.eng)) o.moveOnly = true;                                 // the move first, the reasons after it
       r = await Engines.bestMove(pl.eng, ch.fen(), o);
       if (later && !r.reasons) { const g = G, fen = ch.fen(); why = () => explainAfter(pl.eng, fen, Object.assign({}, o, { moveOnly: false }), g, ply); }
-      if (why && pl.eng === 'adam4') { why(); why = null; }                    // he needs long: he starts at once
     } catch (e) {
       if (my !== tok) return;
       thinking = false; clockStop();
@@ -328,7 +323,7 @@
     // keep the move on screen for at least a moment so the player sees it happen
     const wait = 250 - (performance.now() - t0); if (wait > 0) await new Promise(res => setTimeout(res, wait));
     if (my !== tok) return;
-    thinking = false; lastMs = r.ms != null ? r.ms : Math.round(performance.now() - t0); lastDepth = pl.eng === 'fhk' && r.depth ? `depth ${r.depth}${r.core === 'js' ? ' · slow mode' : ''}` : '';
+    thinking = false; lastMs = r.ms != null ? r.ms : Math.round(performance.now() - t0); lastDepth = r.book ? 'opening book' : deep(pl.eng) && r.depth ? `depth ${r.depth}${r.core === 'js' ? ' · slow mode' : ''}` : '';
     // match the engine's answer to a legal move (a promotion without a piece letter becomes a queen)
     const all = ch.moves({ verbose: true }).map(m => m.from + m.to + (m.promotion || ''));
     const fit = u => u && (all.includes(u) ? u : all.includes(u.slice(0, 4) + 'q') ? u.slice(0, 4) + 'q' : null);
@@ -341,24 +336,24 @@
     stats.engineMoves++;
     G.why2 = r.reasons ? { who: eng.name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine } : null;
     // Next mode: another engine's move is explained too, through what Adam would do in the same position
-    if (cvc() && G.speed === 'next' && pl.eng === 'fhk') {      // FHK explains its own move
+    if (cvc() && G.speed === 'next' && deep(pl.eng)) {          // FHK explain their own move
       const o = Object.assign(eng.opts(pl.s, G), { moves: G.moves.slice(), level: 5 }); thinking = true; draw();
-      try { const q = await Engines.fhk.coach(ch.fen(), Object.assign(o, { uci })); G.why2 = q.coach ? { who: 'FHK', by: 'FHK', own: true, san: q.san, reasons: q.reasons, coach: q.coach, line: q.line, depth: q.depth } : null; } catch (e) { G.why2 = null; }
+      try { const q = await Engines[pl.eng].coach(ch.fen(), Object.assign(o, { uci })); G.why2 = q.coach ? { who: eng.name, by: eng.name, own: true, san: q.san, reasons: q.reasons, coach: q.coach, line: q.line, depth: q.depth } : null; } catch (e) { G.why2 = null; }
       if (my !== tok) return;
       thinking = false;
     } else if (cvc() && G.speed === 'next' && !isAdam(pl.eng)) {
       const coach = CoachPick.get();
       const before = ch.fen(), san = (ch.moves({ verbose: true }).find(m => m.from + m.to + (m.promotion || '') === uci) || {}).san;
       thinking = true; draw();
-      if (coach === 'fhk') try { const q = await Engines.fhk.coach(before, { level: 5, moves: G.moves.slice(), fens: G.fens.slice(0, -1) }); G.why2 = q.coach ? { who: 'FHK', by: eng.name, san, adam: q.san, reasons: q.reasons, coach: q.coach, line: q.line, depth: q.depth } : null; } catch (e) { G.why2 = null; }
+      if (deep(coach)) try { const q = await Engines[coach].coach(before, { level: 5, moves: G.moves.slice(), fens: G.fens.slice(0, -1) }); G.why2 = q.coach ? { who: E(coach).name, by: eng.name, san, adam: q.san, reasons: q.reasons, coach: q.coach, line: q.line, depth: q.depth } : null; } catch (e) { G.why2 = null; }
       else try { const t = await Engines[coach].explain(before, uci, { level: Engines[coach].level() }); if (t.ok) G.why2 = { who: E(coach).name, by: eng.name, san, adam: t.adam.san, phase: t.phase, verdict: t.verdict, mode: t.mode, reasons: t.reasons, loop: t.loop, routine: t.routine }; } catch (e) { G.why2 = null; }
       if (my !== tok) return;
       thinking = false;
     }
-    if (cvc() && pl.eng === 'fhk' && G.why2 && G.why2.own) (G.whys = G.whys || {})[ply] = { uci, san: G.why2.san, reasons: G.why2.reasons };
+    if (cvc() && deep(pl.eng) && G.why2 && G.why2.own) (G.whys = G.whys || {})[ply] = { uci, san: G.why2.san, reasons: G.why2.reasons, eng: pl.eng };
     play(uci, true);
-    if (cvc() && pl.eng === 'fhk') fillWhys();
-    if (why) why();                                 // FHK is quick: asked earlier, the reasons could come before the move is on the board
+    if (cvc() && deep(pl.eng)) fillWhys();
+    if (why) why();                                 // a quick engine: asked earlier, the reasons could come before the move is on the board
   }
 
   /* ---------- player moves ---------- */
@@ -493,13 +488,14 @@
     return h || '<span class="muted">No moves yet.</span>';
   }
 
+  const cmBtn = () => (window.Calc ? Calc.btn(shownPos().fen(), flipped(), 'btn ghost cmin') : '');
   function humanBtns(over) {
     return `${over ? `<button class="btn main" data-pa="analyze">🔍 Analyze</button><button class="btn ghost" data-pa="again">↻ Again</button><button class="btn ghost" data-pa="setup">⚙ Change</button>`
       : `<button class="btn ghost" data-pa="undo" ${G.moves.length ? '' : 'disabled'}>↶ Undo</button>
-         <button class="btn ghost" data-pa="flip">⇅ Flip</button>
+         <button class="btn ghost" data-pa="flip">⇅ Flip</button>${cmBtn()}
          <button class="btn ${sure === 'resign' ? 'danger' : 'ghost'}" data-pa="resign" ${G.moves.length < 1 ? 'disabled' : ''}>${sure === 'resign' ? 'Sure?' : '🏳 Resign'}</button>
          <button class="btn ${sure === 'new' ? 'danger' : 'ghost'}" data-pa="new">${sure === 'new' ? 'Sure?' : '＋ New'}</button>`}
-      ${over ? `<button class="btn ghost" data-pa="flip">⇅ Flip</button>` : ''}`;
+      ${over ? `<button class="btn ghost" data-pa="flip">⇅ Flip</button>${cmBtn()}` : ''}`;
   }
 
   function gameHTML() {
@@ -517,7 +513,7 @@
         <div class="pstrow"><div id="pstatus">${statusText()}</div>${window.Board ? Board.switchHTML() : ''}</div>
         ${coachOn() ? '' : cvc() ? cvcBtns(over) : `<div class="pbtns">${humanBtns(over)}</div>`}
       </div>
-      ${coachOn() ? Coach.html() : ''}
+      ${coachOn() ? Coach.html() : window.Coach && !cvc() ? Coach.onButton() : ''}
       <section class="card">${window.Coach && !cvc() && !coachOn() ? Coach.switchHTML() : ''}${window.EvalStrip ? EvalStrip.switchHTML() : ''}</section>
       ${whyHTML()}${whysHTML()}
       ${cvc() ? '' : reviewHTML()}
@@ -535,7 +531,7 @@
         : sp === 'next' ? `<button class="btn main" data-pa="step1" ${thinking ? 'disabled' : ''}>${thinking ? 'Thinking…' : 'Next move ▶'}</button>`
         : `<button class="btn ${G.paused ? 'main' : 'ghost'}" data-pa="pause">${G.paused ? '▶ Play' : '⏸ Pause'}</button>
            <button class="btn ghost" data-pa="step1" ${G.paused && !thinking ? '' : 'disabled'}>⏭ One move</button>`}
-      <button class="btn ghost" data-pa="flip">⇅ Flip</button>
+      <button class="btn ghost" data-pa="flip">⇅ Flip</button>${cmBtn()}
       ${over ? '' : `<button class="btn ghost" data-pa="new">＋ New</button>`}
     </div>
     <div class="seg pspeed" role="group" aria-label="Speed">${[['next', '👆 Next'], ['slow', '🐢 Slow'], ['normal', 'Normal'], ['fast', '⚡ Fast']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-pspeed="${k}">${t}</button>`).join('')}</div>`;
@@ -556,12 +552,13 @@
   // every move FHK played in this game, each with its reasons
   function whysHTML() {
     const L = Object.entries(G.whys || {}).filter(([p, w]) => G.moves[p] === w.uci).sort((a, b) => b[0] - a[0]); if (!L.length) return '';
-    return fold('whys', `🧑‍🏫 Why FHK played each move <small>${L.length}</small>`, L.map(([p, w]) => `<p class="small"><b>${Math.floor(p / 2) + 1}${p % 2 ? '…' : '.'} ${escp(w.san)}</b> ${w.reasons.map(escp).join(' ')}</p>`).join(''), 'pwhy');
+    const names = [...new Set(L.map(([, w]) => E(w.eng || 'fhk').name))], two = names.length > 1;
+    return fold('whys', `🧑‍🏫 Why ${names.join(' and ')} played each move <small>${L.length}</small>`, L.map(([p, w]) => `<p class="small"><b>${Math.floor(p / 2) + 1}${p % 2 ? '…' : '.'} ${escp(w.san)}</b>${two ? ` (${E(w.eng || 'fhk').name})` : ''} ${w.reasons.map(escp).join(' ')}</p>`).join(''), 'pwhy');
   }
   function whyCard() {
     const w = G.why2; if (!w || !(cvc() ? w.by || [G.sides.w.eng, G.sides.b.eng].some(isAdam) : explains(G.eng))) return '';
     const who = escp(w.who || 'Adam');
-    if (w.coach && window.FHKView) return fold('why', w.adam ? `🧑‍🏫 ${escp(w.by)} played ${escp(w.san)} · FHK would play ${escp(w.adam)}` : `🧑‍🏫 Why FHK played ${escp(w.san)}`, (w.adam ? CoachPick.select() : '') + '<p class="muted small">FHK speaks here: “I” is FHK, “he” is the other side.</p>' + FHKView.card(w), 'pwhy');
+    if (w.coach && window.FHKView) return fold('why', w.adam ? `🧑‍🏫 ${escp(w.by)} played ${escp(w.san)} · ${who} would play ${escp(w.adam)}` : `🧑‍🏫 Why ${who} played ${escp(w.san)}`, (w.adam ? CoachPick.select() : '') + `<p class="muted small">${who} speaks here: “I” is ${who}, “he” is the other side.</p>` + FHKView.card(w), 'pwhy');
     if (!w.phase) return fold('why', `${E(G.eng).ic} Why ${who} played ${escp(w.san)}`, `<ul class="pwl">${w.reasons.map(r => `<li>${escp(r)}</li>`).join('')}</ul>`, 'pwhy');
     const pick = w.by ? CoachPick.select() : '';
     return fold('why', `🧑‍🏫 ${w.by ? `${escp(w.by)} played ${escp(w.san)} · ${who} would play ${escp(w.adam)}` : `Why ${who} played ${escp(w.san)}`} <small>${escp(w.phase.name)}</small>`, `${pick}
@@ -594,8 +591,7 @@
     const slider = (key, min, max, step, val, label) => `<label class="pslider"><span>${label} <b class="pval">${val}</b></span>
       <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-ps="${key}" aria-label="${label}"></label>`;
     let h = '';
-    if (id === 'adam4') h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${ADAM3_LV.map(([n, t]) => `<button class="${(s.level || 5) === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div><p class="muted small">${e.note}</p>`;
-    else if (id === 'fhk') h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${FHK_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div><p class="muted small">${e.note}</p>`;
+    if (deep(id)) h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${FHK_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div><p class="muted small">${e.note}</p>`;
     else if (id === 'adam2') {
       h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${ADAM_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div>
         <p class="muted small"><b>How ${e.name} calculates</b></p>
@@ -872,7 +868,7 @@
   bind();
 
   /* a new game against Adam 2.0 that starts with one opening (Opening Trainer) */
-  function startOpening(id, color) { if (D.set.eng !== 'adam4') D.set.eng = 'adam2'; D.set.mode = 'human'; D.set.color = color; strength(D.set.eng).opening = id; section = null; newGame(); }
+  function startOpening(id, color) { D.set.eng = 'adam2'; D.set.mode = 'human'; D.set.color = color; strength(D.set.eng).opening = id; section = null; newGame(); }
 
   window.Play = { nextMove, menu, startOpening, view: vPlayTab, redraw: () => draw(), onResult: null, stats, state: () => ({ G, view, thinking, sel, promo, engErr, fen: ch.fen() }),
     history: () => D.hist.slice(), reset() { D = { v: 1, set: { eng: 'maia', color: 'w', s: {}, mode: 'human', speed: 'normal', cvc: { w: { eng: 'adam2', ss: {} }, b: { eng: 'stockfish', ss: { stockfish: { mode: 'skill', skill: 3 } } } } }, game: null, hist: [] }; G = null; view = 'setup'; saveP(); draw(); } };

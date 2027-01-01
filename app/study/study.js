@@ -1,14 +1,15 @@
 /* Study & Analyze: GM games by opening or player, a board with Previous/Next, live analysis and revision.
    Games: study/data (built by tools/study/build_games.py). Analysis: Stockfish in the app plus Adam's
    pattern names (engines/adam/adam-core.js, adam-motifs.js). Nothing is analysed until a game is opened.
-   Routes: study, study/openings, study/opening/<i>, study/players, study/player/<i>, study/game/<i>, study/revise */
+   Routes: study, study/openings, study/opening/<i>, study/players, study/player/<i>, study/game/<i>, study/revise,
+   study/recent (new games of big tournaments, study/recent.js; their id in study/game/<id> starts with r) */
 (() => {
   const CARDS = 'chesscourse.study.cards.v1', DAYS = [1, 3, 7, 16, 35], PAGE = 50;
   const h = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const RES = ['1-0', '½-½', '0-1'];
   let main = null, route = [], meta = null, loading = null, lessons = [];
   const F = { res: -1, color: -1, variation: -1, shown: PAGE, q: '' };
-  const chunks = {}, evals = new Map();
+  const chunks = {}, evals = new Map(), asked = new Map();
   let G = null;                                   // the open game: {i, moves, fens, ply, flip, line, lineAt, info}
   let quiz = null;
 
@@ -24,6 +25,17 @@
       .catch(() => { loading = null; main.innerHTML = '<p class="muted">The game library could not be loaded. Check the connection and open this tab again.</p>'; }));
   }
 
+  // one game's header, from the library (a number) or from the recent games (r...)
+  function head(i) {
+    if (/^r/.test(i)) {
+      const x = window.Recent && Recent.get(i); if (!x) return null;
+      const [opening, ...v] = (x.op || 'Unknown opening').split(': ');
+      return { white: x.w, black: x.b, res: x.res, year: x.d.slice(0, 4), date: x.d, eco: x.eco, opening, variation: v.join(': '), back: ['study/recent', 'Recent games'] };
+    }
+    const g = meta.games[i]; if (!g) return null;
+    return { white: meta.players[g[2]], black: meta.players[g[3]], res: g[4], year: g[5] || '', date: g[5] || '', eco: g[6], opening: meta.openings[g[0]], variation: meta.variations[g[1]], back: ['study/opening/' + g[0], meta.openings[g[0]]] };
+  }
+
   /* ---------- lists ---------- */
   const back = (to, label) => `<button class="stback" data-go="${to}">‹ ${label}</button>`;
   const chips = (name, opts) => `<div class="stchips">${opts.map(([v, t]) => `<button class="${F[name] === v ? 'on' : ''}" data-f="${name}" data-v="${v}">${t}</button>`).join('')}</div>`;
@@ -35,8 +47,10 @@
   function vHome() {
     const due = dueCards().length;
     return `<div class="stack"><h2>Study &amp; Analyze</h2>
-      <button class="strow big" data-go="study/analyze"><span><b>🔍 Analyze with a coach</b><small>Adam 2.0, Adam 4.0 or FHK: a game, a PGN or a position</small></span><em>›</em></button>
+      <button class="strow big" data-go="study/analyze"><span><b>🔍 Analyze with a coach</b><small>Adam or FHK: a game, a PGN or a position</small></span><em>›</em></button>
       <button class="strow big" data-go="study/board"><span><b>♟ Free board</b><small>Play both sides, with Adam or FHK as coach</small></span><em>›</em></button>
+      ${window.Recent ? `<button class="strow big" data-go="study/recent"><span><b>🆕 Recent big tournaments</b><small>${Recent.summary()}</small></span><em>›</em></button>` : ''}
+      ${window.GameLab ? GameLab.row() : ''}
       <button class="strow big" data-go="study/openings"><span><b>Opening based games</b><small>${meta.games.length.toLocaleString()} grandmaster games by opening</small></span><em>›</em></button>
       <button class="strow big" data-go="study/players"><span><b>Grandmasters</b><small>Pick a player, see their games</small></span><em>›</em></button>
       <button class="strow big" data-go="study/revise"><span><b>Revision</b><small>${due} position${due === 1 ? '' : 's'} due · ${cards().length} saved</small></span><em>›</em></button></div>`;
@@ -80,9 +94,11 @@
 
   /* ---------- one game ---------- */
   async function openGame(i) {
+    const x = /^r/.test(i) && Recent.get(i);
+    if (!x && /^r/.test(i)) throw new Error('This game is no longer kept');
     const n = Math.floor(i / meta.chunk);
-    if (!chunks[n]) chunks[n] = fetch(`study/data/moves/${String(n).padStart(2, '0')}.json`).then(r => r.json()).catch(e => { delete chunks[n]; throw e; });
-    const row = (await chunks[n])[i - n * meta.chunk];
+    if (!x && !chunks[n]) chunks[n] = fetch(`study/data/moves/${String(n).padStart(2, '0')}.json`).then(r => r.json()).catch(e => { delete chunks[n]; throw e; });
+    const row = x ? [x.t + (x.r ? ', ' + x.r : ''), x.we, x.be, x.m] : (await chunks[n])[i - n * meta.chunk];
     const c = new Chess(), fens = [c.fen()], moves = [];
     for (const san of row[3].split(' ')) { const m = c.move(san, { sloppy: true }); if (!m) break; moves.push(m); fens.push(c.fen()); }
     return { i, event: row[0], elo: [row[1], row[2]], moves, fens, ply: 0, flip: false, line: null, lineAt: 0 };
@@ -91,9 +107,13 @@
   const uciOf = m => m.from + m.to + (m.promotion || '');
   const posKey = fen => fen.split(' ').slice(0, 4).join(' ');
 
-  async function engine(fen) {
+  function engine(fen) {                          // one search per position, however often it is asked for
     const k = posKey(fen);
-    if (evals.has(k)) return evals.get(k);
+    if (evals.has(k)) return Promise.resolve(evals.get(k));
+    if (!asked.has(k)) asked.set(k, search(fen, k).finally(() => asked.delete(k)));
+    return asked.get(k);
+  }
+  async function search(fen, k) {
     const c = new Chess(fen);
     let r;
     if (c.game_over()) r = { bestmove: null, score: c.in_checkmate() ? { mate: 0 } : { cp: 0 }, pv: [] };
@@ -102,10 +122,21 @@
       r = await Engines.bestMove('stockfish', fen, { movetime: 700 });
     }
     evals.set(k, r);
+    if (G && window.EvalStrip && posKey(shownFen()) === k) EvalStrip.put(G.i, whiteCp(fen, r));   // the strip need not wait for the verdict
     return r;
   }
   // centipawns for the side to move; a forced mate counts as a very large number
   const cp = s => !s ? 0 : s.mate != null ? (s.mate > 0 ? 10000 - s.mate : -10000 - s.mate) : s.cp;
+
+  /* the winning strip above the board, with Stockfish's value of the position that is shown (also inside a line) */
+  const shownFen = () => (!G.line ? G.fens[G.ply] : G.lineAt ? G.line.steps[G.lineAt - 1].fen : G.line.fen);
+  const whiteCp = (fen, r) => (r.score && r.score.mate === 0 ? -1e6 : cp(r.score)) * (fen.split(' ')[1] === 'w' ? 1 : -1);
+  function strip() {
+    if (!window.EvalStrip || !EvalStrip.on || G.info && G.info.error) return '';
+    const fen = shownFen(), r = evals.get(posKey(fen));
+    if (!r && G.line) engine(fen).catch(() => {});   // a position of the game itself is searched by analyse()
+    return EvalStrip.bar(G.i, r ? whiteCp(fen, r) : null);
+  }
 
   /* ---------- reading the position: Adam's names, pawns, plans ---------- */
   function arr(fen) {
@@ -214,37 +245,37 @@
       }
       verdict = t;
     }
-    const g = meta.games[G.i];
+    const g = head(G.i);
     return `<section class="stcard">${verdict}</section>
       <section class="stcard"><h3>Plans</h3><p><b>White:</b> ${p.white}</p><p><b>Black:</b> ${p.black}</p><small class="muted">General advice from the pawn structure and the stage of the game, not the players' own words.</small></section>
       <section class="stcard"><h3>Pawn structure</h3>${p.structures.map(s => `<p><b>${h(s.name)}</b>: ${h(s.why)}. ${lessonBtn(s.name.split(' ')[0])}</p>`).join('')}
         ${p.centre ? `<p><b>Centre ${p.centre.type}:</b> ${h(p.centre.why)}.</p>` : ''}${p.pawns.map(x => `<p>${h(x)}</p>`).join('')}</section>
-      <section class="stcard"><h3>Opening</h3><p>${h(meta.openings[g[0]])}${meta.variations[g[1]] ? ': ' + h(meta.variations[g[1]]) : ''} (${h(g[6])})</p>${lessonBtn(meta.openings[g[0]].replace(/ (Game|Defense|Opening)$/, ''))}</section>`;
+      <section class="stcard"><h3>Opening</h3><p>${h(g.opening)}${g.variation ? ': ' + h(g.variation) : ''} (${h(g.eco)})</p>${lessonBtn(g.opening.replace(/ (Game|Defense|Opening)$/, ''))}</section>`;
   }
   function boardPart() {
     if (G.line) {
       const step = G.line.steps[G.lineAt - 1], fen = step ? step.fen : G.line.fen;
-      return boardHTML(fen, { flip: G.flip, noswitch: true, from: step && step.m.from, to: step && step.m.to, label: step ? `${G.line.title}: ${step.m.san}` : G.line.title }) +
+      return boardHTML(fen, { above: strip(), flip: G.flip, noswitch: true, from: step && step.m.from, to: step && step.m.to, label: step ? `${G.line.title}: ${step.m.san}` : G.line.title }) +
         `<div class="stnav"><button data-lstep="-1" ${G.lineAt ? '' : 'disabled'}>◀</button><button data-lstep="1" ${G.lineAt < G.line.steps.length ? '' : 'disabled'}>Next in line ▶</button><button data-lclose>Back to game</button></div>
          <p class="stline">${G.line.steps.map((s, k) => `<b class="${k === G.lineAt - 1 ? 'on' : ''}">${h(s.m.san)}</b>`).join(' ')}</p>`;
     }
     const m = G.moves[G.ply - 1];
-    return boardHTML(G.fens[G.ply], { flip: G.flip, noswitch: true, from: m && m.from, to: m && m.to }) +
+    return boardHTML(G.fens[G.ply], { above: strip(), flip: G.flip, noswitch: true, from: m && m.from, to: m && m.to }) +
       `<div class="stnav"><button data-ply="0" aria-label="First move">⏮</button><button data-ply="${G.ply - 1}" ${G.ply ? '' : 'disabled'}>◀ Previous</button><button data-ply="${G.ply + 1}" ${G.ply < G.moves.length ? '' : 'disabled'}>Next ▶</button><button data-ply="${G.moves.length}" aria-label="Last move">⏭</button><button data-flip aria-label="Flip the board">⇅</button></div>
        <div class="stchips"><button data-adam>🔍 Analyze with a coach</button><button data-addpz>➕ Add to puzzles</button></div>
        <div class="stmoves">${G.moves.map((x, k) => `${k % 2 ? '' : `<i>${k / 2 + 1}.</i>`}<button data-ply="${k + 1}" class="${G.ply === k + 1 ? 'on' : ''}">${h(x.san)}</button>`).join('')}</div>`;
   }
   function vGame(i) {
     if (!G || G.i !== i) {
-      const g = meta.games[i];
-      if (!g) return '<p class="muted">Game not found.</p>';
-      openGame(i).then(game => { if (route[0] === 'game' && +route[1] === i) { G = game; step(0); } })
+      if (!head(i)) return `<div class="stack">${back('study', 'Study')}<p class="muted">Game not found.</p></div>`;
+      openGame(i).then(game => { if (route[0] === 'game' && route[1] === String(i)) { G = game; step(0); } })
         .catch(() => { if (on()) main.innerHTML = back('study', 'Study') + '<p class="muted">This game could not be loaded.</p>'; });
       return '<p class="muted">Opening the game…</p>';
     }
-    const g = meta.games[i];
-    return `<div class="stack">${back('study/opening/' + g[0], meta.openings[g[0]])}
-      <div><b>${h(meta.players[g[2]])}</b> ${G.elo[0] ? `<small class="muted">${h(G.elo[0])}</small>` : ''} – <b>${h(meta.players[g[3]])}</b> ${G.elo[1] ? `<small class="muted">${h(G.elo[1])}</small>` : ''} · <b>${RES[g[4]]}</b><br><small class="muted">${h(G.event)} ${g[5] || ''}</small></div>
+    const g = head(i) || head(0);
+    return `<div class="stack">${back(...g.back)}
+      <div><b>${h(g.white)}</b> ${G.elo[0] ? `<small class="muted">${h(G.elo[0])}</small>` : ''} – <b>${h(g.black)}</b> ${G.elo[1] ? `<small class="muted">${h(G.elo[1])}</small>` : ''} · <b>${RES[g.res]}</b><br><small class="muted">${h(G.event)} ${h(g.date)}</small></div>
+      ${window.GameLab && GameLab.has(i) ? `<button class="stbtn" data-go="study/lab/${i}">🧪 Game Lab: play this game move by move</button>` : ''}
       <div id="stboard">${boardPart()}</div><div id="stinfo" class="stack">${infoHTML()}</div></div>`;
   }
   // redraw the board and notes in place (keeps the page from jumping)
@@ -277,8 +308,8 @@
   function saveCard(game, ply) {
     const list = cards(), fen = game.fens[ply - 1], m = game.moves[ply - 1];
     if (list.some(c => posKey(c.fen) === posKey(fen))) return;
-    const g = meta.games[game.i];
-    list.push({ fen, uci: uciOf(m), san: m.san, game: game.i, label: `${meta.players[g[2]]} – ${meta.players[g[3]]}, ${g[5] || ''}`, box: 0, due: Date.now() });
+    const g = head(game.i); if (!g) return;
+    list.push({ fen, uci: uciOf(m), san: m.san, game: game.i, label: `${g.white} – ${g.black}, ${g.year}`, box: 0, due: Date.now() });
     keep(list.slice(-2000));
   }
   function grade(ok) {
@@ -303,27 +334,31 @@
   function view(el, r) {
     main = el;
     if (r[0] === 'analyze') { route = r.slice(); return Analyze.view(el, r.slice(1)); }
+    if (r[0] === 'lab') { route = r.slice(); return GameLab.view(el, r.slice(1)); }
     if (r[0] === 'board') { route = r.slice(); return FreeBoard.view(el); }
     if (r.join('/') !== route.join('/')) { F.shown = PAGE; if (r[0] !== 'game') { F.res = -1; F.color = -1; F.variation = -1; } if (r[0] !== 'revise') quiz = null; if (G) G.line = null; }
     route = r.slice();
     if (!meta) { el.innerHTML = '<p class="muted">Loading the game library…</p>'; load(); return; }
     const [page, n] = r;
+    if (window.Recent && (!page || page === 'recent')) Recent.refresh();
     el.innerHTML = page === 'openings' ? vOpenings() : page === 'opening' ? vOpening(+n) : page === 'players' ? vPlayers()
-      : page === 'player' ? vPlayer(+n) : page === 'game' ? vGame(+n) : page === 'revise' ? vRevise() : vHome();
+      : page === 'player' ? vPlayer(+n) : page === 'game' ? vGame(/^r/.test(n) ? n : +n) : page === 'recent' && window.Recent ? `<div class="stack">${back('study', 'Study')}${Recent.html()}</div>` : page === 'revise' ? vRevise() : vHome();
   }
   function click(e) {
     if (route[0] === 'analyze') return Analyze.click(e);
+    if (route[0] === 'lab') return GameLab.click(e);
     if (route[0] === 'board') { if (FreeBoard.click(e)) return true; const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return true; } return false; }
     const t = e.target.closest('button'); if (!t) return;
     const d = t.dataset;
+    if (route[0] === 'recent' && window.Recent && Recent.click(d)) return;
     if (d.go) go(d.go);
     else if (d.f) { F[d.f] = +d.v; F.shown = PAGE; redraw(); }
     else if ('more' in d) { F.shown += PAGE; redraw(); }
     else if ('addpz' in d && G) {                        // the position on the board is saved in the Puzzle Lab
-      const g = meta.games[G.i], q = new URLSearchParams({ save: 1, fen: G.fens[G.ply], name: `${meta.players[g[2]]} v ${meta.players[g[3]]}, move ${Math.floor(G.ply / 2) + 1}` });
+      const g = head(G.i), q = new URLSearchParams({ save: 1, fen: G.fens[G.ply], name: `${g.white} v ${g.black}, move ${Math.floor(G.ply / 2) + 1}` });
       window.open('puzzle-lab/#' + q, '_blank');
     }
-    else if ('adam' in d && G) { const g = meta.games[G.i]; Analyze.open({ moves: G.moves.map(uciOf), white: meta.players[g[2]], black: meta.players[g[3]] }); }
+    else if ('adam' in d && G) { const g = head(G.i); Analyze.open({ moves: G.moves.map(uciOf), white: g.white, black: g.black }); }
     else if (d.ply && G) step(+d.ply);
     else if ('flip' in d && G) { G.flip = !G.flip; if (window.Board) Board.skipAnim(); paint(); }
     else if (d.line && G) showLine(d.line);
@@ -348,5 +383,7 @@
     if (e.key === 'ArrowRight') step(G.ply + 1); else if (e.key === 'ArrowLeft') step(G.ply - 1);
   });
 
-  window.Study = { view, click };
+  if (window.Recent) Recent.onChange(() => { if (on() && meta && (!route[0] || route[0] === 'recent')) redraw(); });
+  if (window.GameLab) GameLab.onReady(() => { if (on() && meta && (!route[0] || route[0] === 'game' && G)) redraw(); });
+  window.Study = { view, click, value: async fen => whiteCp(fen, await engine(fen)) };
 })();

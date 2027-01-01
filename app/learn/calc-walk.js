@@ -68,7 +68,7 @@
     const turn = st.fen.split(' ')[1] === 'b' ? 'Black' : 'White';
     const sw = window.Board ? Board.switchHTML() : '';
     return `<div class="bwrap"><div class="board lpboard cwboard" role="img" aria-label="Chess board"${mv ? ` data-mv="${mv.slice(0, 4)}" data-pos="cw${esc(st.fen)}"` : ''}>${h}<svg class="lparrows" viewBox="0 0 8 8" aria-hidden="true">${defs}${arrows}</svg></div>` +
-      `<div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${turn} to move${sw}</div></div>`;
+      `<div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${turn} to move${sw}${window.Calc ? Calc.btn(st.fen, flip) : ''}</div></div>`;
   }
 
 
@@ -136,13 +136,14 @@
     return steps;
   }
   function short0(f) { return f.split(' ').slice(0, 2).join(' '); }
-  /* FHK's calculation: the board first, then its three best moves, then how the choice grew with the depth */
+  /* The calculation of FHK: the board first, then its three best moves, then how the choice grew with the depth */
   function deepStepsF(fen0, r, courseUci) {
+    const who = r.by || 'FHK';
     const hero = fen0.split(' ')[1] === 'b' ? 'Black' : 'White', black = hero === 'Black', st0 = short0(fen0), c = r.coach, steps = [];
     const nm = (i, san) => { const p = i + (black ? 1 : 0); return `${Math.floor(p / 2) + 1}${p % 2 ? '...' : '.'}${san}`; }, ar = (u, k, l = '') => [u.slice(0, 2), u.slice(2, 4), k, l];
     const L = r.candidates, forced = L.filter(x => x.kind !== 'safe').length;
-    steps.push({ g: 'dstart', h: `FHK's calculation: ${r.depth} half-moves deep`, fen: st0, sq: [], ar: L.slice(0, 5).map((x, i) => ar(x.uci, i ? 'out' : 'pick', String(i + 1))),
-      t: `FHK looked at ${r.nodes.toLocaleString('en')} positions. There are ${forced} checks, captures and threats. Its best moves, for ${hero}:\n` + L.slice(0, 5).map((x, i) => `${i + 1}. ${nm(0, x.san)} (${KINDW[x.kind] || x.kind}) → ${vw(x.calc)}${x.uci === courseUci ? ' ← the course\'s move' : ''}`).join('\n') });
+    steps.push({ g: 'dstart', h: `${who}'s calculation: ${r.depth} half-moves deep`, fen: st0, sq: [], ar: L.slice(0, 5).map((x, i) => ar(x.uci, i ? 'out' : 'pick', String(i + 1))),
+      t: `${who} looked at ${r.nodes.toLocaleString('en')} positions. There are ${forced} checks, captures and threats. Its best moves, for ${hero}:\n` + L.slice(0, 5).map((x, i) => `${i + 1}. ${nm(0, x.san)} (${KINDW[x.kind] || x.kind}) → ${vw(x.calc)}${x.uci === courseUci ? ' ← the course\'s move' : ''}`).join('\n') });
     const see = (h, t, sq = [], a = []) => t && steps.push({ g: 'fsee', h, fen: st0, sq, ar: a, t });
     if (c.threat) see('What does he want?', c.threat.text, [], c.threat.uci ? [ar(c.threat.uci, 'threat')] : []);
     see('Tactics on the board', c.board.map(b => `**${b.name}**: ${b.why}.`).join('\n'), [].concat(...c.board.map(b => b.sq.map(q => [q, b.side === 'mine' ? 'target' : 'danger']))));
@@ -159,19 +160,19 @@
     c.deep.forEach((d, i) => steps.push({ g: 'fdeep', h: `${d.depth} half-move${d.depth > 1 ? 's' : ''} deep: ${nm(0, d.san)} → ${wordOf(d.v)}`, fen: st0, sq: [], ar: d.pv.slice(0, 4).map((u, k) => ar(u, k % 2 ? 'his' : 'pick', String(k + 1))),
       t: `${!i ? 'The first idea.' : d.changed ? `**The choice changes** from ${c.deep[i - 1].san} to ${d.san}.` : 'The same move.'} ${d.line.slice(0, 10).join(' ')}\n\n${d.nodes.toLocaleString('en')} positions so far.` }));
     const same = main.uci === courseUci;
-    steps.push({ g: 'dverdict', h: 'Course way and FHK side by side', fen: st0, sq: [], ar: [ar(main.uci, 'pick', 'F')].concat(cc && !same ? [ar(cc.uci, 'his', 'C')] : []),
-      t: `FHK picks **${nm(0, main.san)}**: ${hero} ${vw(main.calc)}. ${r.reasons[0]}\n\n${same ? 'The course plays the same move.' : cc ? `The course plays **${nm(0, cc.san)}**: ${vw(cc.calc)}. When both are the same word, the course's move is just as good and easier to calculate.` : ''}` });
+    steps.push({ g: 'dverdict', h: `Course way and ${who} side by side`, fen: st0, sq: [], ar: [ar(main.uci, 'pick', who[0])].concat(cc && !same ? [ar(cc.uci, 'his', 'C')] : []),
+      t: `${who} picks **${nm(0, main.san)}**: ${hero} ${vw(main.calc)}. ${r.reasons[0]}\n\n${same ? 'The course plays the same move.' : cc ? `The course plays **${nm(0, cc.san)}**: ${vw(cc.calc)}. When both are the same word, the course's move is just as good and easier to calculate.` : ''}` });
     return steps;
   }
   if (window.CoachPick) CoachPick.onChange((v, el) => { if (ov && ov.contains(el) && mode === 'deep') loadDeep(); });
   const picked = () => CoachPick.get(['adam2', 'fhk']);
   function loadDeep() {
     if (!Wc) return;
-    const by = picked(), at = id, lvl = by === 'fhk' ? 5 : Engines.adam2 ? Engines.adam2.level() : 5, key = at + '|' + by + lvl, fen0 = Wc.steps[0].fen, mv0 = (Wc.steps.find(s => s.mv) || {}).mv || '';
+    const by = picked(), at = id, lvl = CoachPick.deep(by) ? 5 : Engines.adam2 ? Engines.adam2.level() : 5, key = at + '|' + by + lvl, fen0 = Wc.steps[0].fen, mv0 = (Wc.steps.find(s => s.mv) || {}).mv || '';
     if (DEEP[key] && !DEEP[key].then) return showDeep(key);
     if (!DEEP[key]) {
       if (!window.Engines) { DEEP[key] = { err: 'The engine is not loaded.' }; return showDeep(key); }
-      DEEP[key] = (by === 'fhk' ? Engines.fhk.coach(fullFen(fen0), { level: 5 }) : Engines.bestMove('adam2', fullFen(fen0), { method: 'engine', trace: true, all: true, level: lvl }))
+      DEEP[key] = (CoachPick.deep(by) ? Engines[by].coach(fullFen(fen0), { level: 5 }) : Engines.bestMove('adam2', fullFen(fen0), { method: 'engine', trace: true, all: true, level: lvl }))
         .then(r => { DEEP[key] = r && r.coach ? { steps: deepStepsF(fen0, r, mv0) } : r && r.trace ? { steps: deepSteps(fen0, r.trace, mv0) } : { err: CoachPick.name(by) + ' gave no calculation for this position.' }; })
         .catch(e => { DEEP[key] = { err: CoachPick.name(by) + ' could not calculate this position: ' + (e && e.message || e) }; })
         .then(() => { if (id === at && mode === 'deep' && by === picked()) showDeep(key); });

@@ -270,7 +270,7 @@
     }
     return out;
   }
-  const boardHTML = (c, side, o) => `<div class="bwrap"><div class="board tap ${o.cls || 'trboard'}" role="grid" aria-label="Chess board" ${o.slide && o.last ? `data-mv="${o.last}" data-pos="t${o.n}"` : ''}>${squares(c, side === 'b', o)}</div>${o.promo ? `<div class="ppromo" role="dialog" aria-label="Promote to">${['q', 'r', 'b', 'n'].map(x => `<button class="pc ${side} p-${x.toUpperCase()}" data-tr="promo" data-v="${x}" aria-label="${Board.pieceName(side, x)}"></button>`).join('')}</div>` : ''}</div>`;
+  const boardHTML = (c, side, o) => `<div class="bwrap"><div class="board tap ${o.cls || 'trboard'}" role="grid" aria-label="Chess board" ${o.slide && o.last ? `data-mv="${o.last}" data-pos="t${o.n}"` : ''}>${squares(c, side === 'b', o)}</div>${o.promo ? `<div class="ppromo" role="dialog" aria-label="Promote to">${['q', 'r', 'b', 'n'].map(x => `<button class="pc ${side} p-${x.toUpperCase()}" data-tr="promo" data-v="${x}" aria-label="${Board.pieceName(side, x)}"></button>`).join('')}</div>` : ''}</div>${window.Calc ? `<div class="cmrow">${Calc.btn(c.fen(), side === 'b')}</div>` : ''}`;
 
   /* ---------- pages ---------- */
   function view(r) {

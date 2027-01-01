@@ -1,0 +1,45 @@
+/* Burger Lab (burger-lab/): puzzles without end, each one asked and explained step by step (burger/burger.js).
+   Level: by hand, or it follows the player. Mode: the full burger, targets and move, or the move alone. Pattern: all mixed, one pattern, or the ones missed lately.
+   After a mistake the missed target is named and a puzzle with the same pattern comes next. #p=<pattern> opens one pattern. */
+(() => {
+  const Bu = window.Burger, U = window.BurgerUpgrade, { PATTERNS, FINGERS, LEVELS, byId, levelOf } = window.BurgerPatterns, { frames: F, make, st } = Bu, main = document.getElementById('main');
+  const MODES = [['full', 'Full burger: every step'], ['quiz', 'Make me solve it'], ['short', 'Targets, then the move'], ['move', 'Only the move'], ['watch', 'Watch: everything explained'], ['auto', 'Auto play: just watch']];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let queue = [];
+  const lab = () => st().lab, set = () => { const L = lab(); L.auto = L.auto === undefined ? true : L.auto; L.weak = L.weak || {}; return L; };
+  const opt = (v, t, on) => `<option value="${v}" ${on ? 'selected' : ''}>${esc(t)}</option>`;
+  function top() {
+    const L = set(), R = Bu.run, weak = Object.keys(L.weak).length, right = L.right || 0, n = L.n || 0;
+    return `<details class="labtop" ${setOpen ? 'open' : ''}><summary><b>⚙ Settings</b><span>${esc(MODES.find(m => m[0] === L.mode)[1].split(':')[0])} · ${esc(L.pat === 'all' || L.pat === 'mixed' ? 'All mixed' : L.pat === 'weak' ? 'Missed patterns' : byId[L.pat] ? byId[L.pat].name : U.label(L.pat) || L.pat)} · ${LEVELS[L.lv][0]}</span></summary><div class="buctl"><label>Steps<select data-lab="mode">${MODES.map(m => opt(m[0], m[1], L.mode === m[0])).join('')}</select></label>
+      <label>Pattern<select data-lab="pat">${opt('all', 'All mixed, no name', L.pat === 'all')}${opt('weak', `My missed patterns (${weak})`, L.pat === 'weak')}${FINGERS.map((f, i) => `<optgroup label="${f[0]}">${PATTERNS.filter(q => q.f === i).map(q => opt(q.id, q.name, L.pat === q.id)).join('')}</optgroup>`).join('')}${opt('mixed', 'No label at all', L.pat === 'mixed')}${U.LAB.map(g => `<optgroup label="${g[0]}">${g[1].map(o => opt(o[0], o[1], L.pat === o[0])).join('')}</optgroup>`).join('')}</select></label>
+      <label>Level<select data-lab="lv">${opt('auto', `Follows me (now: ${LEVELS[L.lv][0]})`, L.auto)}${LEVELS.map((l, i) => opt(i, `${l[0]}, ${l[1]}`, !L.auto && L.lv === i)).join('')}</select></label></div>
+      <div class="labstat"><span>${n} puzzles</span><span>${n ? Math.round(100 * right / n) : 0}% right at once</span><span>${L.run || 0} in a row</span>${R && R.items.length && R.items[R.i] && R.items[R.i].again ? '<span>🔁 The same pattern again</span>' : ''}</div></details>${Bu.help}`;
+  }
+  let setOpen = false;
+  function draw() { main.innerHTML = `<div class="stack trn acr acrun bufit">${Bu.html()}${top()}</div>`; Bu.fit(main); }
+  document.addEventListener('click', e => { const d = main.querySelector('.labtop'); if (!d) return; if (e.target.closest('.labtop summary')) setOpen = !d.open; else if (!e.target.closest('.labtop')) setOpen = d.open = false; }, true);
+  Bu.host = { root: () => main, draw, xp() {} };
+  function choose(L) {
+    if (L.pat === 'weak') { const w = Object.keys(L.weak); return w.length ? Bu.pick(w) : Bu.pick(PATTERNS).id; }
+    return L.pat === 'all' ? (Math.random() < .08 ? 'mixed' : Bu.pick(PATTERNS).id) : L.pat;
+  }
+  /* one puzzle as tasks; what is right at once counts for the level and for the missed list */
+  function tasks(p, mode, again) {
+    const q = byId[p.pats[0]]; if (mode === 'watch' || mode === 'auto') return [{ k: 'walk', p, title: `${q ? q.name : 'Puzzle'} · ${p.rating}`, frames: F.full(p) }];
+    const T = mode === 'quiz' ? make.quiz(p) : p.book ? [...(mode === 'move' ? [] : [{ k: 'tap', side: 'his', p, set: 1 }]), { k: 'move', p, set: 1, title: p.lesson === 'Puzzle-Lab' ? p.lesson : `Lesson ${p.lesson}` }] : make.burger(p, mode); T.forEach(x => { x.again = again; if (p.quiet) x.title = x.title || p.quiet.name; }); const last = T[T.length - 1]; if (lab().pat !== 'all' && q) last.hint = q.ask;
+    last.on = ok => { const L = set(); L.n = (L.n || 0) + 1; if (ok) { L.right = (L.right || 0) + 1; L.run = (L.run || 0) + 1; } else L.run = 0;
+      if (q) { if (ok && again) delete L.weak[q.id]; else if (!ok) L.weak[q.id] = 1; if (Bu.pat(q.id)) Bu.grade(q.id, ok); }
+      if (L.auto) { L.up = ok ? Math.max(0, L.up || 0) + 1 : Math.min(0, L.up || 0) - 1; if (L.up >= 4 && L.lv < 4) { L.lv++; L.up = 0; } else if (L.up <= -3 && L.lv > 0) { L.lv--; L.up = 0; } }
+      if (!ok && q && !again) queue.push(q.id); Bu.keep(ok ? 2 : 0); };
+    return T;
+  }
+  async function more() {
+    const L = set(), id = queue.shift(), p = !id && U.label(L.pat) ? await U.labOne(L.pat, L.lv) : await Bu.fetchOne(id || choose(L), L.lv); if (L.mode === 'watch' || L.mode === 'auto') Bu.seen(p.id);
+    return tasks(p, L.mode, !!id);
+  }
+  const start = () => { queue = []; Bu.start({ title: 'Burger Lab', items: [], lab: 1, more }); };
+  document.addEventListener('click', e => { if (!e.target.closest('#main')) return; Bu.click(e); });
+  main.addEventListener('change', e => { const s = e.target.closest('[data-lab]'); if (!s) return; const L = set(), k = s.dataset.lab; if (k === 'lv') { L.auto = s.value === 'auto'; if (!L.auto) L.lv = +s.value; L.up = 0; } else L[k] = s.value; if (k === 'mode') st().play = s.value === 'auto'; Bu.keep(); start(); });
+  const h = new URLSearchParams(location.hash.slice(1)).get('p'); if (h && (byId[h] || h === 'mixed' || U.label(h))) { set().pat = h; Bu.keep(); }
+  document.documentElement.classList.add('burgerlab'); if (window.Board) Board.apply(); start();
+})();

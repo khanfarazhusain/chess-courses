@@ -481,13 +481,13 @@ function runView(h) {
   main.innerHTML = h + '</div>';
 }
 
-/* "Solve with Adam 2.0": the position on the screen opens in the Puzzle Lab */
+/* "Solve with …": the position on the screen opens in the Puzzle Lab */
 function labLink(cur) {
   const e = cur.e, p = cur.p, fen = cur.t === 'pz' ? p.fen : e.fen;
   if (!fen) return '';
   const sol = cur.t === 'pz' ? p.sol : e.mv ? [e.mv[0]] : e.kind === 'move' && e.ans && e.ans[0] ? [e.ans[0]] : [];
   const q = new URLSearchParams({ fen, sol: sol.join(' '), id: cur.t === 'pz' ? p.id : e.id });
-  return `<a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:10px" target="_blank" href="puzzle-lab/#${esc(q.toString())}&amp;eng=adam2">🧮 Solve with Adam 2.0</a><a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:6px" target="_blank" href="puzzle-lab/#${esc(q.toString())}&amp;eng=fhk">🚀 Solve with FHK</a><p class="muted small center">Solve it yourself first. Found a good move? Take a second look for a better one (<a href="#learn/M158">M158</a>).</p>`;
+  return `<div class="solvewith"><span>🧮 Solve with</span>${[['adam2', 'Adam 2.0'], ['fhk', 'FHK']].map(([id, t]) => `<a class="btn ghost" target="_blank" href="puzzle-lab/#${esc(q.toString())}&amp;eng=${id}">${t}</a>`).join('')}</div><p class="muted small center">Solve it yourself first. Found a good move? Take a second look for a better one (<a href="#learn/M158">M158</a>).</p>`;
 }
 
 /* course example */

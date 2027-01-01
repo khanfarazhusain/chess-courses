@@ -55,7 +55,7 @@
     if (r.status === 401) { T = {}; store(TOK, null); throw new Error('The Lichess login has expired. Connect again.'); }
     if (!r.ok) {
       let m = ''; try { const j = await r.json(); m = typeof j.error === 'string' ? j.error : JSON.stringify(j.error || j).replace(/[{}"[\]]/g, ' ').trim(); } catch (e) { /* no body */ }
-      throw new Error(m || 'Lichess error ' + r.status);
+      throw Object.assign(new Error(m || 'Lichess error ' + r.status), { status: r.status });
     }
     return r;
   }
@@ -78,15 +78,32 @@
   }
   const fail = e => { if (e && e.name === 'AbortError') return; msg = 'Lichess: ' + ((e && e.message) || e); draw(); };
 
+  /* Lichess wants each stream opened once and kept open. When one ends the app waits and opens it again by itself: 3 s, then longer
+     every time. After "too many requests" (429, "don't poll") nothing is opened for a minute, whatever is pressed. */
+  const PAUSE = [3000, 6000, 12000, 30000, 60000];
+  let notBefore = 0, evTimer = null, evFails = 0;
+  const tooMany = e => !!e && (e.status === 429 || /don.?t poll/i.test(e.message || ''));
+  function pause(e, fails) {                                                  // how long to wait before the stream is opened again
+    if (tooMany(e)) notBefore = Date.now() + 60000;
+    return Math.max(PAUSE[Math.min(fails, PAUSE.length - 1)], notBefore - Date.now());
+  }
+
   /* ---------- lobby ---------- */
   function startEvents() {
     if (events || !token()) return;
-    const ac = events = new AbortController();
+    clearTimeout(evTimer); evTimer = null;
+    if (Date.now() < notBefore) { evTimer = setTimeout(startEvents, notBefore - Date.now()); return; }
+    const ac = events = new AbortController(), t0 = Date.now(); let why = null;
     stream('/api/stream/event', ev => {
-      if (ev.type === 'gameStart') { if (seek) { seek.abort(); seek = null; } waiting = null; const id = ev.game.gameId || ev.game.id; if (!game || (game.id !== id && (!game.state || over()))) { active = true; join(id); } }
+      if (ev.type === 'gameStart') { if (seek) { seek.abort(); seek = null; } waiting = null; const id = ev.game.gameId || ev.game.id; if (!game || (game.id !== id && (over() || (!game.state && !game.live && !game.timer)))) { active = true; join(id); } }
       else if (ev.type === 'challenge') { const c = ev.challenge; if (c.challenger && me && c.challenger.id !== me.id && !challenges.some(x => x.id === c.id)) { challenges.push(c); draw(); } }
       else if (ev.type === 'challengeCanceled' || ev.type === 'challengeDeclined') { challenges = challenges.filter(x => x.id !== ev.challenge.id); if (waiting && waiting.id === ev.challenge.id) { waiting = null; msg = ev.type === 'challengeDeclined' ? 'The challenge was declined.' : 'The challenge was cancelled.'; } draw(); }
-    }, { signal: ac.signal }).catch(fail).then(() => { if (events === ac) { events = null; if (!ac.signal.aborted) setTimeout(startEvents, 5000); } });
+    }, { signal: ac.signal }).catch(e => { why = e; if (!tooMany(e)) fail(e); }).then(() => {
+      if (events !== ac) return;
+      events = null; if (ac.signal.aborted) return;
+      if (Date.now() - t0 > 30000) evFails = 0;
+      evTimer = setTimeout(startEvents, pause(why, evFails++));
+    });
   }
   async function refresh() {
     if (!token()) return;
@@ -164,17 +181,35 @@
   }
 
   /* ---------- the game ---------- */
+  function drop(g) { if (g) { clearTimeout(g.timer); g.timer = null; g.ac.abort(); } }
   function join(id) {
-    if (game && game.ac) game.ac.abort();
-    const g = game = { id, ac: new AbortController(), full: null, state: null, at: Date.now(), sel: null, promo: null, sending: false, pos: null };
+    if (game && game.id === id && (game.live || game.timer) && !over()) return draw();     // already connected, or about to be
+    drop(game);
+    const g = game = { id, ac: new AbortController(), full: null, state: null, at: Date.now(), sel: null, promo: null, sending: false, pos: null, live: false, timer: null, fails: 0 };
     waiting = null; msg = '';
-    draw();
-    stream('/api/board/game/stream/' + id, ev => {
-      if (game !== g) return;
-      if (ev.type === 'gameFull') { g.full = ev; onState(ev.state); }
-      else if (ev.type === 'gameState') onState(ev);
-    }, { signal: g.ac.signal }).catch(fail).then(() => { if (game === g && !g.ac.signal.aborted && !over()) { msg = 'The connection to Lichess was lost. Press Reconnect, or go back to the lobby.'; draw(); } });
     clearInterval(clock); clock = setInterval(drawClocks, 250);
+    if (Date.now() < notBefore) later(g, notBefore - Date.now()); else listen(g);
+    draw();
+  }
+  function later(g, ms) {
+    const s = Math.ceil(ms / 1000);
+    msg = Date.now() < notBefore ? `Lichess asked the app to wait. It joins the game again by itself in about ${s} seconds. The game and its clock go on: to move now, open the game on lichess.org.`
+      : `The connection to Lichess was lost. The app joins again by itself in about ${s} seconds.`;
+    g.timer = setTimeout(() => { g.timer = null; if (game === g) listen(g); }, ms);
+  }
+  function listen(g) {                                                       // the game's one stream
+    const t0 = Date.now(); let why = null; g.live = true;
+    stream('/api/board/game/stream/' + g.id, ev => {
+      if (game !== g) return;
+      if (ev.type === 'gameFull') { g.full = ev; msg = ''; onState(ev.state); }
+      else if (ev.type === 'gameState') onState(ev);
+    }, { signal: g.ac.signal }).catch(e => { why = e; }).then(() => {
+      g.live = false;
+      if (game !== g || g.ac.signal.aborted || over()) return;
+      if (why && !tooMany(why) && why.status >= 400 && why.status < 500 || !token()) { fail(why || new Error('Connect Lichess first.')); return; }     // trying again would not help
+      if (Date.now() - t0 > 30000) g.fails = 0;
+      later(g, pause(why, g.fails++)); draw();
+    });
   }
   const over = () => !!(game && game.state && game.state.status !== 'started' && game.state.status !== 'created');
   const myColor = () => (game.full && me && game.full.black && game.full.black.id === me.id ? 'b' : 'w');
@@ -270,15 +305,15 @@
     const p = color === 'w' ? game.full.white : game.full.black;
     const name = p.aiLevel ? 'Lichess AI level ' + p.aiLevel : (p.title ? p.title + ' ' : '') + (p.name || '?');
     const t = times();
-    return `<div class="pbar ${!over() && game.pos.c.turn() === color ? 'on' : ''}"><i class="pdot ${color}"></i><div class="pnm"><b>${esc(name)}</b> <small>${p.rating ? '(Elo ' + p.rating + ')' : ''}</small></div><span class="pclk" id="lclk-${color}">${t ? fmt(t[color]) : ''}</span>${first ? `${msg ? '<button class="lback" data-l="reconnect" aria-label="Reconnect to the game">↻</button>' : ''}<button class="lback" data-l="lobby" aria-label="Back to the Lichess lobby">←</button>` : ''}</div>`;
+    return `<div class="pbar ${!over() && game.pos.c.turn() === color ? 'on' : ''}"><i class="pdot ${color}"></i><div class="pnm"><b>${esc(name)}</b> <small>${p.rating ? '(Elo ' + p.rating + ')' : ''}</small></div><span class="pclk" id="lclk-${color}">${t ? fmt(t[color]) : ''}</span>${first ? `${msg && !game.timer ? '<button class="lback" data-l="reconnect" aria-label="Reconnect to the game">↻</button>' : ''}<button class="lback" data-l="lobby" aria-label="Back to the Lichess lobby">←</button>` : ''}</div>`;
   }
   function gameHTML() {
-    if (!game.full || !game.pos) return `<div class="stack"><section class="card"><p class="muted">Opening the game…</p>${msg ? `<p class="perr">${esc(msg)}</p><button class="btn main" data-l="reconnect">↻ Reconnect</button> ` : ''}<button class="btn ghost" data-l="lobby">← Back</button></section></div>`;
+    if (!game.full || !game.pos) return `<div class="stack"><section class="card"><p class="muted">Opening the game…</p>${msg ? `<p class="perr">${esc(msg)}</p>${game.timer ? '' : '<button class="btn main" data-l="reconnect">↻ Reconnect</button>'} ` : ''}<button class="btn ghost" data-l="lobby">← Back</button></section></div>`;
     const mc = myColor(), s = game.state, top = mc === 'w' ? 'b' : 'w';
     const offer = (mc === 'w' ? s.bdraw : s.wdraw) && !over();
     const result = !over() ? '' : `<div class="pres"><b>${s.winner ? (s.winner[0] === mc ? '🏆 You won!' : '😔 You lost') : '🤝 ' + (STATUS[s.status] || 'Draw')}</b><span>${esc(STATUS[s.status] || s.status)}</span></div>`;
     const promo = game.promo ? `<div class="ppromo" role="dialog" aria-label="Promote to"><span>Promote to</span>${['q', 'r', 'b', 'n'].map(x => `<button class="pc ${mc} p-${x.toUpperCase()}" data-lpromo="${x}" aria-label="${x}"></button>`).join('')}</div>` : '';
-    const nav = msg ? `<div class="pbtns"><button class="btn ghost" data-l="lobby">← Lobby</button><button class="btn main" data-l="reconnect">↻ Reconnect</button></div>` : '';
+    const nav = msg ? `<div class="pbtns"><button class="btn ghost" data-l="lobby">← Lobby</button>${game.timer ? '' : '<button class="btn main" data-l="reconnect">↻ Reconnect</button>'}</div>` : '';
     return `<div class="stack play"><div class="pgame">
       ${bar(top, true)}
       <div class="pbwrap">${EvalStrip.html(game.pos.c.fen())}<div id="pbover"></div><div class="board tap pboard ${myTurn() ? 'live' : ''}" role="grid" aria-label="Chess board">${boardHTML()}</div>${promo}</div>
@@ -287,12 +322,12 @@
       ${msg ? `<p class="perr">${esc(msg)}</p>` : ''}
       ${nav}
       ${rematchHTML()}
-      <div class="pbtns">${over()
+      <div class="pbtns">${window.Calc && (over() || vsComputer()) ? Calc.btn(game.pos.c.fen(), mc === 'b', 'btn ghost cmin') : ''}${over()
         ? `<button class="btn main" data-l="analyze">🔍 Analyze</button><a class="btn ghost" href="${LICHESS}/${esc(game.id)}" target="_blank" rel="noopener">Open on Lichess</a><button class="btn ghost" data-l="lobby">New game</button>`
         : `${offer ? '<button class="btn main" data-l="drawyes">Accept draw</button><button class="btn ghost" data-l="drawno">Decline</button>' : ''}<button class="btn ghost" data-l="${game.pos.moves.length < 2 ? 'abort">Abort' : 'resign">🏳 Resign'}</button>${offer || game.pos.moves.length < 2 ? '' : '<button class="btn ghost" data-l="drawyes">Offer draw</button>'}`}</div>
       ${over() && !coachOn() && window.Coach ? Coach.switchHTML() : ''}
       </div>
-      ${coachOn() ? Coach.html() : ''}
+      ${coachOn() ? Coach.html() : window.Coach && !over() ? Coach.onButton() : ''}
       ${stripOn() ? `<section class="card">${EvalStrip.switchHTML()}</section>` : ''}
       <details class="card pfold" data-lfold ${movesOpen ? 'open' : ''}><summary>📝 Moves</summary><div class="pfbody"><div class="pmoves">${game.pos.sans.map((x, i) => (i % 2 ? '' : `<span class="mn">${i / 2 + 1}.</span>`) + `<span class="mv">${esc(x)}</span>`).join('') || '<span class="muted">No moves yet.</span>'}</div></div></details>
     </div>`;
@@ -366,7 +401,7 @@
     else if (a === 'back') { cancelWait(); cancelRematch(); close(); }
     else if (a === 'connect') connect();
     else if (a === 'analyze' && game && over()) Analyze.open({ moves: game.pos.moves.slice(), white: game.full.white.name || 'Lichess computer', black: game.full.black.name || 'Lichess computer', me: myColor() });
-    else if (a === 'logout') { const old = token(); if (events) events.abort(); events = null; me = null; T = {}; store(TOK, null); if (old) fetch(LICHESS + '/api/token', { method: 'DELETE', headers: { Authorization: 'Bearer ' + old } }).catch(() => {}); draw(); }
+    else if (a === 'logout') { const old = token(); if (events) events.abort(); events = null; clearTimeout(evTimer); evTimer = null; me = null; T = {}; store(TOK, null); if (old) fetch(LICHESS + '/api/token', { method: 'DELETE', headers: { Authorization: 'Bearer ' + old } }).catch(() => {}); draw(); }
     else if (a === 'seek') findOpponent();
     else if (a === 'friend') challengeFriend();
     else if (a === 'ai') playComputer();
@@ -374,7 +409,7 @@
     else if (a === 'resume') join(id);
     else if (a === 'accept') post(`/api/challenge/${id}/accept`).then(() => { challenges = challenges.filter(c => c.id !== id); }).catch(fail);
     else if (a === 'decline') post(`/api/challenge/${id}/decline`).then(() => { challenges = challenges.filter(c => c.id !== id); draw(); }).catch(fail);
-    else if (a === 'lobby') { cancelRematch(); if (game && game.ac) game.ac.abort(); game = null; msg = ''; clearInterval(clock); draw(); refresh(); }
+    else if (a === 'lobby') { cancelRematch(); drop(game); game = null; msg = ''; clearInterval(clock); draw(); refresh(); }
     else if (a === 'reconnect' && game) { const id = game.id; msg = ''; join(id); }
     else if (a === 'resign') { if (b.dataset.sure) act('resign'); else { b.dataset.sure = '1'; b.textContent = 'Sure?'; } }
     else if (a === 'abort') act('abort');

@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Puzzle Lab: Adam 2.0 vs Lichess</title>
 <script src="../palette.js?v=2"></script>
+<link rel="stylesheet" href="../board/board.css?v=2"><link rel="stylesheet" href="../board/calc.css?v=1">
 <style>
 :root{--bg:color-mix(in srgb,var(--p) 8%,#fff);--card:#fff;--ink:color-mix(in srgb,var(--p) 27%,#000);--soft:color-mix(in srgb,var(--p) 18%,#7A7A7A);--line:color-mix(in srgb,var(--p) 22%,#fff);--green:color-mix(in srgb,var(--p) 100%,#fff);--red:#c23b3b}
 *{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
@@ -17,6 +18,9 @@ button.main{background:var(--green);border-color:var(--green);color:#fff;font-we
 #list{height:min(640px,76vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}#list div{padding:6px 10px;cursor:pointer;border-bottom:1px solid var(--line);font-size:14px}#list div.on{background:color-mix(in srgb,var(--p) 13%,var(--base))}
 #boardwrap{position:relative;width:min(600px,72vh,92vw);aspect-ratio:1}#board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%;border-radius:8px;overflow:hidden}
 #board div{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}.l{background:#eeeed2}.d{background:#769656}#board img{width:92%}
+#board div{position:relative}#board [data-r]::before,#board [data-f]::after{position:absolute;font:700 10px/1 system-ui,sans-serif;pointer-events:none}#board [data-r]::before{content:attr(data-r);left:3px;top:3px}#board [data-f]::after{content:attr(data-f);right:3px;bottom:3px}#board .l::before,#board .l::after{color:#5d7a43}#board .d::before,#board .d::after{color:#eeeed2}
+#hidebox{display:inline-flex;align-items:center;gap:4px}#hidebox input{margin:0}
+#labset>details{margin-top:6px}
 #arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .nav{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:12px}.card p{margin:6px 0}
@@ -26,7 +30,7 @@ ol.steps{margin:8px 0;padding-left:22px}ol.steps li{margin:4px 0;padding:2px 6px
 [hidden]{display:none!important}
 /* rows of controls stay on one line; the picker row scrolls sideways when it is too long */
 .bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.bar>*{flex:0 0 auto}
+.bar>*{flex:0 0 auto}#adamver{order:-2}#level{order:-1}
 .nav:has(>#start),.nav:has(>#cprev){flex-wrap:nowrap;gap:5px}
 .nav:has(>#start)>button,.nav:has(>#cprev)>button{flex:1 1 auto;white-space:nowrap;padding-inline:4px;font-size:12.5px;min-width:0}
 #ccount{white-space:nowrap;font-size:12px}
@@ -40,7 +44,7 @@ details{padding:4px 10px;margin-bottom:6px}
 .nav{margin-top:6px;gap:5px}
 .row{gap:8px}
 @media(max-width:1000px){#list{order:3;height:150px}#boardwrap{margin:0 auto}}
-@media(min-width:1001px){#boardwrap{width:min(600px,calc(100vh - 215px),44vw)}#list{height:calc(100vh - 200px)}}
+@media(min-width:1001px){#boardwrap{width:min(600px,max(240px,calc(100vh - 190px)),44vw)}#list{height:calc(100vh - 200px)}}
 .nav input,.nav select{height:28px!important;min-height:0!important;padding:2px 6px!important}
 .itext:not(.open){display:none!important}
 .ibtn{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;border:1.5px solid color-mix(in srgb,var(--p) 18%,#808080);border-radius:50%;background:none;color:color-mix(in srgb,color-mix(in srgb,var(--p) 18%,#808080) var(--dk),#fff);font:italic 700 12px/1 Georgia,serif}
@@ -50,13 +54,14 @@ html[data-mode=dark] a{color:#9FC4FF}html[data-mode=dark] header a{color:#fff}
 </style></head><body>
 <header><a href="../#practice">← Back to the app</a><h1>🧪 Puzzle Lab</h1></header>
 <main>
+<details id="labset"><summary>⚙ Puzzles and settings</summary>
 <details><summary>Scores</summary><div id="scores"></div><p class="muted">A puzzle counts as solved only if every move of the line is right.</p></details>
 <div class="bar">
 <select id="set"><option value="tune">Practice set</option><option value="hidden">Hidden set</option><option value="quiet">Quiet-move set</option><option value="mine">My puzzles</option></select>
 <select id="run"></select>
 <select id="phase"><option value="">All phases</option><option>opening</option><option>middlegame</option><option>endgame</option></select>
 <select id="filter"></select>
-<select id="adamver" title="Which engine calculates"><option value="adam2">Adam 2.0</option><option value="adam4">Adam 4.0 (course method only)</option><option value="fhk">FHK (own engine, deep calculation)</option></select>
+<select id="adamver" title="Which engine calculates"><option value="adam2">Adam 2.0</option><option value="fhk">FHK (own engine, deep calculation)</option></select>
 <select id="level" title="Level"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option></select>
 <button id="test">▶ Test these puzzles</button> <b id="testout"></b>
 </div>
@@ -68,10 +73,11 @@ html[data-mode=dark] a{color:#9FC4FF}html[data-mode=dark] header a{color:#fff}
 <div class="nav"><textarea id="gtext" rows="3" placeholder="Paste a Lichess game link, or the PGN of any game" style="flex:1;min-width:320px;font:inherit;padding:7px 10px"></textarea></div>
 <div class="nav"><button id="gload" class="main">Load game</button><button id="gfirst" disabled>⏮</button><button id="gprev" disabled>◀ Move</button><button id="gnext" disabled>Move ▶</button><button id="gadd" disabled>➕ Add this position to puzzles</button><span id="gmsg" class="muted"></span></div>
 </details>
+</details>
 <div class="row">
 <div id="list"></div>
 <div><div id="boardwrap"><div id="board"></div><svg id="arrows" viewBox="0 0 8 8"></svg></div>
-<div class="nav"><button id="prev">◀ Back</button><button id="next">Solution move ▶</button><span id="step" class="muted"></span></div></div>
+<div class="nav"><button id="prev">◀ Back</button><button id="next">Solution move ▶</button><label id="hidebox"><input type="checkbox" id="hideans"> 🙈 Hide answer</label><span id="cmhere"></span><span id="step" class="muted"></span></div></div>
 <div>
 <div class="card" id="calc">
 <div class="nav" style="margin-top:0"><button class="main" id="start">🧮 Show calculation</button><button id="method">📋 Method</button><button id="loose">🔍 Loose pieces</button></div>
@@ -83,7 +89,7 @@ html[data-mode=dark] a{color:#9FC4FF}html[data-mode=dark] header a{color:#fff}
 </div>
 </div>
 </main>
-<script src="../practice/chess.js"></script>
+<script src="../practice/chess.js"></script><script src="../board/calc.js?v=2"></script><script src="../play/fhk-view.js?v=3"></script>
 <script>
 const CFG=[['adam2:course','Adam 2.0 · Course'],['adam2:engine','Adam 2.0 · Strong']];
 const COL={'adam2:course':'#d03b3b','adam2:engine':'#e08a00','adam:course':'#8a4fd0','adam:engine':'#2a78d6'};
@@ -156,11 +162,12 @@ const canCalc=()=>cur&&(ply+1<cur.moves.length||cur.moves.length===1);
 // the piece pictures are kept and moved, never rebuilt, so they do not blink while a line is played
 const SPARE={};
 function drawBoard(c){
+  if($('cmhere')&&window.Calc)$('cmhere').innerHTML=Calc.btn(c.fen(),position(0).turn()==='b');
   const flip=position(0).turn()==='b',F='abcdefgh',B=$('board');
   const spare=im=>{im.remove();(SPARE[im.alt]=SPARE[im.alt]||[]).push(im)};
   if(!B.firstChild||B.firstChild.dataset.s!==(flip?'h1':'a8')){
     B.querySelectorAll('img').forEach(spare);
-    let h='';for(let y=0;y<8;y++)for(let x=0;x<8;x++)h+=`<div data-s="${F[flip?7-x:x]+(flip?y+1:8-y)}" class="${(x+y)%2?'d':'l'}"></div>`;
+    let h='';for(let y=0;y<8;y++)for(let x=0;x<8;x++)h+=`<div data-s="${F[flip?7-x:x]+(flip?y+1:8-y)}" class="${(x+y)%2?'d':'l'}"${x?'':` data-r="${flip?y+1:8-y}"`}${y<7?'':` data-f="${F[flip?7-x:x]}"`}></div>`;
     B.innerHTML=h;
   }
   const want=d=>{const q=c.get(d.dataset.s);return q?q.color+q.type:''},cells=[...B.children];
@@ -176,13 +183,19 @@ function show(){
   const xy=s=>{const f=F.indexOf(s[0]),r=+s[1];return flip?[7-f+.5,r-.5]:[f+.5,8-r+.5]};
   const arrow=(u,col,w)=>{const [a,b]=xy(u.slice(0,2)),[d,e]=xy(u.slice(2,4));return `<g stroke="${col}" fill="${col}" opacity=".8"><line x1="${a}" y1="${b}" x2="${d}" y2="${e}" stroke-width="${w}" stroke-linecap="round"/><circle cx="${d}" cy="${e}" r="${w*1.6}"/></g>`};
   let svg='';const solver=!!cur.moves[ply+1]&&ply%2===0,want=cur.moves[ply+1];
-  if(solver){svg+=arrow(want,'#1a8f3c',.18);for(const [k] of CFG){const o=res(cur,k);if(o&&!o.solved&&o.at===ply/2&&o.got[o.at])svg+=arrow(o.got[o.at].u,COL[k],.09)}}
+  const hidden=$('hideans').checked&&revealed!==cur;
+  if(solver&&!hidden){svg+=arrow(want,'#1a8f3c',.18);for(const [k] of CFG){const o=res(cur,k);if(o&&!o.solved&&o.at===ply/2&&o.got[o.at])svg+=arrow(o.got[o.at].u,COL[k],.09)}}
   $('arrows').innerHTML=svg;
   looseShow();
   clearCalc();
   $('step').textContent=`${c.turn()==='w'?'White':'Black'} to move · step ${ply+1} of ${Math.max(1,cur.moves.length)}`;
-  info(c);
+  if(hidden){$('info').innerHTML='<p><b>Answer hidden.</b> Solve the position first.</p><button id="reveal" class="main">👁 Show answer</button>';$('reveal').onclick=()=>{revealed=cur;show()}}
+  else info(c);
 }
+/* the answer of a puzzle stays hidden until asked for, when the box is ticked */
+let revealed=null;
+$('hideans').checked=localStorage.getItem('lab_hide')!=='0';
+$('hideans').onchange=()=>{try{localStorage.setItem('lab_hide',$('hideans').checked?'1':'0')}catch(e){}revealed=null;if(cur)show()};
 const sanOf=(n,u)=>{const m=mv(position(n),u);return m?m.san:u};
 function info(){
   if(cur.review){const i=cur.review.i,m=cur.review.moves[i];
@@ -202,22 +215,23 @@ function info(){
 }
 let testing=0,frames=[],fi=0,cur_m=null,asked=0;
 const LKEY='chesscourse.adam2.level';   // shared with the app's coach
-const isF=()=>$('adamver').value==='fhk';
-const lkey=()=>$('adamver').value==='adam4'?'chesscourse.adam4.level':LKEY;
+const OWN={fhk:['FHK','../engines/fhk/me-worker.js']};   // our own engines, with the coach of engines/fhk/fhk-coach.js
+const isF=()=>!!OWN[$('adamver').value];
+const lkey=()=>LKEY;
 const syncLv=()=>{$('level').hidden=isF();$('level').value=String(Math.min(5,Math.max(1,+localStorage.getItem(lkey())||5)))};
 $('level').onchange=()=>localStorage.setItem(lkey(),$('level').value);
 const VKEY='chesscourse.adamver';
-$('adamver').value=['adam4','fhk'].includes(localStorage.getItem(VKEY))?localStorage.getItem(VKEY):'adam2';
-const adamName=()=>isF()?'FHK':$('adamver').value==='adam4'?'Adam 4.0':'Adam 2.0';
+$('adamver').value=['fhk'].includes(localStorage.getItem(VKEY))?localStorage.getItem(VKEY):'adam2';
+const adamName=()=>isF()?OWN[$('adamver').value][0]:'Adam 2.0';
 $('adamver').onchange=()=>{localStorage.setItem(VKEY,$('adamver').value);syncLv();clearCalc();$('cbody').innerHTML=`<p>${adamName()} selected. Press “Show calculation” again.</p>`};
 syncLv();
-// FHK always works at its highest level here; the worker answers with the move and its coach report (engines/fhk/fhk-coach.js)
+// FHK works at its highest level here; the worker answers with the move and its coach report (engines/fhk/fhk-coach.js)
 const FLV={time:3000};
-let fw=null,fn=0;
+const fw={};let fn=0;
 const thinkF=(fen,h)=>new Promise(res=>{
-  if(!fw)fw=new Worker('../engines/fhk/me-worker.js');
-  const id=++fn,w=fw;w.addEventListener('message',function on(m){if(m.data.id!==id)return;w.removeEventListener('message',on);res(m.data.ok?m.data.result:null)});
-  w.onerror=()=>{fw=null;res(null)};
+  const by=$('adamver').value;if(!fw[by])fw[by]=new Worker(OWN[by][1]);
+  const id=++fn,w=fw[by];w.addEventListener('message',function on(m){if(m.data.id!==id)return;w.removeEventListener('message',on);res(m.data.ok?m.data.result:null)});
+  w.onerror=()=>{delete fw[by];res(null)};
   w.postMessage(Object.assign({id,cmd:'coach',fen},h,FLV))});
 const think=(fen,method,history)=>isF()?thinkF(fen,history):new Promise(res=>{const w=new Worker('../engines/'+$('adamver').value+'/adam-worker.js');w.onmessage=m=>{w.terminate();res(m.data.ok?m.data.r:null)};w.onerror=()=>{w.terminate();res(null)};w.postMessage({id:1,type:'think',fen,opts:Object.assign({level:+$('level').value,method,all:true},history)})});
 const hist=n=>{if(cur.review){const g=cur.review;return {moves:g.moves.slice(0,g.i).map(m=>m.from+m.to+(m.promotion||'')),fens:g.fens.slice(0,g.i)}}const c=new Chess(cur.fen),moves=[],fens=[c.fen()];for(let i=0;i<=n;i++){mv(c,cur.moves[i]);moves.push(cur.moves[i]);fens.push(c.fen())}fens.pop();return {moves,fens}};
@@ -228,7 +242,7 @@ const METHOD={
  'T-C-P-K-P-M':[['Tactics','Targets first, then checks, promotions and forks.'],['Count','Count pieces: king forward or pieces first?'],['Passers','List every passed pawn.'],['King','Where should both kings go?'],['Pieces','No real attack? Wake up my least active piece.'],['Move','Calculate to the end, then move.']]};
 const CALC=['Candidates: every check, capture, threat and a safe move','For each one, find their best reply','Follow checks and captures until the position is quiet','Say one word: winning, better, equal, worse or losing','Second look (M158): is there a better move, a quiet one too? Spend most of your time here. A rule only chooses between moves that calculate about equal','Two quiet moves about equal (M34)? Toward the centre, or a piece nearer to their king'];
 function methodHTML(code,on){
-  if(isF())return `<p><b>FHK’s method</b></p><ol class="steps">${METHOD.FHK.map(x=>`<li class="${on===x[0]?'on':''}"><b>${x[0]}</b>: ${x[1]}</li>`).join('')}</ol><p class="muted">You can do every step but one at the board: FHK looks much deeper than a person. Use its “Deeper and deeper” steps to see when the first idea was wrong, and why.</p>`;
+  if(isF())return `<p><b>${adamName()}’s method</b></p><ol class="steps">${(METHOD[adamName()]||METHOD.FHK).map(x=>`<li class="${on===x[0]?'on':''}"><b>${x[0]}</b>: ${x[1]}</li>`).join('')}</ol><p class="muted">${adamName()==='Horizon'?'You can do every step at the board. Horizon knows only two things about a position, pieces and squares, and finds the rest by calculating, about 6 or 7 half-moves. It misses deep plans that FHK sees.':'You can do every step but one at the board: '+adamName()+' looks much deeper than a person.'} Use its “Deeper and deeper” steps to see when the first idea was wrong, and why.</p>`;
   return `<p><b>How candidates are chosen</b></p><ol class="steps"><li>Targets first: their pieces with equal attackers and defenders (0-0, 1-1, 2-2) and open lines to their king</li><li>All checks</li><li>All captures</li><li>All threats</li><li>A safe quiet move: one that hits two targets or boxes in the king comes first</li><li>Reject moves that get mated or give material away, then compare scores and course rules</li><li>No attack that wins anything (M189)? Move my least active rook, knight or bishop to a better square</li><li>Two quiet moves about equal (M34)? Take the one toward the centre, then a piece nearer to their king. Both kings castled kingside: a piece nearer to my own king. Kings on opposite sides: a protected square. A step back counts too</li></ol><p><b>Method: Course method${code?' · '+code:''}</b></p><ol class="steps">`+(METHOD[code]||METHOD['G-S-R-A-I-M']).map(x=>`<li class="${on===x[0]?'on':''}"><b>${x[0]}</b>: ${x[1]}</li>`).join('')+`</ol><p><b>How each move is calculated</b></p><ol class="steps">`+CALC.map((x,i)=>`<li class="${on==='calc'&&i<4||on==='Move'&&i>=4?'on':''}">${x}</li>`).join('')+'</ol>';
 }
 function svgLines(list,mine){
@@ -369,23 +383,26 @@ function buildF(r){
   const c=r.coach,F=[],me=position(ply).turn(),au=(u,k)=>[u.slice(0,2),u.slice(2,4),k],pc=i=>i.pct==null?'':i.rule?` (rule: Stockfish agrees ${i.pct}%)`:` (pattern: Stockfish agrees ${i.pct}%)`;
   const add=(on,title,items,o)=>F.push(Object.assign({on,title,items,lines:[],ar:[],sq:[]},o));
   const t=c.threat,mate=v=>Math.abs(v)>90000,num=v=>mate(v)?(v>0?'mate for me':'mate for them'):(v>=0?'+':'')+(v/100).toFixed(2);
+  if(c.count)add('Book','📖 Is it in the opening book?',c.book.length?c.book.map(b=>`${b.san}: ${b.times} time${b.times===1?'':'s'} in the course (lesson ${b.lesson})${b.played?' ← Horizon’s move':''}`).concat('Horizon takes a book move only when its own calculation finds it less than half a pawn worse.'):['No. From here Horizon has to calculate by itself.'],{ar:c.book.map(b=>au(b.uci,b.played?'mine':'safe'))});
   add('Threat','⚠ What does he want?',(r.last?[`His last move: ${r.last.san}${r.last.did.length?': '+r.last.did.join('; '):''}`]:[]).concat(t?[t.text]:[],t&&t.line&&t.real?[`His idea: ${t.line.join(' ')}`]:[]),{ar:(r.last?[[...r.last.sq,'his']]:[]).concat(t&&t.uci?[au(t.uci,'threat')]:[])});
   (c.endings||[]).forEach(e=>add('Ending','🏁 '+e.name,[e.text],{grp:'Board'}));
   add('Tactics','🎯 Tactics on the board now',c.board.length?c.board.map(b=>`${b.side==='mine'?'For me':'Against me'}: ${b.name}. ${b.why}`):['No hanging piece, no pin, no weak back rank.'],{grp:'Board',sq:[].concat(...c.board.map(b=>b.sq.map(q=>[q,b.side==='mine'?'target':'danger'])))});
   const P=c.pawns.filter(p=>p.sq.length||p.kind==='structure'||p.kind==='centre');
   add('Pawns','♟ Pawn structure',P.map(p=>`${p.text}. ${p.advice}`),{sq:[].concat(...P.map(p=>p.sq.map(q=>[q,p.side==='mine'?'weak':'target'])))});
-  add('Plan','🧭 The plan',c.plans.map((p,i)=>`${i+1}. ${p.name}: ${p.text}${p.now?' ✔ FHK’s move helps this plan.':''}`),{sq:[].concat(...c.plans.map(p=>p.sq.map(q=>[q,'target'])))});
+  add('Plan','🧭 The plan',c.plans.map((p,i)=>`${i+1}. ${p.name}: ${p.text}${p.now?' ✔ ${adamName()}’s move helps this plan.':''}`),{sq:[].concat(...c.plans.map(p=>p.sq.map(q=>[q,'target'])))});
+  if(c.count)add('Order','🥇 Which move first?',c.count.order.length?['Biggest piece first, taken by my smallest piece:'].concat(c.count.order.map((x,i)=>`${i+1}. ${x.san}: my ${x.by} takes a ${x.takes}`),'This is only the order of looking. The calculation decides.'):['There is nothing to take. Horizon goes on to promotions and quiet moves.'],{ar:c.count.order.map(x=>au(x.uci,'capture'))});
   // the candidates: all forcing moves and the best quiet ones
   let quiet=0;const L=r.candidates.filter(k=>k.uci===r.bestmove||k.kind!=='safe'||quiet++<5);
   groupFrames(Object.assign({},r,{candidates:L})).forEach(f=>F.push(Object.assign(f,{on:'Calculate'})));
   // depth by depth, as the search really went
   const D=c.deep;let was=null;
-  if(D.length)add('Calculate',`🔬 Deeper and deeper: ${r.depth} half-moves`,[`FHK looked at ${r.nodes.toLocaleString('en')} positions.`,'It calculates everything 1 half-move deep, then 2, then 3 … Each step below is one of them.',`Its choice changed ${D.filter(d=>d.changed).length} time${D.filter(d=>d.changed).length===1?'':'s'} on the way.`],{grp:'Depth'});
+  if(D.length)add('Calculate',`🔬 Deeper and deeper: ${r.depth} half-moves`,[`${adamName()} looked at ${r.nodes.toLocaleString('en')} positions.`,'It calculates everything 1 half-move deep, then 2, then 3 … Each step below is one of them.',`Its choice changed ${D.filter(d=>d.changed).length} time${D.filter(d=>d.changed).length===1?'':'s'} on the way.`],{grp:'Depth'});
   D.forEach(d=>{add('Calculate',`Depth ${d.depth}: ${d.san} (${num(d.v)})`,[d.changed?`🔄 Looking ${d.depth} half-moves ahead, ${d.san} is better than ${was}.`:was?`Still ${d.san}.`:`First idea: ${d.san}.`,`Line: ${d.line.join(' ')}`,`${d.nodes.toLocaleString('en')} positions so far`],{grp:'Depth',kind:'mine',keytext:KEYF,lines:d.pv.slice(0,8).map((u,k)=>[u,k])});was=d.san});
   // the main line, told move by move, to the end of the calculation
   const g=position(ply),told=[],tac=new Map();c.line.forEach(x=>tac.set(x.i,(tac.get(x.i)||[]).concat(x)));
   r.pv.forEach((u,k)=>{const m=mv(g,u);if(!m)return;const x=tac.get(k);told.push([`${m.color===me?'I play':'They play'} ${m.san}${m.captured?`, taking the ${PC[m.captured]}`:''}${x?` → ${x.map(q=>`${q.name}: ${q.why}`).join('; ')}`:''}`,u,k])});
   for(let i=0;i<told.length;i+=4)add('Calculate',`📏 The main line, half-moves ${i+1} to ${Math.min(i+4,told.length)} of ${told.length}`,told.slice(i,i+4).map(x=>x[0]),{grp:'Line',kind:'mine',keytext:KEYF,lines:told.slice(0,i+4).map(x=>[x[1],x[2]])});
+  if(c.count){const k=c.count,w=k.worst;add('Count','⚖ Count: pieces, then squares',FHKView.countText(k).concat(Math.abs(r.score.cp)>90000||k.mate?[]:`Horizon’s value for ${r.san}: ${num(r.score.cp)}. It can differ a little from the count, when the last moves of the line are not stored any more.`,'A plus is good for me. A pawn is 1, a knight 3.2, a bishop 3.3, a rook 5, a queen 9. A good square is worth up to half a pawn.'),{sq:w?[[w.sq,'weak']]:[],ar:w&&w.to?[au(w.to.uci,'mine')]:[]})}
   add('Move',`Final choice: ${r.san}`,r.reasons.concat(c.quiet?[`Quiet move: ${c.quiet.label}. ${c.quiet.text}`]:[],c.ideas.map(i=>`${i.rule?'✅':'🟡'} ${i.title}${r.reasons[0].includes(i.why)?'':': '+i.why}${pc(i)}`),c.changes.filter(x=>!x.good).map(x=>`➖ ${x.text}`)),{ar:[au(r.bestmove,'mine')]});
   if(cur&&cur.review)F.push(playedStep(r));
   return {F,code:'FHK'};
@@ -616,7 +633,7 @@ async function useAdam(){
 }
 // opened from the Practice page: puzzle-lab/#fen=...&sol=...
 load().then(()=>{
-  const q=new URLSearchParams(location.hash.slice(1));if(['adam2','adam4','fhk'].includes(q.get('eng'))){$('adamver').value=q.get('eng');syncLv()}if(q.get('game'))return openGame(q.get('game'));if(!q.get('fen'))return;
+  const q=new URLSearchParams(location.hash.slice(1));if(['adam2','fhk'].includes(q.get('eng'))){$('adamver').value=q.get('eng');syncLv()}if(q.get('game'))return openGame(q.get('game'));if(!q.get('fen'))return;
   if(q.get('save')){history.replaceState(null,'',location.pathname);$('gamebox').open=true;
     try{const r=savePosition(q.get('fen'),q.get('name'));$('gmsg').textContent=r.text;$('gmsg').className=r.ok?'g':'r'}catch(e){$('gmsg').textContent=String(e);$('gmsg').className='r'}return}
   try{const {fen,sol}=parsePuzzle(q.get('fen'),q.get('sol')||''),p=own(q.get('id')||'practice',fen,sol,'From Practice');

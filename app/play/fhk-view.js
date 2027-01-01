@@ -1,5 +1,5 @@
 'use strict';
-/* The FHK coach's card: his threat, FHK's move and why, what it changed, plan, tactics, pawns, the calculation.
+/* The card of our own engines as coach (FHK): his threat, the engine's move and why, what it changed, plan, tactics, pawns, the calculation.
  * Used by the coach (coach.js), by "Why FHK played" (play.js) and, for the texts, by Puzzle Lab.  FHKView.card(r), r = answer of Engines.fhk.coach */
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,15 +27,26 @@
       ${more('Patterns (hints: Stockfish agrees less than 90%)', hints.map(idea).join(''))}
       ${more('Pawn structure', c.pawns.map(p => row(p.side === 'mine' ? 'me' : p.side === 'his' ? 'him' : '•', 'fpawn', `<b>${esc(p.text)}</b>. ${esc(p.advice)}`, p.lessons)).join(''))}
       ${more('Course rules', c.kept.map(k => row('✓', 'ok', esc(k.why), [], badge(k))).concat(c.broke.map(k => row('✗', 'no', esc(k.why)))).join(''))}
+      ${more('How Horizon counts it', countText(c.count).map(t => row('⚖', '', esc(t))).join(''))}
       ${more(`Calculation: ${r.depth} half-moves deep`, `<p class="fline">${esc(r.line.join(' '))}</p>${c.deep.filter((d, i) => !i || d.changed || i === c.deep.length - 1).map(d => row(d.depth, '', `<b>${esc(d.san)}</b> ${esc(d.line.slice(0, 6).join(' '))}`)).join('')}`)}</div>`;
   }
-  // the student's own move against FHK's
+  // Horizon's own way to value a position: pieces, and the squares they stand on
+  const pts = v => (v > 0 ? '+' : v < 0 ? '−' : '') + (Math.abs(v) / 100).toFixed(2);
+  function countText(k) {
+    if (!k) return [];
+    const say = s => `pieces ${pts(s.mat)}, squares ${pts(s.sq)}, together ${pts(s.mat + s.sq)}`, L = [`Now: ${say(k.now)}.`];
+    L.push(k.mate ? 'The line ends in checkmate: nothing to count.' : k.end ? `At the end of the line${k.extra.length ? ` and the captures ${k.extra.join(' ')}` : ''}: ${say(k.end)}.` : 'The line ends in a draw by stalemate.');
+    if (k.worst) L.push(`My worst-placed piece is the ${k.worst.piece} on ${k.worst.sq} (${pts(k.worst.v)}).${k.worst.to ? ` Its best square now: ${k.worst.to.san} (${pts(k.worst.to.v)}).` : ' It has no better square right now.'}`);
+    return L;
+  }
+  // the student's own move against the engine's
   function verdict(san, t) {
     if (!t || !t.ok) return '';
-    if (san === t.adam.san || t.lost < 15) return `<p class="fyou ok">✓ ${esc(san)}${san === t.adam.san ? ': the same move as FHK.' : `: as good as ${esc(t.adam.san)}.`}</p>`;
+    const who = esc(t.by || 'FHK');
+    if (san === t.adam.san || t.lost < 15) return `<p class="fyou ok">✓ ${esc(san)}${san === t.adam.san ? `: the same move as ${who}.` : `: as good as ${esc(t.adam.san)}.`}</p>`;
     const cost = t.lost > 5000 ? 'allows or misses mate' : `costs ${(t.lost / 100).toFixed(2)} pawns`;
-    return `<div class="fyou ${t.lost >= 80 ? 'no' : ''}"><p><b>${esc(san)}</b> ${cost}. FHK: <b>${esc(t.adam.san)}</b>.${t.costs ? ' ' + esc(t.costs) : ''}</p>
+    return `<div class="fyou ${t.lost >= 80 ? 'no' : ''}"><p><b>${esc(san)}</b> ${cost}. ${who}: <b>${esc(t.adam.san)}</b>.${t.costs ? ' ' + esc(t.costs) : ''}</p>
       ${t.missed.map(i => row('✗', 'no', `Missed: <b>${esc(i.title)}</b>${i.why ? ': ' + esc(i.why) : ''}`, i.lessons, badge(i))).join('')}${t.bad.map(b => row('−', 'no', esc(b.text), b.lessons)).join('')}${t.broke.map(b => row('✗', 'no', `Course rule broken: ${esc(b.why)}`)).join('')}</div>`;
   }
-  window.FHKView = { card, verdict };
+  window.FHKView = { card, verdict, countText };
 })();

@@ -300,7 +300,7 @@
     const LS = G.candList(p), whyOn = u => { const x = LS.all.find(y => y.u === u); return x ? x.why : ''; }, out = LS.group('out');
     const me = p.f.split(' ')[1], F = [], arr = (c, k, fade) => [c.u.slice(0, 2), c.u.slice(2, 4), k, 0, fade], list = p.cands.filter(c => c.c != null && G.isOn(c));
     const why = { mated: 'He can checkmate me.', unsafe: 'I give material away and get nothing for it.', gate: `It is clearly weaker than ${p.s}.` };
-    F.push({ g: 'list', t: 'My list of moves', items: [`${LS.all.length} moves are legal. ${LS.on.length} go on my list.`, ...G.GROUPS.slice(0, 5).map(([k, n]) => `${n}: ${LS.group(k).map(x => x.s).join(', ') || 'none'}.`), out.length ? `Left out: ${out.length} quiet moves, for example ${out[0].s}: ${out[0].why}.` : 'Nothing is left out.'], line: [], ar: listArrows(LS.on) });
+    F.push({ g: 'list', t: 'My list of moves', items: [`${LS.all.length} moves are legal. ${LS.on.length} go on my list.`, ...G.GROUPS.slice(0, 6).map(([k, n]) => `${n}: ${LS.group(k).map(x => x.s).join(', ') || 'none'}.`), out.length ? `Left out: ${out.length} quiet moves, for example ${out[0].s}: ${out[0].why}.` : 'Nothing is left out.'], line: [], ar: listArrows(LS.on) });
     [['check', 'Checks', 'can I give a check?'], ['capture', 'Captures', 'what can I take?'], ['threat', 'Threats', 'which quiet move makes a threat?'], ['safe', 'Safe quiet moves', 'which safe move improves my position?']].forEach(([k, name, ask], n) => {
       const l = list.filter(c => c.k === k).sort((x, y) => (y.u === p.b) - (x.u === p.b) || !!x.o - !!y.o || y.c - x.c), t = `${n + 1}. ${name}: ${ask}`;
       if (!l.length) { F.push({ g: k, t, items: ['Nothing here. I go to the next group.'], line: [], ar: [] }); return; }
@@ -371,7 +371,7 @@
       if (p && p.type === 'k' && p.color === chk) cls.push('chk'); if (tg.includes(q)) cls.push(p ? 'tcap' : 'tdot');
       out += `<button class="${cls.join(' ')}" data-sq="${q}" aria-label="${q}${p ? ' ' + Board.pieceName(p.color, p.type) : ''}">${f === 0 ? `<em class="rk">${rank}</em>` : ''}${r === 7 ? `<em class="fl">${file}</em>` : ''}${p ? Board.piece(p.color, p.type) : ''}</button>`;
     }
-    return `<div class="bwrap"><div class="board tap ${o.still ? '' : 'acboard'}" role="grid" aria-label="Chess board" ${o.slide && o.last ? `data-mv="${o.last}" data-pos="ac${o.n}"` : ''}>${out}</div>${overlay(o.ar || [], o.sq || [], flip)}${o.promo ? `<div class="ppromo" role="dialog" aria-label="Promote to">${['q', 'r', 'b', 'n'].map(x => `<button class="pc ${c.turn()} p-${x.toUpperCase()}" data-ac="promo" data-v="${x}" aria-label="${G.NAME[x]}"></button>`).join('')}</div>` : ''}</div>`;
+    return `<div class="bwrap"><div class="board tap ${o.still ? '' : 'acboard'}" role="grid" aria-label="Chess board" ${o.slide && o.last ? `data-mv="${o.last}" data-pos="ac${o.n}"` : ''}>${out}</div>${overlay(o.ar || [], o.sq || [], flip)}${o.promo ? `<div class="ppromo" role="dialog" aria-label="Promote to">${['q', 'r', 'b', 'n'].map(x => `<button class="pc ${c.turn()} p-${x.toUpperCase()}" data-ac="promo" data-v="${x}" aria-label="${G.NAME[x]}"></button>`).join('')}</div>` : ''}</div>${window.Calc ? `<div class="cmrow">${Calc.btn(c.fen(), flip)}</div>` : ''}`;
   }
   const sceneBoard = () => { if (walking(S)) return walkBoard(W); const s = S.s, blind = s.k === 'calc' && s.blind && !S.demo && !(S.done), c = S.demo || (blind ? new Chess(s.fen) : S.g); return boardHTML(c, S.me === 'b', { last: S.last, slide: S.slide, n: S.n, sel: S.sel, bad: S.bad, ok: S.ok, ar: S.ar, sq: S.sq, promo: S.promo, blind }); };
 
@@ -527,7 +527,7 @@
     return [{ p, sc: sc.concat([card('The whole board, read by Adam', lookHTML(l), o)]) }];
   }
   /* the list of candidate moves: one board group by group, or the questions about it */
-  const listArrows = l => l.map(x => [x.from, x.to, x.k === 'key' || x.k === 'out' ? 'safe' : x.k]);
+  const listArrows = l => l.map(x => [x.from, x.to, x.k === 'key' || x.k === 'burger' || x.k === 'out' ? 'safe' : x.k]);
   const listRow = (x, on) => `<li>${on ? `<button class="acsee" data-ac="walk" data-v="${x.u}">${esc(x.s)}</button>` : `<b>${esc(x.s)}</b>`}: ${esc(x.why)}</li>`;
   function listHTML(p, tap) {                                 // all groups of one board
     const L = G.candList(p); return `<p class="acnote">${plural(L.all.length, 'legal move')}. ${L.on.length} on the list.</p>${G.GROUPS.map(([k, n]) => { const l = L.group(k), few = l.slice(0, k === 'out' ? 4 : 12); return `<div class="aclist ${k}"><b>${n}: ${l.length || 'none'}</b>${l.length ? `<ul>${few.map(x => listRow(x, tap && x.c)).join('')}</ul>${l.length > few.length ? `<p class="acnote">And ${l.length - few.length} more.</p>` : ''}` : ''}</div>`; }).join('')}`;
@@ -612,10 +612,12 @@
       busy = 'The practice is made'; redraw(); await Promise.all([load('more'), loadThemes(back.map(drillOf))]).catch(() => {}); if (R !== run) return; busy = '';
       for (const id of back) { let s = null; try { s = skillScene(drillOf(id)); } catch (e) { /* no board on this device */ } if (s) again.push({ p: null, sk: id, sc: [Object.assign(s, { top: `Look again: ${drillOf(id).t}` })] }); }
     }
-    const pool = DB.course.packs.flatMap((p, i) => G.scenes(p, { level: lv, pace: 'full' }).filter(s => s.step === step && s.k !== 'play' && s.v >= 1).map(s => Object.assign(s, { fen: p.f, pi: i })));
-    const fresh = G.shuffle(pool, day + step + (T.day && T.day.d === day ? T.day.n : 0)).filter((s, i, l) => l.findIndex(x => x.pi === s.pi && x.id === s.id) === i && !old.some(o => o.fen === s.fen && o.id === s.id));
+    // one question from each position, position after position, only until there are enough: making them for the whole course took seconds
+    const seed = day + step + (T.day && T.day.d === day ? T.day.n : 0), need = Math.max(0, 10 - again.length - old.length), turns = G.shuffle(DB.course.packs, seed);
+    const from = (n, ask, not) => { const out = []; for (const p of turns) { if (out.length >= n) break; const l = ask(p).filter(s => !not(p, s)); if (l.length) out.push(Object.assign(G.shuffle(l, seed + p.f)[0], { fen: p.f })); } return out; };
+    const fresh = from(need, p => G.scenes(p, { level: lv, pace: 'full' }).filter(s => s.step === step && s.k !== 'play' && s.v >= 1), (p, s) => old.some(o => o.fen === p.f && o.id === s.id));
     const sc = old.concat(fresh).slice(0, 10 - again.length), rest = 10 - again.length - sc.length;
-    if (rest > 0) sc.push(...G.shuffle(DB.course.packs.flatMap(p => withFen(G.scenes(p, { level: lv }).filter(s => ['tap', 'find'].includes(s.k)), p)), String(day)).slice(0, rest));
+    if (rest > 0) sc.push(...from(rest, p => withFen(G.scenes(p, { level: lv }).filter(s => ['tap', 'find'].includes(s.k)), p), (p, s) => sc.some(o => o.fen === p.f && o.id === s.id)));
     begin({ route: 'daily', title: again.length ? `Today’s practice: ${plural(again.length, 'skill')} again, then ${step}` : `Today’s practice: ${step}`, back: START, kind: 'daily', items: again.concat(sc.map(s => ({ p: null, sc: [s] }))), done: 'Practice done for today',
       onFirst: ok => { const id = item().sk; if (id) { reviewed(id, ok); if (!skill(id).ok) R.lost = (R.lost || []).concat(id); save(); } },
       onEnd: () => { const t = T.day && T.day.d === day ? T.day : { d: day, n: 0, r: 0 }, left = dueSkills().length; T.day = { d: day, n: t.n + 1, r: R.right }; save(); if (t.n === 0) Progress.addXP(10); if (R.lost) { R.after = [`${START}/b/${R.lost[0]}`, `Train again: ${drillOf(R.lost[0]).t}`]; R.note = `${plural(R.lost.length, 'skill')} to train again.`; } else if (left) R.note = `${plural(left, 'more skill')} to look at again today.`; } }); redraw();
@@ -630,7 +632,6 @@
     { id: 'stockfish', ic: '🐟', name: 'Stockfish 19', tag: 'The strongest engine', unit: 'Elo', v: range(1320, 3190, 110), d: 1430, o: v => ({ elo: v, movetime: 700 }) },
     { id: 'patricia', ic: '⚔️', name: 'Patricia 5.1', tag: 'Attacks a lot', unit: 'Elo', v: [500, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500, 2800, 3000], d: 1000, o: v => ({ elo: v, movetime: 800 }) },
     { id: 'adam2', ic: '🧑‍🏫', name: 'Adam 2.0', tag: 'Your teacher as opponent', unit: 'Level', v: [1, 2, 3, 4, 5], d: 1, o: (v, g) => ({ level: v, method: 'engine', moves: g.moves.slice(), fens: g.fens.slice(0, -1) }) },
-    { id: 'adam4', ic: '🎓', name: 'Adam 4.0', tag: 'Course method only', unit: 'Level', v: [1, 2, 3, 4, 5], d: 1, o: (v, g) => ({ level: v, moves: g.moves.slice(), fens: g.fens.slice(0, -1) }) },
     { id: 'fhk', ic: '🚀', name: 'FHK', tag: 'Our own engine, strong', unit: 'Level', v: [1, 2, 3, 4, 5], d: 5, o: (v, g) => ({ level: v, fens: g.fens.slice(0, -1), moveOnly: true }) },
     { id: 'lc0', ic: '🧠', name: 'Leela Chess Zero', tag: 'Neural engine, strong', unit: 'Nodes', v: [1, 10, 50, 150, 400], d: 1, o: v => ({ nodes: v }) },
     { id: 'dsc', ic: '🎓', name: 'DSC (ChessDS)', tag: 'Like strong masters', unit: 'Copies rating', v: range(2200, 2800, 100), d: 2200, o: (v, g) => ({ whiteElo: v, blackElo: v, timeControl: 'classical', history: g.fens.slice(0, -1), temperature: 1 }) },

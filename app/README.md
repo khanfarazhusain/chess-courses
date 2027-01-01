@@ -55,6 +55,8 @@ Progress.reset();          // clear all progress
 
 ## The course in Learn
 
+Middlegame lessons B14A to B14G (Basics, after Lesson 14): written in `tools/basics_rooms.py`, checked with `tools/check_basics_rooms.py <stockfish>`, built with `python3 app/tools/build_basics_rooms.py`. Run that last one again after `build_basics.py`, which deletes B*.json and rewrites part 1.
+
 The lessons come from `unified-course/lessons/` (the merged edition). A script turns them into app data:
 
 ```
@@ -77,6 +79,8 @@ How a lesson is taught (`learn.js`):
 Saved on the phone: lesson progress in `P.learn[U] = { pass:'date', stars, pos, missed }`, review cards in `localStorage['chesscourse.srs.v1'].it[id] = [dueDay, intervalDays, ease×100, reps, lapses, timesAsked]` (ids `U028.p3`, `U001.g15`, `U028.e12`). XP: +2 per right answer, +30 per lesson passed, +5 per finished round. Eight course badges are added to Home.
 
 When you change files, bump the cache name in `sw.js` (for example `chess-course-v10` → `v11`) so phones get the update.
+
+**Openings are optional:** parts 2-5 (`OPEN`, 351 lessons) are always open and have their own progress. The main course (`MAIN`, 207 lessons) is what the big button, "Lesson n / 207", the lock order of the basics and the progress bar use. "Previous" and "Next lesson" stay inside the course of the lesson (`beside`).
 
 ## Calculate it step by step (every course example on the board)
 
@@ -171,6 +175,18 @@ A course in which the player finds Adam's moves. Every move goes through his six
 The data is in `learn/adam/*.json`, built by `node tools/build_adam_course.js` from `tools/adam_course/`: `rules.js` (the rules in plain words),
 `boards.json` (boards for the rules, checked with Stockfish), `positions.json` (Adam's own answers), `quiet.json` (quiet moves, checked with Stockfish), `lessons.js`, `games.json`.
 When Adam's method or the course changes, change `rules.js` too, make `positions.json` again with `AdamGen.pack`, and build.
+
+## Burger Technique (`burger/`, routes `#learn/burger...`, and Burger Lab at `burger-lab/`)
+
+One way of looking at every position: **1 Count** the material, **2 Targets** with five fingers (loose pieces, lines, guards, king, squares), then turn the board round and find your own, **3 Move**, then a safety check. The course ends with `g5`, "How to play a game".
+
+- `scan.js` (`BurgerScan`): `scan(fen)` gives material, both sides' targets and the threat score; `does(fen, uci)` says what a move does to the targets. Works in Node too. The coach card in Play uses the same file ("🍔 Burger", and "The target you missed" after a mistake), whichever coach is chosen.
+- `patterns.js`: the 24 patterns of the target repertoire. `cards.js`: their texts. `course.js`: lessons `m` method, 24 patterns, `t` target drills, `d` seeing ahead, `e` dream states, `x` mixed, `g` whole games. `burger.js`: player, tasks and memory (revision after 1, 2, 4, 8 and 16 days; saved in `P.burger`). `depth.js`: depth, covered board, slow drill, won or drawn. `lab.js`: the lab (board, buttons right under it, then the words; all in one window, settings in the bar on top). Lessons use the same layout (`Burger.fit`), with a lesson bar on top: previous, all lessons, next.
+- The final exam opens when all 24 patterns are known (80% to pass).
+- `data/`: puzzles from the Lichess database, each checked with Stockfish 17.1; endings checked with Syzygy tablebases. Rebuild with the tools in `tools/burger/` (`merge.py`, `engine.py`, `dreams.py`, then `build.js`).
+- GitHub workflows: "Burger course test" plays through every lesson and trainer in a browser (`tools/burger/test.mjs`); "Coaches on the burger puzzles" measures how often each coach finds the first move (`tools/burger/bench.js`).
+
+Upgrade (lessons and lab): eight micro-geometry lessons on 10,000 more puzzles (`data/geo.json`), ten quiet middlegame targets found in Stockfish-checked positions (`data/quiet.json`, `upgrade.js`), targets in the app's own openings, middlegames and endings, ten pawn structures, sixty picture drills (`drills.json`), nine theory endings checked with the Syzygy tablebase (`endgames.json`, workflow `burger-endgames`), 12,372 puzzles in the 64 course themes (`data/themes.json`), 3,820 positions of the app's own exercises (`coursex.json`), and `burger-mine/`: paste a game and every big mistake becomes a lesson.
 
 ## Practice tab
 
@@ -335,7 +351,7 @@ To update: copy the files again, repeat the changes, renew `VERSION.json`, raise
 **FHK as coach** (`engines/fhk/fhk-ideas.js`, `fhk-more.js` (tactics, sacrifices, mate patterns and endings that Adam 2.0's list lacks, and "How to find this move"), `fhk-openings.js` (position -> opening lesson; rebuild with `node tools/engines/fhk/build_openings.js` after changing an O lesson), `fhk-coach.js`; card: `play/fhk-view.js`). `Engines.fhk.coach(fen)` gives the move, his threat (null-move test),
 the plan, the tactics by name, the pawn structure with advice, what the move changed, the kind of quiet move, the course rules with links to the lessons, and the
 search depth by depth. `Engines.fhk.explain(fen, move)` says what a played move costs and which rule it broke. `Engines.fhk.review(moves)` reads a whole game.
-As a coach FHK always uses its highest level (3 seconds for the main search). `play/coach-pick.js` is the one choice of coach (Adam 2.0, Adam 4.0, FHK) for the game analysis,
+As a coach FHK always uses its highest level (3 seconds for the main search). `play/coach-pick.js` is the one choice of coach (Adam 2.0, FHK) for the game analysis,
 the review after a game, "Next" mode, Puzzle Lab, Learn like Adam's game review and the deep calculation of an example; the coach in Play and the winning strip have their own switch.
 `engines/fhk/fhk-verified.js` says how often Stockfish 19 (depth 12) agreed with each idea: an idea is shown as a **rule** only at 90% or more
 (at least 100 moves, in both halves of the test; pairs of ideas need 300), everything else as a **pattern** with its percentage. "Agreed" = the move was at most half a pawn worse than
@@ -355,3 +371,10 @@ AGPL-3.0 (`app/LICENSE`) because it ships GPL/AGPL engines.
 - **Settings** is laid out like 64 Squares: profile card with your name and rank, quick-jump chips, colour-coded groups (Look and board, Sound and voice, Learning, Offline, Backup, Engines, Danger zone). Piece size (Small/Medium/Large) and a "System" piece style (the phone's chess font) are also there.
 - **Sound:** move sounds per piece, capture, castle, promotion, check and game end (`board/sounds/`), vibration on each move, volume, and "Read moves aloud" for the computer's moves in Play.
 - Piece art (`board/pieces/`) and sounds (`board/sounds/`) come from the 64 Squares app (minds-eye-chess).
+
+## Library: strip and recent games
+
+- **Winning strip** (`EvalStrip.bar` in `play/strip.js`): the same strip as in the player's own games, above every grandmaster game and inside a better line. The value is Stockfish's. The strip switch on the Play page turns it on and off.
+- **Recent big tournaments** (`study/recent.js`, route `#study/recent`): new games come by themselves from the public broadcasts of lichess.org. Finished classical and rapid games only; in the highest Lichess tier (5) both players are GMs (title or 2500+), in tier 4 both are 2600+; the 20 highest rated games of a round. Checked at most every 20 minutes while the app is open; the newest 300 games are kept on the device (`chesscourse.recent.v2`).
+- **Game Lab** (`study/lab.js`, route `#study/lab/<game id>`, games in `study/labs/`): the reader sits in the grandmaster's chair. Phase plans, a turn to choose, candidates, every line played out on the board, the choice, and what each move is for. The thoughts are worked out from the position, not quoted from the player. Texts: `tools/study/labs/<id>.mjs`; `node app/tools/study/build_lab.mjs <id> <seconds>` checks that every line is legal and adds Stockfish's values. A new game also needs its file in `CORE` of `sw.js`.
+- Test: `node app/tools/study/test_library.mjs <address>` (pretend Lichess; `LIVE=1` uses the real one).

@@ -23,6 +23,7 @@
   const SEARCH = root.AdamSearch || (isNode ? require('./adam-search.js') : null);
   const JUDG = root.AdamJudgment || (isNode ? require('./adam-judgment.js') : null);
   const ChessLib = () => root.Chess || (isNode ? global.Chess : null);
+  const BURGER = root.BurgerScan || (isNode ? require('../../burger/scan.js') : null);
   const { VAL, MATE, NAME, opp, sqName, sqIdx, fileOf, rankOf, relRank, dist, centreDist, lightSq, fromChess, kingSq, attacksFrom,
     attackers, inCheck, pinned, see, loosePieces, bestCapture, make, legal, gen, pieceSum, pawnFiles, isPassed, undeveloped,
     castledLike, kingZone, context, judge, word, drawish } = C;
@@ -32,6 +33,10 @@
   // and the judgement terms, so no rule or judgement can pay for lost material.
   const GATE = 50;
   // M158/M189: how much better (centipawns) another move must be in the second look before it is played instead
+  /* Level 5 takes any better second look, without the hint bonus or the lazy-piece rule, and spends more of its time
+     there: 54.6% against the earlier settings in 480 fast games. Levels 2 to 4 gained nothing and keep the old ones.
+     Its check and second look then got twice the time (the last number, for games with a clock, stays): with all of
+     its search time doubled it scored 71.6% in 320 games. */
   const LOOK = 5;
   const LOOK_GATE = 40;                  // moves this close to the best get an exact value in the second look
   const TIE = 15;                        // M34: quiet moves this close to the played one are shown as about equal
@@ -40,7 +45,7 @@
    * of it for the second look: key moment, calm position, game with a clock. Against the older split (most time before
    * the rules) this scored about 75% at level 3, at the same time per move. Level 2 (the coach's first arrow) has a short
    * second look too: without it, it showed moves that the longer look then refused (195 games, 16 of 20 shown mistakes). */
-  const COURSE_MS = { 2: { calc: 200, check: 400, look: [900, 900, 700] }, 3: { calc: 150, check: 400, look: [9000, 6500, 4000] }, 4: { calc: 300, check: 600, look: [12000, 8000, 6500] }, 5: { calc: 600, check: 1000, look: [20000, 15000, 13000] } };
+  const COURSE_MS = { 2: { calc: 200, check: 400, look: [900, 900, 700] }, 3: { calc: 150, check: 400, look: [9000, 6500, 4000] }, 4: { calc: 300, check: 600, look: [12000, 8000, 6500] }, 5: { calc: 200, check: 666, look: [42132, 32132, 14066] } };
   /* M34, the quiet move when two calculate about equal (tools/quiet_study.js, 71,798 games of Adam against itself):
    * toward the centre, a piece nearer to his king; both castled kingside: a piece nearer to my king; castled on
    * opposite sides: a protected square. Each hint is worth this many centipawns, so it only ever breaks a tie. */
@@ -205,6 +210,8 @@
       else if (timeLow) timeNote = `${Math.round(ms / 1000)} s left: time trouble, play safe`;
     }
     const lv = Object.assign({}, LEVELS[level] || LEVELS[3], opts.ms ? { ms: opts.ms } : {});
+    // the Strong method while the coach goes on thinking: more time, and no depth limit
+    if (opts.method !== 'course' && opts.deep > 1) Object.assign(lv, { ms: lv.ms * opts.deep, maxDepth: 64 });
     const roots = ch.moves({ verbose: true });
     if (!roots.length) return { bestmove: null, san: null, why: ch.in_checkmate() ? 'checkmate' : 'stalemate' };
     const a = fromChess(ch), castling = fen.split(' ')[2] || '-', fullmove = +(fen.split(' ')[5] || 1);
@@ -355,6 +362,17 @@
       else if (box < box0 && box <= 1) c.quietKey = `quiet move that shrinks his king box from ${box0} to ${box}`;
     }
     const quietKeys = cands.filter(c => c.quietKey).slice(0, 3);
+    // Burger Technique: a quiet move that hits, pins, takes a guard away, opens a line or saves my piece is a candidate too
+    if (BURGER) {
+      const RANK = { fork: 0, double: 0, trap: 1, threat: 2, save: 3, guard: 4, pin: 5, open: 6, hit: 7 }, found = [];
+      for (const c of cands) if (c.kind === 'safe' && !c.quietKey) {
+        if (see(c.b, c.x.t, o) > 0) continue;                        // the moved piece must stand safe
+        const d = BURGER.does(fen, c.m.from + c.m.to + (c.m.promotion || '')).filter(q => q.k in RANK).sort((p, q) => RANK[p.k] - RANK[q.k])[0];
+        if (d) { c.burger = d; c.burgerRank = RANK[d.k]; found.push(c); }
+      }
+      found.sort((p, q) => p.burgerRank - q.burgerRank);
+      for (const c of found.slice(0, 4)) { c.quietKey = `Burger: ${c.burger.t}`; quietKeys.push(c); }
+    }
     loop.push({ step: 4, name: 'Candidates: checks, then captures, then threats, then safe moves', lessons: ['U122', 'U123', 'U025'],
       marks: { sq: [], ar: cands.filter(c => c.kind !== 'safe').map(c => [c.m.from, c.m.to, c.kind]) },
       found: ['check', 'capture', 'threat', 'safe'].map(k => { const l = cands.filter(c => c.kind === k); return `${l.length} ${k}${l.length === 1 ? '' : k === 'safe' ? ' moves' : k === 'capture' ? 's' : k === 'check' ? 's' : 's'}${l.length && k !== 'safe' ? ': ' + l.slice(0, 8).map(c => c.m.san).join(' ') : ''}`; })
@@ -367,7 +385,10 @@
     // two methods: the engine's deep search (default), or the course's own method exactly as the guide teaches it
     // (checks, captures, threats and one safe move; all his answers; my forcing moves only; to a quiet position)
     const course = opts.method === 'course';
-    const split = course ? COURSE_MS[level] || (level > 5 ? COURSE_MS[5] : null) : null, calcMs = split ? split.calc : lv.ms;
+    let split = course ? COURSE_MS[level] || (level > 5 ? COURSE_MS[5] : null) : null;
+    // opts.deep: times the check and second look: below 1 for the coach's quick first answer, above 1 while it goes on thinking
+    if (split && opts.deep && opts.deep !== 1) split = { calc: split.calc, check: split.check * opts.deep, look: split.look.map(x => x * opts.deep) };
+    const calcMs = split ? split.calc : lv.ms;
     const SA = course
       ? SEARCH.analyseCourse(fen, { timeMs: Math.round(calcMs * (extra ? 1.4 : 1)), maxMine: lv.mine, history: histFens, prefer: MOT.bookMoves(fen).map(q => q.uci), quiet: quietKeys.map(c => c.m.from + c.m.to + (c.m.promotion || '')) })
       : SEARCH.analyse(fen, { timeMs: Math.round(lv.ms * (extra ? 1.4 : 1)), maxDepth: lv.maxDepth, minDepth: lv.minDepth, gate: opts.exactGate || GATE, history: histFens });
@@ -607,12 +628,12 @@
     const kept = cands.filter(c => !c.out);
     // tactics end the discussion: a mate is played at once (U230 order 1)
     let pick = kept.find(c => c.calc >= MATE - 1000) || null;
-    if (!pick) pick = kept.slice().sort((p, q) => q.total - p.total)[0] || cands.slice().sort((p, q) => q.calc - p.calc)[0];
+    if (!pick) pick = kept.slice().sort((p, q) => q.total - p.total || (p.burgerRank ?? 9) - (q.burgerRank ?? 9))[0] || cands.slice().sort((p, q) => q.calc - p.calc)[0];
     /* step 7, proved (U024, U230): before the move is played, every reply of his is calculated in full, quiet ones too
      * (a pin, a trap, a fork next move). A move that is clearly worse than the best one (0.8 pawn or more: a piece left
      * to be taken, a free piece not taken) is not played, whatever the rules of the room say. */
     let sound = null;
-    if (!pick.mate) {
+    if (!pick.mate && !opts.rulesOnly) {                  // rulesOnly: Adam 5.0 asks only for the lessons of each move
       const V = SEARCH.analyse(fen, { timeMs: timeLow ? 200 : split ? split.check : Math.max(600, lv.ms * 2), maxDepth: 64, minDepth: timeLow ? 2 : 4, gate: 80, history: histFens });
       const best = Math.max(...V.moves.filter(q => q.exact).map(q => q.v));
       sound = new Set(V.moves.filter(q => q.exact && q.v >= best - 80).map(q => q.uci));
@@ -752,7 +773,7 @@
         const c = q.exact && cands.find(z => id(z) === q.uci);
         if (!c || c.check || c.m.captured || c.m.promotion || Math.abs(q.v) > 1000 || (a[c.x.f].t === 'k' && Math.abs(c.x.f - c.x.t) === 2)) continue;
         const hints = hintsOf(c); quiets.push({ uci: q.uci, san: c.m.san, v: q.v, hints: hints.filter(h => h[0] > 0).map(h => h[1]) });
-        q.v += HINT * hints.reduce((n, h) => n + h[0], 0);
+        q.v += (level >= 5 ? 0 : HINT) * hints.reduce((n, h) => n + h[0], 0);
       }
       const exact = W.moves.filter(q => q.exact), top = exact.slice().sort((p, q) => q.v - p.v)[0];
       const mine = exact.find(q => q.uci === id(pick));
@@ -763,7 +784,7 @@
       const sanOf = u => { const z = cands.find(y => id(y) === u); return z ? z.m.san : u; }, tell = q => ({ uci: q.uci, san: sanOf(q.uci), v: q.v });
       look = { first: { uci: id(pick), san: pick.m.san, v: mine ? mine.v : null }, moves: exact.slice().sort((p, q) => q.v - p.v).slice(0, 4).map(tell) };   // for the student
       const proved = W.depth == null || W.depth >= 6;
-      if (c && c !== pick && (c.out !== 'unsafe' || proved) && (!mine || top.v >= mine.v + (pick === freeTaken ? 40 : LOOK))) {
+      if (c && c !== pick && (c.out !== 'unsafe' || proved) && (!mine || top.v >= mine.v + (pick === freeTaken ? 40 : level >= 5 ? 0 : LOOK))) {
         second = `second look (M158): ${c.m.san} is better than ${pick.m.san}`;
         pick = c; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; pick.calc = top.v; pick.pv = top.pv;
       }
@@ -811,7 +832,7 @@
         lazy.moves = wake.map(c => c.m.from + c.m.to);
       }
     }
-    if (course && lazy && lookV && !pick.mate && !between && !(repC && pick === repC) && (pick.kind === 'safe' || pick.kind === 'threat')) {
+    if (course && level < 5 && lazy && lookV && !pick.mate && !between && !(repC && pick === repC) && (pick.kind === 'safe' || pick.kind === 'threat')) {
       const id = c => c.m.from + c.m.to + (c.m.promotion || '');
       if (wake.includes(pick)) lazyWhy = `it wakes up my least active piece, the ${lazy.piece} on ${lazy.square} (M189)`;
       else {
@@ -879,6 +900,7 @@
     if (pick.mate) reasons.push(pick.mateName ? `checkmate: ${pick.mateName.name} (${pick.mateName.lessons[0]})` : 'checkmate');
     if (pick.motifs && pick.motifs.length) reasons.push(pick.motifs.map(q => `${q.name} (${q.lessons[0]})`).join(', '));
     if (pick.kind !== 'safe') reasons.push(`${pick.kind}${pick.spices.length ? ' with spice: ' + pick.spices.join(', ') : ''}`);
+    if (course && BURGER && !pick.mate) { const d = BURGER.does(fen, pick.m.from + pick.m.to + (pick.m.promotion || '')).find(q => q.k !== 'quiet' && q.k !== 'push'); if (d) reasons.push(`Burger: ${d.t}`); }
     if (pick.gainRaw >= 100) reasons.push(`the calculation wins about ${(pick.gainRaw / 100).toFixed(1)}`);
     for (const r of pick.rules.filter(q => q.v > 0).sort((p, q) => q.v - p.v).slice(0, 4)) reasons.push(`${r.why} (${r.id})`);
     for (const q of (pick.judg || []).filter(q => q.v > 0).sort((p, q) => q.v - p.v).slice(0, 2)) reasons.push(`judgement: ${q.why} (${q.id}, ${q.v > 0 ? '+' : ''}${q.v})`);

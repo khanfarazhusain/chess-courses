@@ -37,7 +37,7 @@ def key(b):
 
 
 BASIC = {'B04': ['hangingPiece'], 'B05': ['promotion', 'enPassant'], 'B07': ['hangingPiece'], 'B08': ['mateIn1', 'mateIn2'],
-         'B09': ['mateIn1'], 'B10': ['castling'], 'B12': ['mix'], 'B13': ['opening'], 'B14': ['middlegame', 'fork', 'pin'],
+         'B09': ['mateIn1'], 'B10': ['castling'], 'B12': ['mix'], 'B13': ['opening'], 'B14': ['middlegame', 'fork', 'pin'], **{f'B14{c}': ['middlegame'] for c in 'ABCDEFG'},
          'B15': ['pawnEndgame', 'rookEndgame', 'endgame'], 'B16': ['promotion', 'advancedPawn']}
 
 

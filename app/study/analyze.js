@@ -1,4 +1,4 @@
-/* Analyze a game with a coach: Adam 2.0, Adam 4.0 or FHK (route study/analyze/<game id | now | new>).
+/* Analyze a game with a coach: Adam 2.0 or FHK (route study/analyze/<game id | now | new>).
    Step through the moves, see Adam's move for every position (green arrow), how good the played move was, try your
    own moves on the board, and get a report of the whole game. */
 (() => {
@@ -6,7 +6,7 @@
   const h = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let main = null, G = null, key = '', token = 0, level = 3, msg = '';
   let ver = CoachPick.get();                                // which coach analyses
-  const who = () => CoachPick.name(ver), F = () => ver === 'fhk', lev = () => (F() ? 5 : level);   // FHK always at its highest level
+  const who = () => CoachPick.name(ver), F = () => CoachPick.deep(ver), lev = () => (F() ? 5 : level);   // FHK always at their highest level
   const uciOf = m => m.from + m.to + (m.promotion || '');
   const mk = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
   const on = () => /^#?study\/analyze/.test(location.hash.replace(/^#\/?/, '#'));
@@ -53,15 +53,15 @@
   async function look() {
     const g = G, p = g.ply, my = ++token;
     try {
-      if (F()) { Engines.fhk.drop('Analyze'); await new Promise(f => setTimeout(f, 200)); if (my !== token || g !== G) return; }   // quick steps through the game: only the last position is calculated
-      const j = judge(g, p, 'Analyze').then(() => { if (my === token && g === G) paint(); }); if (!F()) await j; if (my !== token || g !== G) return;   // FHK does both at once
+      if (F()) { Engines[ver].drop('Analyze'); await new Promise(f => setTimeout(f, 200)); if (my !== token || g !== G) return; }   // quick steps through the game: only the last position is calculated
+      const j = judge(g, p, 'Analyze').then(() => { if (my === token && g === G) paint(); }); if (!F()) await j; if (my !== token || g !== G) return;   // FHK do both at once
       await think(g, p); if (my !== token || g !== G) return; paint(); await j;
     } catch (e) { if (my === token && g === G) { msg = who() + ' could not analyse: ' + ((e && e.message) || e); paint(); } }
   }
   async function report() {
     const g = G, run = ++g.running;
     let next = 1, done = 0, stop = false;
-    await Promise.all(Array.from({ length: F() ? Engines.fhk.LANES : 1 }, async (_, lane) => {
+    await Promise.all(Array.from({ length: F() ? Engines[ver].LANES : 1 }, async (_, lane) => {
       while (!stop && next <= g.moves.length) {
         const p = next++;
         try { await judge(g, p, lane); } catch (e) { stop = true; break; }
@@ -69,7 +69,7 @@
         g.report = { done: ++done }; paint();
       }
     }));
-    if (F()) Engines.fhk.freeLanes();
+    if (F()) Engines[ver].freeLanes();
     if (g !== G || run !== g.running || !on()) return;
     g.report = { done: g.moves.length, full: true }; paint();
   }
@@ -115,7 +115,7 @@
       const [x1, y1] = xy(b.bestmove.slice(0, 2)), [x2, y2] = xy(b.bestmove.slice(2, 4)), d = Math.hypot(x2 - x1, y2 - y1) || 1;
       arrow = `<svg class="anarrow" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="anh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${x2 - (x2 - x1) / d * .34}" y2="${y2 - (y2 - y1) / d * .34}" marker-end="url(#anh)"/></svg>`;
     }
-    return `<div class="anboard">${boardHTML(g.fens[g.ply], { flip: g.flip, noswitch: true, tap: true, sel: g.sel, from: m && m.from, to: m && m.to })}${arrow}</div>`;
+    return `<div class="anboard">${boardHTML(g.fens[g.ply], { flip: g.flip, noswitch: true, nocm: true, tap: true, sel: g.sel, from: m && m.from, to: m && m.to })}${arrow}</div>`;
   }
   const movesHTML = () => G.sans.map((s, k) => { const t = tag(G.verdict[k + 1]); return `<button data-ply="${k + 1}" class="${G.ply === k + 1 ? 'on' : ''}">${k % 2 ? '' : `<i>${num(k + 1)}</i> `}${h(s)}${t ? t[0] : ''}</button>`; }).join('') || '<span class="muted">Move the pieces, or load a game below.</span>';
   function html() {
@@ -124,20 +124,29 @@
     return `<div class="stack an">
       <div class="phead"><button class="btn ghost" data-an="back" aria-label="Back">←</button><h2>${g.moves.length ? `${h(g.white.replace(/ \(.*/, ''))} – ${h(g.black.replace(/ \(.*/, ''))}` : 'Analyze'}</h2></div>
       <div class="anleft">${boardPart()}
-      <div class="annav">${nb(0, '⏮', 'First', !p)}${nb(p - 1, '◀', 'Previous', !p)}${nb(p + 1, '▶', 'Next', p >= end)}${nb(end, '⏭', 'Last', p >= end)}<button class="btn ghost" data-an="flip" aria-label="Flip the board">⇅</button></div></div>
+      <div class="annav">${nb(0, '⏮', 'First', !p)}${nb(p - 1, '◀', 'Previous', !p)}${nb(p + 1, '▶', 'Next', p >= end)}${nb(end, '⏭', 'Last', p >= end)}<button class="btn ghost" data-an="flip" aria-label="Flip the board">⇅</button>${window.Calc ? Calc.btn(g.fens[p], g.flip, 'btn ghost cmin') : ''}</div></div>
       <div class="anright">
       <section class="card">${CoachPick.select()}${msg ? `<p class="perr">${h(msg)}</p>` : ''}${verdictHTML()}</section>
       <section class="card">${reportHTML()}<div class="anlist anmoves">${movesHTML()}</div></section>
       <details class="card androp" data-androp="load" ${g.openLoad ? 'open' : ''}><summary>Load a game or position · ${who()}, level ${lev()}</summary>
         <textarea data-an-text rows="3" placeholder="Paste a PGN, moves (e4 e5 Nf3) or a FEN" aria-label="PGN or FEN"></textarea>
-        <div class="anrow">${F() ? '' : `<select data-an-level aria-label="Level">${(ver === 'adam4' ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]).map(n => `<option value="${n}" ${n === level ? 'selected' : ''}>Level ${n}</option>`).join('')}</select>`}<button class="btn main" data-an="load">Load</button><button class="btn ghost" data-an="copy">Copy FEN</button></div></details></div>
+        <div class="anrow">${F() ? '' : `<select data-an-level aria-label="Level">${[1, 2, 3, 4].map(n => `<option value="${n}" ${n === level ? 'selected' : ''}>Level ${n}</option>`).join('')}</select>`}<button class="btn main" data-an="load">Load</button><button class="btn ghost" data-an="copy">Copy FEN</button></div></details></div>
     </div>`;
   }
+  /* The coach's answers redraw the page at any moment. That must not swallow a button that is being pressed, close a box
+   * that was just opened, or interrupt typing. */
+  let held = false, due = false;
+  document.addEventListener('pointerdown', e => { held = !!(main && main.contains(e.target)); }, true);
+  ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => setTimeout(() => { held = false; if (due) paint(); }, 50), true));
   function paint() {
     if (!on() || !main) return;
-    const y = scrollY, t = main.querySelector('[data-an-text]'), typed = t ? t.value : '';
+    if (held) { due = true; return; }
+    due = false;
+    const y = scrollY, t = main.querySelector('[data-an-text]'), typed = t ? t.value : '', at = t && document.activeElement === t ? [t.selectionStart, t.selectionEnd] : null;
+    main.querySelectorAll('[data-androp]').forEach(e => { G[e.dataset.androp === 'why' ? 'openWhy' : 'openLoad'] = e.open; });
     main.innerHTML = html();
-    if (typed) main.querySelector('[data-an-text]').value = typed;
+    const n = main.querySelector('[data-an-text]'); if (typed) n.value = typed;
+    if (at) { n.focus({ preventScroll: true }); n.setSelectionRange(...at); }
     const list = main.querySelector('.anmoves'), cur = list && list.querySelector('.on');
     if (cur) list.scrollTop = cur.offsetTop - list.offsetTop - 30;
     scrollTo(0, y);
@@ -162,7 +171,7 @@
     main.innerHTML = html(); look();
   }
   function click(e) {
-    const t = e.target.closest('button'); if (!t || !G) return;
+    held = false; const t = e.target.closest('button'); if (!t || !G) return;
     const d = t.dataset;
     if (d.sq) {
       const c = new Chess(G.fens[G.ply]), p = c.get(d.sq);
@@ -177,10 +186,10 @@
       const g = paste(main.querySelector('[data-an-text]').value);
       if (!g) { msg = 'That is not a PGN, move list or FEN I can read.'; return paint(); }
       main.querySelector('[data-an-text]').value = '';
-      G = make(g); msg = ''; paint(); look();
+      main.querySelector('[data-androp="load"]').open = false; G = make(g); msg = ''; paint(); look();
     }
   }
-  document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.androp; if (k && G) G[k === 'why' ? 'openWhy' : 'openLoad'] = e.target.open; }, true);
+  document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.androp; if (k && G && e.target.isConnected) G[k === 'why' ? 'openWhy' : 'openLoad'] = e.target.open; }, true);
   document.addEventListener('change', e => {
     if (!e.target.matches || !e.target.matches('[data-an-level]') || !G) return;
     level = +e.target.value; G.best = {}; G.verdict = {}; G.report = null; G.running++; paint(); look();

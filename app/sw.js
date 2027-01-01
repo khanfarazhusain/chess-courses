@@ -1,13 +1,13 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v401';
+const C = 'chess-course-v452';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'practice/practice.js', 'practice/rush.js', 'practice/practice.css', 'practice/chess.js', 'practice/course-ex.json', 'practice/themes.json', 'practice/tactics.json', 'practice/examples/M78.json',
   'practice/lichess/index.json', 'engines/engines.js', 'engines/more-engines.js', 'engines/engine-ui.js',
-  'study/study.js', 'study/analyze.js', 'study/board.js', 'ui.css', 'info.js', 'shell.js', 'shell.css', 'theme.css', 'pc.css', 'palette.js', 'study/study.css', 'study/data/meta.json', 'play/games.js', 'engines/adam2/adam-lessons.js',
+  'study/study.js', 'study/recent.js', 'study/lab.js', 'study/labs/index.json', 'study/labs/18215.json', 'study/analyze.js', 'study/board.js', 'ui.css', 'info.js', 'shell.js', 'shell.css', 'theme.css', 'pc.css', 'palette.js', 'study/study.css', 'study/data/meta.json', 'play/games.js', 'engines/adam2/adam-lessons.js',
   'play/play.js', 'play/play.css', 'play/coach.js', 'play/fhk-view.js', 'play/coach-pick.js', 'play/strip.js', 'play/coach-rules.js', 'play/coach.css', 'play/lichess.js', 'play/course-explain.js',
   // Calculate it step by step (the walkthroughs themselves, course/calc/U###.json, are saved with "Save the whole course offline")
   'learn/trainer.js', 'learn/trainer.css', 'learn/train/index.json', 'learn/repertoire.js', 'learn/repertoire/index.json', 'learn/repertoire/O01.json',
@@ -15,10 +15,12 @@ const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/ind
   'learn/adam-gen.js', 'learn/adam-basics.js', 'learn/adam-more.js', 'learn/adam-deep.js', 'learn/adam-plans.js', 'learn/adam-extra.js', 'learn/adam-round.js', 'learn/adam-skill.js', 'learn/adam-words.js', 'learn/adam-games.js', 'learn/adam-tips.js', 'learn/adam-live.js', 'learn/adam-course.js', 'learn/adam-course.css', 'learn/adam/course.json', 'learn/adam/rules.json', 'learn/adam/games.json', 'learn/adam/quiet.json', 'learn/adam/more.json', 'learn/adam/spots.json',
   'learn/calc-walk.js', 'learn/calc-walk.css', 'learn/walk.css', 'course/calc/index.json',
   // Adam, the built-in rule-based engine and coach (no download)
-  'engines/adam2/adam-engine.js', 'engines/adam2/adam-worker.js', 'engines/adam4/adam-worker.js', 'engines/adam4/adam-method.js', 'engines/adam4/adam-method-wasm.js', 'engines/adam2/adam-core.js', 'engines/adam2/adam-rules.js', 'engines/adam2/adam-book.js', 'engines/adam2/adam-motifs.js', 'engines/adam2/adam-search.js', 'engines/adam2/adam-search-wasm.js', 'engines/adam2/adam-weights.js', 'engines/adam2/adam-judgment.js', 'engines/adam2/adam.js',
+  'engines/adam2/adam-engine.js', 'engines/adam2/adam-worker.js', 'engines/adam2/adam-core.js', 'engines/adam2/adam-rules.js', 'engines/adam2/adam-book.js', 'engines/adam2/adam-motifs.js', 'engines/adam2/adam-search.js', 'engines/adam2/adam-search-wasm.js', 'engines/adam2/adam-weights.js', 'engines/adam2/adam-judgment.js', 'engines/adam2/adam.js',
   // FHK, the app's own engine with its neural network (no download; about 0.95 MB)
   ...['fhk-engine.js', 'me-worker.js', 'me-engine.js', 'me-explain.js', 'me-rules.js', 'fhk-wasm.js', 'fhk-analyze.js', 'fhk-coach.js', 'fhk-ideas.js', 'fhk-more.js', 'fhk-openings.js', 'fhk-verified.js', 'fhk.wasm', 'fhk-net.bin'].map(f => 'engines/fhk/' + f),
-  'board/board.js', 'board/board.css',
+  'board/board.js', 'board/board.css', 'board/calc.js', 'board/calc.css',
+  // Burger Technique: the course, its lab page and what the lessons need; the big puzzle files are saved when they are used
+  'calc/calc.js', 'calc/calc.css', ...[1, 3, 5, 7, 9, 11, 13, 15].map(p => `calc/data/p${p}.json`), 'burger-lab/', 'burger-mine/', 'burger/drills.json', 'burger/coursex.json', 'burger/endgames.json', ...['scan', 'patterns', 'burger', 'depth', 'cards', 'course', 'lab', 'upgrade', 'v4', 'mine', 'ladder', 'drills'].map(f => 'burger/' + f + '.js'), 'burger/burger.css', ...['index', 'examples', 'positions', 'depth', 'games', 'dreams', 'geo', 'quiet', 'themes', 'ladder'].map(f => 'burger/data/' + f + '.json'),
   // Puzzle Lab: its page, puzzles and saved results
   'puzzle-lab/', ...['tune', 'hidden', 'quiet', 'runs', 'before.tune', 'before.hidden', 'before.quiet', 'after.tune', 'after.hidden', 'after2.tune', 'after2.hidden', 'after2.quiet', 'after3.tune', 'after3.hidden', 'after3.quiet'].map(f => `puzzle-lab/${f}.json`),
   // board pieces: every 2D style and the 3D pieces

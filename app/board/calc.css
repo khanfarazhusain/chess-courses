@@ -1,0 +1,38 @@
+/* Calculation mode (board/calc.js): its button beside every board, and the window with the copy of the board */
+.cmbtn{border:0;border-radius:999px;padding:5px 11px;font:800 12.5px/1 var(--f-body,system-ui,sans-serif);white-space:nowrap;color:#5A3A00;background:#FFE9B8;box-shadow:inset 0 0 0 1.5px #E9B949;cursor:pointer}
+.bturn .cmbtn{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.bturn:has(.capbtn) .cmbtn{position:static;transform:none;order:-1}
+main .btn.cmin,.coach .btn.cmin{color:#5A3A00;background:#FFE9B8;box-shadow:inset 0 0 0 1.5px #E9B949;white-space:nowrap}
+.pbtns:has(.cmin){gap:4px}.pbtns:has(.cmin) .btn{padding-left:3px!important;padding-right:3px!important}
+.cmrow{display:flex;justify-content:flex-end;margin:6px 0 0}
+.cmopen{overflow:hidden}
+.cmov{--cs:var(--surface,var(--card,#fff));--cf:var(--fg,var(--ink,#1d1d25));--cm:var(--muted,var(--soft,#666));--ch:color-mix(in srgb,var(--cf) 14%,transparent);
+  position:fixed;inset:0;z-index:100000;overflow:auto;background:rgba(15,14,25,.72);color:var(--cf);font-family:var(--f-body,system-ui,sans-serif);overscroll-behavior:contain}
+.cmwin{box-sizing:border-box;width:100%;max-width:1040px;min-height:100%;margin:0 auto;padding:10px 12px calc(14px + env(safe-area-inset-bottom));background:var(--cs)}
+.cmhead{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cmhead b{display:block;font-size:16px}.cmhead small{display:block;color:var(--cm);font-size:12.5px;line-height:1.35}
+.cmbd{position:relative;width:100%;max-width:min(100%,calc(100vh - 300px));min-width:min(100%,280px);margin:0 auto;border:5px solid #E9A31B;border-radius:14px;box-sizing:border-box}
+.cmbd .board{border-radius:9px;touch-action:none;margin:0}
+.cmpromo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:6px;padding:8px;border-radius:14px;background:var(--cs);box-shadow:0 8px 30px rgba(0,0,0,.4);z-index:20}
+.cmpromo .pc{width:52px;height:52px;border:1.5px solid var(--ch);border-radius:10px;background-color:transparent;cursor:pointer}
+.cmghost{position:fixed;z-index:30;pointer-events:none;transform:translate(-50%,-50%) scale(1.15)}
+.cmside{margin-top:10px;min-width:0}
+.cmbtns{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:6px}
+.cmb{min-height:42px;padding:6px 12px;border:0;border-radius:12px;font:700 14px/1.2 var(--f-body,system-ui,sans-serif);color:var(--cf);background:color-mix(in srgb,var(--cf) 8%,var(--cs));box-shadow:inset 0 0 0 1.5px var(--ch);cursor:pointer;white-space:nowrap}
+.cmb:disabled{opacity:.4;cursor:default}
+.cmst{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;margin:10px 0;font-size:14.5px}.cmst small{color:var(--cm)}
+.cmlines{margin-bottom:10px}
+.cmline{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:12px;margin-bottom:6px;box-shadow:inset 0 0 0 1.5px var(--ch)}
+.cmline.on{box-shadow:inset 0 0 0 2px #E9A31B}
+.cmline>b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;color:#5A3A00;background:#FFE9B8}
+.cmline>div{flex:1;min-width:0;font-size:15px;line-height:1.7}.cmline i{font-style:normal;color:var(--cm);font-size:13px}
+.cmline div span{white-space:nowrap}
+.cmline div button{border:0;background:none;color:inherit;font:700 15px/1.3 var(--f-body,system-ui,sans-serif);padding:3px 5px;border-radius:7px;cursor:pointer}
+.cmline div button.on{background:#FFD980;color:#3b2700}
+.cmline small{display:block;color:var(--cm);font-size:12.5px;line-height:1.3}
+.cmx{flex:none;border:0;background:none;color:var(--cm);font-size:15px;padding:6px;min-height:0;cursor:pointer}
+.cmhint{margin:0 0 6px;color:var(--cm);font-size:13.5px;line-height:1.45}
+.cmnew{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;margin-bottom:8px;border-radius:12px;background:#FFE9B8;color:#3b2700;font-size:14px}
+.cmnew .cmb{background:#fff;color:#3b2700}
+@media (min-width:820px){.cmwin{padding:18px 22px}.cmmain{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:20px;align-items:start}
+  .cmbd{max-width:min(100%,calc(100vh - 110px))}.cmside{margin-top:0;max-height:calc(100vh - 110px);overflow:auto}}

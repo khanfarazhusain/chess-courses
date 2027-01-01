@@ -1,0 +1,36 @@
+name: Adam GM test
+# The measure for Adam 5.0: rapid-length games against Stockfish set to a fixed Elo, on 20 machines.
+# Runs when .github/adam-gm.txt changes: "<engine folder> <level> <games per machine> <time scale>". Small: 40 games per opponent..
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/project-thread-jtst6m']
+    paths: ['.github/adam-gm.txt']
+permissions:
+  contents: read
+  statuses: write      # the score so far is written on the commit while the games are still running
+jobs:
+  match:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        opp: [app/engines/adam2, "stockfish:3000"]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          read ENGINE LEVEL GAMES SCALE < .github/adam-gm.txt
+          N=$(basename "${{ matrix.opp }}" | tr ':' '-')
+          echo "N=$N" >> $GITHUB_ENV
+          F=$N-${{ matrix.shard }}.json
+          ( while sleep 90; do [ -f $F ] && gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="score $N ${{ matrix.shard }}" -f description="$(node -p "const r=require('./$F').res;[r.games,r.wins,r.draws,r.losses].join(' ')")" >/dev/null || true; done ) &
+          ADAM5_SCALE=$SCALE SHARD=${{ matrix.shard }} OUT=$N-${{ matrix.shard }}.json node app/engines/adam2/tools/match_adam.js $ENGINE ${{ matrix.opp }} $GAMES $LEVEL 2 2>/dev/null
+          gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="score $N ${{ matrix.shard }}" -f description="$(node -p "const r=require('./$F').res;[r.games,r.wins,r.draws,r.losses].join(' ')")" >/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: '${{ env.N }}-${{ matrix.shard }}', path: '*-${{ matrix.shard }}.json' }

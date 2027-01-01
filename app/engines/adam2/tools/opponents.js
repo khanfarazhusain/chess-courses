@@ -40,17 +40,17 @@ function network(file, model, args) {                                // the app'
   return async q => { await ready; return (await call({ type: 'move', ...args(q) })).bestmove; };
 }
 
-function fhk(time) {                                                  // the app's own worker (fhk/me-worker.js), its files read from disk
-  const dir = path.join(ENG, 'fhk');
+function own(folder, file, core, time) {                               // one of the app's own workers, its files read from disk
+  const dir = path.join(ENG, folder);
   let answer = null;
   global.self = global;
   global.importScripts = (...l) => l.forEach(f => vm.runInThisContext(fs.readFileSync(path.join(dir, f), 'utf8'), f));
   global.XMLHttpRequest = class { open(m, f) { this.f = f; } send() { const b = fs.readFileSync(path.join(dir, this.f)); this.response = b.buffer.slice(b.byteOffset, b.byteOffset + b.length); this.status = 200; } };
   global.postMessage = d => { answer = d; };
-  vm.runInThisContext(fs.readFileSync(path.join(dir, 'me-worker.js'), 'utf8'), 'me-worker.js');
+  vm.runInThisContext(fs.readFileSync(path.join(dir, file), 'utf8'), file);
   const call = msg => { global.onmessage({ data: msg }); if (!answer.ok) throw new Error(answer.error); return answer.result; };
-  if (call({ cmd: 'core' }) !== 'wasm-net') throw new Error('FHK runs without its network');
-  return async ({ fen, opts }) => call({ cmd: 'think', fen, fens: opts.fens, time }).bestmove;
+  if (call({ cmd: 'core' }) !== core) throw new Error(folder + ' does not run with its own core');
+  return async ({ fen, opts }) => call({ cmd: 'think', fen, fens: opts.fens, time, book: true }).bestmove;
 }
 
 function open(spec) {
@@ -70,7 +70,7 @@ function open(spec) {
   }
   if (name === 'lc0') return network('lc0-worker.js', path.join(ENG, 'lc0/t1-256x10-distilled-swa-2432500.onnx'), q => ({ fen: q.fen, history: q.opts.fens, nodes: +v || 50 }));
   if (name === 'dsc') return network('dsc-worker.js', path.join(ENG, 'dsc/dsc-23m-fen.fp16.onnx'), q => ({ fen: q.fen, history: q.opts.fens, whiteElo: +v || 2800, timeControl: 'classical' }));
-  if (name === 'fhk') return fhk(+v || 700);
+  if (name === 'fhk') return own('fhk', 'me-worker.js', 'wasm-net', +v || 700);
   if (name === 'ac91') return network('autocomplete-worker.js', process.env.AC91_MODEL, q => ({ moves: q.opts.moves, whiteElo: +v || 2500, timeControl: 'rapid' }));
   throw new Error('Unknown engine ' + spec);
 }

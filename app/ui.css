@@ -91,7 +91,7 @@ details.card.fold[open]>summary{margin-bottom:8px}
 .anboard .bturn{display:none}
 .anarrow{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;pointer-events:none;color:color-mix(in srgb,#1E9E5A var(--dk),#fff)}
 .anarrow line{stroke:currentColor;stroke-width:.15;opacity:.85}.anarrow path{fill:#1E9E5A}
-.annav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.annav{display:grid;grid-template-columns:repeat(5,1fr) 1.4fr;gap:5px}
 .an .annav .btn{min-height:30px;margin:0}
 .an .card p{margin:2px 0}
 .androp ul{margin:4px 0;padding-left:18px;font-size:13px}
@@ -168,6 +168,8 @@ details.card.fold[open]>summary{margin-bottom:8px}
 
 /* ---------- minimum heights: every control is one low line ---------- */
 main .btn,.pbar .lback,.play .lbtns button,.pbtns .btn{min-height:28px!important;padding:3px 10px!important;font-size:13px;border-radius:8px;line-height:1.2}
+/* button rows under a board: equal height, and the words fit on a phone */
+.pbtns{align-items:stretch}.pbtns .btn{padding:3px 4px!important;margin:0!important;white-space:nowrap}@media (max-width:400px){.pbtns .btn{font-size:12.5px!important;letter-spacing:-.01em}}
 main .btn:not(.ghost){box-shadow:0 2px 0 rgba(0,0,0,.2)}
 main select,main input:not([type=checkbox]):not([type=range]):not([type=file]),.nav input,.nav select,.popen{min-height:28px!important;height:28px;padding:2px 8px!important;font-size:13px!important;border-radius:8px!important;margin-bottom:0}
 main .seg,.play .seg,.lich .lseg,.prac .ptabs{padding:2px;border-radius:9px;gap:2px;margin-bottom:6px}
@@ -240,3 +242,20 @@ main .seg button,.lich .lseg button,.prac .ptabs button,.prac .seg.one button{mi
 .itext:not(.open){display:none!important}
 .ibtn{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;vertical-align:middle;border:1.5px solid var(--muted);border-radius:50%;background:none;color:var(--muted);font:italic 700 12px/1 Georgia,serif;cursor:pointer;flex:none}
 .ibtn[aria-expanded=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Learn page: the other courses folded in one card */
+.morec{padding:0;overflow:hidden}
+.morec>summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none}
+.morec>summary::-webkit-details-marker{display:none}
+.morec>summary b{white-space:nowrap}
+.morec>summary small{flex:1;color:var(--muted);font-size:12px;line-height:1.3}
+.morec>summary::after{content:'›';color:var(--muted);font-size:20px;line-height:1;transition:transform .15s}
+.morec[open]>summary::after{transform:rotate(90deg)}
+.morel{display:grid;gap:8px;padding:0 10px 10px}
+.morel .card{margin:0;box-shadow:none}
+/* phone: lesson names in the practice list stay whole */
+@media (max-width:899px){.prac .plrow{height:auto;min-height:40px;padding-block:7px}.prac .pltx{display:block;white-space:normal}.prac .pltx b{white-space:normal;line-height:1.25}.prac .pltx small{display:block;line-height:1.3}}
+/* lesson page buttons: text in the middle, both rows lined up */
+.lbtns .btn{display:flex!important;align-items:center;justify-content:center;margin:0!important;line-height:1.2!important;padding-block:0!important}
+.lbtns .snav{align-items:center}
+.scard .lbtns,.lbtns{margin-top:8px!important}

@@ -53,13 +53,16 @@ function weakIds() { return Object.keys(S.it).filter(k => S.it[k][4] >= 2 && S.i
 function dueTomorrow() { const t = dayNo() + 1; return Object.keys(S.it).filter(k => S.it[k][0] === t && cardKnown(k)).length; }
 
 /* ================= course data ================= */
-let IDX = null, ORDER = [], META = {}, IDX_ERR = false;
+/* ORDER: every lesson. MAIN: the main course. OPEN: the openings (parts 2-5), optional: study any, or none */
+let IDX = null, ORDER = [], MAIN = [], OPEN = [], META = {}, IDX_ERR = false;
 const LES = {}, ITEM = {};
 function loadIndex() {
   if (IDX) return Promise.resolve(IDX);
   return fetch('course/index.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
     IDX = j; ORDER = [];
     j.parts.forEach(p => p.lessons.forEach(l => { ORDER.push(l.id); META[l.id] = Object.assign({ part: p.n, partTitle: p.title, i: ORDER.length - 1 }, l); }));
+    OPEN = ORDER.filter(openPart); MAIN = ORDER.filter(U => !openPart(U));
+    [OPEN, MAIN].forEach(L => L.forEach((U, k) => { META[U].k = k; }));
     return j;
   }).catch(e => { IDX_ERR = true; throw e; });
 }
@@ -76,7 +79,9 @@ function loadLesson(U) {
 const lessonOf = id => id.split('.')[0];
 const LS = U => P.learn[U] || (P.learn[U] = {});
 const passed = U => !!(P.learn[U] && P.learn[U].pass);
-function curLesson() { return ORDER.find(U => !passed(U)) || null; }
+function curLesson() { return MAIN.find(U => !passed(U)) || null; }
+const trackOf = U => (openPart(U) ? OPEN : MAIN);
+const beside = (U, d) => trackOf(U)[META[U].k + d];   // the lesson before or after, in the same course
 function openPart(U) { const m = META[U]; return !!m && m.part >= 2 && m.part <= 5; }
 function midPart(U) { const m = META[U]; return !!m && m.part >= 6; }
 const boardOptPart = U => openPart(U) || midPart(U);
@@ -101,9 +106,9 @@ function starsOf(U) {
 }
 const m3ok = (m, tot) => m.m3 >= tot;
 function courseStats() {
-  let pass = 0; ORDER.forEach(U => { if (passed(U)) pass++; });
+  const n = L => L.filter(passed).length, pass = n(MAIN), open = n(OPEN);
   let solid = 0; for (const k in S.it) if (S.it[k][1] >= 21 && cardKnown(k)) solid++;
-  return { pass, total: ORDER.length, solid, cards: Object.keys(S.it).length };
+  return { pass, total: MAIN.length, open, openTotal: OPEN.length, all: pass + open, solid, cards: Object.keys(S.it).length };
 }
 
 /* ================= small text helpers ================= */
@@ -160,6 +165,13 @@ function playUci(B, uci) {
   delete B[a]; B[b] = uci[4] ? (p === p.toUpperCase() ? uci[4].toUpperCase() : uci[4]) : p;
   return B;
 }
+function afterUci(fen, u) {
+  const c = window.Chess && new Chess(), f = String(fen).trim().split(/\s+/), d = ['', 'w', '-', '-', '0', '1'].map((x, i) => f[i] || x);
+  if (c && c.load(d.join(' ')) && c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })) return c.fen();
+  const B = playUci(fenBoard(fen), u), rows = [];
+  for (let r = 8; r; r--) rows.push([...'abcdefgh'].map(x => B[x + r] || '1').join('').replace(/1+/g, m => m.length));
+  return `${rows.join('/')} ${d[1] === 'b' ? 'w' : 'b'} - - 0 1`;
+}
 function boardHTML(fen, o = {}) {
   const B = o.play ? playUci(fenBoard(fen), o.play) : fenBoard(fen), flip = !!o.flip, files = 'abcdefgh'; let h = '';
   // legal-move dots for the chosen piece (only when the FEN is a real position)
@@ -179,7 +191,9 @@ function boardHTML(fen, o = {}) {
   const sw = window.Board && !o.noswitch ? Board.switchHTML() : '';
   const opCls = o.opening ? ' opboard' + (boardTextOpacity <= 0 ? ' wkcap-off' : '') : '';
   const capBtn = o.opening ? capBtnHTML() : '';
-  return `<div class="bwrap${opCls}"><div class="board ${o.tap ? 'tap' : ''}" role="grid" aria-label="Chess board"${anim}>${h}</div><div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${o.label ? esc(o.label) : turn + ' to move'}${sw}${capBtn}</div></div>`;
+  // calculation mode (board/calc.js) gets the position that is shown: after o.play it is the other side's turn
+  const cm = window.Calc && !o.nocm ? Calc.btn(o.play ? afterUci(fen, o.play) : fen, flip) : '';
+  return `<div class="bwrap${opCls}">${o.above || ''}<div class="board ${o.tap ? 'tap' : ''}" role="grid" aria-label="Chess board"${anim}>${h}${o.inside || ''}</div><div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${o.label ? esc(o.label) : turn + ' to move'}${sw}${capBtn}${cm}</div></div>`;
 }
 
 const BOARD_NOTE = {
@@ -368,7 +382,7 @@ function walkBoard(st, forceFlip, opening) {
       const si = j % seq.length; j++;
       const [txt, sqs, aIdx, place0, sty, rs, long] = seq[si];
       const under = long && document.querySelector('.wktext .pstep');
-      if (under) under.textContent = long;
+      if (under) under.textContent = plainMaterial(long);
       if (isSteps && (si === 0 || rs === 'reset')) resetPcs(b);
       const place = isSteps ? (place0 || 'mid') : place0;
       const on = new Set(sqs);
@@ -400,6 +414,9 @@ function walkBoard(st, forceFlip, opening) {
           c.querySelector('[data-wkstep="-1"]').disabled = j <= 1;
           c.querySelector('[data-wkstep="1"]').disabled = j >= seq.length;
           c.querySelector('.wkcount').textContent = `${j} / ${seq.length}`;
+          /* the big button under the text stays quiet until the last step of the board */
+          const go = document.querySelector('.snav [data-act=fwd]'), end = j >= seq.length;
+          if (go) { go.classList.toggle('main', end); go.classList.toggle('ghost', !end); go.textContent = end ? 'Next' : 'Skip this board'; }
         }
       };
       WK_ANIM = setTimeout(() => { tickS(); WK_MANUAL.show(); }, 40);
@@ -478,7 +495,7 @@ function walkBoard(st, forceFlip, opening) {
   const capBtn = opening ? capBtnHTML() : '';
   return `<div class="bwrap wkwrap${opCls}"><div class="board wkboard${full ? ' wklabfull' : ''}" role="img" aria-label="${esc(st.h)}"${st.anim ? ' data-wkanim="1"' : ''}>${h}${st.anim ? '<span class="wkanim"></span>' : st.cap ? `<span class="wkanim">${esc(st.cap)}</span>` : ''}${arrows ? `<svg class="lparrows" viewBox="0 0 8 8" aria-hidden="true">${arrows}</svg>` : ''}</div>` +
     (st.anim && st.anim.manual ? `<div class="wkmanual"><button class="btn ghost" data-wkstep="-1" disabled>‹ Back</button><span class="wkcount"></span><button class="btn main" data-wkstep="1">Next step ›</button></div>` : '') +
-    `<div class="bturn"><i class="${flip ? 'tb' : 'tw'}"></i>${flip ? 'Black' : 'White'} side at the bottom${sw}${capBtn}</div></div>`;
+    `<div class="bturn"><i class="${flip ? 'tb' : 'tw'}"></i>${flip ? 'Black' : 'White'} side at the bottom${sw}${capBtn}${window.Calc ? Calc.btn(st.fen, flip) : ''}</div></div>`;
 }
 function placeCaps() {
   document.querySelectorAll('.wkboard').forEach(b => {
@@ -725,7 +742,7 @@ function studyStepHTML() {
       return h + '</section>';
     }
     h += `${step}${walkBoard(w, openFlip(ST.U), boardOptPart(ST.U))}
-      <div class="wktext"><h2 class="stitle">${esc(w.h)}</h2></div>
+      <div class="wktext"><h2 class="stitle">${esc(w.h)}</h2>${w.anim && w.anim.manual ? '<p class="plead"><b class="pstep"></b></p>' : ''}</div>
       ${nav}`;
     return h + '</section>';
   } else if (s.t === 'intro') {
@@ -794,10 +811,10 @@ function studyStepHTML() {
     else h += `<p class="center muted">You need ${PASS_PCT}% to pass the lesson. Review the theory, then try the quiz again.</p><div class="snav"><a class="btn ghost" href="#learn/${ST.U}/read">Read the theory again</a><button class="btn main" data-act="qretry">Try the quiz again</button></div>`;
     return h + '</section>';
   } else if (s.t === 'done') {
-    const nc = cardCount(ST.U), pi = META[ST.U].i, nu = ORDER[pi + 1];
+    const nc = cardCount(ST.U), nu = beside(ST.U, 1), basicsEnd = META[ST.U].part === 1 && nu && META[nu].part !== 1;
     h += `<div class="donebig">🏆</div><h2 class="stitle center">Lesson passed!</h2><p class="center muted">${nc === 1 ? 'This card is now in your revision. It comes back tomorrow, then after 3 days, then later and later.' : `All ${nc} cards from this lesson are now in your revision. They come back tomorrow, then after 3 days, then later and later.`}</p>
       <button class="btn ghost wide" data-practise="${ST.U}">🎯 Practise this idea with puzzles</button>
-      <div class="snav"><button class="btn ghost" data-act="exit">Back to the course</button>${nu ? `<a class="btn main" href="#learn/${nu}/study">Next lesson →</a>` : '<span></span>'}</div>`;
+      <div class="snav"><button class="btn ghost" data-act="exit">Back to the course</button>${nu ? `<a class="btn main" href="#learn/${nu}/study">Next lesson →</a>` : '<span></span>'}</div>${basicsEnd ? `<p class="center">Basics finished! Next is <b>${esc(META[nu].partTitle)}</b>. Openings are optional: learn one or two now, later, or none.</p><a class="btn ghost wide" href="#learn" onclick="showOpenings()">♞ Choose an opening</a>` : ''}`;
     return h + '</section>';
   }
   h += `<div class="snav">${i > 0 ? '<button class="btn ghost" data-act="back">Back</button>' : '<span></span>'}<button class="btn main" data-act="fwd">${s.t === 'intro' ? 'Start' : 'Next'}</button></div>`;
@@ -967,10 +984,22 @@ function rebuildStudyOrder(walkH) {
   const j = !cur ? -1 : cur.t === 'walk' ? steps.findIndex(x => x.t === 'walk' && ((wl[x.i] && wl[x.i].h) || '') === (walkH || '')) : steps.findIndex(x => key(x) === k);
   ST.steps = steps; ST.i = j >= 0 ? j : Math.min(ST.i, steps.length - 1); Q = null; ST.exQ = null;
 }
+/* Learn page with the opening phase chosen */
+function showOpenings() { ST = null; Q = null; learnSection = 'opening'; learnPart = 2; }
+let moreOpen = false;
+function moreCourses(on) { moreOpen = on; }
+/* "You are -3 in material" in words a new player knows; the numbers in the lesson files stay as they are */
+function plainMaterial(t) {
+  const pts = n => `${n} point${n === 1 ? '' : 's'}`, like = { 1: 'a pawn', 2: 'two pawns', 3: 'a knight or a bishop', 5: 'a rook', 9: 'a queen' };
+  const side = n => (n ? `${pts(Math.abs(n))} ${n < 0 ? 'behind' : 'ahead'}` : 'level');
+  return String(t || '')
+    .replace(/You are ([+-]\d+) in material\./g, (m, n) => `You are ${side(+n)} in material${like[Math.abs(n)] ? `, as much as ${like[Math.abs(n)]}` : ''}.`)
+    .replace(/Material went from ([+-]\d+) to ([+-]\d+) for you \(look for a take-back\)\./g, (m, a, b) => `Material: you were ${side(+a)}, now you are ${side(+b)}. Check if he can take back.`);
+}
 function learnHome() {
   const cur = curLesson(), cs = courseStats(), due = dueIds().length, weak = weakIds().length;
   if (!IDX.parts.length) return emptyCard('📚', 'No lessons yet', 'This course is empty. Add your parts and lessons to course/index.json.');
-  const curI = cur ? META[cur].i : ORDER.length;
+  const curI = cur ? META[cur].k : MAIN.length;
   const gloss = learnPart === 'glossary';
   const basicsPart = IDX.parts.find(p => p.n === 1) || IDX.parts[0];
   const openingParts = IDX.parts.filter(p => p.n >= 2 && p.n <= 5);
@@ -985,23 +1014,26 @@ function learnHome() {
   if (section === 'endgame' && !(part >= 15)) part = endParts.length ? endParts[0].n : null;
   const passedIn = p => p.lessons.filter(l => passed(l.id)).length;
   const pct = Math.round(100 * cs.pass / cs.total);
-  let h = `<section class="feat rev"><div class="frow"><div><b>🔁 Today's revision</b><small>${due ? `${due} cards due, mixed from all your lessons` : cs.cards ? `All done for today. Tomorrow: ${dueTomorrow()} cards.` : 'Pass your first lesson and its points start coming back here.'}</small></div><span class="fnum">${due}</span></div>
+  const rev = `<section class="feat rev"><div class="frow"><div><b>🔁 Today's revision</b><small>${due ? `${due} cards due, mixed from all your lessons` : cs.cards ? `All done for today. Tomorrow: ${dueTomorrow()} cards.` : 'Pass your first lesson and its points start coming back here.'}</small></div><span class="fnum">${due}</span></div>
     ${due ? `<button class="btn light" data-review="due">Start revision</button>` : ''}${weak ? `<button class="btn light2" data-review="weak">Weak points (${weak})</button>` : ''}</section>`;
+  let h = '';
   if (cur) {
     const L = P.learn[cur] || {}, m = META[cur];
     h += `<section class="lnow"><div class="lnow-top"><span class="lnum">${curI + 1}</span><div style="min-width:0"><small class="muted">Lesson ${curI + 1} / ${cs.total} · Part ${m.part}</small><b>${esc(m.title)}</b></div></div>
       <div class="pct"><div class="bar"><i style="width:${pct}%"></i></div><b>${pct}%</b></div><span class="ptext">${cs.pass}/${cs.total} lessons passed · ${fmt(cs.solid)} cards solid</span>
       <button class="btn main wide" data-study="${cur}">${L.pos ? 'Continue lesson' : 'Start lesson'}</button>${L.pos ? `<button class="btn ghost wide" data-restart="${cur}">Restart lesson</button>` : ''}</section>`;
-  } else h += `<section class="lnow"><b>🎉 Every lesson passed!</b><span class="ptext">Keep the daily revision going so nothing is forgotten.</span></section>`;
+  } else h += `<section class="lnow"><b>🎉 Main course finished!</b><span class="ptext">The openings are open for you whenever you like. Keep the daily revision going so nothing is forgotten.</span></section>`;
+  h += rev;
   if (section !== 'opening' && window.Trainer) h += Trainer.card(false);
-  if (window.AdamCourse) h += AdamCourse.card();
+  const more = [window.AdamCourse, window.BurgerCourse, window.CalcCourse].filter(Boolean).map(c => c.card()).join('');
+  if (more) h += `<details class="card morec"${moreOpen ? ' open' : ''} ontoggle="moreCourses(this.open)"><summary><b>More courses</b><small>Learn like Adam, Burger Technique, How to Calculate</small></summary><div class="morel">${more}</div></details>`;
   const openTotal = openingParts.reduce((n, p) => n + p.lessons.length, 0);
   const openPassed = openingParts.reduce((n, p) => n + passedIn(p), 0);
   const midTotal = middleParts.reduce((n, p) => n + p.lessons.length, 0);
   const midPassed = middleParts.reduce((n, p) => n + passedIn(p), 0);
   h += `<div class="sects" role="tablist" aria-label="Course sections">
     <button role="tab" class="${section === 'basics' ? 'on' : ''}" aria-selected="${section === 'basics'}" data-section="basics"><b>♟ Basics of Chess</b><small>${passedIn(basicsPart)}/${basicsPart.lessons.length} lessons</small></button>
-    ${openingParts.length ? `<button role="tab" class="${section === 'opening' ? 'on' : ''}" aria-selected="${section === 'opening'}" data-section="opening"><b>♞ Opening Phase</b><small>${openPassed}/${openTotal} lessons</small></button>` : ''}
+    ${openingParts.length ? `<button role="tab" class="${section === 'opening' ? 'on' : ''}" aria-selected="${section === 'opening'}" data-section="opening"><b>♞ Opening Phase</b><small>Optional · ${openPassed}/${openTotal}</small></button>` : ''}
     <button role="tab" class="${section === 'middlegame' ? 'on' : ''}" aria-selected="${section === 'middlegame'}" data-section="middlegame"><b>♜ Middlegame Phase</b><small>${midPassed}/${midTotal} lessons</small></button>
     ${endParts.length ? `<button role="tab" class="${section === 'endgame' ? 'on' : ''}" aria-selected="${section === 'endgame'}" data-section="endgame"><b>♔ Endgame Phase</b><small>${endParts.reduce((n, p) => n + passedIn(p), 0)}/${endParts.reduce((n, p) => n + p.lessons.length, 0)} lessons</small></button>` : ''}
   </div>`;
@@ -1013,17 +1045,18 @@ function learnHome() {
       const ls = p.lessons, d = passedIn(p);
       return `<button role="tab" class="${p.n === part ? 'on' : ''}" aria-selected="${p.n === part}" data-part="${p.n}"><b>${esc(p.title)}</b><small>${d}/${ls.length}</small></button>`; }).join('')}</div>`;
     if (section === 'opening') {
+      h += '<div class="opnote small">Openings are optional. Learn the ones you want, in any order. They do not hold up the main course.</div>';
       if (window.Trainer) h += Trainer.card(true);
       if (window.Repertoire) h += Repertoire.card();
       h += openingBar();
-      if (openColor !== 'all') h += `<p class="opnote muted small">${openColor === 'white' ? "White's plans and White-to-move tasks come first." : "Black's plans and Black-to-move tasks come first."} Board: ${boardView === 'black' ? 'Black' : 'White'} at bottom.</p>`;
+      if (openColor !== 'all') h += `<div class="opnote muted small">${openColor === 'white' ? "White's plans and White-to-move tasks come first." : "Black's plans and Black-to-move tasks come first."} Board: ${boardView === 'black' ? 'Black' : 'White'} at bottom.</div>`;
     }
   }
   if (section === 'middlegame' && !middleParts.length) return h + emptyCard('♜', 'Middlegame Phase', 'New lessons for this phase will be added soon.');
   const P0 = IDX.parts.find(p => p.n === part);
   if (!P0 || !P0.lessons.length) return h + emptyCard('♟', 'No lessons yet', 'New lessons for this part will be added soon.');
-  const first = META[P0.lessons[0].id].i;
-  const rel = curI - first;
+  const first = META[P0.lessons[0].id].k;
+  const rel = openPart(P0.lessons[0].id) ? -1 : curI - first;
   const always = part >= 2 && part <= 5;
   if (always) {
     learnPartList = P0.lessons;
@@ -1032,7 +1065,7 @@ function learnHome() {
       (learnListOpen ? `<div class="llist" id="llist">${rows}</div>` : '');
   }
   const g = { ic: ['', '♟', '♚', '⚖️', '⚔️', '💥', '🚀', '🧮', '♞', '🧱', '🛡', '🗺', '🏁', '🧠', '♔', '♜', '♝', '🔁', '✅'][part] || '📘', title: `Part ${part}: ${P0.title}`, sub: `Lessons ${first + 1}-${first + P0.lessons.length}`, cls: ['', '', 'c2', 'c3', 'c4', 'c5', 'c6'][part % 7], levels: P0.lessons.map(l => ({ id: l.id, title: l.title })) };
-  h += `<p class="muted lhint">${always ? '🔓 All lessons in this part are open. Search or open List all to jump to any lesson.' : '👇 Tap a lesson to open it'}</p>` + pathHTML([g], starsOf, rel < 0 ? -1 : rel, !!P.unlockAll || always);
+  h += `<p class="muted lhint">${always ? '🔓 All lessons in this part are open. Search or open List all to jump to any lesson.' : '👇 Tap a lesson to open it'}</p>` + pathHTML([g], starsOf, rel < 0 ? -1 : rel, !!P.unlockAll || always || midPart(P0.lessons[0].id));
   return h;
 }
 /* Glossary: every term of the course in one readable list (not a lesson: no study steps, quiz or cards). */
@@ -1128,8 +1161,8 @@ function lessonPage(U) {
   h += `<a class="btn ghost" href="#learn/${U}/read">Read the whole lesson</a>${window.Trainer ? Trainer.button(U) : ''}</div>`;
   const lv = m.lv || [];
   if (lv.length) h += `<div class="lvsel"><b>Choose a level</b><div class="lvbtns">${lv.map((t, i) => ok ? `<a class="lvbtn" href="#learn/${U}/level/${i + 1}"><span>${esc(t)}</span></a>` : `<span class="lvbtn off"><span>${esc(t)}</span></span>`).join('')}</div></div>`;
-  const pi = m.i, pu = ORDER[pi - 1], nu = ORDER[pi + 1];
-  h += `<div class="lbtns"><div class="snav">${pu ? `<a class="btn ghost" href="#learn/${pu}">← Previous lesson</a>` : '<span></span>'}${nu ? (unlocked(nu) ? `<a class="btn main" href="#learn/${nu}">Next lesson →</a>` : `<button class="btn ghost" disabled>Next lesson 🔒</button>`) : '<span></span>'}</div></div></section>`;
+  const pu = beside(U, -1), nu = beside(U, 1);
+  h += `<div class="lbtns"><div class="snav">${pu ? `<a class="btn ghost" href="#learn/${pu}">← Previous</a>` : '<span></span>'}${nu ? (unlocked(nu) ? `<a class="btn main" href="#learn/${nu}">Next lesson →</a>` : `<button class="btn ghost" disabled>Next lesson 🔒</button>`) : '<span></span>'}</div></div></section>`;
   return h;
 }
 function popupHTML(U) {
@@ -1242,8 +1275,8 @@ function readerPage(U) {
       else if (it.k === 'para') h += `<p>${md(it.x)}</p>`;
     });
   });
-  const pi = META[U].i, pu = ORDER[pi - 1], nu = ORDER[pi + 1];
-  h += `<div class="snav">${pu ? `<a class="btn ghost" href="#learn/${pu}/read">← Previous lesson</a>` : '<span></span>'}${nu ? `<a class="btn main" href="#learn/${nu}/read">Next lesson →</a>` : '<span></span>'}</div>`;
+  const pu = beside(U, -1), nu = beside(U, 1);
+  h += `<div class="snav">${pu ? `<a class="btn ghost" href="#learn/${pu}/read">← Previous</a>` : '<span></span>'}${nu ? `<a class="btn main" href="#learn/${nu}/read">Next lesson →</a>` : '<span></span>'}</div>`;
   return h + `</article>`;
 }
 
@@ -1255,6 +1288,8 @@ function vLearn() {
   if (r[0] === 'trainer') { Trainer.view(r.slice(1)); return; }
   if (r[0] === 'repertoire') { Repertoire.view(r.slice(1)); return; }
   if (r[0] === 'adam') { AdamCourse.view(r.slice(1)); return; }
+  if (r[0] === 'burger') { BurgerCourse.view(r.slice(1)); return; }
+  if (r[0] === 'calc') { CalcCourse.view(r.slice(1)); return; }
   if (r[0] === 'review') {
     if (!RV) { location.hash = '#learn'; return; }
     main.innerHTML = wrapH(reviewHTML()); return;
@@ -1297,6 +1332,8 @@ function learnClick(e) {
   if (learnRoute[0] === 'trainer') return Trainer.click(e);
   if (learnRoute[0] === 'repertoire') return Repertoire.click(e);
   if (learnRoute[0] === 'adam') return AdamCourse.click(e);
+  if (learnRoute[0] === 'burger') return BurgerCourse.click(e);
+  if (learnRoute[0] === 'calc') return CalcCourse.click(e);
   if (learnRoute[0] === 'review' && reviewClick(t)) return true;
   if (learnRoute[1] === 'study' && ST && studyClick(t)) return true;
   const of = t.closest('[data-ofilter]');
@@ -1356,10 +1393,10 @@ function learnClick(e) {
 
 /* badges for the course (added to the list in app.js) */
 const COURSE_BADGES = [
-  { id: 'lesson-1', ic: '📗', name: 'First lesson', how: 'Pass your first lesson.', ok: () => courseStats().pass >= 1 },
-  { id: 'lessons-10', ic: '📚', name: '10 lessons', how: 'Pass 10 lessons.', ok: () => courseStats().pass >= 10 },
-  { id: 'lessons-50', ic: '🎓', name: '50 lessons', how: 'Pass 50 lessons.', ok: () => courseStats().pass >= 50 },
-  { id: 'lessons-all', ic: '👑', name: 'Whole course', how: 'Pass every lesson in the course.', ok: () => ORDER.length && courseStats().pass >= ORDER.length },
+  { id: 'lesson-1', ic: '📗', name: 'First lesson', how: 'Pass your first lesson.', ok: () => courseStats().all >= 1 },
+  { id: 'lessons-10', ic: '📚', name: '10 lessons', how: 'Pass 10 lessons.', ok: () => courseStats().all >= 10 },
+  { id: 'lessons-50', ic: '🎓', name: '50 lessons', how: 'Pass 50 lessons.', ok: () => courseStats().all >= 50 },
+  { id: 'lessons-all', ic: '👑', name: 'Whole course', how: 'Pass every lesson of the main course. Openings are extra.', ok: () => MAIN.length && courseStats().pass >= MAIN.length },
   { id: 'reviews-100', ic: '🔁', name: '100 reviews', how: 'Answer 100 revision cards.', ok: () => S.n.rev >= 100 },
   { id: 'reviews-1000', ic: '♻️', name: '1,000 reviews', how: 'Answer 1,000 revision cards.', ok: () => S.n.rev >= 1000 },
   { id: 'solid-100', ic: '🧠', name: '100 solid', how: 'Make 100 cards solid (3 weeks+ in memory).', ok: () => courseStats().solid >= 100 },
