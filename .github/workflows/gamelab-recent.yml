@@ -1,16 +1,38 @@
 name: New big tournament games with Game Lab
-# Every 3 hours: finds the finished games of big tournaments on lichess.org (the app's own study/recent.js), lets Stockfish and the generator explain
+# About every 3 hours: finds the finished games of big tournaments on lichess.org (the app's own study/recent.js), lets Stockfish and the generator explain
 # every move, and saves app/study/recent/ in main. FARAZ allowed these commits to main on 2027-01-01; only files in app/study/recent/ are saved.
 # GitHub runs a schedule only from the default branch of the repository.
 on:
   workflow_dispatch:
+  # GitHub delays or drops scheduled starts, so there are more starts than needed: twice an hour, and every change of main.
+  # The job "due" lets one through only when the last real check is 2 hours 45 minutes old.
   schedule:
-    - cron: '17 */3 * * *'
+    - cron: '13,43 * * * *'
+  push:
+    branches: [main]
 permissions:
   contents: write
+  actions: read
 concurrency: gamelab-recent
 jobs:
+  due:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: { go: '${{ steps.t.outputs.go }}' }
+    steps:
+      - id: t
+        env: { GH_TOKEN: '${{ github.token }}', R: 'repos/${{ github.repository }}/actions' }
+        run: |
+          go=1; old=$(date -u -d '165 minutes ago' +%FT%TZ)
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
+            for i in $(gh api "$R/workflows/gamelab-recent.yml/runs?status=success&created=>$old&per_page=30" --jq '.workflow_runs[].id'); do
+              n=$(gh api "$R/runs/$i/jobs" --jq '[.jobs[]|select(.name=="games" and .conclusion=="success")]|length'); if [ "$n" -gt 0 ]; then go=0; break; fi
+            done
+          fi
+          echo "go=$go" | tee -a $GITHUB_OUTPUT
   games:
+    needs: due
+    if: needs.due.outputs.go == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     steps:
