@@ -814,7 +814,7 @@ function studyStepHTML() {
     const nc = cardCount(ST.U), nu = beside(ST.U, 1), basicsEnd = META[ST.U].part === 1 && nu && META[nu].part !== 1;
     h += `<div class="donebig">🏆</div><h2 class="stitle center">Lesson passed!</h2><p class="center muted">${nc === 1 ? 'This card is now in your revision. It comes back tomorrow, then after 3 days, then later and later.' : `All ${nc} cards from this lesson are now in your revision. They come back tomorrow, then after 3 days, then later and later.`}</p>
       <button class="btn ghost wide" data-practise="${ST.U}">🎯 Practise this idea with puzzles</button>
-      <div class="snav"><button class="btn ghost" data-act="exit">Back to the course</button>${nu ? `<a class="btn main" href="#learn/${nu}/study">Next lesson →</a>` : '<span></span>'}</div>${basicsEnd ? `<p class="center muted">Basics finished! Next is <b>${esc(META[nu].partTitle)}</b>. Openings are optional: learn one or two now, later, or none.</p><a class="btn ghost wide" href="#learn" onclick="showOpenings()">♞ Choose an opening</a>` : ''}`;
+      <div class="snav"><button class="btn ghost" data-act="exit">Back to the course</button>${nu ? `<a class="btn main" href="#learn/${nu}/study">Next lesson →</a>` : '<span></span>'}</div>${basicsEnd ? `<p class="center">Basics finished! Next is <b>${esc(META[nu].partTitle)}</b>. Openings are optional: learn one or two now, later, or none.</p><a class="btn ghost wide" href="#learn" onclick="showOpenings()">♞ Choose an opening</a>` : ''}`;
     return h + '</section>';
   }
   h += `<div class="snav">${i > 0 ? '<button class="btn ghost" data-act="back">Back</button>' : '<span></span>'}<button class="btn main" data-act="fwd">${s.t === 'intro' ? 'Start' : 'Next'}</button></div>`;
@@ -1045,7 +1045,7 @@ function learnHome() {
       const ls = p.lessons, d = passedIn(p);
       return `<button role="tab" class="${p.n === part ? 'on' : ''}" aria-selected="${p.n === part}" data-part="${p.n}"><b>${esc(p.title)}</b><small>${d}/${ls.length}</small></button>`; }).join('')}</div>`;
     if (section === 'opening') {
-      h += '<p class="opnote muted small">Openings are optional. Learn the ones you want, in any order. They do not hold up the main course.</p>';
+      h += '<p class="opnote small">Openings are optional. Learn the ones you want, in any order. They do not hold up the main course.</p>';
       if (window.Trainer) h += Trainer.card(true);
       if (window.Repertoire) h += Repertoire.card();
       h += openingBar();
