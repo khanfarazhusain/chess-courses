@@ -1,10 +1,11 @@
 /* The app frame: one top bar (back + page name), a phone bar with five places, a PC side menu with groups. */
 (function () {
   const main = document.getElementById('main'), top = document.querySelector('.top .wrap'), chips = document.getElementById('chips');
-  const I = { home: '🏠', learn: '🎓', practice: '🎯', play: '♞', more: '☰', analyze: '🔍', games: '📚', gm: '📖', board: '♟', lab: '🧪', burger: '🔬', calc: '🧮', settings: '⚙' };
+  const I = { home: '🏠', learn: '🎓', practice: '🎯', play: '♞', more: '☰', analyze: '🔍', games: '📚', gm: '📖', board: '♟', lab: '🧪', burger: '🔬', calc: '🧮', olab: '📗', mlab: '⚔️', elab: '👑', settings: '⚙' };
   /* id, name, where it goes, shown on the phone bar */
   const GROUPS = [
     ['Train', [['home', 'Home', 'home', 1], ['learn', 'Learn', 'learn', 1], ['practice', 'Practice', 'practice', 1], ['lab', 'Puzzle Lab', 'puzzle-lab/'], ['burger', 'Burger Lab', 'burger-lab/'], ['calc', 'Calc Lab', 'learn/calc/lab']]],
+    ['Game labs', [['olab', 'Opening Lab', 'study/lab/open'], ['mlab', 'Middlegame Lab', 'study/lab/mid'], ['elab', 'Endgame Lab', 'study/lab/end']]],
     ['Play', [['play', 'Play', 'play', 1], ['games', 'My games', 'games']]],
     ['Study', [['analyze', 'Analyze', 'study/analyze/now'], ['board', 'Free board', 'study/board'], ['gm', 'Library', 'study']]],
     ['', [['settings', 'Settings', 'settings']]],
@@ -43,7 +44,7 @@
   const NAMES = { home: 'Home', learn: 'Learn', practice: 'Practice', study: 'Library', play: 'Play', settings: 'Settings' };
   const BACK = '.stback, .btn.back, button.pmodes, .lhead [data-l=back], .phead > .btn:first-child';
   function sync() {
-    const [t = 'home', sub] = location.hash.slice(1).split('/'), page = NAMES[t] ? t : 'home';
+    const [t = 'home', sub, lab = '', , topic] = location.hash.slice(1).split('/'), page = NAMES[t] ? t : 'home';
     document.body.dataset.page = page;
     const games = !!main.querySelector('.gtabs');
     const h = main.querySelector('.lhead h2, .phead h2') || main.querySelector('.pltitle, .thero h1');
@@ -54,7 +55,7 @@
     back.hidden = !target;
     const dup = main.querySelector('.stack > h2');
     if (dup && /^Study/.test(dup.textContent)) dup.classList.add('sh-gone');
-    const at = games ? 'games' : page === 'study' ? (sub === 'analyze' ? 'analyze' : sub === 'board' ? 'board' : 'gm') : page;
+    const at = games ? 'games' : page === 'study' ? (sub === 'lab' && /^(open$|o[OSG]\d)/.test(lab) ? 'olab' : sub === 'lab' && (/^(end$|t[a-z])/.test(lab) || (topic && window.MidLab && MidLab.home(topic) === 'end')) ? 'elab' : sub === 'lab' && (lab === 'mid' || topic) ? 'mlab' : sub === 'analyze' ? 'analyze' : sub === 'board' ? 'board' : 'gm') : page;
     nav.querySelectorAll('button[data-id]').forEach(b => b.classList.toggle('on', b.dataset.id === at));
     const m = nav.querySelector('.more'); m.classList.toggle('on', !nav.querySelector('button.p.on:not(.more)'));
   }
