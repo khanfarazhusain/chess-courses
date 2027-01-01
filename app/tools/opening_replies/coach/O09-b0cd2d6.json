@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "His queen in the centre, your knight pinned",
+  "line": "e4 e5 Nf3 Nc6 c3 d5 exd5 Qxd5 d4 Bg4",
+  "marks": [
+   "d5",
+   "d4",
+   "g4",
+   "f3",
+   "e5"
+  ],
+  "p": [
+   "Black answered at once in the centre. His queen on d5 is hard to chase: your own pawn stands on c3, so Nc3 is not possible.",
+   "He pins your knight on f3 and attacks d4 a third time. You must break the pin before anything else.",
+   "The engine calls it equal, with a tiny plus for him. So play simple moves."
+  ]
+ },
+ "you": [
+  [
+   "Be2",
+   "Unpins the knight and prepares castling."
+  ],
+  [
+   "O-O",
+   "The king goes away and the rook comes to e1 or d1."
+  ],
+  [
+   "h3",
+   "Ask the bishop. After ...Bh5 it cannot go back to e6."
+  ],
+  [
+   "cxd4 after ...exd4",
+   "Take with the pawn. Then c3 is free for your knight, which attacks the queen."
+  ],
+  [
+   "Nc3",
+   "With time on the queen. This is the reward."
+  ]
+ ],
+ "them": [
+  [
+   "...O-O-O",
+   "He presses d4 with the rook. Castle yourself and open the c-file against his king."
+  ],
+  [
+   "...e4",
+   "He pushes the knight. Go to e5 or d2 with an attack on his bishop."
+  ],
+  [
+   "...Bxf3",
+   "He gives a bishop to win d4. Take with the bishop: it hits his queen."
+  ]
+ ],
+ "breaks": [
+  [
+   "c4",
+   "To chase the queen when d4 is guarded.",
+   "Not when d4 then falls."
+  ],
+  [
+   "d5",
+   "After Nc3, to win space with time.",
+   "Not while his rook stands on d8 and wins the pawn."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on e2 then f3",
+   "Against d5 and b7."
+  ],
+  [
+   "Knight on c3",
+   "After cxd4 it hits the queen."
+  ],
+  [
+   "Queen on b3 or a4",
+   "She attacks b7 or the knight on c6 when his king is long."
+  ]
+ ],
+ "bad": [
+  "The knight on b1",
+  "c3 blocks it until you trade on d4. Nbd2 is too slow here."
+ ],
+ "trades": [
+  [
+   "good",
+   "The light bishops",
+   "His queen loses her helper and d4 is safer."
+  ],
+  [
+   "bad",
+   "Queens when he is ahead in development",
+   "Then d4 or e5 falls easily."
+  ]
+ ],
+ "slips": [
+  [
+   "Qb3 at once",
+   "...Bxf3 and your pawns are broken or b7 costs too much time."
+  ],
+  [
+   "dxe5",
+   "The queen trade on d1 leaves your king without castling."
+  ]
+ ],
+ "end": "Equal. An isolated pawn on d4 is fine with pieces on the board, weak when they are gone."
+}

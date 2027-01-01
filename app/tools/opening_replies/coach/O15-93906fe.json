@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The Karlsbad pawns with changed colours",
+  "line": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6 Ngf3 Bxf3 Nxf3 Bd6",
+  "marks": [
+   "d5",
+   "d4",
+   "b5",
+   "c3",
+   "d6"
+  ],
+  "p": [
+   "The structure is known from the Queen's Gambit: your pawn is on d5, his on d4 and c3, and you have the half-open c-file.",
+   "Your plan is the minority attack: two pawns go against three and leave him with a weak one.",
+   "The dark bishops will be traded, and that helps you: there is less to attack your king."
+  ]
+ },
+ "you": [
+  [
+   "...Qxd6 after Bxd6",
+   "Take with the queen. She looks at h2 and holds e5."
+  ],
+  [
+   "...O-O",
+   "Safe and quick."
+  ],
+  [
+   "...Rab8 and ...b5",
+   "The start of the minority attack."
+  ],
+  [
+   "...b4",
+   "Breaks the pawn on c3. Then c3 or d4 becomes a weakness."
+  ],
+  [
+   "...Na5 and ...Nc4",
+   "When b5 supports it."
+  ]
+ ],
+ "them": [
+  [
+   "Qc2",
+   "Looks at h7. Keep the knight on f6 or play ...g6."
+  ],
+  [
+   "Re1 and Ne5",
+   "He attacks on the king's side with a knight on e5. Trade it or chase it with ...Nd7."
+  ],
+  [
+   "f4",
+   "He holds e5. Then e4 is a home for your knight."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5 and ...b4",
+   "After castling with the rook on b8.",
+   "Not when a3 and axb4 opens the a-file against you first."
+  ],
+  [
+   "...e5",
+   "When all centre squares are guarded.",
+   "Not when d5 becomes weak and alone."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on d6 or c7",
+   "Centre and king."
+  ],
+  [
+   "Rooks on b8 and c8",
+   "Behind the attack."
+  ],
+  [
+   "Knight on c6 then a5",
+   "Towards c4."
+  ]
+ ],
+ "bad": [
+  "The knight on c6",
+  "It stands in front of the c-file. Move it to a5 when the rook is there."
+ ],
+ "trades": [
+  [
+   "good",
+   "Dark bishops",
+   "They are traded, and his attack is smaller."
+  ],
+  [
+   "bad",
+   "Your last knight for his bishop on d3 when his knight sits on e5",
+   "The knight then rules."
+  ]
+ ],
+ "slips": [
+  [
+   "Any other move than ...Qxd6",
+   "You must take back now."
+  ],
+  [
+   "Attacking on the king's side",
+   "Your pawns stand for the other side."
+  ]
+ ],
+ "end": "Good for you: after ...b4 his pawn on c3 or d4 is a target for the rooks."
+}

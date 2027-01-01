@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A pawn on d5 for quick pieces",
+  "line": "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5 Nxe5 Nd7 Nxd7 Bxd7 O-O Bd6 c4 c6 cxd5 cxd5",
+  "marks": [
+   "d5",
+   "e4",
+   "d6",
+   "h2",
+   "c3"
+  ],
+  "p": [
+   "Both centres are open. White has just traded on d5 and will attack that pawn with Nc3 and Qh5.",
+   "You may give the pawn. Your bishops on d6 and d7 then point at his king and your rooks take the open files.",
+   "Theory calls it balanced. The engine gives you even a small plus when you castle now."
+  ]
+ },
+ "you": [
+  [
+   "...Nxc3 after Nc3",
+   "Trade your attacked knight. His pawn on c3 stands on your open file."
+  ],
+  [
+   "...O-O",
+   "The king leaves the e-file, the rook enters it."
+  ],
+  [
+   "...g6 after Qh5",
+   "Guards h7 with time. He takes on d5, and you have play for the pawn."
+  ],
+  [
+   "...Qc7 or ...Qh4",
+   "Attacks h2 and c3, or the king."
+  ],
+  [
+   "...Be6 and ...Rac8",
+   "Hit the weak pawn on c3 and the light squares."
+  ]
+ ],
+ "them": [
+  [
+   "Qh5",
+   "He threatens h7 and d5 together. ...g6 answers one, activity the other."
+  ],
+  [
+   "h4",
+   "He wants to open your king. Keep the queens near, or trade them."
+  ],
+  [
+   "Bg5 or Bh6",
+   "He puts a bishop on the dark squares around your king. Your bishop on d6 must watch e5 and f8."
+  ]
+ ],
+ "breaks": [
+  [
+   "...f5",
+   "To hold a knight on e4.",
+   "Not when e5 and e6 then become homes for his pieces."
+  ],
+  [
+   "...h5",
+   "To stop his h-pawn when your king stands on g7.",
+   "Not with his bishop on d3 and queen near g6."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d6",
+   "Against h2."
+  ],
+  [
+   "Bishop on e6 or c6",
+   "On the long light squares."
+  ],
+  [
+   "Rooks on c8 and e8",
+   "Against c3 and on the open file."
+  ]
+ ],
+ "bad": [
+  "The pawn on d5",
+  "Alone and attacked twice. Do not chain your pieces to it, let it go for activity."
+ ],
+ "trades": [
+  [
+   "good",
+   "The knight on e4 for his on c3",
+   "A weak pawn appears in his camp."
+  ],
+  [
+   "bad",
+   "The dark bishop",
+   "Then h2 is safe and your king is not."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nf6 to save d5",
+   "Passive. White takes the initiative for free."
+  ],
+  [
+   "Winning the pawn on c3 too early",
+   "Your queen on c3 is far away while his is near your king."
+  ]
+ ],
+ "end": "With two bishops and c3 as a target you hold or press, also a pawn down."
+}

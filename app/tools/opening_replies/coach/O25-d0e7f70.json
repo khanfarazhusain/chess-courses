@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Chigorin with a healthy centre",
+  "line": "d4 d5 c4 Nc6 Nf3 e6 e3 Nf6 Nc3 Bd6 Bd3 O-O O-O Re8",
+  "marks": [
+   "e5",
+   "d5",
+   "c4",
+   "c6",
+   "e8"
+  ],
+  "p": [
+   "Your knight stands in front of the c-pawn, so your break is ...e5, not ...c5. All pieces are ready for it.",
+   "White wants e4 himself. The one who pushes first gets the better game.",
+   "He has a small plus because of space."
+  ]
+ },
+ "you": [
+  [
+   "...dxc4 and ...e5",
+   "First trade, then push. His bishop loses a move."
+  ],
+  [
+   "...e5",
+   "Opens the e-file for your rook."
+  ],
+  [
+   "...h6",
+   "Keeps Ng5 and Bg5 away."
+  ],
+  [
+   "...Bg4",
+   "After ...e5 the bishop is free and pins f3."
+  ],
+  [
+   "...Bf8",
+   "If c5 chases it: your rook then helps ...e5."
+  ]
+ ],
+ "them": [
+  [
+   "e4",
+   "He gets there first. Trade on e4 and push ...e5 at once."
+  ],
+  [
+   "c5",
+   "He takes space. ...Bf8 and then ...e5."
+  ],
+  [
+   "Nb5",
+   "He trades your dark bishop. ...Bf8 or let him, when ...e5 follows."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "After ...dxc4.",
+   "Not when Ng5 hits f7 with profit: ...Rf8 or ...h6 should be ready."
+  ],
+  [
+   "...b6",
+   "To bring the bishop to b7.",
+   "Not when e4 follows with force."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e8",
+   "Behind the break."
+  ],
+  [
+   "Knight on c6",
+   "Against d4 and e5."
+  ],
+  [
+   "Bishop on g4",
+   "After ...e5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "...e5 opens it. That is the reason for the whole plan."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on g4 for the knight on f3",
+   "d4 and e5 are weaker."
+  ],
+  [
+   "bad",
+   "The dark bishop for a knight when ...e5 is not yet played",
+   "Your break loses its support."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting with ...a6 and ...h6 both",
+   "One is enough, then push."
+  ],
+  [
+   "...b6",
+   "e4 and your pieces are tight."
+  ]
+ ],
+ "end": "Equal after the centre is traded. The knight on c6 is then a good piece."
+}

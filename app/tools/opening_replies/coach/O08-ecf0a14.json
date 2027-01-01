@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The gambit after the calm answer",
+  "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5 Be7 Bf4 d6 Nxd4 O-O Nb5 Nxd5 exd5 Ne5",
+  "marks": [
+   "d5",
+   "b5",
+   "e5",
+   "d6",
+   "f4"
+  ],
+  "p": [
+   "Your knight jumped to d5 and was traded. Now a pawn stands on d5. It takes c6 and e6 from Black.",
+   "You are not a pawn down, but your king is still on e1 and two of your pieces are on adventures on b5 and f4.",
+   "Black has easy moves. He is a little better if you do not develop now."
+  ]
+ },
+ "you": [
+  [
+   "Be2",
+   "Develop and castle. That is more urgent than anything else."
+  ],
+  [
+   "Bg3",
+   "After ...Ng6 the bishop goes back and still looks at d6."
+  ],
+  [
+   "O-O",
+   "Then the e-file is yours to fight for."
+  ],
+  [
+   "Nd4",
+   "After ...a6 the knight returns to the centre and watches f5 and c6."
+  ],
+  [
+   "Qd2 and Bf3",
+   "Guard d5 and connect the rooks."
+  ]
+ ],
+ "them": [
+  [
+   "...Ng6",
+   "He hits the bishop on f4. Choose g3: on e3 it blocks your e-file."
+  ],
+  [
+   "...a6 and ...Bf6",
+   "He takes b2 in view. c3 closes the diagonal."
+  ],
+  [
+   "...Re8 and ...Bf5",
+   "He takes the e-file and looks at c2. Castle before he does it."
+  ]
+ ],
+ "breaks": [
+  [
+   "c4",
+   "Makes d5 strong and takes space.",
+   "Not when the knight on b5 then cannot go back."
+  ],
+  [
+   "f4",
+   "When your dark bishop has left f4 and his knight sits on e5.",
+   "Not while your king is on e1."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on f3",
+   "It guards d5."
+  ],
+  [
+   "Knight on d4",
+   "Against f5 and c6."
+  ],
+  [
+   "Rook on e1",
+   "On the open file after castling."
+  ]
+ ],
+ "bad": [
+  "The knight on b5",
+  "It looks at c7, but he guards that. Bring it back before it has no square."
+ ],
+ "trades": [
+  [
+   "good",
+   "Dark bishops",
+   "d6 stays weak for him."
+  ],
+  [
+   "bad",
+   "The light bishop for a knight",
+   "d5 loses its guard."
+  ]
+ ],
+ "slips": [
+  [
+   "Going for c7 with both pieces",
+   "One defender is enough for him and your king pays."
+  ],
+  [
+   "Long castling by habit",
+   "His bishop on f6 then points at b2."
+  ]
+ ],
+ "end": "Equal to slightly worse. Your space with d5 helps if the king is safe."
+}

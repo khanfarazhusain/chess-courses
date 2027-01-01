@@ -1,0 +1,103 @@
+{
+ "pos": {
+  "t": "Queens off, nothing to fear",
+  "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Qe2 Qe7 d3 Nf6",
+  "marks": [
+   "e7",
+   "e2",
+   "d6",
+   "f6",
+   "c6"
+  ],
+  "p": [
+   "White chose the quietest way. The queens stand opposite each other on the e-file and soon leave the board.",
+   "The pawns are the same except his d3 and your d6. Nobody has a weakness.",
+   "White plays this line for a draw or for small tricks. You can play for more by being more active."
+  ]
+ },
+ "you": [
+  [
+   "...Nc6",
+   "Develops and looks at d4 and b4."
+  ],
+  [
+   "...Qxe2+",
+   "Trade when he takes back with the bishop. That bishop then stands on a modest square."
+  ],
+  [
+   "...Be7 and ...O-O",
+   "If queens are off, castle short. The rook comes to e8."
+  ],
+  [
+   "...d5",
+   "Takes the centre that he did not want."
+  ],
+  [
+   "...Bd7 or ...Bf5 and ...O-O-O",
+   "If he keeps queens on and castles long."
+  ]
+ ],
+ "them": [
+  [
+   "Nc3, Be3 and O-O-O",
+   "The more active plan. Answer with ...d5 and ...Bf5, and castle long as well."
+  ],
+  [
+   "Bg5",
+   "He wants to break your pawns on f6. Trade the queens first, then ...Be7."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "Almost always good here.",
+   "Not when your queen on e7 then hangs to a pin by his rook with the king still on e8."
+  ],
+  [
+   "...c5",
+   "Later, to take d4 from his knight.",
+   "Not when the pawn on d6 becomes weak on the open file."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c6",
+   "Centre first."
+  ],
+  [
+   "Bishop on e7",
+   "Breaks the pin on f6."
+  ],
+  [
+   "Rook on e8",
+   "On the open file as soon as the queens are gone."
+  ]
+ ],
+ "bad": [
+  "The queen on e7",
+  "She blocks the bishop on f8. Trade her or move her before you can castle."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "Your development gets easy."
+  ],
+  [
+   "bad",
+   "Your knight on f6 for his bishop with broken pawns",
+   "Then he has the better endgame."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing for a fast win",
+   "There is nothing to attack yet. Improve pieces."
+  ],
+  [
+   "...Bg4 and ...Bxf3",
+   "It gives him two bishops and, after gxf3, an open file for the rook."
+  ]
+ ],
+ "end": "Equal. The side whose king comes first to the centre has the easier game."
+}

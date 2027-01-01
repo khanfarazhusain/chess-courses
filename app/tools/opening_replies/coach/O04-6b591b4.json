@@ -1,0 +1,108 @@
+{
+ "pos": {
+  "t": "The Berlin Wall",
+  "line": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5",
+  "marks": [
+   "e5",
+   "f5",
+   "e8",
+   "c6",
+   "f4"
+  ],
+  "p": [
+   "The queens are gone and Black cannot castle. You have four pawns against three on the king's side, his extra pawn is doubled on the c-file.",
+   "Your pawn on e5 takes space, but it also gives him the square f5. His pieces build a wall there.",
+   "You have a small and lasting plus. Nothing happens fast. Most master games end in a draw, so use the position to learn patience."
+  ]
+ },
+ "you": [
+  [
+   "Ne2 and Nf4 or Ng3",
+   "Attack the knight on f5. When it goes, your pawns can move."
+  ],
+  [
+   "Rd1",
+   "The rook takes the open file before he does."
+  ],
+  [
+   "Bf4 or Bg5",
+   "The bishop leaves the back row. On f4 it guards e5."
+  ],
+  [
+   "g4",
+   "Pushes the knight from f5. After ...h5 prepare it with Kg2 and a rook behind it."
+  ],
+  [
+   "f4 and f5",
+   "The real plan with all pawns. It needs the knight away from f5."
+  ]
+ ],
+ "them": [
+  [
+   "...h5 and ...h4",
+   "He stops g4. Your knight then finds g5 or f4."
+  ],
+  [
+   "...Be6, ...Bd5 or ...Be7",
+   "He brings out the bishops and walks with the king to c8. Trade one bishop if you can."
+  ]
+ ],
+ "breaks": [
+  [
+   "g4",
+   "When h5 can be answered with a rook on the h-file or the knight is pinned.",
+   "Not if ...hxg4 opens the h-file for his rook with profit."
+  ],
+  [
+   "e6",
+   "To break his pawns, when he must take with the f-pawn.",
+   "Not if he simply blocks with the bishop."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on f4 or g5",
+   "It hits e6, h5 and f7."
+  ],
+  [
+   "Rook on d1",
+   "On the open file."
+  ],
+  [
+   "Bishop on f4",
+   "The guard of e5."
+  ]
+ ],
+ "bad": [
+  "The pawn on e5",
+  "It stands on a dark square and only pieces guard it. Before each move ask if he can attack it twice."
+ ],
+ "trades": [
+  [
+   "good",
+   "A pair of bishops",
+   "His main asset is gone."
+  ],
+  [
+   "good",
+   "Your knight for his on f5",
+   "The road for the f-pawn opens."
+  ],
+  [
+   "bad",
+   "The dark bishop for the knight on f5 without need",
+   "The dark squares then belong to his bishop."
+  ]
+ ],
+ "slips": [
+  [
+   "Attacking like in a middlegame",
+   "There are no queens. Only slow, useful moves help."
+  ],
+  [
+   "Pushing f4 too early",
+   "Then your bishop on c1 is locked in and the knight on f5 jumps to e3."
+  ]
+ ],
+ "end": "You are already there. The pure pawn endgame is winning for you, so look for trades."
+}

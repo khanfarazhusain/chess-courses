@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Cambridge Springs: the trap is gone, now the centre",
+  "line": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 Nd2 Bb4 Qc2 O-O Be2 e5 O-O exd4 Nb3 Qb6",
+  "marks": [
+   "d4",
+   "b6",
+   "c3",
+   "c4",
+   "b4"
+  ],
+  "p": [
+   "You survived the pin on c3 and the attack on g5. His queen has gone back to b6.",
+   "The centre opens: you take on d4 and get an active game with an isolated pawn or a pair of bishops.",
+   "You have a small plus. His queen can be chased."
+  ]
+ },
+ "you": [
+  [
+   "exd4",
+   "Opens the e-file and the dark bishop on c1-h6."
+  ],
+  [
+   "Bxc4 after ...dxc4",
+   "Both bishops look at his king."
+  ],
+  [
+   "Nd2 or Ne4",
+   "The knights come to the centre."
+  ],
+  [
+   "h3",
+   "Takes g4 from his knight."
+  ],
+  [
+   "Rad1 and Rfe1",
+   "Behind the d-pawn and on the e-file."
+  ]
+ ],
+ "them": [
+  [
+   "...dxc4",
+   "He makes your d-pawn alone. Then play with pieces, not with the pawn."
+  ],
+  [
+   "...Bd6 and ...Qc7",
+   "He looks at h2. h3 and Kh1 are enough."
+  ],
+  [
+   "...Bxc3",
+   "He breaks your pawns but gives the dark squares: a3 is a fine place for your bishop."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "After development, to trade the isolated pawn or to open e6.",
+   "Not when it is only lost."
+  ],
+  [
+   "f4",
+   "To fight for e5.",
+   "Not when the line from b6 to g1 is open."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on c4",
+   "Against f7."
+  ],
+  [
+   "Knight on e4",
+   "Against f6 and d6."
+  ],
+  [
+   "Rook on e1",
+   "On the open file."
+  ]
+ ],
+ "bad": [
+  "The knight on b3",
+  "It was useful, now it stands aside. d2 and then f3 or e4."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your dark bishop for the knight on f6 only when his king then opens",
+   "Otherwise keep the pair."
+  ],
+  [
+   "bad",
+   "All knights",
+   "Then d4 is weak."
+  ]
+ ],
+ "slips": [
+  [
+   "Taking twice on f6 by habit",
+   "...Nxf6 develops him."
+  ],
+  [
+   "Forgetting c4",
+   "Until Bxc4 is played this pawn hangs."
+  ]
+ ],
+ "end": "Two bishops or the e-file help you. Without pieces d4 needs care."
+}

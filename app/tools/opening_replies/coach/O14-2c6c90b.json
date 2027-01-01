@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "No knight, no bishop pair, sharp pawns",
+  "line": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Bb4 e5 h6 Bd2 Bxc3 bxc3 Ne4 Qg4 g6 Bd3 Nxd2 Kxd2 c5",
+  "marks": [
+   "c5",
+   "d4",
+   "g4",
+   "c3",
+   "f5"
+  ],
+  "p": [
+   "You traded your dark bishop and your e4 knight for his knight and his dark bishop. His king stands on d2 and cannot castle.",
+   "His c-pawns are doubled. Your king's side is weak on the dark squares: f6 and h6.",
+   "You want to close the centre on your terms and use the queen's side. He attacks with the h-pawn."
+  ]
+ },
+ "you": [
+  [
+   "...Nc6",
+   "Develop against d4 and e5."
+  ],
+  [
+   "...Qe7 or ...Kf8",
+   "Guard f6 and the h-pawn. Your king often stays on f8 or goes long."
+  ],
+  [
+   "...c4",
+   "Chase the bishop from d3 when it attacks g6. It closes the c-file, so choose the moment."
+  ],
+  [
+   "...Bd7 and ...O-O-O",
+   "The king goes away from his pawns."
+  ],
+  [
+   "...Qa5",
+   "Pressure on c3 and his king."
+  ]
+ ],
+ "them": [
+  [
+   "h4 and h5",
+   "He opens the line to g6. Answer ...g5, which keeps it closed."
+  ],
+  [
+   "Qf4 and Nf3",
+   "He looks at f6 and f7. Keep a guard there: queen on e7 or knight on c6 to d8."
+  ],
+  [
+   "Rb1",
+   "He attacks b7. ...b6 or ...Qc7 is enough."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c4",
+   "When it wins time on the bishop.",
+   "Not when you want to attack d4 on the c-file."
+  ],
+  [
+   "...f5 or ...f6",
+   "To fight for g6 and e5.",
+   "Not while g6 falls after exf6."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c6",
+   "The classic place."
+  ],
+  [
+   "Queen on e7 or a5",
+   "Defence or attack, know which you need."
+  ],
+  [
+   "King on c8",
+   "Long castling after ...Bd7."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "Locked again. ...b6 and ...Ba6 trade it well."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "His attack is gone, his c-pawns are weak, your structure is healthy."
+  ],
+  [
+   "bad",
+   "Your light bishop for a knight if he keeps the bishop on d3",
+   "Your g6 and h7 suffer."
+  ]
+ ],
+ "slips": [
+  [
+   "...cxd4 too early",
+   "It repairs his pawns and opens the c-file for his rook."
+  ],
+  [
+   "...h5",
+   "g5 then belongs to him for the whole game."
+  ]
+ ],
+ "end": "Without queens you are fine or better: c3, c2 and a2 are weak."
+}

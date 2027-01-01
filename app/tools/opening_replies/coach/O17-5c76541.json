@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "You invite d5",
+  "line": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O Nc6",
+  "marks": [
+   "d5",
+   "e5",
+   "c6",
+   "e6",
+   "d4"
+  ],
+  "p": [
+   "Your knight on c6 asks: what will you do with the centre? White plays d5 and your knight goes back. He wins space, you win targets.",
+   "His pawn on d5 opens the long diagonal for your bishop on g7. It also gives you something to hit.",
+   "White is somewhat better because of space. Your plan must be to trade or break his centre."
+  ]
+ },
+ "you": [
+  [
+   "...Nb8 after d5",
+   "It sounds strange but it is right. The knight comes again via d7 or a6 to c5."
+  ],
+  [
+   "...c6 or ...e6",
+   "Attack d5. Open the e-file or the c-file."
+  ],
+  [
+   "...a5",
+   "Before ...Na6-c5, so that b4 is not possible."
+  ],
+  [
+   "...Re8",
+   "After ...e6 and the trade on d5."
+  ],
+  [
+   "...Bg4",
+   "Trade it for the knight on f3, you have less room."
+  ]
+ ],
+ "them": [
+  [
+   "h3",
+   "He takes g4 away from the bishop. Use d7 and hit the centre."
+  ],
+  [
+   "Be3 and Qd2",
+   "He plans Bh6. Play ...Re8 and, if you like, keep the bishop on h8."
+  ],
+  [
+   "a4 and Nd4",
+   "He takes more space. ...c5 or ...Nc5 stops him."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e6",
+   "When you can take on d5 with a pawn or open the e-file.",
+   "Not when dxe6 leaves d6 weak with no activity."
+  ],
+  [
+   "...c6",
+   "With ...Qb6 or ...Qa5 next.",
+   "Not if dxc6 bxc6 and e5 breaks you."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c5",
+   "Against e4 and d3."
+  ],
+  [
+   "Bishop on g7",
+   "Open diagonal."
+  ],
+  [
+   "Rook on e8",
+   "Opposite e4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "It waits. g4 for a trade is its best career."
+ ],
+ "trades": [
+  [
+   "good",
+   "Any one pair of minor pieces",
+   "With less space each trade is a relief."
+  ],
+  [
+   "bad",
+   "The dark bishop",
+   "The long diagonal is your only open line."
+  ]
+ ],
+ "slips": [
+  [
+   "...Na5",
+   "b4 and the knight has a bad time."
+  ],
+  [
+   "...Nb4",
+   "a3 and it goes back with a loss of time."
+  ]
+ ],
+ "end": "Slightly worse because of space. A knight on c5 against a bad bishop behind e4 and d5 is good for you."
+}

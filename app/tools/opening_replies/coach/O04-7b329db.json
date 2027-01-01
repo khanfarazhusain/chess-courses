@@ -1,0 +1,108 @@
+{
+ "pos": {
+  "t": "Four against three on the king's side",
+  "line": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Qxd4",
+  "marks": [
+   "d4",
+   "e4",
+   "c7",
+   "c6",
+   "f6"
+  ],
+  "p": [
+   "Queens will come off now: 7...Qxd4 8.Nxd4. This is what you wanted when you gave the bishop.",
+   "Count the pawns. On the king's side you have four against three. On the other side Black has four against three, but his c-pawns are doubled and cannot make a passed pawn alone.",
+   "Black has the two bishops. So the position must stay closed enough that they do not run wild."
+  ]
+ },
+ "you": [
+  [
+   "Nxd4",
+   "Take back with the knight, in the centre."
+  ],
+  [
+   "Be3 and Nd2",
+   "Develop calmly. The knight on d2 looks at c4 and f3."
+  ],
+  [
+   "Rad1 and Rfe1",
+   "Rooks to the open d-file and behind the e-pawn."
+  ],
+  [
+   "f4 and e5",
+   "Later, with the king near: this is how the majority makes a passed pawn."
+  ],
+  [
+   "a4",
+   "Stops ...b5 and fixes a weak spot on b6."
+  ]
+ ],
+ "them": [
+  [
+   "...Bd7 and ...O-O-O",
+   "He gets a good square for his king. Do not hurry, your plan works against any king."
+  ],
+  [
+   "...c5 and ...b6",
+   "He chases your knight and frees the bishop. Go to e2 or b3, and remember that d5 is then a free square for your knights."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When f4 guards it and his pieces cannot block on e6.",
+   "Not too early: a pawn stuck on e5 gives him the square f5."
+  ],
+  [
+   "f4",
+   "After your pieces are developed.",
+   "Not when the e4 pawn then hangs to a rook on e8."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d4, then e2 or b3",
+   "Central, until he chases it."
+  ],
+  [
+   "Rooks on d1 and e1",
+   "The only open files."
+  ],
+  [
+   "King on f2",
+   "In this endgame the king is a strong piece. Bring it forward."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "It has to do alone what his two bishops do. Keep the pawns off dark squares if you can."
+ ],
+ "trades": [
+  [
+   "good",
+   "One pair of bishops",
+   "His pair of bishops is his only compensation. After the trade your pawns decide."
+  ],
+  [
+   "good",
+   "All pieces",
+   "The pure pawn endgame with four against three is winning for you."
+  ],
+  [
+   "bad",
+   "Your knight for nothing in return",
+   "Two bishops against bishop and nothing else become strong."
+  ]
+ ],
+ "slips": [
+  [
+   "Keeping the queens",
+   "After Qxd4 do not avoid the trade. That was the plan."
+  ],
+  [
+   "Running with pawns on the queen's side",
+   "There he has more pawns. Play only a4 there."
+  ]
+ ],
+ "end": "This whole line is the endgame. Learn one thing: king, f4, e5, and the passed e-pawn."
+}

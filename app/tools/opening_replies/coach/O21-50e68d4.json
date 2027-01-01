@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The Karlsbad structure, you choose the plan",
+  "line": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nge2 Re8",
+  "marks": [
+   "d4",
+   "d5",
+   "c6",
+   "b5",
+   "e4"
+  ],
+  "p": [
+   "You traded on d5. Now you have the half-open c-file and he has the half-open e-file. This structure lives for the whole game.",
+   "With the knight on e2 you can choose between two big plans: f3 and e4 in the centre, or b4 and b5 on the queen's side.",
+   "You have a small lasting plus. He has no easy break."
+  ]
+ },
+ "you": [
+  [
+   "O-O and Qc2",
+   "Look at h7 and prepare both plans."
+  ],
+  [
+   "f3",
+   "Prepares e4. Your knight on e2 guards d4 and e3 during this plan."
+  ],
+  [
+   "Rad1 and e4",
+   "Push when it is guarded enough. Then your centre rolls."
+  ],
+  [
+   "Rab1, b4 and b5",
+   "The minority attack against c6, if you prefer calm."
+  ],
+  [
+   "Ng3 and Nf5",
+   "More pieces to the king."
+  ]
+ ],
+ "them": [
+  [
+   "...Nf8 and ...Ne6",
+   "He guards h7 and hits d4. Keep e3 guarded before you push."
+  ],
+  [
+   "...c5",
+   "He opens the centre. Take it: then d5 is alone."
+  ],
+  [
+   "...Nh5",
+   "He trades the dark bishops. That is fine for you, c6 and d6 get weaker."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "With f3, a rook on d1 or e1 and d4 guarded.",
+   "Not when ...dxe4 fxe4 and ...c5 breaks you."
+  ],
+  [
+   "b5",
+   "After b4, with a rook behind it.",
+   "Not if ...c5 answers in one move."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d3",
+   "Against h7."
+  ],
+  [
+   "Knight on e2",
+   "Behind the centre, towards g3."
+  ],
+  [
+   "Queen on c2",
+   "Both sides of the board."
+  ]
+ ],
+ "bad": [
+  "The bishop on g5",
+  "After ...h6 go to h4, then f2 is its home when f3 is played."
+ ],
+ "trades": [
+  [
+   "good",
+   "Dark bishops",
+   "His dark squares around c5 and d6 become weak."
+  ],
+  [
+   "bad",
+   "The bishop on d3 for his on f5 when you plan an attack",
+   "Your best attacker is gone."
+  ]
+ ],
+ "slips": [
+  [
+   "e4 too early",
+   "One unprepared push and d4 is weak for ever."
+  ],
+  [
+   "Mixing both plans",
+   "Choose one and put all pieces behind it."
+  ]
+ ],
+ "end": "If you got b5 in, his c6 is a target for the rooks. Good for you."
+}

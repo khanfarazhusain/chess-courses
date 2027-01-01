@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Open files before he castles",
+  "line": "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Ne4 Qe2 f5 exf6 d5 Nbd2 Bf5",
+  "marks": [
+   "e4",
+   "f6",
+   "d4",
+   "f5",
+   "e2"
+  ],
+  "p": [
+   "Your queen and his king stand on the same file. His knight on e4 is pinned in practice: when it moves, your queen gives check.",
+   "He has given you the e-file but has strong pieces on e4 and f5 and a pawn on d4.",
+   "You are equal or a little better if you go straight into the trades."
+  ]
+ },
+ "you": [
+  [
+   "Nxe4",
+   "Take the knight now. After ...dxe4 his king stays in the middle."
+  ],
+  [
+   "Nxd4",
+   "Win back the pawn. After the trade on d4 his centre is gone."
+  ],
+  [
+   "fxg7",
+   "The little pawn breaks his king's side."
+  ],
+  [
+   "cxd4",
+   "Take back and you have a passed or strong d-pawn."
+  ],
+  [
+   "Qxe4+",
+   "Collect the last pawn with check when his bishop moved."
+  ]
+ ],
+ "them": [
+  [
+   "...d3",
+   "He can close the diagonal and hit the queen. Go to e3 or d1 and the pawn on d3 is weak."
+  ],
+  [
+   "...Qxf6",
+   "He takes back and is well developed. Then hurry with the trade on d4 and f3."
+  ],
+  [
+   "...Qd5 or ...O-O-O",
+   "He uses the d-file. Your king should leave e1 by Be3 and long castling."
+  ]
+ ],
+ "breaks": [
+  [
+   "f3",
+   "To chase the knight on e4 once and for all.",
+   "Not when ...Qh4+ comes with the knight on g3."
+  ],
+  [
+   "g4",
+   "When his bishop on f5 is overloaded with guarding e4.",
+   "Not if it only opens your king."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on e2",
+   "On the file of his king."
+  ],
+  [
+   "Knight on d4",
+   "After the trade it hits f5 and c6."
+  ],
+  [
+   "Bishop on b5 or g2",
+   "Against c6, or against e4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "The knight on d2 blocks it. That is one more reason to trade on e4."
+ ],
+ "trades": [
+  [
+   "good",
+   "Knights on e4",
+   "Your attack on the e-file becomes real."
+  ],
+  [
+   "bad",
+   "Queens, before the pawn is back",
+   "Then you have only a pawn less."
+  ]
+ ],
+ "slips": [
+  [
+   "Castling long with the knight pinned",
+   "...dxc3 opens the b-file and the diagonal to b2."
+  ],
+  [
+   "Waiting",
+   "He castles next move and all threats on the e-file are gone."
+  ]
+ ],
+ "end": "Equal. Your pawn on d4 against his on e4: the side whose pawn is blocked is worse."
+}

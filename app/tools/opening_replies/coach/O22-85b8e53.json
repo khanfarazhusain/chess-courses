@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "You gave a bishop and got the h-file",
+  "line": "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6 Nxg6 hxg6 Bd3 Nbd7 O-O Bd6",
+  "marks": [
+   "g6",
+   "h2",
+   "e5",
+   "d6",
+   "c4"
+  ],
+  "p": [
+   "White spent time to take your bishop on g6. He has two bishops. You have a compact structure and a half-open h-file.",
+   "Your bishop on d6 already looks at h2. So he has to play g3.",
+   "The game is equal. Your break is ...e5."
+  ]
+ },
+ "you": [
+  [
+   "...e5",
+   "The central break. It makes the knight on d7 and the bishop on d6 strong."
+  ],
+  [
+   "...dxc4 first",
+   "Win a move: his bishop moved already to d3."
+  ],
+  [
+   "...Qe7",
+   "Supports ...e5 and allows both castles."
+  ],
+  [
+   "...Kf8 or ...O-O-O",
+   "The rook stays on the h-file."
+  ],
+  [
+   "...Rc8",
+   "If the c-file opens."
+  ]
+ ],
+ "them": [
+  [
+   "g3",
+   "He closes your diagonal. Then f3 and h3 are weak. Play ...e5."
+  ],
+  [
+   "f4",
+   "He stops ...e5. Then e4 is a wonderful square for your knight."
+  ],
+  [
+   "c5",
+   "He chases the bishop. Go to c7 and answer with ...e5."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "Now or next move.",
+   "Not when dxe5 and d5 falls."
+  ],
+  [
+   "...c5",
+   "The other lever when d5 is guarded.",
+   "Not with your king in the centre against two bishops."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d6",
+   "Against h2."
+  ],
+  [
+   "Rook on h8",
+   "On the half-open file."
+  ],
+  [
+   "Knight on e4",
+   "When f3 is not possible."
+  ]
+ ],
+ "bad": [
+  "The pawn on f7 with g6 and g7",
+  "Doubled, but strong near the king. Do not push them without need."
+ ],
+ "trades": [
+  [
+   "good",
+   "A knight for one of his bishops",
+   "The pair is gone."
+  ],
+  [
+   "bad",
+   "Your bishop on d6 for his dark one without a gain",
+   "Dark squares and h2 are lost as targets."
+  ]
+ ],
+ "slips": [
+  [
+   "Castling short by habit",
+   "The h-file was the payment. Use the rook first."
+  ],
+  [
+   "Keeping the game closed for ever",
+   "White then slowly uses his two bishops."
+  ]
+ ],
+ "end": "A knight on a strong square equals a bishop here. Keep pawns on light squares away from his light bishop."
+}

@@ -1,0 +1,112 @@
+{
+ "pos": {
+  "t": "More room against a solid wall",
+  "line": "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 exd4 Nxd4 O-O Bxc6 bxc6 Bg5 h6",
+  "marks": [
+   "d4",
+   "e4",
+   "d6",
+   "c6",
+   "g5"
+  ],
+  "p": [
+   "Black has given up the centre: his pawn went from e5 to d4 and disappeared. He has d6 and doubled c-pawns, and a tight but firm position.",
+   "You have a strong pawn on e4 and the better pieces. He has two bishops and the half-open b-file.",
+   "The plan is simple: keep the space and prepare e5 at the moment when it breaks his pawns."
+  ]
+ },
+ "you": [
+  [
+   "Bh4",
+   "Keep the pin. The knight on f6 is his best defender."
+  ],
+  [
+   "Qd3 or Qf3",
+   "Connect the rooks and look at the king."
+  ],
+  [
+   "Rad1",
+   "A rook against d6. Then e5 hurts."
+  ],
+  [
+   "e5",
+   "The break. After trades his c-pawns are weak and alone."
+  ],
+  [
+   "Nf5",
+   "If the bishop takes, your pawn comes to f5 and the e-file opens."
+  ]
+ ],
+ "them": [
+  [
+   "...Re8 and ...Bf8",
+   "He puts pressure on e4. Keep the rook on e1 and, if needed, f3."
+  ],
+  [
+   "...Nh7 or ...Nxe4",
+   "He wants to trade the dark bishops. Accept it: then the squares d4 and c5 are yours."
+  ],
+  [
+   "...c5 and ...Bc6",
+   "He chases the knight and attacks e4. Go to f3, then e5 is again in the air."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When the rook stands on d1 and the knight on f6 is pinned.",
+   "Not when e5 then falls after trades."
+  ],
+  [
+   "f4",
+   "To support e5.",
+   "Not while ...Qb6 pins the knight on d4 to your king."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d4",
+   "It hits c6 and f5."
+  ],
+  [
+   "Rooks on d1 and e1",
+   "Behind the break."
+  ],
+  [
+   "Bishop on h4",
+   "The pin."
+  ]
+ ],
+ "bad": [
+  "The knight on c3",
+  "d5 is guarded by his c-pawn. Bring it via e2 to g3, or open the game with e5."
+ ],
+ "trades": [
+  [
+   "good",
+   "Dark bishops",
+   "He loses one of his two bishops and c5 becomes weak."
+  ],
+  [
+   "good",
+   "Queens",
+   "Doubled c-pawns are weaker when fewer pieces are left."
+  ],
+  [
+   "bad",
+   "The pawn on e4 for his on d6 without opening a file for you",
+   "Your space is gone."
+  ]
+ ],
+ "slips": [
+  [
+   "Giving up the pin for nothing",
+   "Bd2 is playable, but then he breathes freely."
+  ],
+  [
+   "Taking on c6 twice",
+   "Nxc6 helps him: his bad bishop on d7 gets open lines."
+  ]
+ ],
+ "end": "Good for you: a healthy pawn group against doubled c-pawns on an open file."
+}

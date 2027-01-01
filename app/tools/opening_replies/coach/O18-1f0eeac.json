@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Three pawns in front of you",
+  "line": "e4 g6 d4 Bg7 Nc3 d6 f4 Nf6 Nf3 O-O Bd3",
+  "marks": [
+   "e5",
+   "e4",
+   "d4",
+   "f4",
+   "c5"
+  ],
+  "p": [
+   "White has pawns on d4, e4 and f4. He wants e5 and an attack. You castled, so he knows where to aim.",
+   "Such a centre is strong if nobody touches it. So touch it: ...c5 or ...e5.",
+   "He is better at the moment, but one good break equalises."
+  ]
+ },
+ "you": [
+  [
+   "...Na6",
+   "Goes to c7 or supports ...c5. A useful move with no weakness."
+  ],
+  [
+   "...c5",
+   "Attacks d4. After d5 the long diagonal opens, after dxc5 your knight comes to c5."
+  ],
+  [
+   "...Bg4",
+   "Pins the knight that guards d4 and e5."
+  ],
+  [
+   "...Nc6 and ...e5",
+   "The other way: four attackers on d4 and e5."
+  ],
+  [
+   "...Rb8 and ...b5",
+   "After d5 you play on that side."
+  ]
+ ],
+ "them": [
+  [
+   "e5",
+   "He chases the knight. Trade on e5 and place the knight on d5, or go to e8 and attack with ...c5."
+  ],
+  [
+   "O-O, Qe1 and Qh4",
+   "The plan against your king. Trade pieces and open the centre before f5."
+  ],
+  [
+   "f5",
+   "Pawns at your king. Then e5 belongs to you: put a knight there."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "After ...Na6, so that dxc5 is answered with the knight.",
+   "Not at once: dxc5 and e5 gives him a fast centre."
+  ],
+  [
+   "...e5",
+   "After ...Nc6 and ...Bg4.",
+   "Not when f5 locks your bishop in."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c5 or c7",
+   "Pressure on e4 or help for ...b5."
+  ],
+  [
+   "Bishop on g4",
+   "Against f3."
+  ],
+  [
+   "Bishop on g7",
+   "It waits for the diagonal to open."
+  ]
+ ],
+ "bad": [
+  "The knight on f6",
+  "e5 is always a threat to it. Know its next square."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on g4 for the knight on f3",
+   "d4 and e5 lose a guard."
+  ],
+  [
+   "bad",
+   "The dark bishop",
+   "Your king then has no defender."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nbd7",
+   "e5 and e6 tears your king's side apart."
+  ],
+  [
+   "Doing nothing",
+   "Each quiet move helps his attack."
+  ]
+ ],
+ "end": "When his centre has been traded, his king is more open than yours. Endgames are fine."
+}

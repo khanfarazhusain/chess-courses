@@ -1,0 +1,102 @@
+{
+ "pos": {
+  "t": "Open centre, short game",
+  "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5",
+  "marks": [
+   "d5",
+   "e4",
+   "c6",
+   "b4",
+   "g5"
+  ],
+  "p": [
+   "Both centres dissolve. After exd5 cxd5 Black has a pawn on d5 and you have a safe king and free pieces.",
+   "His pawn on d5 with the one on c6 can be strong or weak. You have to make it a target.",
+   "The position is equal. It is good practice: every piece has an open line."
+  ]
+ },
+ "you": [
+  [
+   "exd5",
+   "Opens the centre while he has not castled."
+  ],
+  [
+   "O-O",
+   "At once, the e-file will open."
+  ],
+  [
+   "Bg5",
+   "Pins the knight that guards d5."
+  ],
+  [
+   "Qf3",
+   "Hits f6 and d5 together. After ...Be7 or ...Bd6 you can break the pawns with Bxf6."
+  ],
+  [
+   "Rae1 or Rfe1",
+   "Take the only open file."
+  ]
+ ],
+ "them": [
+  [
+   "...Bxc3",
+   "He breaks your pawns but loses his dark bishop. Then your bishops are strong."
+  ],
+  [
+   "...d4",
+   "He chases your knight. Go to b5 or e4, the pawn will be weak."
+  ],
+  [
+   "...Re8 and ...Bg4",
+   "He wants the e-file and your queen. Play h3 in time."
+  ]
+ ],
+ "breaks": [
+  [
+   "c4",
+   "After the knight has left c3, to attack d5 again.",
+   "Not when ...d4 then gives him a strong passed pawn."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g5",
+   "The pin."
+  ],
+  [
+   "Queen on f3",
+   "Against f6."
+  ],
+  [
+   "Rook on e1",
+   "On the open file."
+  ]
+ ],
+ "bad": [
+  "The knight on c3",
+  "His pawn on d5 controls its squares. Use b5, or a4 against c5."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on g5 for the knight on f6 when ...gxf6 is forced",
+   "His king is open."
+  ],
+  [
+   "bad",
+   "Your bishop on d3 for his on c8 or f5 with no gain",
+   "The attack on h7 is gone."
+  ]
+ ],
+ "slips": [
+  [
+   "Saving e4 with f3",
+   "It opens the line to your king. Take on d5."
+  ],
+  [
+   "Castling before exd5",
+   "Then ...Bxc3 and ...dxe4 win a pawn for him."
+  ]
+ ],
+ "end": "Equal. His pawns on c6 and d5 are easy to attack if you trade all minor pieces except a knight."
+}

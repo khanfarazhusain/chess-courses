@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A half-open b-file and a long diagonal",
+  "line": "e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Nxc3 bxc3 Be7 Nf3",
+  "marks": [
+   "c3",
+   "b7",
+   "g2",
+   "e5",
+   "b1"
+  ],
+  "p": [
+   "You traded in the centre and took back with the b-pawn. Your pawn on c3 guards d4, and your rook has a file to b7.",
+   "The bishop on g2 looks along the whole diagonal to b7. Together they ask Black how he will develop his queen's side.",
+   "The game is equal, but your plan is easier to find than his."
+  ]
+ },
+ "you": [
+  [
+   "O-O",
+   "First the king. Your rook may then go to e1 against e5."
+  ],
+  [
+   "Rb1",
+   "Attacks b7. His bishop on c8 is tied to it."
+  ],
+  [
+   "d3 and Re1",
+   "Press e5. He must spend pieces to guard it."
+  ],
+  [
+   "Be3 and Qb1 or Qb5",
+   "More pressure on the b-file."
+  ],
+  [
+   "d4",
+   "When e5 is weak. Your c-pawn is there for this."
+  ]
+ ],
+ "them": [
+  [
+   "...Nc6 and ...O-O",
+   "He develops. The knight on c6 stands on your diagonal: Ng5 or Nxe5 tricks can appear."
+  ],
+  [
+   "...Bg4 and ...Qd7",
+   "He wants to trade your g2 bishop with ...Bh3. Play h3 or Re1 and keep the bishop on h1."
+  ],
+  [
+   "...c5",
+   "He takes space and stops d4. Then d5 is a good square for your pieces."
+  ]
+ ],
+ "breaks": [
+  [
+   "d4",
+   "When e5 is attacked by your knight and rook.",
+   "Not when ...exd4 cxd4 leaves only a weak pawn on c2."
+  ],
+  [
+   "f4",
+   "When your knight has moved.",
+   "Not when it opens the line from c5 to your king."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g2",
+   "Your best piece."
+  ],
+  [
+   "Rook on b1",
+   "On the half-open file."
+  ],
+  [
+   "Rook on e1",
+   "Against e5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "Needs a plan: d3 and then e3 or b2, depending on where his pawns stand."
+ ],
+ "trades": [
+  [
+   "good",
+   "Dark bishops",
+   "The square e5 loses a guard."
+  ],
+  [
+   "bad",
+   "The bishop on g2 for the one on c8",
+   "b7 is then safe and your king weaker."
+  ]
+ ],
+ "slips": [
+  [
+   "Rb1 before O-O with ...Qd5 possible",
+   "The queen takes a2. Guard it or castle first."
+  ],
+  [
+   "Forgetting c2 and c4",
+   "Your c-pawns are doubled. Do not let a knight sit on c4."
+  ]
+ ],
+ "end": "Equal. Your c-pawns are a little weak, his b7 is too. Active rooks decide."
+}

@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The king on f8 is not a problem",
+  "line": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Ng5 Ngf6 Bd3 e6 N1f3 Bd6 Qe2 h6 Ne4 Nxe4 Qxe4 Qc7 O-O b6",
+  "marks": [
+   "g7",
+   "f8",
+   "b7",
+   "c5",
+   "d6"
+  ],
+  "p": [
+   "White will play Qg4 against g7. Your correct answer is ...Kf8. You lose castling, but you lose nothing else.",
+   "Your next moves are natural: the bishop to b7, the rook to d8, and the break ...c5.",
+   "White has a small plus because of his active queen. Your structure has no holes."
+  ]
+ },
+ "you": [
+  [
+   "...Kf8 after Qg4",
+   "The only good guard of g7. Others cost a pawn."
+  ],
+  [
+   "...Bb7",
+   "Looks at e4 and g2 after ...c5."
+  ],
+  [
+   "...c5",
+   "The freeing move. The bishop on b7 opens."
+  ],
+  [
+   "...Nf6",
+   "Chases his queen with time."
+  ],
+  [
+   "...h5 and ...h4",
+   "Your rook on h8 comes into the game like this."
+  ]
+ ],
+ "them": [
+  [
+   "b3 and Bb2",
+   "His bishop goes to the long diagonal to g7. Keep a knight on f6."
+  ],
+  [
+   "Re1 and Ne5",
+   "He takes e5. Trade it when his pawn on e5 is then weak."
+  ],
+  [
+   "Bh7",
+   "He may try to lock your rook. Do not move the knight from the guard of g8 squares without looking."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "After ...Bb7.",
+   "Not when dxc5 bxc5 leaves c5 weak without play."
+  ],
+  [
+   "...h5",
+   "When his queen stands on g4.",
+   "Not when g5 then becomes a hole for his knight."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b7",
+   "Long diagonal."
+  ],
+  [
+   "Knight on f6",
+   "Guards h7 and hits the queen."
+  ],
+  [
+   "Rook on d8",
+   "Against d4."
+  ]
+ ],
+ "bad": [
+  "The rook on h8",
+  "The king on f8 blocks it. ...h5-h4 or ...Kg8 after ...g6 and ...Kg7 frees it."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "The king on f8 is then already on a good square."
+  ],
+  [
+   "bad",
+   "The bishop on d6 for the knight on e5 if your dark squares stay weak",
+   "Check f6 and d6 first."
+  ]
+ ],
+ "slips": [
+  [
+   "...g5 or ...Rg8",
+   "Both lose a pawn or ruin your king."
+  ],
+  [
+   "Castling long too fast",
+   "Qxg7 is then possible. First the king to f8."
+  ]
+ ],
+ "end": "Fine for you: king near the centre, healthy pawns and the c-file."
+}

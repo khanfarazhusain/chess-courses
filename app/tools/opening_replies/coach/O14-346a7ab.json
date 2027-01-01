@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A pawn up with a king in the middle",
+  "line": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Bd7 O-O Nxd4 Nxd4 Qxd4 Nc3 a6 Qe2 Ne7 Rd1 Nc6",
+  "marks": [
+   "e5",
+   "d4",
+   "a6",
+   "b7",
+   "e8"
+  ],
+  "p": [
+   "You have won a pawn. White has all his pieces out and wants your king on e8 before you castle.",
+   "Your queen was in danger on d4. Now your knight on c6 chases nothing any more: you must choose a safe square for the queen.",
+   "The engine calls it balanced. Know the next two moves, they decide."
+  ]
+ },
+ "you": [
+  [
+   "...Qxe5 after Bxa6",
+   "The queen trade follows. You keep a small plus in the endgame."
+  ],
+  [
+   "...Qb6 or ...Qa7",
+   "If he makes another move, go home and keep b7."
+  ],
+  [
+   "...Be7 and ...O-O",
+   "The one thing you need. Every move that helps it is good."
+  ],
+  [
+   "...Nb4",
+   "Hits the bishop on d3 and controls d5."
+  ],
+  [
+   "...f6",
+   "Opens the centre after castling."
+  ]
+ ],
+ "them": [
+  [
+   "Bxa6",
+   "A shot: if you take, Rxd4 wins your queen. Take on e5 instead."
+  ],
+  [
+   "Qg4",
+   "He hits g7 and keeps your bishop at home. ...g6 or ...O-O-O answers."
+  ],
+  [
+   "Nxd5",
+   "The sacrifice to open the e-file. Count: after ...exd5 your king needs ...Be6 or ...Be7."
+  ]
+ ],
+ "breaks": [
+  [
+   "...f6",
+   "After castling, when e6 is guarded.",
+   "Not with the king on e8 and his queen ready for h5."
+  ],
+  [
+   "...d4",
+   "To give back the pawn and trade pieces.",
+   "Not when it opens his bishop on d3."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on b6 or a7",
+   "Safe, and she looks at d4 and f2."
+  ],
+  [
+   "Knight on c6 or b4",
+   "Near the centre."
+  ],
+  [
+   "Bishop on e7",
+   "Opens castling."
+  ]
+ ],
+ "bad": [
+  "The bishop on d7",
+  "It guards, but it has no view. After ...f6 and ...e5 it wakes up."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "You are a pawn up and your king becomes safe."
+  ],
+  [
+   "bad",
+   "The knight on c6 for his dark bishop with open files",
+   "His rooks get d-file and c-file."
+  ]
+ ],
+ "slips": [
+  [
+   "...Qb4",
+   "a3 wins time and the attack grows."
+  ],
+  [
+   "Taking a second pawn",
+   "One pawn is enough. Develop."
+  ]
+ ],
+ "end": "Good for you: an extra pawn and a passed or strong d-pawn."
+}

@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Space on the queen's side without weakness",
+  "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 a6 e3 b5 b3 Bg4 Be2 e6 h3 Bh5 O-O Nbd7",
+  "marks": [
+   "a6",
+   "b5",
+   "c4",
+   "h5",
+   "e5"
+  ],
+  "p": [
+   "With ...a6 and ...b5 you took space and attacked c4. The bishop is outside the chain.",
+   "White has a bit more centre. You have a flexible position without weak pawns.",
+   "The question is who opens the c-file and when."
+  ]
+ },
+ "you": [
+  [
+   "...Be7 and ...O-O",
+   "Finish development."
+  ],
+  [
+   "...Qb8 or ...Qc7",
+   "The queen guards b5 and looks at e5."
+  ],
+  [
+   "...bxc4",
+   "When it opens the b-file for your rook."
+  ],
+  [
+   "...c5",
+   "The second lever: it hits d4."
+  ],
+  [
+   "...Bxe2 after Ne5",
+   "Trade the light bishops. His light squares are then weaker."
+  ]
+ ],
+ "them": [
+  [
+   "Ne5",
+   "He offers trades. Two pairs off is good for you."
+  ],
+  [
+   "c5",
+   "He closes the side. Then play in the centre with ...e5 or ...Ne4."
+  ],
+  [
+   "a4",
+   "He attacks b5. ...b4 chases the knight."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "After castling.",
+   "Not when dxc5 and cxd5 leaves d5 alone."
+  ],
+  [
+   "...e5",
+   "When his knight left f3.",
+   "Not when your light squares f5 and d5 fall."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on h5 or g6",
+   "Outside."
+  ],
+  [
+   "Knight on d7",
+   "Behind both levers."
+  ],
+  [
+   "Rook on c8",
+   "Behind the c-pawn."
+  ]
+ ],
+ "bad": [
+  "The queen on d8",
+  "She needs c7 or b8, both are fine."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on h5 for the knight on f3 or the bishop on e2",
+   "Your pawns stand on light squares, so this bishop is not a loss."
+  ],
+  [
+   "bad",
+   "The dark bishop for a knight",
+   "It is your good one."
+  ]
+ ],
+ "slips": [
+  [
+   "...h6 and other spare moves",
+   "c5 then leaves you without a plan."
+  ],
+  [
+   "Taking on c4 with the d-pawn by habit",
+   "Ask which file you open."
+  ]
+ ],
+ "end": "Solid. A weak pawn on c4 or b3 in his camp is your target."
+}

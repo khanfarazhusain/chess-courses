@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Symmetry to the last pawn",
+  "line": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5 e3 e6 Bd3 Bxd3 Qxd3 Bd6 Bxd6 Qxd6 O-O O-O",
+  "marks": [
+   "c6",
+   "c3",
+   "d5",
+   "b4",
+   "e4"
+  ],
+  "p": [
+   "Everything is the same on both sides, and it is White's move. All dark and light bishops are traded.",
+   "You have no problem. But such positions are lost by small careless moves on the c-file.",
+   "Your aim is simple: trade the heavy pieces or put a knight on c4 or e4."
+  ]
+ },
+ "you": [
+  [
+   "...Rfc8 and ...Rac8",
+   "Answer on the c-file at once."
+  ],
+  [
+   "...Qe7",
+   "The queen guards b7 and looks at b4."
+  ],
+  [
+   "...a6",
+   "Takes b5 from his knight and queen."
+  ],
+  [
+   "...Na5 and ...Nc4",
+   "A good post, when he cannot trade it."
+  ],
+  [
+   "...h6",
+   "Air for the king."
+  ]
+ ],
+ "them": [
+  [
+   "Rfc1 and Na4",
+   "He wants c5. ...b6 takes it from him."
+  ],
+  [
+   "Qb5",
+   "He attacks b7. ...a6 or ...Qe7."
+  ],
+  [
+   "Ne5",
+   "Trade it, or chase with ...f6 if e6 is safe."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "When you can take back with pieces and d5 is guarded.",
+   "Not when d5 is then alone against three attackers."
+  ],
+  [
+   "...b5",
+   "To fix the queen's side and prepare ...Nc4.",
+   "Not when c5 and c6 become holes."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rooks on c8",
+   "Both, if he has two there."
+  ],
+  [
+   "Knight on c4 or e4",
+   "The only active posts."
+  ],
+  [
+   "Queen on e7",
+   "Quiet and useful."
+  ]
+ ],
+ "bad": [
+  "The knight on c6",
+  "Good, but pinned to the c-file fight. Have ...Na5 ready."
+ ],
+ "trades": [
+  [
+   "good",
+   "Rooks on the c-file",
+   "Each trade brings the draw nearer."
+  ],
+  [
+   "bad",
+   "Your knight for his on a good square with a hole on c5",
+   "Check c5 first."
+  ]
+ ],
+ "slips": [
+  [
+   "Giving up the c-file",
+   "That is the only way to lose here."
+  ],
+  [
+   "Playing for a win without reason",
+   "Improve one piece, wait for him to overreach."
+  ]
+ ],
+ "end": "Equal. Bring the king to d6 when queens are off."
+}

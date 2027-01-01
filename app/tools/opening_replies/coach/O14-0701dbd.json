@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Solid and waiting for ...c5",
+  "line": "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 Bxf6 Nf3 O-O Qd2 Nd7 O-O-O Be7",
+  "marks": [
+   "e6",
+   "d4",
+   "e4",
+   "c8",
+   "h4"
+  ],
+  "p": [
+   "You gave up the centre for a healthy, tight position. White castled long and has more space.",
+   "You castled short, so both will attack. His pawns start with h4. Yours start with ...c5 and the b-pawn.",
+   "He stands a little better. Your bishop pair gives you good chances if the position opens."
+  ]
+ },
+ "you": [
+  [
+   "...b6 and ...Bb7",
+   "The bishop gets the long diagonal to e4."
+  ],
+  [
+   "...c5",
+   "The freeing move. It opens the c-file to his king."
+  ],
+  [
+   "...Nf6",
+   "Trades his strong knight on e4 or moves it away."
+  ],
+  [
+   "...Rb8 and ...b5",
+   "The faster attack, if you leave the bishop at home."
+  ],
+  [
+   "...Qc7 or ...Rc8",
+   "Heavy pieces to the c-file."
+  ]
+ ],
+ "them": [
+  [
+   "h4, Neg5 and Bd3",
+   "He looks at h7. Answer ...Nf6 and keep the bishop on e7."
+  ],
+  [
+   "d5",
+   "He opens the centre when your bishop comes to b7. Count the trades on d5 before ...Bb7."
+  ],
+  [
+   "g4 and g5",
+   "The pawn storm. Open the c-file before it arrives."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When d4xc5 opens the file to his king.",
+   "Not when d5 gives him a strong passed pawn."
+  ],
+  [
+   "...b5",
+   "With the rook on b8.",
+   "Not when the squares c5 and a5 then belong to his knights."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b7",
+   "Against e4."
+  ],
+  [
+   "Bishop on e7",
+   "It covers g5 and later looks at a3."
+  ],
+  [
+   "Rook on c8",
+   "On the file to his king."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "...b6 solves it. Do not delay."
+ ],
+ "trades": [
+  [
+   "good",
+   "Knights on e4",
+   "His space loses its point."
+  ],
+  [
+   "bad",
+   "The dark bishop for his knight on g5 without reason",
+   "You lose the pair, that was your compensation."
+  ]
+ ],
+ "slips": [
+  [
+   "...h6 as first answer to h4",
+   "It gives him g4 and g5 with an open file."
+  ],
+  [
+   "Passive waiting",
+   "White's plan is easy. You must be first with ...c5."
+  ]
+ ],
+ "end": "Good when the bishop pair has open lines. Equal pawns, no weaknesses."
+}

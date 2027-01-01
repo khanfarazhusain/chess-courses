@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A Pirc with the knight on c6",
+  "line": "e4 Nc6 d4 d6 Nf3 Nf6 Nc3 g6 Be2 Bg7 O-O O-O",
+  "marks": [
+   "d4",
+   "e4",
+   "c6",
+   "d5",
+   "g7"
+  ],
+  "p": [
+   "You have a Pirc setup, but your knight stands on c6 in front of the c-pawn. White can push d5 and win time.",
+   "That push also closes his own centre and opens your bishop on g7 a little. Then you attack d5.",
+   "He has more space. Your play must come from ...c6 or ...e6."
+  ]
+ },
+ "you": [
+  [
+   "...Ne5 after d5",
+   "Trade a knight. With less space every trade helps you."
+  ],
+  [
+   "...Nb8 after d5",
+   "The other way: go back and come again through d7 or a6."
+  ],
+  [
+   "...c6",
+   "Attack d5 and open the line for your queen."
+  ],
+  [
+   "...Bg4",
+   "Trade it for the knight on f3."
+  ],
+  [
+   "...e6 or ...e5",
+   "Before d5 came, ...e5 is a second plan for the centre."
+  ]
+ ],
+ "them": [
+  [
+   "d5",
+   "Know your answer before you castle. ...Ne5 and ...Nb8 are both fine."
+  ],
+  [
+   "Bg5 and Qd2",
+   "He wants to trade your dark bishop. ...Re8 keeps it."
+  ],
+  [
+   "h3 and Be3",
+   "He takes g4 away. Then ...e5 comes at the right time."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c6",
+   "After d5, when the knight has left c6.",
+   "Not when dxc6 bxc6 and e5 hits your pieces."
+  ],
+  [
+   "...e5",
+   "When d5 can be answered with ...Ne7 and later ...f5.",
+   "Not when your knight then has no square."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g7",
+   "The long diagonal."
+  ],
+  [
+   "Knight on f6",
+   "Against e4 and d5."
+  ],
+  [
+   "Bishop on g4",
+   "To trade."
+  ]
+ ],
+ "bad": [
+  "The knight on c6",
+  "It blocks your c-pawn. In the trade on e5 you solve the problem."
+ ],
+ "trades": [
+  [
+   "good",
+   "A knight for a knight on e5",
+   "The pawn on e5 then needs a guard: ...Qd6."
+  ],
+  [
+   "bad",
+   "The dark bishop",
+   "Your king and the long diagonal need it."
+  ]
+ ],
+ "slips": [
+  [
+   "...Na5",
+   "b4 drives it into a corner."
+  ],
+  [
+   "...Nb4",
+   "a3 and you have lost two moves."
+  ]
+ ],
+ "end": "Slightly worse because of space. Trade pieces and get ...c6 in."
+}

@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Two tempi for ...c5",
+  "line": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5",
+  "marks": [
+   "d4",
+   "e5",
+   "f5",
+   "c5",
+   "e6"
+  ],
+  "p": [
+   "Your bishop stands outside the chain on f5. Then you attack the chain with ...c5, like in the French, but without the bad bishop.",
+   "The price: c-pawn moved twice, and White is ahead by one move.",
+   "White has more space and a small plus. Your structure is sound."
+  ]
+ },
+ "you": [
+  [
+   "...Nc6",
+   "The second attacker of d4."
+  ],
+  [
+   "...cxd4",
+   "Trade when he can take back only with a piece or when the c-file is useful."
+  ],
+  [
+   "...Nge7",
+   "Goes to c6 or f5 after the bishop has moved. Or ...Nh6."
+  ],
+  [
+   "...Bg6",
+   "Gives the knight the square f5."
+  ],
+  [
+   "...Qb6",
+   "Hits b2 and d4 when his bishop has left c1."
+  ]
+ ],
+ "them": [
+  [
+   "c4",
+   "He opens the centre because you are behind in moves. ...dxc4 or ...Nc6, and keep the d-file in mind."
+  ],
+  [
+   "Be3 and dxc5",
+   "He takes and holds the pawn. ...Nd7 or ...Nh6-g4 wins it back."
+  ],
+  [
+   "Nd4 or Nh4",
+   "He hunts your bishop on f5. Go to g6 and take back towards the centre."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "Done. Keep the tension while it is good for you.",
+   "Not taking is often stronger than taking."
+  ],
+  [
+   "...f6",
+   "Against e5 when your king is safe.",
+   "Not when e6 then falls."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g6 or e4",
+   "Outside the chain."
+  ],
+  [
+   "Knight on c6",
+   "Against d4 and e5."
+  ],
+  [
+   "Knight on f5",
+   "After the bishop has moved back."
+  ]
+ ],
+ "bad": [
+  "The bishop on f8",
+  "e7 is often taken by the knight. Plan which piece goes where first."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your f5 bishop for his on d3",
+   "He loses his attacker."
+  ],
+  [
+   "bad",
+   "The bishop on f5 for a knight on h4 with no open h-file",
+   "You lose your pride for nothing."
+  ]
+ ],
+ "slips": [
+  [
+   "...h6 and other small moves",
+   "You are already one move behind. Fight in the centre."
+  ],
+  [
+   "Letting his knight into d6",
+   "After dxc5 and Na3-b5 this is the main danger."
+  ]
+ ],
+ "end": "Good: the French structure with your good bishop. d4 and e5 are targets."
+}

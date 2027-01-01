@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The poisoned pawns",
+  "line": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4",
+  "marks": [
+   "h7",
+   "g7",
+   "c3",
+   "d4",
+   "e5"
+  ],
+  "p": [
+   "White ate two pawns on the king's side. You broke his centre and your king goes long. Both sides attack.",
+   "His h-pawn is a passed pawn, but his king has no good home: every pawn near it is gone or weak.",
+   "You are about a pawn behind in the engine's eyes. In practice the player who knows the plans wins."
+  ]
+ },
+ "you": [
+  [
+   "...dxc3",
+   "Take back a pawn and break his queen's side."
+  ],
+  [
+   "...Bd7",
+   "Prepare long castling. This bishop goes on to c6."
+  ],
+  [
+   "...O-O-O",
+   "Your king is safe there and both rooks work."
+  ],
+  [
+   "...Nf5",
+   "The knight looks at d4, e3, g3 and h4. It blocks the f-pawn."
+  ],
+  [
+   "...d4",
+   "The pawn sacrifice that gives your bishop the long diagonal c6-g2."
+  ]
+ ],
+ "them": [
+  [
+   "Qd3",
+   "He brings the queen home. Attack c3 and keep her busy."
+  ],
+  [
+   "h4 and h5",
+   "His passed pawn runs. Block it on h6 or h7 with a rook."
+  ],
+  [
+   "Rb1 and Rg1",
+   "He wants open files at your king. Keep the bishop on d7 or c6 as a wall."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d4",
+   "When your bishop stands on d7 or c6 and your king is safe.",
+   "Not when it only loses a pawn."
+  ],
+  [
+   "...f6",
+   "To open more files for your rooks.",
+   "Not when e6 and the h-pawn give him a fast queen."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on f5",
+   "Your best attacker."
+  ],
+  [
+   "Bishop on c6",
+   "Against g2 and h1."
+  ],
+  [
+   "King on b8 or c8",
+   "Behind the c-pawn's file with the rook on d8."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "As always in the French. Here ...d4 makes it the best piece on the board."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens, if c3 falls",
+   "His broken pawns count more than the h-pawn for some time."
+  ],
+  [
+   "bad",
+   "The knight on f5 for his knight on e2 or g3",
+   "The h-pawn starts to run."
+  ]
+ ],
+ "slips": [
+  [
+   "...Qxe5 or other greed",
+   "Files open against your own king."
+  ],
+  [
+   "Slow moves",
+   "He needs three moves to be safe. Use them."
+  ]
+ ],
+ "end": "Dangerous for you because of the h-pawn. Win something back before you trade pieces."
+}

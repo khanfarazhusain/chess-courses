@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The bad bishop stays, the good one is gone",
+  "line": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7",
+  "marks": [
+   "d4",
+   "e5",
+   "e6",
+   "c5",
+   "d7"
+  ],
+  "p": [
+   "The dark bishops are traded. White has more space with d4 and e5. Your bishop on c8 is locked behind e6.",
+   "His centre stands on dark squares and he has no dark bishop any more. So his pawns need pieces as guards.",
+   "Your play is always the same: ...c5 against d4 and later ...f6 against e5."
+  ]
+ },
+ "you": [
+  [
+   "...O-O",
+   "Castle first. f4 comes and you want the rook on f8."
+  ],
+  [
+   "...c5",
+   "The base of his chain. This is the move of the opening."
+  ],
+  [
+   "...Nc6",
+   "A second attacker on d4."
+  ],
+  [
+   "...a6 and ...b5",
+   "Space on your side of the board. It also keeps his knight from b5 and d6."
+  ],
+  [
+   "...f6",
+   "When e6 is guarded: it opens the f-file for you."
+  ]
+ ],
+ "them": [
+  [
+   "f4 and Nf3",
+   "He holds e5. Then d4 is his weak point: bring ...Nb6-c4 or ...Nc6."
+  ],
+  [
+   "Nb5 and Nd6",
+   "A knight on d6 hurts. ...a6 in time keeps it out."
+  ],
+  [
+   "Bd3 and Bxh7+",
+   "He looks at h7. With the queen on e7 and a knight to f6 or f8 you are safe; count before you castle."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "Before he can play Nb5 with tempo, best right after castling.",
+   "Not when Nb5 and Nd6 cannot be answered."
+  ],
+  [
+   "...f6",
+   "With the knight on c6 and e6 guarded.",
+   "Not while Qh5 or Bxh7+ is in the air."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c6",
+   "Against d4 and e5."
+  ],
+  [
+   "Knight on b6 then c4",
+   "Against b2 and e3."
+  ],
+  [
+   "Queen on e7 then c7 or b4",
+   "She looks at c5 and b4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "Bring it via d7 to b5 or e8-h5, or trade it with ...b6 and ...Ba6."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your light bishop for his on d3",
+   "The best trade in every French."
+  ],
+  [
+   "bad",
+   "The knight on d7 before ...f6",
+   "e5 then lives for ever."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting with ...c5",
+   "White plays Nf3, Bd3, and his attack comes first."
+  ],
+  [
+   "...h6 without need",
+   "It makes a hook for g4 and g5."
+  ]
+ ],
+ "end": "If d4 falls or the light bishops are gone you are fine. A bishop on c8 behind e6 against a good knight is the bad version."
+}

@@ -1,0 +1,103 @@
+{
+ "pos": {
+  "t": "One open file decides",
+  "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Nxe4",
+  "marks": [
+   "e1",
+   "e4",
+   "d5",
+   "d4",
+   "e8"
+  ],
+  "p": [
+   "White gave the d-pawn to open the centre before you castle. You took on e4 as well, so you are two pawns up for one moment.",
+   "Re1 is coming and it pins your knight to the king. You have exactly one good answer: ...d5.",
+   "After Bxd5 Qxd5 Nc3 he wins the knight back, because his d-pawn and his knight on c3 attack you at the same time. Then the material is equal and you have the two bishops."
+  ]
+ },
+ "you": [
+  [
+   "...d5 after Re1",
+   "The only move. It guards e4 and attacks his bishop. Every other move loses material."
+  ],
+  [
+   "...Qxd5 after Bxd5",
+   "The queen takes and still guards e4. The pin on your d4 pawn stops c3 for now."
+  ],
+  [
+   "...Qa5 after Nc3",
+   "The queen leaves the attack and looks at e1 and c3. ...Qh5 is also playable."
+  ],
+  [
+   "...Be6",
+   "Close the e-file with a piece as soon as he takes on e4."
+  ],
+  [
+   "...O-O-O or ...Bd6 and ...O-O",
+   "Get the king away from the e-file. Long castling also brings the rook to d8."
+  ]
+ ],
+ "them": [
+  [
+   "Re1 and Nc3",
+   "He hits e4 twice. He gets the piece back. Do not fight for it, use the time to develop."
+  ],
+  [
+   "Neg5 or Bg5",
+   "He attacks e6 or stops long castling. Keep the bishop on e6 guarded."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "At once when the rook comes to e1.",
+   "Never one move later."
+  ],
+  [
+   "...f6",
+   "To take g5 from his pieces after you have castled.",
+   "Not while your king stands on e8."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on a5 or h5",
+   "Active, and not in the way of the bishops."
+  ],
+  [
+   "Bishop on e6",
+   "The shield on the e-file."
+  ],
+  [
+   "King on c8",
+   "Away from the open file, with the rook on d8 behind your d-pawn."
+  ]
+ ],
+ "bad": [
+  "The king on e8",
+  "Everything dangerous in this line comes along the e-file. Each move until castling counts double."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "The danger on the e-file is gone and your two bishops remain."
+  ],
+  [
+   "bad",
+   "The bishop on e6 for the knight on g5",
+   "Then the e-file is open again and your king feels it."
+  ]
+ ],
+ "slips": [
+  [
+   "6...Be7 after Re1",
+   "It looks safe, but Rxe4 wins the knight, and the trick with ...d5 is not enough."
+  ],
+  [
+   "6...f5",
+   "Bg5 and the knight joins. Your king is open on two sides."
+  ]
+ ],
+ "end": "With equal pawns and two bishops in an open position you are never worse. Trade the rooks on the e-file when he offers."
+}

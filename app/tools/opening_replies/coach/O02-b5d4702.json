@@ -1,0 +1,102 @@
+{
+ "pos": {
+  "t": "Both kings, both sides, one pawn on g7",
+  "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Bc5 e5 d5 exf6 dxc4 Re1+ Be6 Ng5 Qd5 Nc3 Qf5 Nce4 O-O-O g4 Qe5",
+  "marks": [
+   "g7",
+   "d4",
+   "c4",
+   "e6",
+   "e1"
+  ],
+  "p": [
+   "The centre is open and your king has castled long. White will take on e6 and on g7, and his pawn there is strong but alone.",
+   "Your treasure is the pair of pawns on d4 and c4. They are close to promotion and his queen's side is asleep.",
+   "The balance is almost even. You must not waste a move by taking on g7 with the queen."
+  ]
+ },
+ "you": [
+  [
+   "...Rhg8 after fxg7",
+   "The rook stands behind the pawn and attacks it. The queen stays in the centre."
+  ],
+  [
+   "...fxe6 after Nxe6",
+   "Now the f-file is half open for you and d5 is guarded."
+  ],
+  [
+   "...d3",
+   "The pawn runs, and the bishop on c5 looks at f2."
+  ],
+  [
+   "...Rd5 or ...Bb6",
+   "Bring every piece into the centre."
+  ],
+  [
+   "...Rxg7",
+   "Pick the pawn up later, when no piece of his can jump to f6 or h6 with a threat."
+  ]
+ ],
+ "them": [
+  [
+   "Nxe6 and Bh6",
+   "He guards the g7 pawn. That costs his time: use it for ...d3."
+  ],
+  [
+   "Nxc5",
+   "He trades your attacking bishop. Take back with the queen and keep her in the centre."
+  ],
+  [
+   "c3",
+   "He tries to break the pawns. Push to d3 and keep them together."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d3",
+   "As soon as the bishop on c5 is safe.",
+   "Not when he can block it forever with a knight on e4 and then eat c4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on e5 or d5",
+   "She holds the centre and watches e4."
+  ],
+  [
+   "Rook on d8",
+   "Behind the passed pawn."
+  ],
+  [
+   "Rook on g8",
+   "Against g7 and along the file to g4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c5",
+  "It hangs when the knight on e4 moves with a threat. Know before each move who guards it."
+ ],
+ "trades": [
+  [
+   "good",
+   "The rook for his knight and the g7 pawn",
+   "Your two centre pawns are then worth more than the exchange."
+  ],
+  [
+   "bad",
+   "The bishop on c5 for the knight without getting time",
+   "The pawns d4 and d3 lose their helper."
+  ]
+ ],
+ "slips": [
+  [
+   "...Qxg7",
+   "White takes on e6 and c5 and is clearly better."
+  ],
+  [
+   "...Bb6",
+   "gxh8 wins a whole rook. Watch the pawn on g7 on every move."
+  ]
+ ],
+ "end": "Connected passed pawns on d3 and c4 win endgames, also when you are an exchange down."
+}

@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Lasker: fewer pieces, one tense centre",
+  "line": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1 c6 Bd3 Nxc3 Rxc3 dxc4 Bxc4 Nd7 O-O e5",
+  "marks": [
+   "e5",
+   "d4",
+   "c8",
+   "c3",
+   "e4"
+  ],
+  "p": [
+   "Black traded two pairs of pieces to get more room. His bishop on c8 is the only piece not in the game.",
+   "You have a slight lead and the open c-file. He has just played ...e5 to free the bishop.",
+   "Most master games end in a draw. Your chance is his slow queen's side."
+  ]
+ },
+ "you": [
+  [
+   "Bb3",
+   "Out of reach of ...Nb6 and ...b5, still looking at f7."
+  ],
+  [
+   "Qc2",
+   "Connects the rooks and holds e4."
+  ],
+  [
+   "Re1",
+   "If the e-file opens, you are there first."
+  ],
+  [
+   "Nd2",
+   "After ...e4 the knight goes back and attacks this pawn."
+  ],
+  [
+   "Rc5 or Rc1",
+   "The rook presses e5 or doubles on the c-file."
+  ]
+ ],
+ "them": [
+  [
+   "...e4",
+   "He takes space. Then d4 is strong: play f3 or Qc2 to break e4."
+  ],
+  [
+   "...exd4",
+   "Choose: exd4 with open lines, or Nxd4 with a safe plus."
+  ],
+  [
+   "...Nf6 and ...Bg4",
+   "The bishop gets out. h3 in time keeps it in."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "When e4 has been played, to get d4.",
+   "Not when c5 is a free square for his knight."
+  ],
+  [
+   "f3",
+   "Against a pawn on e4.",
+   "Not when e3 then falls."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b3",
+   "Safe and active."
+  ],
+  [
+   "Queen on c2",
+   "Against e4."
+  ],
+  [
+   "Rook on c5",
+   "Against e5."
+  ]
+ ],
+ "bad": [
+  "The rook on c3",
+  "Active, but it can be hit by ...exd4. Know the answer."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your light bishop for his when his pawns stand on light squares",
+   "No, for that keep it. Trade knights instead: his e4 or e5 loses a guard."
+  ],
+  [
+   "bad",
+   "Queens without a gain",
+   "He is equal at once."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing fast",
+   "Each move here is about one tempo."
+  ],
+  [
+   "Giving him ...Bg4 for free",
+   "That is his only problem piece."
+  ]
+ ],
+ "end": "Nearly equal. The c-file and his pawn on e4 give you small chances."
+}

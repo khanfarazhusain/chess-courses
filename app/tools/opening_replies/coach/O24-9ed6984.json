@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A pawn for a race",
+  "line": "d4 d5 c4 e6 Nc3 c5 cxd5 cxd4 Qxd4 Nc6 Qd1 exd5 Qxd5 Bd7 Nf3 Nf6 Qd1 Bc5 e3 Qe7 Be2 O-O-O",
+  "marks": [
+   "c8",
+   "e7",
+   "h3",
+   "g2",
+   "b4"
+  ],
+  "p": [
+   "You are a pawn down, but all your pieces are out and your king is long. White still has to develop.",
+   "He will castle short or stay in the centre and push a3 and b4. You attack on the king's side.",
+   "Objectively he stands better. The gambit needs speed and threats."
+  ]
+ },
+ "you": [
+  [
+   "...Kb8",
+   "A useful move: no checks on the c-file."
+  ],
+  [
+   "...g5",
+   "The pawn storm, when he has castled short."
+  ],
+  [
+   "...Ne5",
+   "Trades or opens the c6 square for your bishop."
+  ],
+  [
+   "...Bf5 or ...Bg4",
+   "Take e4 and d1 under control."
+  ],
+  [
+   "...Rhe8",
+   "Against e3."
+  ]
+ ],
+ "them": [
+  [
+   "a3 and b4",
+   "He wins space and time. Step back to b6 or d6 and keep the attack going."
+  ],
+  [
+   "Qc2 and Bd2",
+   "He calmly finishes. Your threats must come in the next five moves."
+  ],
+  [
+   "Nb5",
+   "He trades your bishop or hits a7. Keep a6 in hand."
+  ]
+ ],
+ "breaks": [
+  [
+   "...g5",
+   "With his king on g1.",
+   "Not when Nxg5 is free."
+  ],
+  [
+   "...h5",
+   "To support ...Ng4.",
+   "Not when the king is not castled there."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on c5 or b6",
+   "Against e3."
+  ],
+  [
+   "Rook on d8",
+   "On the open file against his queen."
+  ],
+  [
+   "Knight on e5 or e4",
+   "Near his king."
+  ]
+ ],
+ "bad": [
+  "The king on c8",
+  "The open c-file and b4-b5 come quickly. ...Kb8 first."
+ ],
+ "trades": [
+  [
+   "good",
+   "Only trades that open a line for your attack",
+   "Otherwise avoid all."
+  ],
+  [
+   "bad",
+   "Queens",
+   "A pawn down with no attack."
+  ]
+ ],
+ "slips": [
+  [
+   "Winning the pawn back at any price",
+   "Your time is the compensation, not the pawn."
+  ],
+  [
+   "...Ne5 without a plan",
+   "After one trade his king is safe."
+  ]
+ ],
+ "end": "Bad for you. If it comes, try opposite bishops."
+}

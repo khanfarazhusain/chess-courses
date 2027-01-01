@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The closed Spanish centre",
+  "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4 Nc6 Nb3 a5",
+  "marks": [
+   "e5",
+   "d4",
+   "c6",
+   "a5",
+   "b3"
+  ],
+  "p": [
+   "You have pawns on d4 and e4, he has e5 and d6. The c-file is open and both sides want it.",
+   "His queen's side pawns are far forward. They take space, but they also leave b5 and a5 as targets.",
+   "You have more room and the better bishops. He has counterplay on the c-file. Your first job is to guard b3 and d4, then to improve one piece after another."
+  ]
+ },
+ "you": [
+  [
+   "Be3",
+   "Guards d4 and brings the rook to c1 into play."
+  ],
+  [
+   "Nbd2 after ...a4",
+   "The knight goes back. It did its job: it made his pawn weak on a4."
+  ],
+  [
+   "Bd3",
+   "Looks at b5. He must guard it with a piece."
+  ],
+  [
+   "Rc1",
+   "Takes the open file and looks at his queen."
+  ],
+  [
+   "d5 or dxe5",
+   "Decide when his knight is on a bad square. With d5 you take c6 from him."
+  ]
+ ],
+ "them": [
+  [
+   "...a4 and ...Nb4",
+   "The knight wants c2 and d3. The bishop goes to b1, and a3 chases the knight away."
+  ],
+  [
+   "...Bd7 and ...Rfc8",
+   "He puts all heavy pieces on the c-file. Trade one rook, not two: your space is worth more with pieces."
+  ],
+  [
+   "...exd4",
+   "He opens the long diagonal for Be7-f6. Take back with the bishop or the knight on b3."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "When the knight on c6 has no good square.",
+   "Not when ...Nb4 comes with a threat against c2."
+  ],
+  [
+   "a3",
+   "To chase the knight on b4.",
+   "Not when b2 or b3 then falls."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on e3",
+   "Holds d4."
+  ],
+  [
+   "Knight on d2 then f1 and g3",
+   "The old Spanish way to f5."
+  ],
+  [
+   "Rook on c1",
+   "On the open file."
+  ]
+ ],
+ "bad": [
+  "The bishop on c2",
+  "Your own e4 blocks it. On d3 it attacks b5 and lives."
+ ],
+ "trades": [
+  [
+   "good",
+   "One pair of rooks",
+   "Less pressure on the c-file, and your space stays."
+  ],
+  [
+   "bad",
+   "The light bishop for his knight on b4",
+   "You lose the piece that later attacks the king."
+  ]
+ ],
+ "slips": [
+  [
+   "Attacking on the king's side at once",
+   "His centre is solid. First hold the c-file."
+  ],
+  [
+   "Letting a knight sit on b4 or c4",
+   "Answer with a3, or trade it."
+  ]
+ ],
+ "end": "Slightly better for you. The pawns on b5 and a4 stand on light squares and are targets for your bishop."
+}

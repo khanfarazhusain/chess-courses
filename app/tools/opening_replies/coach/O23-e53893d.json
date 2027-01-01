@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The quiet Meran: be first with ...e5 or ...dxc4",
+  "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Qc2 Bd6 Bd3 O-O O-O",
+  "marks": [
+   "e5",
+   "c4",
+   "d5",
+   "c2",
+   "b7"
+  ],
+  "p": [
+   "Both sides finished development on the king's side. White keeps c4 and waits.",
+   "Your bishop on c8 is the question. You free it with ...dxc4 and ...b5, or with ...e5.",
+   "White has a small plus. Each freeing move is playable now."
+  ]
+ },
+ "you": [
+  [
+   "...dxc4 and ...b5",
+   "Wins time on the bishop, then ...Bb7."
+  ],
+  [
+   "...e5",
+   "Right now possible. It opens the centre with equal pieces."
+  ],
+  [
+   "...Bb7 and ...Rc8",
+   "Prepare ...c5."
+  ],
+  [
+   "...Qe7 or ...Qc7",
+   "Support for both pushes."
+  ],
+  [
+   "...Re8",
+   "Behind the e-pawn."
+  ]
+ ],
+ "them": [
+  [
+   "e4",
+   "If he comes first, trade on e4 and play ...e5 or ...c5."
+  ],
+  [
+   "b3 and Bb2",
+   "He holds c4. Then ...e5 is even better."
+  ],
+  [
+   "Ng5 or Bxh7+",
+   "With the knight gone from f6 he looks at h7. Keep it home."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "When exd4 and your open e-file follow.",
+   "Not when d5 then is alone and attacked three times."
+  ],
+  [
+   "...c5",
+   "After ...b5 and ...Bb7.",
+   "Not at once: cxd5 leaves you with a weak d-pawn."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d6",
+   "It supports ...e5."
+  ],
+  [
+   "Bishop on b7",
+   "After ...b5."
+  ],
+  [
+   "Knight on d7",
+   "Both breaks need it."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "Ask each move: does this free it?"
+ ],
+ "trades": [
+  [
+   "good",
+   "Pawns in the centre",
+   "Your pieces breathe."
+  ],
+  [
+   "bad",
+   "The bishop on d6 for his knight",
+   "Your break ...e5 loses its helper."
+  ]
+ ],
+ "slips": [
+  [
+   "Three waiting moves",
+   "He plays e4 and you are tight for the whole game."
+  ],
+  [
+   "...b5 without checking c6",
+   "The c6 pawn is weak on the c-file until ...c5."
+  ]
+ ],
+ "end": "Equal after the centre is traded. A pawn stuck on c6 is your only worry."
+}

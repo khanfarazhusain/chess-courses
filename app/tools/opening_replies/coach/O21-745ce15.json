@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Queenless with the same pawns",
+  "line": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 dxc5 Qxd1 Rxd1 Bxc5",
+  "marks": [
+   "c5",
+   "c4",
+   "f6",
+   "e5",
+   "b6"
+  ],
+  "p": [
+   "The queens are off and the pawns are the same. You have a lead of one move because your rook is already on d1.",
+   "That one move is your whole plus. Use it to take the centre and the d-file.",
+   "Black must play some exact moves. If he does, it is a draw."
+  ]
+ },
+ "you": [
+  [
+   "Be2",
+   "Out of the way of ...b5, and the bishop goes to f3."
+  ],
+  [
+   "Nbd2 or Nc3",
+   "Development with an eye on c4, e4."
+  ],
+  [
+   "b3 and Bb2",
+   "The second bishop on the long diagonal."
+  ],
+  [
+   "Rac1",
+   "The other open file."
+  ],
+  [
+   "Ne5 and Nd3",
+   "Take squares and chase the bishop on c5."
+  ]
+ ],
+ "them": [
+  [
+   "...b5 and ...Bb7",
+   "He gets a good diagonal. Put a pawn on f3 and then e4."
+  ],
+  [
+   "...Ke7",
+   "His king is well placed. Rooks on the open files give him something to do."
+  ],
+  [
+   "...Na5 or ...Ne4",
+   "He looks for c4 and c3. Keep b3 guarded."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "With f3: it closes the diagonal of his bishop.",
+   "Not when it leaves d4 or d3 weak."
+  ],
+  [
+   "a4",
+   "Against ...b5, when it opens the a-file for you.",
+   "Not when b4 becomes his square."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on e2 or f3",
+   "Against b7."
+  ],
+  [
+   "Rooks on c1 and d1",
+   "Both open files."
+  ],
+  [
+   "Knight on c4 or b3",
+   "Against the dark squares a5, c5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "b3 and b2 give it a life."
+ ],
+ "trades": [
+  [
+   "good",
+   "One rook",
+   "When you control the other file."
+  ],
+  [
+   "bad",
+   "Your king's knight for his bad bishop",
+   "You need the knight for e5."
+  ]
+ ],
+ "slips": [
+  [
+   "Thinking it is a draw already",
+   "Small things win such endgames: one tempo, one weak pawn."
+  ],
+  [
+   "Waiting on move 9 with the bishop on c4",
+   "...b5 comes with a threat."
+  ]
+ ],
+ "end": "You are in it. Play for the c- and d-files, then bring the king to e2 or f2."
+}

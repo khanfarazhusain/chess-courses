@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The knight in the centre, his pawns running",
+  "line": "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6 c4 Nb6 Nc3 Bg7 c5 Nd5 Bc4",
+  "marks": [
+   "d5",
+   "d4",
+   "c5",
+   "g7",
+   "b6"
+  ],
+  "p": [
+   "White pushed his c-pawn twice to chase your knight. He has space, but d5 is now yours: no pawn of his can attack it any more.",
+   "His pawn on d4 can not be guarded by a pawn from c3 or e3 for free. Your bishop on g7 looks at it.",
+   "He is ahead in development. Be careful with f7 and d5 for two moves."
+  ]
+ },
+ "you": [
+  [
+   "...c6",
+   "Supports the knight on d5 for good."
+  ],
+  [
+   "...O-O",
+   "Then f7 is guarded."
+  ],
+  [
+   "...b6",
+   "Attacks the head of his pawn chain on c5."
+  ],
+  [
+   "...Be6 or ...Bg4",
+   "Press d5-c4 or the guard of d4."
+  ],
+  [
+   "...Nd7 and ...Nf6",
+   "A second knight behind the first."
+  ]
+ ],
+ "them": [
+  [
+   "Qb3",
+   "He attacks d5 and b7. ...Nxc3 or ...e6 answers."
+  ],
+  [
+   "O-O and Re1",
+   "He presses e7. Keep the rook on e8."
+  ],
+  [
+   "Bg5 and Qd2",
+   "He trades your dark bishop with Bh6. Play ...h6 or keep the bishop with ...Re8 and ...Bh8."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b6",
+   "After castling.",
+   "Not when c5xb6 axb6 and Nb5 or Qb3 gives him the a-file game."
+  ],
+  [
+   "...e5",
+   "When d4 is pinned or attacked three times.",
+   "Not when f7 then falls."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d5",
+   "Your pride."
+  ],
+  [
+   "Bishop on g7",
+   "Against d4."
+  ],
+  [
+   "Bishop on e6 or g4",
+   "It depends on his knight on f3."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "It waits for ...c6 and ...b6. a6 is also a good square."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on g4 for the knight on f3",
+   "d4 becomes weak."
+  ],
+  [
+   "bad",
+   "The knight on d5 for his on c3 with a pawn back on c3",
+   "Then d4 has a guard."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nxc3 by habit",
+   "It repairs his centre."
+  ],
+  [
+   "Delay of ...c6",
+   "Nxd5 and Qb3 win time and a pawn."
+  ]
+ ],
+ "end": "If d4 falls or is blocked you are better. The pawn on c5 is far from its friends."
+}

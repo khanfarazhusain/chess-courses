@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The early queen on d4",
+  "line": "e4 e5 Nf3 d6 d4 exd4 Qxd4 Nc6",
+  "marks": [
+   "d4",
+   "c6",
+   "d6",
+   "e4",
+   "d5"
+  ],
+  "p": [
+   "White took on d4 with the queen. Your knight attacks her, so he must move her or pin your knight with Bb5.",
+   "Your pawn on d6 is small but solid. White has more space with e4.",
+   "You have an easy game: each of your moves develops a piece."
+  ]
+ },
+ "you": [
+  [
+   "...Bd7 after Bb5",
+   "Ends the pin. The queen on d4 is attacked again."
+  ],
+  [
+   "...Nf6",
+   "Attacks e4. It works also at once, as the pin does not lose anything."
+  ],
+  [
+   "...Be7 and ...O-O",
+   "Get the king safe before he castles long and runs with pawns."
+  ],
+  [
+   "...Re8 and ...Bf8",
+   "Pressure on e4. The bishop can come back to g7."
+  ],
+  [
+   "...Be6 and ...d5",
+   "The freeing move when he is not looking."
+  ]
+ ],
+ "them": [
+  [
+   "Bxc6 and long castling",
+   "He gives a bishop for speed. Take back with the bishop. It then hits e4 for the whole game."
+  ],
+  [
+   "Bg5 and Qd2",
+   "The pin and then an attack with f3, h4. Play ...h6 early and ...d5 in the centre."
+  ],
+  [
+   "Nd5",
+   "He uses the free square. Trade one knight and play ...c6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "When you have as many pieces on d5 as he has.",
+   "Not while the knight on f6 is pinned."
+  ],
+  [
+   "...a5 or ...b5",
+   "When he castled long: pawns towards his king.",
+   "Not when he is castled short, then it only makes holes."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on c6",
+   "After Bxc6 it looks at e4 and g2."
+  ],
+  [
+   "Rook on e8",
+   "Against e4."
+  ],
+  [
+   "Knight on d7 then e5 or c5",
+   "From there it hits d3, c4 and e4."
+  ]
+ ],
+ "bad": [
+  "The bishop on e7",
+  "d6 stands in its way. ...Re8 and ...Bf8 with ...g6 makes it a good piece."
+ ],
+ "trades": [
+  [
+   "good",
+   "The pair c6 knight for his bishop",
+   "You get two bishops in an open game."
+  ],
+  [
+   "bad",
+   "The bishop on c6 for a knight without profit",
+   "Your pressure on e4 ends."
+  ]
+ ],
+ "slips": [
+  [
+   "...Be6 at once",
+   "It gives up the b5 pin answer and the bishop is hit later. First ...Nf6 or ...Bd7."
+  ],
+  [
+   "Chasing the queen with no plan",
+   "Every second move must develop."
+  ]
+ ],
+ "end": "Equal to slightly worse because of his space. With e4 blocked and weak, you are fine."
+}

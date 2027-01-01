@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A pawn and a knight that must hold",
+  "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e4 b5 e5 Nd5 a4 e6 axb5 Nxc3 bxc3 cxb5 Ng5 Bb7 Qh5 g6",
+  "marks": [
+   "g5",
+   "f7",
+   "b5",
+   "d5",
+   "e5"
+  ],
+  "p": [
+   "White gave a pawn for attack. His knight on g5 and his queen look at f7 and e6. Your last move ...g6 chases the queen.",
+   "Your pawns on b5 and c4 are a real force: two connected passed pawns later.",
+   "But the engine now likes White. Dark squares near your king are weak. So be exact, or choose a safer line: do not play ...Nxc3 and ...Bb7 together here."
+  ]
+ },
+ "you": [
+  [
+   "...Bd5",
+   "After Qh3 the bishop stands in the centre and guards e6."
+  ],
+  [
+   "...Be7",
+   "Ask the knight on g5."
+  ],
+  [
+   "...Nc6 or ...Nd7",
+   "Finish development, attack e5."
+  ],
+  [
+   "...h5",
+   "Stops g4 and h4-h5."
+  ],
+  [
+   "...a5 and ...b4",
+   "When the king is safe the pawns run."
+  ]
+ ],
+ "them": [
+  [
+   "Ne4",
+   "He goes to f6 and d6. Trade the knight with the bishop on d5."
+  ],
+  [
+   "Be2 and Bf3",
+   "He fights for the light squares. Trade light bishops: then e6 and f7 are quieter."
+  ],
+  [
+   "h4 and h5",
+   "He opens the h-file. ...h5 before, or castle long."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b4",
+   "When c3 can be broken and the king is safe.",
+   "Not when it gives him c4."
+  ],
+  [
+   "...f5",
+   "To close the diagonal.",
+   "Not when exf6 opens the king."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d5",
+   "The best piece."
+  ],
+  [
+   "Knight on c6",
+   "Against e5 and d4."
+  ],
+  [
+   "King on d7 or c8",
+   "Sometimes safer than g8."
+  ]
+ ],
+ "bad": [
+  "The king on e8",
+  "Both sides are open. Decide early where it goes."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "Your queen's side pawns win the endgame."
+  ],
+  [
+   "bad",
+   "The bishop on d5 for nothing",
+   "e6 falls."
+  ]
+ ],
+ "slips": [
+  [
+   "Grabbing more",
+   "You already have the pawn. Time is the problem."
+  ],
+  [
+   "Castling short",
+   "The attack with h4 is then quick."
+  ]
+ ],
+ "end": "Winning for you: connected passed pawns. Reach it."
+}

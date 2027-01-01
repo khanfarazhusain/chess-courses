@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The Icelandic after the queens meet",
+  "line": "e4 d5 exd5 Nf6 c4 e6 dxe6 Bxe6 d4 Bb4+ Bd2 Qe7 Bxb4 Qxb4+ Qd2",
+  "marks": [
+   "d2",
+   "b4",
+   "c4",
+   "d8",
+   "e6"
+  ],
+  "p": [
+   "You gave a pawn for development. White took the calm way and offers queens.",
+   "You are a pawn down, but your pieces come out with tempo and c4 and d4 need guards.",
+   "Keep up the speed: the engine gives you full play when you are exact."
+  ]
+ },
+ "you": [
+  [
+   "...Nc6",
+   "Attacks d4 and allows long castling. This is the strongest move."
+  ],
+  [
+   "...O-O-O",
+   "The rook comes to d8 against d4 and d2."
+  ],
+  [
+   "...Ne5",
+   "After d5 the knight jumps and hits c4 and d3."
+  ],
+  [
+   "...Bg4 or ...Bf5",
+   "Open lines to e2 and d1."
+  ],
+  [
+   "...Rhe8",
+   "The last piece: on the e-file his king feels it."
+  ]
+ ],
+ "them": [
+  [
+   "d5",
+   "He hits two pieces. Castle long: the pin on the d-file answers it."
+  ],
+  [
+   "Qxb4",
+   "If he trades, take back with the knight: c2 and d3 hang."
+  ],
+  [
+   "Nc3 and e-pawn moves",
+   "He wants to castle. Every move of yours should attack something."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "To break d4 when the rook is on d8.",
+   "Not when d5 passes and closes the file."
+  ],
+  [
+   "...b5",
+   "To open the c4 pawn.",
+   "Not with your king on c8 and nothing in return."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on d8",
+   "Against d4 and the queen on d2."
+  ],
+  [
+   "Knight on e5 or b4",
+   "Towards d3 and c2."
+  ],
+  [
+   "Bishop on g4",
+   "Against d1 and e2."
+  ]
+ ],
+ "bad": [
+  "The king on e8",
+  "Until long castling the e-file works for him too."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens with ...Nxb4",
+   "Your knight lands with a double threat."
+  ],
+  [
+   "bad",
+   "Queens with ...Qxd2+ Nxd2",
+   "He develops for free and keeps the pawn."
+  ]
+ ],
+ "slips": [
+  [
+   "Trading on d2 yourself",
+   "It gives him time."
+  ],
+  [
+   "Slow moves",
+   "After two calm moves from White you are just a pawn down."
+  ]
+ ],
+ "end": "A pawn down without play is bad. If you win c4 or d4 back, equal."
+}

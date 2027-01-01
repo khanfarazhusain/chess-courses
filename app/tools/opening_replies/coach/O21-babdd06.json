@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The big centre of the Semi-Tarrasch",
+  "line": "d4 d5 c4 e6 Nc3 Nf6 Nf3 c5 cxd5 Nxd5 e4 Nxc3 bxc3 cxd4 cxd4 Bb4+ Bd2 Bxd2+ Qxd2 O-O Bc4 Nc6 O-O b6",
+  "marks": [
+   "d4",
+   "e4",
+   "d5",
+   "b7",
+   "d2"
+  ],
+  "p": [
+   "Your pawns on e4 and d4 rule the centre. He has pawns against your a-pawn on the queen's side.",
+   "The plan has been the same for a hundred years: rooks behind the pawns, then d5.",
+   "The engine gives you a clear plus."
+  ]
+ },
+ "you": [
+  [
+   "Rad1 and Rfe1",
+   "The rooks belong behind the two centre pawns."
+  ],
+  [
+   "d5",
+   "The break. After ...exd5 exd5 or Bxd5 you have a passed pawn or an attack."
+  ],
+  [
+   "h4",
+   "Takes g5 and starts an attack on the king."
+  ],
+  [
+   "Bb3 or Bd3",
+   "Keep the bishop safe from ...Na5."
+  ],
+  [
+   "Qf4",
+   "The queen goes to the king's side."
+  ]
+ ],
+ "them": [
+  [
+   "...Bb7 and ...Rc8",
+   "He attacks e4 and uses the c-file. Be ready with d5 first."
+  ],
+  [
+   "...Na5",
+   "He hits c4. Go to d3, his knight is then far away."
+  ],
+  [
+   "...Qd6 and ...Qb4",
+   "He wants queens off. With a strong centre you may avoid it."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "When both rooks stand behind and the knight on c6 must move.",
+   "Not when it can be blocked on d6."
+  ],
+  [
+   "e5",
+   "To get e4 and f6 for a knight.",
+   "Not when d5 becomes his for ever."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rooks on d1 and e1",
+   "Behind the pawns."
+  ],
+  [
+   "Bishop on d3 or b3",
+   "Against h7 or d5."
+  ],
+  [
+   "Queen on f4",
+   "Near the king."
+  ]
+ ],
+ "bad": [
+  "The bishop on c4",
+  "It hangs in lines with ...Qb4 and ...Na5. Move it in time."
+ ],
+ "trades": [
+  [
+   "good",
+   "Minor pieces when d5 has already run",
+   "A passed pawn grows with each trade."
+  ],
+  [
+   "bad",
+   "Queens before d5",
+   "Your attack ends and the a-pawn is weak."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting with d5 until he is fully developed",
+   "He then blocks it."
+  ],
+  [
+   "Rac1 by habit",
+   "He wants the c-file, you want the centre."
+  ]
+ ],
+ "end": "A passed d-pawn wins endgames. Without it his a- and b-pawn against your a-pawn are good for him."
+}

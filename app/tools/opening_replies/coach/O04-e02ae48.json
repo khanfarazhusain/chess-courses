@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The sharp fight for e4",
+  "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4 Nb4 Bb1 c5",
+  "marks": [
+   "e4",
+   "d5",
+   "b7",
+   "b4",
+   "a3"
+  ],
+  "p": [
+   "Everything he has looks at e4: the bishop on b7 and the rook on e8. Everything you have guards it.",
+   "You lost the easy development of the rook on a1, but the bishop on b1 is a hidden attacker on h7.",
+   "The answer to his last move ...c5 is d5. Then his bishop on b7 is shut out and the battle moves to the king's side."
+  ]
+ },
+ "you": [
+  [
+   "d5",
+   "Closes the diagonal. His c-pawn stands on c5 and can no longer hit d4."
+  ],
+  [
+   "Ra3",
+   "The rook comes into the game along the third row. This is a famous idea: from a3 it goes to e3 or g3."
+  ],
+  [
+   "Nf1 and Ng3",
+   "The knight heads for f5 and h5."
+  ],
+  [
+   "Nh2 and f4 or Ng4",
+   "More pieces to his king."
+  ],
+  [
+   "axb5",
+   "Opens the a-file, when your rook can use it."
+  ]
+ ],
+ "them": [
+  [
+   "...Nd7 and ...c4",
+   "The knight goes to c5 and d3. Keep the bishop on b1 and watch d3."
+  ],
+  [
+   "...f5",
+   "The main attack on your centre. Take on f5 when your bishop then looks at h7, or hold with Ree3."
+  ],
+  [
+   "...Qf6 and ...g6",
+   "He builds a wall for the king. Your knights on g3 and h2 then have targets on g4 and h5."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "Right now.",
+   "Not after he has taken on d4, then a knight goes there."
+  ],
+  [
+   "e5",
+   "Later, when it opens the bishop on b1 and blocks f6.",
+   "Not if he takes and his rook on e8 becomes free."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on a3",
+   "Ready for e3, f3 or g3."
+  ],
+  [
+   "Bishop on b1",
+   "It waits behind e4."
+  ],
+  [
+   "Knight on g3",
+   "It looks at f5 and h5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "It waits for the knight on d2 to move. After Nf1 it sees h6."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your a-pawn for his b-pawn",
+   "Your rook gets the a-file."
+  ],
+  [
+   "bad",
+   "The bishop on b1 for the knight on d3",
+   "Your attack loses its engine and he gets a strong pawn on d3."
+  ]
+ ],
+ "slips": [
+  [
+   "Trading on a8 too early",
+   "Your rook is needed for the swing along the third row."
+  ],
+  [
+   "Playing it without study",
+   "This is one of the sharpest lines. If you want calm, choose 9.h3 Bb7 10.d3."
+  ]
+ ],
+ "end": "A passed pawn on d5 is yours, the queen's side pawns on c4 and b5 are his. With heavy pieces on, his king is weaker than yours."
+}

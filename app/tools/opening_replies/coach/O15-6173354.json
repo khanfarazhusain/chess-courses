@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "An isolated pawn for each side",
+  "line": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 exd5 Bg5 O-O",
+  "marks": [
+   "d5",
+   "d4",
+   "e4",
+   "c6",
+   "g5"
+  ],
+  "p": [
+   "Both sides have only one centre pawn, on d4 and d5, and both pawns have no neighbours to guard them.",
+   "The e-file is open for both, the c-file is half open. Pieces decide, not pawns.",
+   "You are fully equal. Your pieces go to natural squares."
+  ]
+ },
+ "you": [
+  [
+   "...Nc6",
+   "Attacks d4."
+  ],
+  [
+   "...h6",
+   "Ask the bishop. If it goes to e3, it no longer pins your knight."
+  ],
+  [
+   "...Re8",
+   "The open file."
+  ],
+  [
+   "...Bd6",
+   "When the bishop on g5 has gone, yours takes the diagonal to h2."
+  ],
+  [
+   "...Bd7 and ...Rc8",
+   "Finish development, rook on the half-open file."
+  ]
+ ],
+ "them": [
+  [
+   "Bd3 and O-O",
+   "He develops with a look at h7. Put the knight on f6 and keep it guarded."
+  ],
+  [
+   "Ne5",
+   "He takes the strong square. Trade it with your knight when his d-pawn on e5 becomes weak."
+  ],
+  [
+   "Bxf6",
+   "He hits d5. Take with the bishop, which attacks d4."
+  ]
+ ],
+ "breaks": [
+  [
+   "...Ne4",
+   "Not a pawn move, but it does the same: it blocks the e-file.",
+   "Not when Nxe4 dxe4 leaves e4 weak."
+  ],
+  [
+   "...b5",
+   "To chase the knight from c3 later.",
+   "Not when c5 and c6 become holes."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c6",
+   "Against d4."
+  ],
+  [
+   "Knight on e4",
+   "A good post in front of his rook."
+  ],
+  [
+   "Rook on e8",
+   "The open file."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "Its best place depends on him. d7 is modest and always right, g4 only when h3 is not a problem."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on c3 for your knight from e4",
+   "d5 loses an attacker."
+  ],
+  [
+   "bad",
+   "All minor pieces except a bad bishop",
+   "Then d5 needs the rooks as guards."
+  ]
+ ],
+ "slips": [
+  [
+   "...Bg4 too early",
+   "h3 and g4, or Qb3 against b7 and d5."
+  ],
+  [
+   "Forgetting d5",
+   "Count: attackers on d5 against guards, each move."
+  ]
+ ],
+ "end": "Equal. A knight against a bishop is often good here, as the pawns are fixed on d4 and d5."
+}

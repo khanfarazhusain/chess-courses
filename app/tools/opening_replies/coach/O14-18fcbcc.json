@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The same position for both, but he moves first",
+  "line": "e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6 O-O O-O Bg5 Bg4 Nbd2 Nbd7 c3 c6 Qc2 Qc7",
+  "marks": [
+   "d5",
+   "h7",
+   "h2",
+   "e8",
+   "g4"
+  ],
+  "p": [
+   "Everything is symmetrical. Both bishops point at h7 and h2, both pins are in place.",
+   "The only open file is the e-file. The side that puts a rook there with a threat gets something.",
+   "It is equal. Do not copy him for ever: one day his copy gives check first."
+  ]
+ },
+ "you": [
+  [
+   "...Bh5 after h3",
+   "Keep the pin and plan ...Bg6, which trades his strongest bishop."
+  ],
+  [
+   "...Rfe8 or ...Rae8",
+   "Fight for the open file."
+  ],
+  [
+   "...Bg6",
+   "Offers the light bishops. h7 is then safe for ever."
+  ],
+  [
+   "...Nf8 and ...Ne6",
+   "The knight hits g5, f4 and d4."
+  ],
+  [
+   "...c5",
+   "A choice for winners: you get active pieces and a weak d-pawn."
+  ]
+ ],
+ "them": [
+  [
+   "h3",
+   "Do not answer with ...h6: Bxf6 wins material because of Bh7+."
+  ],
+  [
+   "Nh4",
+   "He goes to f5. ...Bg6 covers the square."
+  ],
+  [
+   "Bh4 and Bg3",
+   "He wants to trade your dark bishop. It is fine for both."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When your pieces are more active than his.",
+   "Not when d5 can be attacked twice at once."
+  ],
+  [
+   "...b5",
+   "With ...a5 for a minority attack against c3.",
+   "Not when c6 becomes a hole without profit."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e8",
+   "On the open file."
+  ],
+  [
+   "Bishop on g6",
+   "Against his bishop on d3."
+  ],
+  [
+   "Knight on f8 or e6",
+   "A guard of h7 and an attacker of f4."
+  ]
+ ],
+ "bad": [
+  "The knight on d7",
+  "It is passive. f8 and e6 give it a life."
+ ],
+ "trades": [
+  [
+   "good",
+   "Light bishops",
+   "His attack on h7 ends."
+  ],
+  [
+   "bad",
+   "The knight on f6 when ...gxf6 is forced",
+   "Your king is open and the board is symmetrical no more."
+  ]
+ ],
+ "slips": [
+  [
+   "...h6 in this position",
+   "The pin on f6 and the check on h7 win for White."
+  ],
+  [
+   "Copying one move too long",
+   "Before each copy look at captures and checks."
+  ]
+ ],
+ "end": "Drawn with correct play. Small things count: the c-file, a better bishop, an active king."
+}

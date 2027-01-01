@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The fight starts on the queen's side",
+  "line": "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2 b5 Bd3 Bg7 Nf3 O-O",
+  "marks": [
+   "b5",
+   "a4",
+   "d4",
+   "h6",
+   "c6"
+  ],
+  "p": [
+   "White wants Bh6, trade your bishop and attack with the h-pawn. You answered fast with ...b5.",
+   "Your pawns on b5 and c6 take space and chase his knight on c3, the guard of e4.",
+   "He has more centre, so keep the game moving on your side."
+  ]
+ },
+ "you": [
+  [
+   "...b4 after a4",
+   "Chase the knight from c3. Then e4 is weaker."
+  ],
+  [
+   "...Nbd7",
+   "Ready for ...c5 or ...e5."
+  ],
+  [
+   "...a5",
+   "Holds b4."
+  ],
+  [
+   "...e5 or ...c5",
+   "Hit d4 when his pieces left the centre."
+  ],
+  [
+   "...Ba6",
+   "Trade his good light bishop."
+  ]
+ ],
+ "them": [
+  [
+   "Bh6",
+   "He trades your king's guard. Take it or let him take on g7: then put pawns on dark squares with ...e5."
+  ],
+  [
+   "e5",
+   "He opens the centre while your knight is on f6. Trade on e5 and go to d5 with the knight."
+  ],
+  [
+   "h4 and h5",
+   "The attack. Your counterplay in the centre must come before it."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When his knight went to e2 or d1.",
+   "Not when the b4 pawn then hangs."
+  ],
+  [
+   "...e5",
+   "With the knight on d7.",
+   "Not when dxe5 dxe5 leaves the squares d6 and c5 weak without play."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d7 then c5 or b6",
+   "Against a4, c4 and e4."
+  ],
+  [
+   "Bishop on a6 or b7",
+   "Light squares."
+  ],
+  [
+   "Queen on c7 or a5",
+   "Behind your pawns."
+  ]
+ ],
+ "bad": [
+  "The bishop on g7",
+  "White trades it soon. If you can avoid it with ...Re8 and ...Bh8, do it only when you have time."
+ ],
+ "trades": [
+  [
+   "good",
+   "The light bishops",
+   "His attack on h7 and g6 loses force."
+  ],
+  [
+   "bad",
+   "The dark bishops when he already has h5",
+   "Your king has no guard. Prepare ...e5."
+  ]
+ ],
+ "slips": [
+  [
+   "...bxa4",
+   "Your pawns fall apart."
+  ],
+  [
+   "...Ng4 here",
+   "axb5 comes first and you lose the b-pawn."
+  ]
+ ],
+ "end": "A pawn on b4 against a2 and b2 gives you space there. Equal."
+}

@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Four pawns to shoot at",
+  "line": "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5",
+  "marks": [
+   "c4",
+   "d4",
+   "e5",
+   "f5",
+   "b6"
+  ],
+  "p": [
+   "White moved nothing but pawns. He has a huge centre and no piece out. Your knight on b6 attacks c4.",
+   "The centre is either a weapon or a target. That depends on your speed.",
+   "He stands a bit better if he gets his pieces behind the pawns. So every move must attack something."
+  ]
+ },
+ "you": [
+  [
+   "...Nc6",
+   "Attacks d4 and e5."
+  ],
+  [
+   "...Bf5",
+   "Takes the diagonal to b1 and c2, and it is outside the pawns."
+  ],
+  [
+   "...e6",
+   "Opens the bishop on f8 and holds d5."
+  ],
+  [
+   "...Be7 and ...f6",
+   "Hit e5, the head of the chain."
+  ],
+  [
+   "...Qd7 and ...O-O-O",
+   "Another rook against d4."
+  ]
+ ],
+ "them": [
+  [
+   "Be3 and Nf3",
+   "He guards d4. ...Bg4 then attacks the guard."
+  ],
+  [
+   "d5",
+   "He tries to run over you. ...exd5 and ...Nb4 or ...Bb4+ hits behind the pawns."
+  ],
+  [
+   "c5",
+   "He chases the knight to d5: that is a dream square for it."
+  ]
+ ],
+ "breaks": [
+  [
+   "...f6",
+   "After ...e6 and ...Be7.",
+   "Not when exf6 leaves e6 weak and the e-file closed for you."
+  ],
+  [
+   "...c5",
+   "When d5 can be taken or blocked.",
+   "Not with your king in the centre and d5-d6 in the air."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on f5 or g4",
+   "Against c2 or f3."
+  ],
+  [
+   "Knight on c6",
+   "Against d4 and e5."
+  ],
+  [
+   "Rook on d8",
+   "Against d4."
+  ]
+ ],
+ "bad": [
+  "The knight on b6",
+  "a4 and c5 can chase it. Have ...Nd5 or ...a5 ready."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on g4 for his knight on f3",
+   "d4 and e5 become weak, and ...Qh4+ is possible."
+  ],
+  [
+   "bad",
+   "Queens early if his centre stays",
+   "Then his pawns are strong in the endgame."
+  ]
+ ],
+ "slips": [
+  [
+   "...g6 systems",
+   "Here the centre gets too strong."
+  ],
+  [
+   "Waiting",
+   "Four pawns become four attackers after two free moves."
+  ]
+ ],
+ "end": "If one of the pawns falls, the rest fall. Otherwise his space wins."
+}

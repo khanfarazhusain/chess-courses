@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The modern Scandinavian",
+  "line": "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 a6",
+  "marks": [
+   "d6",
+   "a6",
+   "d4",
+   "b5",
+   "c6"
+  ],
+  "p": [
+   "The queen on d6 looks at the whole centre. ...a6 stops Nb5, which would attack her.",
+   "White has more space and his moves are easy. You are solid but behind by a move or two.",
+   "You need a clear setup: develop, then ...c5 or ...e5 when it is possible."
+  ]
+ },
+ "you": [
+  [
+   "...Bg4",
+   "Pins the knight that guards d4. Give it for the knight on f3 if he asks."
+  ],
+  [
+   "...c6",
+   "A safe home for the structure, and the queen gets c7."
+  ],
+  [
+   "...Nbd7 and ...e6",
+   "Normal development without holes."
+  ],
+  [
+   "...Nb6 or ...Nd5",
+   "From there the knight looks at c4 and trades on c3."
+  ],
+  [
+   "...O-O-O",
+   "With the queen's bishop gone, your king is fine there."
+  ]
+ ],
+ "them": [
+  [
+   "g3 and Bf4",
+   "He attacks the queen. Plan ...Bg4 and ...c6, then go to b4 or d8 in time."
+  ],
+  [
+   "Ne5",
+   "He takes the centre. ...Be6 or ...Nbd7 asks it."
+  ],
+  [
+   "Be3 and Qe2 with long castling",
+   "The race. Use ...b5 and your a-pawn already on a6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When you have developed and his king is still in the centre.",
+   "Not when the d-file opens against your queen."
+  ],
+  [
+   "...b5",
+   "To gain space and the square c4 or b4.",
+   "Not when a4 breaks it at once."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on d6, then c7 or b4",
+   "Always with a way out."
+  ],
+  [
+   "Bishop on g4",
+   "Against f3 and d4."
+  ],
+  [
+   "Knight on d5",
+   "A strong blockade square."
+  ]
+ ],
+ "bad": [
+  "The queen",
+  "Early out, often attacked. Before each move ask where she goes next."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on g4 for his knight on f3",
+   "d4 loses a guard and your structure stays clean."
+  ],
+  [
+   "bad",
+   "Your dark bishop for his on f4 when your dark squares have no pawns",
+   "e5 and c7 become weak."
+  ]
+ ],
+ "slips": [
+  [
+   "...Bf5 into Bf4 tricks",
+   "Your queen and c7 may both hang."
+  ],
+  [
+   "Pawn moves only",
+   "You are already behind in development."
+  ]
+ ],
+ "end": "The pawns c6 and e6 hold everything. It is a small minus for space, no more."
+}

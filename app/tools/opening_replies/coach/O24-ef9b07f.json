@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Space with ...c4, and his answer e4",
+  "line": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 c4 Bg2 Bb4 O-O Nge7",
+  "marks": [
+   "c4",
+   "d5",
+   "e4",
+   "b4",
+   "d4"
+  ],
+  "p": [
+   "You closed the queen's side with ...c4. His pawn on d4 is backward in spirit and your bishop pins the knight on c3.",
+   "He must break with e4 before you are ready. That is the big question of this line.",
+   "You have pieces developed on good squares and will castle at once."
+  ]
+ },
+ "you": [
+  [
+   "...O-O",
+   "After e4 do not take at once. First the king."
+  ],
+  [
+   "...dxe4",
+   "Then take, and your knight on e7 comes to d5 or f5."
+  ],
+  [
+   "...Be6",
+   "Guards d5 when no knight comes to g5."
+  ],
+  [
+   "...h6",
+   "Keeps Ng5 and Bg5 away."
+  ],
+  [
+   "...Re8",
+   "Ready for an open e-file."
+  ]
+ ],
+ "them": [
+  [
+   "e4",
+   "The critical move. ...O-O, then decide."
+  ],
+  [
+   "Ne5",
+   "He hits c6 and opens his bishop. ...Nxe5 dxe5 gives you a strong centre."
+  ],
+  [
+   "Bg5 or Ng5",
+   "He attacks d5's guards. ...f6 or ...h6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "When your centre stands, the majority runs.",
+   "Not when a4 breaks it at once."
+  ],
+  [
+   "...f6",
+   "To take e5.",
+   "Not when e6 then becomes a home for his knight."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b4",
+   "Against c3 and so against e4."
+  ],
+  [
+   "Knight on e7",
+   "Guard of d5, route to f5."
+  ],
+  [
+   "Bishop on e6",
+   "The last guard of d5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "It waits for a good moment: g4 or e6."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on b4 for the knight on c3 when e4 is stopped",
+   "Your c4 pawn and the light squares are strong."
+  ],
+  [
+   "bad",
+   "The same trade with e4 open",
+   "bxc3 gives him the centre."
+  ]
+ ],
+ "slips": [
+  [
+   "...Bxc3 at once after e4",
+   "You help him."
+  ],
+  [
+   "...Be6 after e4",
+   "Ng5 wins the bishop."
+  ]
+ ],
+ "end": "Three pawns against two on the queen's side: good for you if d5 stands."
+}

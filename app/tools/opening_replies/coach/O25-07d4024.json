@@ -1,0 +1,102 @@
+{
+ "pos": {
+  "t": "No queens, his king on d1",
+  "line": "d4 d5 c4 Nc6 cxd5 Qxd5 Nf3 e5 Nc3 Bb4 dxe5 Qxd1+ Kxd1 Be6",
+  "marks": [
+   "e5",
+   "d1",
+   "c8",
+   "e7",
+   "b4"
+  ],
+  "p": [
+   "The queens went early. White has an extra pawn on e5, but his king stands on d1 and your rook comes to d8 with check.",
+   "You have a big lead in development. You will win the pawn back or get strong pressure.",
+   "He has a small plus if he gets his king away. Hurry."
+  ]
+ },
+ "you": [
+  [
+   "...Nge7",
+   "The knight goes to g6 and hits e5."
+  ],
+  [
+   "...O-O-O+",
+   "The rook attacks with check and your king is safe."
+  ],
+  [
+   "...Ng6",
+   "Attacks e5 a second time."
+  ],
+  [
+   "...Rhe8",
+   "And a third time."
+  ],
+  [
+   "...Bc4 or ...Bd5",
+   "Trade his active pieces."
+  ]
+ ],
+ "them": [
+  [
+   "Bd2 and Ke1",
+   "He hides the king. Win e5 in the meantime."
+  ],
+  [
+   "a3",
+   "He asks your bishop. Take on c3: his knight guarded d5 and e4."
+  ],
+  [
+   "e4",
+   "He holds more space. Then d4 and d3 are homes for your knight."
+  ]
+ ],
+ "breaks": [
+  [
+   "...f6",
+   "To open more lines against his king if he keeps e5.",
+   "Not when exf6 helps him to develop."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on d8",
+   "With check."
+  ],
+  [
+   "Knight on g6",
+   "Against e5."
+  ],
+  [
+   "Bishop on e6",
+   "Towards c4 and a2."
+  ]
+ ],
+ "bad": [
+  "The knight on g8",
+  "The last piece at home. ...Nge7 first."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on b4 for the knight on c3",
+   "d4 and d5 are then free for your pieces."
+  ],
+  [
+   "bad",
+   "Rooks before e5 has fallen",
+   "You stay a pawn down."
+  ]
+ ],
+ "slips": [
+  [
+   "...Ba5 or ...h6",
+   "One slow move and his king is home."
+  ],
+  [
+   "Forgetting e5",
+   "The whole plan is to win this pawn."
+  ]
+ ],
+ "end": "You are in it: equal when e5 falls, a bit worse if it stays."
+}

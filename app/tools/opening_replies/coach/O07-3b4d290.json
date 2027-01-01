@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A rook for a storm",
+  "line": "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 g6 Qf3 f5 Qd5 Qe7 Nxc7+ Kd8 Nxa8 b6 d3 Bb7 h4",
+  "marks": [
+   "a8",
+   "b7",
+   "f4",
+   "d5",
+   "e7"
+  ],
+  "p": [
+   "You won a whole rook. Your knight on a8 cannot get out. Black has a strong centre, two bishops and all the time.",
+   "Do not try to keep everything. Plan from the start to give material back at the moment that stops his attack.",
+   "The queen on d5 is attacked by the bishop on b7. She has to go to f3 and watch the long diagonal."
+  ]
+ },
+ "you": [
+  [
+   "Qf3",
+   "The only good square. She blocks the diagonal to g2 and h1."
+  ],
+  [
+   "h5 or Qg4 and Qxg6",
+   "The h-pawn is already running: open the h-file for your rook."
+  ],
+  [
+   "Nxb6",
+   "Take a pawn for the knight that is lost anyway. His king loses cover."
+  ],
+  [
+   "Bd2, O-O-O",
+   "Get the king away from the e-file."
+  ],
+  [
+   "Nh3 or Ne2",
+   "Finish development. Every piece you bring out takes one threat away."
+  ]
+ ],
+ "them": [
+  [
+   "...Nd4",
+   "He hits the queen and c2. Go to g4 or h3 and count your way out."
+  ],
+  [
+   "...Bxa8",
+   "He takes the knight. Then you have rook against knight and bishop or pawn. Develop at once."
+  ],
+  [
+   "...e4",
+   "He opens the big diagonal and the e-file. Your king must not be on e1."
+  ]
+ ],
+ "breaks": [
+  [
+   "h5",
+   "To open the h-file against g6.",
+   "Not when your queen needs the h5 square first."
+  ],
+  [
+   "c3",
+   "To chase the knight from d4.",
+   "Not if d3 then falls with an attack."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on f3",
+   "On the diagonal."
+  ],
+  [
+   "King on c1",
+   "Away from the e-file."
+  ],
+  [
+   "Rook on h1",
+   "Behind the h-pawn."
+  ]
+ ],
+ "bad": [
+  "The knight on a8",
+  "It is lost. Make him spend time to take it, and sell it for the b6 pawn."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "The rook counts at once, and his attack is over."
+  ],
+  [
+   "bad",
+   "The bishop on b3 for a knight on d4",
+   "It is your only defender of the light squares."
+  ]
+ ],
+ "slips": [
+  [
+   "Taking on f4 with the bishop",
+   "It opens the e-file and the check ends your game."
+  ],
+  [
+   "Trying to save the knight with Nc7",
+   "It loses more time and the queen on d5 hangs."
+  ]
+ ],
+ "end": "Any endgame with the exchange more is winning. That is your goal."
+}

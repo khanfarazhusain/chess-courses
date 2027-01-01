@@ -1,0 +1,112 @@
+{
+ "pos": {
+  "t": "Who keeps the knight on e4?",
+  "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7",
+  "marks": [
+   "e4",
+   "d5",
+   "c4",
+   "d4",
+   "b4"
+  ],
+  "p": [
+   "Both sides have one centre pawn and one open e-file. Your knight on e4 is your pride. White will spend the next moves attacking it.",
+   "His natural move is c4. It hits d5, the pawn that holds your knight.",
+   "Your answer is activity: ...Nb4 attacks the bishop on d3, and White must lose time."
+  ]
+ },
+ "you": [
+  [
+   "...Nb4 after c4",
+   "Hits the bishop that attacks e4. After Be2 your knight has won a move."
+  ],
+  [
+   "...O-O and ...Re8",
+   "The rook stands on the open file behind your knight."
+  ],
+  [
+   "...Bf5",
+   "Gives e4 a second guard and takes the diagonal to b1."
+  ],
+  [
+   "...Nxc3 after Nc3",
+   "Trade when he attacks e4 twice. His pawns on c3 and d4 then need guards."
+  ],
+  [
+   "...dxc4",
+   "When his bishop has already moved, he loses time taking back."
+  ]
+ ],
+ "them": [
+  [
+   "c4",
+   "It attacks d5. Do not take at once: ...Nb4 first."
+  ],
+  [
+   "Re1",
+   "He looks at e4 and e7. Castle and place the rook on e8."
+  ],
+  [
+   "a3 and cxd5",
+   "He chases the knight and opens the centre. Go back to c6 in time, it then attacks d4."
+  ]
+ ],
+ "breaks": [
+  [
+   "...dxc4",
+   "When Bxc4 costs him a second bishop move.",
+   "Not when your knight on e4 then has no guard."
+  ],
+  [
+   "...c6",
+   "To hold d5 when the knight has left c6.",
+   "Not while c6 is the only way back for the knight on b4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e4",
+   "Central, as long as it is guarded."
+  ],
+  [
+   "Bishop on f5",
+   "Behind the knight."
+  ],
+  [
+   "Rook on e8",
+   "On the only open file."
+  ]
+ ],
+ "bad": [
+  "The bishop on e7",
+  "It guards much and attacks little. Later ...Bf6 or ...Bd6 gives it a job."
+ ],
+ "trades": [
+  [
+   "good",
+   "The knight on e4 for his on c3",
+   "You keep your shape, he gets a pawn on c3 to guard."
+  ],
+  [
+   "good",
+   "Light bishops",
+   "White's attack on h7 is gone."
+  ],
+  [
+   "bad",
+   "The dark bishop for a knight",
+   "White's bishop on f4 then rules the dark squares."
+  ]
+ ],
+ "slips": [
+  [
+   "...Bg4 before castling",
+   "After c4 and Nc3 the centre falls apart."
+  ],
+  [
+   "Holding e4 with ...f5 too early",
+   "The square e5 is then a home for his knight for ever."
+  ]
+ ],
+ "end": "Symmetrical pawns and open files: equal. Put a rook on the e-file first."
+}

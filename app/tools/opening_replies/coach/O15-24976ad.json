@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A big centre without a base",
+  "line": "e4 c6 d4 d5 f3 e6 Nc3 Bb4 Bf4 Ne7 Qd3 b6 Ne2 Ba6 Qe3 O-O",
+  "marks": [
+   "e4",
+   "d4",
+   "f3",
+   "b4",
+   "a6"
+  ],
+  "p": [
+   "White played f3 to hold e4. It costs him the natural square for his knight and weakens the dark squares near his king.",
+   "Your pieces press the centre from the sides: bishop b4 on c3, bishop a6 on e2.",
+   "He wants to castle long and attack. Your answer is fast: ...c5."
+  ]
+ },
+ "you": [
+  [
+   "...c5",
+   "Opens the centre and the c-file to his king."
+  ],
+  [
+   "...Bxc3",
+   "When a3 comes. Then trade on f1 or keep the knight."
+  ],
+  [
+   "...exd5",
+   "After exd5 you keep a pawn in the centre."
+  ],
+  [
+   "...Nbc6",
+   "Attacks d4."
+  ],
+  [
+   "...Re8",
+   "On the open e-file his queen stands in the way."
+  ]
+ ],
+ "them": [
+  [
+   "O-O-O and h4",
+   "He attacks with pawns. Open the c-file first."
+  ],
+  [
+   "a3",
+   "He asks the bishop. Take the knight: his king's cover needs it."
+  ],
+  [
+   "Bd6",
+   "He pins your knight on e7 to the rook. ...Bxd6 and you are fine."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "Right now.",
+   "Not later: after h4 and h5 each move counts."
+  ],
+  [
+   "...f5",
+   "To block his attack when e4 is fixed.",
+   "Not when e5 then shuts your bishops out and g4 opens your king."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on a6",
+   "It trades his best light piece."
+  ],
+  [
+   "Rook on c8",
+   "On the file you open."
+  ],
+  [
+   "Knight on c6",
+   "Against d4."
+  ]
+ ],
+ "bad": [
+  "The knight on b8",
+  "It is late. ...c5 first, then c6 is free for it."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on a6 for his on f1",
+   "The light squares c4 and d3 are yours."
+  ],
+  [
+   "bad",
+   "The dark bishop for nothing",
+   "Dark squares around your king become weak."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nd7 first",
+   "Too slow: h4-h5 comes with speed."
+  ],
+  [
+   "Opening the h-file for him",
+   "Answer h5 with ...h6, not by taking."
+  ]
+ ],
+ "end": "His pawn on d4 or e5 is weak when the queens go. The endgame is fine for you."
+}

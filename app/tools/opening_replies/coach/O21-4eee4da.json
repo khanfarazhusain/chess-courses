@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Vienna: a king on f1 and an open g-file",
+  "line": "d4 d5 c4 e6 Nc3 Nf6 Nf3 dxc4 e4 Bb4 Bg5 c5 Bxc4 cxd4 Nxd4 Bxc3+ bxc3 Qa5 Bb5+ Nbd7 Bxf6 Qxc3+ Kf1 gxf6",
+  "marks": [
+   "c3",
+   "f6",
+   "h4",
+   "a6",
+   "f1"
+  ],
+  "p": [
+   "Both sides took everything. His queen on c3 is far away from home, his pawns on f6 and f7 are doubled and his king has no safe side.",
+   "Your king walked to f1. That is fine: it is safe there if you bring the rook out with h4 and Rh3.",
+   "You are a pawn down. Time and his king give you more than enough."
+  ]
+ },
+ "you": [
+  [
+   "h4",
+   "The rook comes over h3. This is the key idea."
+  ],
+  [
+   "Rh3",
+   "Chases the queen from c3 and joins the attack."
+  ],
+  [
+   "Be2",
+   "After ...a6 the bishop goes back. It can come to f3 or h5."
+  ],
+  [
+   "Rb1 or Rc1",
+   "The queen has to move again and b7 is a target."
+  ],
+  [
+   "Nf3 or Nb3",
+   "Trade his knight on e5."
+  ]
+ ],
+ "them": [
+  [
+   "...a6",
+   "Do not trade on d7 for free. Keep the bishop."
+  ],
+  [
+   "...Ne5 and ...Bd7",
+   "He centralises. f4 chases the knight, when your king is safe."
+  ],
+  [
+   "...Ke7",
+   "His king is well guarded there. Open the d-file or c-file."
+  ]
+ ],
+ "breaks": [
+  [
+   "f4",
+   "To chase e5 and open f6.",
+   "Not when e4 and g3 then become weak."
+  ],
+  [
+   "e5",
+   "To break f6.",
+   "Not when his knight gets e5 for ever."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on h3",
+   "Third row, towards d3, g3 or c3."
+  ],
+  [
+   "Bishop on e2",
+   "Safe and flexible."
+  ],
+  [
+   "Rook on b1",
+   "Against b7."
+  ]
+ ],
+ "bad": [
+  "The king on f1",
+  "It blocks the rook on h1. h4 and Rh3 solve it, or g3 and Kg2."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens, when b7 falls",
+   "His pawns are broken and your pieces active."
+  ],
+  [
+   "bad",
+   "The light bishop for the knight on d7",
+   "His bishop on c8 comes out with time."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing for a quick mate",
+   "There is none. Play against weak pawns."
+  ],
+  [
+   "Learning only half of this line",
+   "It is forced and sharp. If you dislike it, choose 5.e3 instead of 5.e4."
+  ]
+ ],
+ "end": "Good for you: his pawns on f6, f7 and h7 are three islands."
+}

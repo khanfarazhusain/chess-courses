@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Two bishops against a wall",
+  "line": "e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 d4 Nf6 Bd3 dxe4 Nxe4 Nxe4 Qxe4 Nd7 O-O Nf6",
+  "marks": [
+   "d4",
+   "f6",
+   "c6",
+   "e4",
+   "d6"
+  ],
+  "p": [
+   "You gave your light bishop for a knight, then traded the other knights. Your pawns on c6 and e6 stand on light squares and close his bishop's view.",
+   "White has the two bishops and more space. You have no weakness at all.",
+   "He is a little better. Your plan is to keep the position closed until your pieces stand well."
+  ]
+ },
+ "you": [
+  [
+   "...Bd6",
+   "The bishop on a good diagonal. ...Be7 is equal in value and calmer."
+  ],
+  [
+   "...O-O",
+   "Simple safety."
+  ],
+  [
+   "...Qc7 or ...Qa5",
+   "Connect the rooks, look at h2 or at c3."
+  ],
+  [
+   "...Rfe8 and ...Rad8",
+   "Prepare one of the two breaks."
+  ],
+  [
+   "...c5 or ...e5",
+   "Trade his d-pawn: then his space is gone."
+  ]
+ ],
+ "them": [
+  [
+   "c3 or c4 and Rd1",
+   "He holds d4 and waits. Then your breaks come easier."
+  ],
+  [
+   "Qf3 and Bg5",
+   "He pins the knight. ...Be7 breaks it."
+  ],
+  [
+   "h4 or g4",
+   "He attacks because you have no pawn moves. Hit the centre at that moment."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When his bishop on d3 has no target on h7 and b7 is guarded.",
+   "Not when it opens lines for two bishops with your king in the centre."
+  ],
+  [
+   "...e5",
+   "With the rook on e8.",
+   "Not when f7 then becomes weak."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on f6 or d5",
+   "d5 is a perfect home: no white pawn on e4 or c4 yet."
+  ],
+  [
+   "Bishop on d6",
+   "Centre and h2."
+  ],
+  [
+   "Rook on d8",
+   "Against d4."
+  ]
+ ],
+ "bad": [
+  "The queen on d8",
+  "She has few squares. c7 or a5 first, then the rooks."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your knight for one of his bishops",
+   "The pair was his only plus."
+  ],
+  [
+   "bad",
+   "Your dark bishop for nothing",
+   "His dark bishop then has no rival."
+  ]
+ ],
+ "slips": [
+  [
+   "Opening the game early",
+   "Two bishops love open boards."
+  ],
+  [
+   "...g6 with a weak f6",
+   "It works, but f6 and h6 then need care."
+  ]
+ ],
+ "end": "Without one pair of bishops it is a draw. With knight against light bishop on a wall of light pawns, you are fine."
+}

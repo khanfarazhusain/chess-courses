@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "His centre is attacked from both ends",
+  "line": "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6",
+  "marks": [
+   "d4",
+   "e5",
+   "d3",
+   "f6",
+   "e6"
+  ],
+  "p": [
+   "You attacked the chain at the base and at the head. After exf6 Nxf6 White has an isolated pawn on d4 and you have a backward one on e6.",
+   "You have active pieces: bishop to d6, knight on c6 and the open f-file.",
+   "The balance is even. Your plan is the move ...e5: if it works, all your problems are solved."
+  ]
+ },
+ "you": [
+  [
+   "...Nxf6 after exf6",
+   "Take with the knight. It looks at e4 and g4."
+  ],
+  [
+   "...Bd6",
+   "The best square. It looks at h2 and controls e5."
+  ],
+  [
+   "...O-O",
+   "The rook comes to the f-file with pressure on f3."
+  ],
+  [
+   "...Qc7 or ...Ng4",
+   "Put more weight on h2 and e5."
+  ],
+  [
+   "...e5",
+   "The freeing move, when you can answer dxe5 with a piece and a good game."
+  ]
+ ],
+ "them": [
+  [
+   "Nf3 and Bf4",
+   "He trades your good bishop on d6. Avoid it with ...Qc7 or ...Nh5."
+  ],
+  [
+   "Re1",
+   "He presses e6. Guard it with the bishop on c8 from home."
+  ],
+  [
+   "Bg5-h4-g3",
+   "Another way to trade the dark bishops. Play ...Nh5 when it comes to g3."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "When three of your pieces look at e5.",
+   "Not when d5 then falls with an attack on your king."
+  ],
+  [
+   "...Rxf3",
+   "The famous exchange sacrifice to break his king.",
+   "Only when ...Qxh2 or ...Nxd4 follows at once."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d6",
+   "Against h2."
+  ],
+  [
+   "Rook on f8",
+   "Against f3."
+  ],
+  [
+   "Knight on f6",
+   "Towards g4 and e4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "It guards e6 now. When ...e5 comes it becomes a good piece. Until then ...Bd7-e8-h5 is a plan."
+ ],
+ "trades": [
+  [
+   "good",
+   "The light bishops",
+   "h7 is then safe."
+  ],
+  [
+   "bad",
+   "Your dark bishop for his",
+   "e5 becomes his square."
+  ]
+ ],
+ "slips": [
+  [
+   "...Qxf6",
+   "It looks active, but White gains time and castles with the better game."
+  ],
+  [
+   "Leaving e6 alone",
+   "Each time a piece moves, ask who guards e6."
+  ]
+ ],
+ "end": "An isolated d4 against a backward e6. Equal, if you keep one pair of rooks and a knight on c6."
+}

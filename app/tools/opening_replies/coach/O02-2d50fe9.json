@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A knight in the centre for a queen on the loose",
+  "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4 c3 b5 Bf1 Nxd5 Ne4 Qh4 Ng3 Bg4 f3",
+  "marks": [
+   "d4",
+   "g3",
+   "e5",
+   "h4",
+   "b5"
+  ],
+  "p": [
+   "You have hit everything at once: the knight on d4, the bishop on g4 and the pawn on b5 are all attacked, and your queen pins the knight on g3.",
+   "White has not one piece developed on the queen's side and his king is on e1. You must use this now. In two quiet moves he takes everything.",
+   "You will give a piece. What you get: an open king, the e-file and quick moves with a threat."
+  ]
+ },
+ "you": [
+  [
+   "...e4",
+   "The key move. It opens the diagonal for the other bishop to g3, and the pawn on f3 loses its strength."
+  ],
+  [
+   "...Bd6",
+   "The bishop aims at g3. With the queen this is the real threat."
+  ],
+  [
+   "...exf3",
+   "Opens the e-file towards his king."
+  ],
+  [
+   "...O-O-O or ...Kd8 and ...Re8",
+   "The rook must come to e8 quickly."
+  ],
+  [
+   "...Nxc2+ only with a reason",
+   "Check first if the knight does more in the centre."
+  ]
+ ],
+ "them": [
+  [
+   "cxd4",
+   "He takes the piece. Do not take back at once. Open lines with ...exf3 or ...Bd6."
+  ],
+  [
+   "Bxb5+",
+   "He gives a check and wins a pawn. Your king goes to d8, where it is not worse than on e8."
+  ],
+  [
+   "Qb3 or Qe2",
+   "He wants to give the piece back for peace. Then count: two pawns for the piece and an attack is fine for you."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e4",
+   "At once, in this position.",
+   "Not after he has castled."
+  ],
+  [
+   "...f5",
+   "Later, to hold e4 and open the f-file.",
+   "Not while your king can get a check on h5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d6",
+   "Against g3 and h2."
+  ],
+  [
+   "Rook on e8",
+   "On the file of his king."
+  ],
+  [
+   "Queen on h4",
+   "She keeps the knight on g3 pinned."
+  ]
+ ],
+ "bad": [
+  "The bishop on g4",
+  "It is attacked by f3. Do not save it first. The attack in the centre comes before the piece."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your dark bishop for his knight on g3",
+   "His last defender goes, and the h-pawn must take."
+  ],
+  [
+   "bad",
+   "Queens",
+   "White is left with an extra piece."
+  ]
+ ],
+ "slips": [
+  [
+   "Retreating",
+   "...Bd7 or ...Nf5 looks natural, but White takes b5 with check and keeps the better game."
+  ],
+  [
+   "Using this line without knowing it",
+   "It works by memory and speed. If you like calm games, choose 5...Na5."
+  ]
+ ],
+ "end": "You do not want an endgame here. If queens leave the board, you need at least two pawns for the piece."
+}

@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Two bishops, little space",
+  "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 h6 Bxf6 Qxf6 e3 Nd7 Bd3 dxc4 Bxc4 g6 O-O Bg7 Rc1 O-O",
+  "marks": [
+   "f6",
+   "e4",
+   "e5",
+   "g7",
+   "d4"
+  ],
+  "p": [
+   "White gave his dark bishop and took space. You have both bishops and no weak pawn.",
+   "White wants e4. You want to open the game: ...e5 or ...c5.",
+   "You are nearly equal. With each opened line your bishops get better."
+  ]
+ },
+ "you": [
+  [
+   "...e5",
+   "The main break, best after e4."
+  ],
+  [
+   "...c5",
+   "The other one, when his d5 can be answered."
+  ],
+  [
+   "...Qe7 or ...Qd8",
+   "The queen leaves f6 before e5 hits her."
+  ],
+  [
+   "...b6 or ...b5 and ...Bb7",
+   "The light bishop gets a diagonal."
+  ],
+  [
+   "...Rd8",
+   "Against d4."
+  ]
+ ],
+ "them": [
+  [
+   "e4",
+   "Answer ...e5 at once. Then d5 is met by ...Nb6."
+  ],
+  [
+   "d5",
+   "He opens the centre before your pieces are ready. Take it and keep the bishops."
+  ],
+  [
+   "Ne5 or e5",
+   "He blocks your bishop on g7. Attack this post with ...c5."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "After e4.",
+   "Not when d5 and d6 give him a passed pawn that you cannot stop."
+  ],
+  [
+   "...c5",
+   "After ...Qe7 or ...Rd8.",
+   "Not when b5 and d6 fall to a knight."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g7",
+   "Against d4 and b2."
+  ],
+  [
+   "Bishop on b7 or g4",
+   "Both squares are good."
+  ],
+  [
+   "Knight on b6",
+   "Against c4 and d5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "First solve it, then attack."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your knight for a knight",
+   "Two bishops like an emptier board."
+  ],
+  [
+   "bad",
+   "One bishop for a knight without reason",
+   "Your plus is gone."
+  ]
+ ],
+ "slips": [
+  [
+   "...g5",
+   "Too many holes on light squares."
+  ],
+  [
+   "Keeping the centre closed",
+   "Then knights are better than bishops."
+  ]
+ ],
+ "end": "Two bishops and healthy pawns: good for you."
+}

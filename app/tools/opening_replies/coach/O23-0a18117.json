@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Botvinnik: pawns against a knight",
+  "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 dxc4 e4 b5 e5 h6 Bh4 g5 Nxg5 hxg5 Bxg5 Nbd7 exf6 Bb7 g3 c5 d5 Qb6",
+  "marks": [
+   "f6",
+   "c4",
+   "b5",
+   "d5",
+   "c8"
+  ],
+  "p": [
+   "White has a pawn on f6 and an extra knight for now. You have a mass of pawns on the queen's side and two open files to his king.",
+   "Your king goes to c8. His stands on g1 behind g3 and g2.",
+   "This is the sharpest line of the Semi-Slav. Without memory it is dangerous for both."
+  ]
+ },
+ "you": [
+  [
+   "...O-O-O",
+   "Everything then works: the rook on d8 hits d5, the other one holds the h-file."
+  ],
+  [
+   "...b4",
+   "Chases the knight from c3, the guard of d5."
+  ],
+  [
+   "...Ne5",
+   "Towards d3 and f3."
+  ],
+  [
+   "...exd5 or ...Bxd5",
+   "Take in the centre when the pieces are ready."
+  ],
+  [
+   "...Qa6 and ...Qb5",
+   "The queen keeps c4 and looks at e2."
+  ]
+ ],
+ "them": [
+  [
+   "dxe6",
+   "Trade on g2 and take on e6 or e5. Know the order."
+  ],
+  [
+   "Na4 and a3",
+   "He wants to open your king. ...b3 or ...Bxd5 keeps it closed."
+  ],
+  [
+   "Qg4 or Be3",
+   "He pins or hits c5. Keep the king on b8."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b4",
+   "After castling.",
+   "Not before, when his knight goes to e4 with check on d6."
+  ],
+  [
+   "...c3",
+   "When it opens b2 for your bishop or queen.",
+   "Not when it only loses the pawn."
+  ]
+ ],
+ "pieces": [
+  [
+   "King on c8 or b8",
+   "Behind the pawns."
+  ],
+  [
+   "Knight on e5",
+   "Towards d3."
+  ],
+  [
+   "Rook on h8",
+   "Against h2."
+  ]
+ ],
+ "bad": [
+  "The bishop on f8",
+  "Blocked by f6. ...Bh6 trades it, ...Bd6 activates it."
+ ],
+ "trades": [
+  [
+   "good",
+   "The dark bishops",
+   "f6 loses its guard."
+  ],
+  [
+   "bad",
+   "The bishop on b7 when d5 stays",
+   "The d-pawn becomes a monster."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing by general rules",
+   "Here only concrete lines count."
+  ],
+  [
+   "Forgetting your own king",
+   "b5 and c4 run away from him and leave files behind."
+  ]
+ ],
+ "end": "Good for you if the c- and b-pawns are alive and f6 has fallen."
+}

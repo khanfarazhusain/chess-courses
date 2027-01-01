@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The Meran set-up",
+  "line": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 a3 Bd6 O-O O-O",
+  "marks": [
+   "c4",
+   "b5",
+   "c5",
+   "e5",
+   "b7"
+  ],
+  "p": [
+   "You took on c4 and chased the bishop with ...b5. Your bishop on b7 waits behind the pawn on c6.",
+   "Everything depends on the push ...c5 or ...e5. When it comes, your bishop sees the whole board.",
+   "White wants e4 first. He is a little better, as in most openings."
+  ]
+ },
+ "you": [
+  [
+   "...a6",
+   "Guards b5, so that the c-pawn can move."
+  ],
+  [
+   "...c5",
+   "The thematic move. It opens the diagonal to g2."
+  ],
+  [
+   "...e5",
+   "The other lever, strong after e4."
+  ],
+  [
+   "...Qe7 or ...Qc7",
+   "Support for ...e5."
+  ],
+  [
+   "...Rc8 and ...Re8",
+   "The rooks behind your breaks."
+  ]
+ ],
+ "them": [
+  [
+   "Qc2 and e4",
+   "He takes the centre. Answer with ...e5 at once."
+  ],
+  [
+   "e5",
+   "A fork on your d6 and f6. Be sure that the bishop or the knight has a good square."
+  ],
+  [
+   "b4",
+   "He stops ...c5. Then c4 is weak and ...a5 attacks b4."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When b5 is guarded.",
+   "Not when dxc5 leaves b5 and c5 weak."
+  ],
+  [
+   "...e5",
+   "After his e4, or when your e-file is ready.",
+   "Not when f5 comes with an attack."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b7",
+   "The long diagonal."
+  ],
+  [
+   "Bishop on d6",
+   "e5 and h2."
+  ],
+  [
+   "Queen on e7",
+   "Behind e5."
+  ]
+ ],
+ "bad": [
+  "The bishop on b7",
+  "Your own c-pawn blocks it. ...c5 is not a wish, it is a must."
+ ],
+ "trades": [
+  [
+   "good",
+   "Pawn trades in the centre",
+   "Your bishops open."
+  ],
+  [
+   "bad",
+   "The bishop on d6 for his knight",
+   "Your dark squares c5 and e5 need it."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing ...a5 or ...b4 too early",
+   "b5 or c4 becomes a hole."
+  ],
+  [
+   "Forgetting e4-e5",
+   "It is a fork when the bishop stands on d6."
+  ]
+ ],
+ "end": "Equal when ...c5 came in time. Your majority on the queen's side can be strong."
+}

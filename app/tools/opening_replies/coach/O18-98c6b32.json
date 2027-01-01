@@ -1,0 +1,111 @@
+{
+ "pos": {
+  "t": "A Benoni without ...e6",
+  "line": "e4 g6 d4 Bg7 Nc3 d6 Nf3 c5 d5 Nf6 Be2 O-O O-O",
+  "marks": [
+   "d5",
+   "c5",
+   "e6",
+   "b5",
+   "g7"
+  ],
+  "p": [
+   "His pawns on d5 and e4 take space. Your pawn on c5 and your bishop on g7 fight for d4 and the long diagonal.",
+   "Your breaks are ...e6 in the centre and ...b5 on the side. Everything is prepared by one of them.",
+   "He is a little better. Active play is required."
+  ]
+ },
+ "you": [
+  [
+   "...e6",
+   "Trade on d5, then the e-file opens for your rook."
+  ],
+  [
+   "...exd5",
+   "Take when he can take back only with the e-pawn or when e4 gets weak."
+  ],
+  [
+   "...Na6 and ...Nc7",
+   "The knight supports ...b5 and looks at d5."
+  ],
+  [
+   "...a6 and ...b5",
+   "Space on the queen's side."
+  ],
+  [
+   "...Re8",
+   "Against e4."
+  ]
+ ],
+ "them": [
+  [
+   "Nd2 and Nc4",
+   "He attacks d6. Trade this knight or chase it with ...b5."
+  ],
+  [
+   "Bf4",
+   "Again against d6. ...Ne8 or ...Nh5 helps."
+  ],
+  [
+   "a4",
+   "He stops ...b5. Then b4 is a square for your knight."
+  ],
+  [
+   "dxe6",
+   "Take with the bishop. Your d-pawn is a bit weak but your pieces are active."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e6",
+   "Now is a good time.",
+   "Not after Nc4 and Bf4, when d6 falls."
+  ],
+  [
+   "...b5",
+   "With the knight on c7 and the rook on b8.",
+   "Not when a4 wins the pawn."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c7",
+   "Behind ...b5."
+  ],
+  [
+   "Bishop on g7",
+   "Long diagonal to b2."
+  ],
+  [
+   "Rook on e8",
+   "Open or half-open file."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "g4 for the knight on f3 is the clean solution."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on g4 for the knight on f3",
+   "d4 and e5 become yours."
+  ],
+  [
+   "bad",
+   "The bishop on g7",
+   "d6 and the dark squares then need it badly."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting with ...e6",
+   "After Nd2-c4 it is late."
+  ],
+  [
+   "...Nbd7 by habit",
+   "It blocks the bishop and leaves b5 without support."
+  ]
+ ],
+ "end": "The queen's side majority is yours after ...exd5 exd5. A passed c- or b-pawn is the aim."
+}

@@ -1,0 +1,98 @@
+{
+ "pos": {
+  "t": "The king runs, the f-file burns",
+  "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Bxf7+ Ke7 Bb3 Rf8 O-O d6 Nc3 Qe8 Nd5+ Kd8",
+  "marks": [
+   "f2",
+   "f8",
+   "c5",
+   "e8",
+   "d5"
+  ],
+  "p": [
+   "You let White take on f7 and lost the right to castle. In return you have the open f-file, a bishop on c5 that looks at f2 and a queen ready to jump to the king's side.",
+   "White has one extra pawn and no weaknesses yet. The engine prefers him clearly. In a real game he must find good moves for a long time.",
+   "Your king is safe enough on d8, because White has no open file towards it."
+  ]
+ },
+ "you": [
+  [
+   "...h6",
+   "Chase the knight from g5. It is his only attacking piece."
+  ],
+  [
+   "...Bb6",
+   "The bishop steps away from d4, which would win time. It still looks at f2."
+  ],
+  [
+   "...Nxd5 or ...Rxf6",
+   "Remove the strong knight on d5. After a trade on f6 your rook is already active."
+  ],
+  [
+   "...Qg6 or ...Qh5",
+   "The queen joins the attack on the king."
+  ],
+  [
+   "...Bg4",
+   "Pin or chase the queen on d1 and bring the last piece out."
+  ]
+ ],
+ "them": [
+  [
+   "c3 and d4",
+   "He shuts your bishop out of the game. Play ...Bb6 before, and take on d4 only if a line to f2 opens."
+  ],
+  [
+   "Nxf6 and Nh7 or Nf3",
+   "He trades pieces. He is a pawn up, so each trade helps him. Keep the queens on."
+  ]
+ ],
+ "breaks": [
+  [
+   "...exd4",
+   "When it opens the diagonal for the bishop or the e-file for the queen.",
+   "Not when his pawn comes back to d4 and your bishop looks at a wall."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on g6 or h5",
+   "Near his king."
+  ],
+  [
+   "Rook on f8",
+   "It looks at f2 all the way."
+  ],
+  [
+   "Bishop on b6",
+   "Safe from d4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "It blocks the rook on a8. Until it moves you attack with two pieces less."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your knight on f6 for his on d5",
+   "His best piece disappears and the f-file is open."
+  ],
+  [
+   "bad",
+   "Queens",
+   "The attack ends, and the extra pawn and your king on d8 remain."
+  ]
+ ],
+ "slips": [
+  [
+   "Quiet moves like ...a5",
+   "You gave a pawn for speed. Every move needs a threat."
+  ],
+  [
+   "Forgetting that 5...Bc5 is a risk",
+   "With 5.Bxf7+ White stays better. Play it for surprise, and ...d5 for a solid game."
+  ]
+ ],
+ "end": "Without an attack the endgame is a pawn down. Keep pieces on the board until you have won something back."
+}

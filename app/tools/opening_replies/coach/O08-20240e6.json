@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A queenless game with a king in the centre",
+  "line": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxe5 Qe7 Nf3 Nxb5 Nxb5 Qxe4+ Qe2 Qxe2+ Kxe2 Nd5 Kd1",
+  "marks": [
+   "b5",
+   "d1",
+   "d5",
+   "c7",
+   "e1"
+  ],
+  "p": [
+   "Queens are gone and you moved your king to d1. His knight on d5 guards c7 and stands well.",
+   "You have the e-file first: the rook on h1 comes to e1 with check. He has the two bishops.",
+   "Be honest: Black is a little better here. Play carefully and aim at a draw-like game with chances."
+  ]
+ },
+ "you": [
+  [
+   "Re1+",
+   "Win a move. His bishop has to block on e7."
+  ],
+  [
+   "Nc3",
+   "After ...a6 trade knights on c3. Your pawn then covers d4 and b4."
+  ],
+  [
+   "d3 and Bd2 or Bg5",
+   "Bring the bishop out and give the king c1 or d2."
+  ],
+  [
+   "c4",
+   "Chase the knight, when b4 is not available for it."
+  ],
+  [
+   "Nd4",
+   "A good post after ...d6."
+  ]
+ ],
+ "them": [
+  [
+   "...a6",
+   "He asks the knight. Go back to c3, not to a3."
+  ],
+  [
+   "...Kf7 and ...Re8",
+   "He walks by hand to safety and attacks on the e-file. Trade one pair of rooks."
+  ],
+  [
+   "...d6 and ...Bg4",
+   "He pins the knight on f3 to your king. Kd2 or h3 answers."
+  ]
+ ],
+ "breaks": [
+  [
+   "d4",
+   "When the c3 pawn supports it.",
+   "Not while his bishops then get open diagonals to your king."
+  ],
+  [
+   "c4",
+   "To gain time.",
+   "Not when d4 becomes a hole for his knight."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e1",
+   "Gives check at once."
+  ],
+  [
+   "Knight on d4",
+   "Blocks the centre."
+  ],
+  [
+   "King on d2 or c1",
+   "No longer in the way of the rook on a1."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "Your king and the d-pawn block it. d3 is urgent."
+ ],
+ "trades": [
+  [
+   "good",
+   "A bishop of his for a knight of yours",
+   "Two bishops are his only plus."
+  ],
+  [
+   "bad",
+   "Your last knight for his knight on d5 with an open board",
+   "His bishops win space."
+  ]
+ ],
+ "slips": [
+  [
+   "Na3",
+   "It leaves the centre and your pawns get broken."
+  ],
+  [
+   "Trying to attack",
+   "There is nothing to attack with. Solid moves are the best moves."
+  ]
+ ],
+ "end": "This is an endgame already. Active king, trade rooks, and keep pawns on both colours."
+}

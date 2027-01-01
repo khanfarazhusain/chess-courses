@@ -1,0 +1,98 @@
+{
+ "pos": {
+  "t": "You took on d5: now walk the line",
+  "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nb4 O-O c6 d4",
+  "marks": [
+   "e6",
+   "d5",
+   "f7",
+   "c4",
+   "d4"
+  ],
+  "p": [
+   "You are a knight up for a pawn, but your king stands on e6 and the knight on d5 is pinned.",
+   "White threatens dxe5 and to open more lines. The engine says White is better. So this page is for an emergency: the right move was 5...Na5.",
+   "Your hope is simple. Each pair of traded pieces makes the king safer and your extra knight stronger."
+  ]
+ },
+ "you": [
+  [
+   "...Qf6",
+   "Offers the queens. Without queens your king in the centre is an active piece."
+  ],
+  [
+   "...exd4",
+   "After Qd1 take the pawn. His centre is gone and the file to e6 is not open yet."
+  ],
+  [
+   "...Kd6 or ...Kd7",
+   "The king steps out of the pin on d5. Do it before he brings the rook to e1."
+  ],
+  [
+   "...Be7 or ...Bd6",
+   "Give the rook on h8 a way into the game."
+  ],
+  [
+   "Give the knight back",
+   "If the attack becomes too strong, return the knight for two pawns or for his bishop on c4."
+  ]
+ ],
+ "them": [
+  [
+   "a3",
+   "He chases the knight on b4 away from the guard of d5. You cannot hold everything: trade on c3 in time."
+  ],
+  [
+   "Ne4 and Re1",
+   "He puts pieces on the e-file. Your king should have left e6 by then."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "To chase the bishop on c4 when the knight on d5 has other guards.",
+   "Not when the bishop simply goes to b3 and the c-file opens against you."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on f6",
+   "She covers the king and offers a trade."
+  ],
+  [
+   "King on d6 or c7",
+   "Out of the pin."
+  ],
+  [
+   "Knight on d5",
+   "The wall. While it stands, White has no way through."
+  ]
+ ],
+ "bad": [
+  "The king on e6",
+  "It pins your own knight. All problems come from this square."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "The attack is over and you have more wood."
+  ],
+  [
+   "bad",
+   "The knight on d5 for nothing",
+   "The line to e6 opens, and the bishop on c4 gives check."
+  ]
+ ],
+ "slips": [
+  [
+   "Repeating 5...Nxd5 in the next game",
+   "Remember the order: after exd5 the knight from c6 goes to a5."
+  ],
+  [
+   "...Qxg5 style greed",
+   "There is no time to take more. Develop and trade."
+  ]
+ ],
+ "end": "A piece against one or two pawns is winning for you, if the queens leave the board."
+}

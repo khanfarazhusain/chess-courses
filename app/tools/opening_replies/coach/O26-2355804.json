@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A rough centre with the f-pawns",
+  "line": "d4 Nf6 c4 e6 g3 d5 Bg2 c6 Nf3 Nbd7 O-O Bd6 Bf4 Bxf4 gxf4 O-O",
+  "marks": [
+   "f4",
+   "e5",
+   "d5",
+   "g2",
+   "c4"
+  ],
+  "p": [
+   "Black traded your dark bishop, and your pawn went from g3 to f4. Your pawns look ugly but they control e5.",
+   "e5 is your square: a knight there cannot be chased easily.",
+   "The game is equal. Your play is the knight on e5 and the c-file, and perhaps the g-file."
+  ]
+ },
+ "you": [
+  [
+   "Nbd2 or Nc3",
+   "Develop and guard c4 when needed."
+  ],
+  [
+   "e3",
+   "Guards f4 and d4."
+  ],
+  [
+   "Ne5",
+   "The dream square. If he takes, your f-pawn comes back and opens the f-file."
+  ],
+  [
+   "Rc1 and cxd5",
+   "Press the c-file."
+  ],
+  [
+   "Kh1 and Rg1",
+   "Sometimes you attack along the g-file."
+  ]
+ ],
+ "them": [
+  [
+   "...b6 and ...Bb7 or ...Ba6",
+   "He solves his bishop. ...Ba6 attacks c4: answer b3 or Qc2."
+  ],
+  [
+   "...c5",
+   "He breaks the centre. Trade once and use the open files."
+  ],
+  [
+   "...Ne4 or ...Nh5",
+   "He attacks f4. e3 is enough."
+  ]
+ ],
+ "breaks": [
+  [
+   "f5",
+   "When e5 is yours and his king is open.",
+   "Not when e5 loses its guard."
+  ],
+  [
+   "e4",
+   "When your knights stand on d2 and f3.",
+   "Not when f4 and d4 then need too much care."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e5",
+   "Best post."
+  ],
+  [
+   "Bishop on g2",
+   "Against d5."
+  ],
+  [
+   "Rook on c1",
+   "Half-open file."
+  ]
+ ],
+ "bad": [
+  "The pawn on f4",
+  "Weak only if e5 is not used. Use it."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your light bishop only for a strong reason",
+   "With the pawns on f4 and f2 your king likes this bishop."
+  ],
+  [
+   "bad",
+   "Your last knight for his when e5 was yours",
+   "The plan is gone."
+  ]
+ ],
+ "slips": [
+  [
+   "Fear of the doubled pawns",
+   "They give you e5 and the g-file."
+  ],
+  [
+   "Ne5 before development",
+   "He trades it and attacks d4 with ...Ng4."
+  ]
+ ],
+ "end": "Equal. The f-pawns need the king near them."
+}

@@ -1,0 +1,112 @@
+{
+ "pos": {
+  "t": "The price of ...Bg4 and ...Bh5",
+  "line": "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 Bg4 h3 Bh5 g4 Bg6 Ne5",
+  "marks": [
+   "e5",
+   "g6",
+   "h4",
+   "c6",
+   "d4"
+  ],
+  "p": [
+   "White chased your bishop with h3, g4 and Ne5. He has space and the initiative.",
+   "Your bishop on g6 can be taken or hunted with h4-h5. His own king's side is open, so he has to castle long.",
+   "You are clearly worse here. In your next games take on f3 or play ...Bf5 and ...c6 first."
+  ]
+ },
+ "you": [
+  [
+   "...e6",
+   "Opens the way for the bishop on f8, and h4 can be met with ...Be4 or ...h5."
+  ],
+  [
+   "...Nbd7",
+   "Ask the strong knight on e5 at once."
+  ],
+  [
+   "...c6",
+   "Gives the queen a7-d8 diagonal and covers d5 and b5."
+  ],
+  [
+   "...h5",
+   "After h4 this stops the hunt."
+  ],
+  [
+   "...Qc7 and ...O-O-O",
+   "The king goes away from g4 and h4."
+  ]
+ ],
+ "them": [
+  [
+   "h4 and h5",
+   "He wins the bishop. You need ...Be4, ...h5 or a trade on e5 in time."
+  ],
+  [
+   "Bg2 and Qe2",
+   "He attacks b7 and prepares long castling. Keep b7 guarded."
+  ],
+  [
+   "Nxg6",
+   "After ...hxg6 you get the h-file. That is good for you."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "To attack d4 when your king is safe.",
+   "Not while you are behind in development."
+  ],
+  [
+   "...h5",
+   "To fix his pawns after h4.",
+   "Not when g5 and the knight on f6 has no square."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d7",
+   "Against e5."
+  ],
+  [
+   "Queen on c7",
+   "Near e5 and out of the d-file."
+  ],
+  [
+   "Bishop on d6",
+   "Against e5 and h2."
+  ]
+ ],
+ "bad": [
+  "The bishop on g6",
+  "Hunted. Accept the trade with the h-pawn."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on g6 for his knight",
+   "The h-file opens for your rook."
+  ],
+  [
+   "good",
+   "Your knight on d7 for his on e5",
+   "His attack loses its head."
+  ],
+  [
+   "bad",
+   "Queens when you are behind",
+   "Helps only if the knight on e5 is gone."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nfd7",
+   "It walks back and d5 opens the game for him."
+  ],
+  [
+   "Going ...Bh5 by habit",
+   "After 3...Qd8 the lines with g4 and Ne5 are strong. Trade on f3 instead."
+  ]
+ ],
+ "end": "If you survive the attack, his pawns on g4 and h4 are weak. The endgame is playable."
+}

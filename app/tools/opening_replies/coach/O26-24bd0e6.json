@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The closed Catalan: prepare e4",
+  "line": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O c6 Qc2 b6",
+  "marks": [
+   "c4",
+   "d5",
+   "e4",
+   "b7",
+   "g2"
+  ],
+  "p": [
+   "Black built a solid wall with c6, d5, e6. His bishop on b7 stands behind it and does nothing yet.",
+   "You have more space and the long diagonal. Your plan is e4. His plan is ...c5.",
+   "You keep a small and safe plus."
+  ]
+ },
+ "you": [
+  [
+   "Rd1",
+   "Behind the d-pawn, useful against ...c5."
+  ],
+  [
+   "Nc3 or Nbd2",
+   "Support for e4."
+  ],
+  [
+   "b3 and Bb2",
+   "Holds c4, and the bishop goes to the long diagonal."
+  ],
+  [
+   "e4",
+   "The main break."
+  ],
+  [
+   "Ne5",
+   "Takes the centre and opens your bishop."
+  ]
+ ],
+ "them": [
+  [
+   "...Ba6",
+   "He attacks c4. b3 or Nbd2."
+  ],
+  [
+   "...c5",
+   "He frees himself. With a rook on d1 the trades help you."
+  ],
+  [
+   "...dxc4",
+   "He takes at a moment when you lose time. After bxc4 or Qxc4 you have the whole centre."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "When two knights or queen and knight guard it.",
+   "Not when ...dxe4 and ...c5 solve his problems."
+  ],
+  [
+   "c5",
+   "To gain space when ...b6 is gone.",
+   "Not when ...b6xc5 opens the b-file for him."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g2",
+   "It presses d5 and c6."
+  ],
+  [
+   "Rook on d1",
+   "The future open file."
+  ],
+  [
+   "Bishop on b2",
+   "Helps e5 and d4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "b2 or f4, do not forget it."
+ ],
+ "trades": [
+  [
+   "good",
+   "One knight, when e4 follows",
+   "Your space remains."
+  ],
+  [
+   "bad",
+   "The bishop on g2 for the one on b7 when your king is then open",
+   "Check light squares f3 and h3."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting too long",
+   "After ...Nbd7, ...Rc8 and ...c5 he is equal."
+  ],
+  [
+   "Losing c4 without play",
+   "Guard it or get the centre for it."
+  ]
+ ],
+ "end": "Slightly better: more space and the better bishop."
+}
