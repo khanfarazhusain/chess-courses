@@ -1,6 +1,6 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v484';
+const C = 'chess-course-v485';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'net.js', 'app.js', 'arrows.js', 'learn/order.js', 'learn/order.json', 'learn.js', 'course/index.json', 'manifest.webmanifest',
