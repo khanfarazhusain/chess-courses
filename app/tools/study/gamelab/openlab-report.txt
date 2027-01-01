@@ -1,0 +1,174 @@
+O01 17 lines 188 s
+O19 11 lines 188 s
+O37 6 lines 188 s
+S08 9 lines 188 s
+G14 9 lines 199 s
+O02 20 lines 179 s
+O20 7 lines 179 s
+O38 8 lines 179 s
+S09 7 lines 179 s
+G15 9 lines 179 s
+O11 7 lines 95 s
+O29 9 lines 113 s
+O47 7 lines 113 s
+G06 10 lines 123 s
+G24 7 lines 162 s
+O12 8 lines 111 s
+O30 12 lines 157 s
+S01 13 lines 157 s
+G07 7 lines 157 s
+G25 14 lines 236 s
+O13 43 lines 480 s
+O31 15 lines 480 s
+S02 10 lines 480 s
+G08 12 lines 480 s
+G26 10 lines 480 s
+O14 24 lines 220 s
+O32 12 lines 220 s
+S03 7 lines 220 s
+G09 8 lines 220 s
+G27 8 lines 220 s
+O15 19 lines 264 s
+O33 6 lines 264 s
+S04 9 lines 264 s
+G10 7 lines 264 s
+G28 9 lines 264 s
+O16 12 lines 147 s
+O34 9 lines 147 s
+S05 9 lines 147 s
+G11 6 lines 147 s
+O17 7 lines 121 s
+O35 17 lines 250 s
+S06 8 lines 250 s
+G12 11 lines 250 s
+O18 9 lines 137 s
+O36 8 lines 143 s
+S07 9 lines 143 s
+G13 10 lines 162 s
+O03 7 lines 92 s
+O21 30 lines 328 s
+O39 6 lines 328 s
+S10 8 lines 328 s
+G16 5 lines 328 s
+O04 27 lines 277 s
+O22 17 lines 277 s
+O40 9 lines 277 s
+S11 8 lines 277 s
+G17 10 lines 277 s
+O05 15 lines 221 s
+O23 20 lines 302 s
+O41 7 lines 302 s
+S12 8 lines 302 s
+G18 13 lines 302 s
+O06 9 lines 122 s
+O24 9 lines 132 s
+O42 8 lines 132 s
+G01 19 lines 213 s
+G19 12 lines 223 s
+O07 13 lines 153 s
+O25 7 lines 153 s
+O43 7 lines 153 s
+G02 8 lines 153 s
+G20 7 lines 157 s
+O08 10 lines 121 s
+O26 9 lines 122 s
+O44 7 lines 122 s
+G03 7 lines 122 s
+G21 8 lines 158 s
+O09 10 lines 169 s
+O27 11 lines 179 s
+O45 7 lines 179 s
+G04 8 lines 179 s
+G22 8 lines 223 s
+O10 8 lines 106 s
+O28 14 lines 171 s
+O46 7 lines 171 s
+G05 9 lines 171 s
+G23 7 lines 171 s
+O01 500 lines 1125 s of 500 nodes, 353 lines
+O19 501 lines 1125 s of 501 nodes, 328 lines
+O37 500 lines 1125 s of 500 nodes, 225 lines
+S08 500 lines 1125 s of 500 nodes, 297 lines
+G14 503 lines 1767 s of 503 nodes, 320 lines
+O02 501 lines 1086 s of 501 nodes, 348 lines
+O20 503 lines 1086 s of 503 nodes, 333 lines
+O38 500 lines 1086 s of 500 nodes, 155 lines
+S09 500 lines 1086 s of 500 nodes, 265 lines
+G15 500 lines 1584 s of 500 nodes, 291 lines
+O11 503 lines 1043 s of 503 nodes, 307 lines
+O29 500 lines 1068 s of 500 nodes, 317 lines
+O47 501 lines 1068 s of 501 nodes, 236 lines
+G06 501 lines 1079 s of 501 nodes, 332 lines
+G24 502 lines 1715 s of 502 nodes, 340 lines
+O12 500 lines 1103 s of 500 nodes, 331 lines
+O30 502 lines 1112 s of 502 nodes, 327 lines
+S01 500 lines 1112 s of 500 nodes, 309 lines
+G07 500 lines 1112 s of 500 nodes, 301 lines
+G25 501 lines 1800 s of 501 nodes, 317 lines
+O13 502 lines 1116 s of 502 nodes, 347 lines
+O31 500 lines 1116 s of 500 nodes, 325 lines
+S02 501 lines 1116 s of 501 nodes, 281 lines
+G08 500 lines 1116 s of 500 nodes, 341 lines
+G26 503 lines 1694 s of 503 nodes, 319 lines
+O14 501 lines 888 s of 501 nodes, 337 lines
+O32 500 lines 888 s of 500 nodes, 281 lines
+S03 502 lines 888 s of 502 nodes, 277 lines
+G09 500 lines 888 s of 500 nodes, 336 lines
+G27 502 lines 1389 s of 502 nodes, 327 lines
+O15 502 lines 1406 s of 502 nodes, 352 lines
+O33 503 lines 1406 s of 503 nodes, 328 lines
+S04 501 lines 1406 s of 501 nodes, 263 lines
+G10 502 lines 1406 s of 502 nodes, 326 lines
+G28 500 lines 2227 s of 500 nodes, 332 lines
+O16 500 lines 1042 s of 500 nodes, 304 lines
+O34 500 lines 1042 s of 500 nodes, 308 lines
+S05 500 lines 1042 s of 500 nodes, 258 lines
+G11 500 lines 1063 s of 500 nodes, 333 lines
+O17 500 lines 1392 s of 500 nodes, 321 lines
+O35 500 lines 1431 s of 500 nodes, 324 lines
+S06 500 lines 1431 s of 500 nodes, 345 lines
+G12 503 lines 1431 s of 503 nodes, 341 lines
+O18 501 lines 1415 s of 501 nodes, 336 lines
+O36 505 lines 1415 s of 505 nodes, 275 lines
+S07 500 lines 1415 s of 500 nodes, 329 lines
+G13 501 lines 1415 s of 501 nodes, 287 lines
+O03 502 lines 1091 s of 502 nodes, 340 lines
+O21 502 lines 1091 s of 502 nodes, 321 lines
+O39 500 lines 1091 s of 500 nodes, 180 lines
+S10 500 lines 1091 s of 500 nodes, 310 lines
+G16 502 lines 1672 s of 502 nodes, 344 lines
+O04 500 lines 953 s of 500 nodes, 337 lines
+O22 502 lines 953 s of 502 nodes, 304 lines
+O40 500 lines 953 s of 500 nodes, 109 lines
+S11 503 lines 953 s of 503 nodes, 308 lines
+G17 500 lines 1386 s of 500 nodes, 320 lines
+O05 502 lines 1420 s of 502 nodes, 329 lines
+O23 500 lines 1420 s of 500 nodes, 291 lines
+O41 500 lines 1420 s of 500 nodes, 234 lines
+S12 500 lines 1445 s of 500 nodes, 311 lines
+G18 500 lines 2172 s of 500 nodes, 321 lines
+O06 500 lines 1085 s of 500 nodes, 336 lines
+O24 500 lines 1085 s of 500 nodes, 278 lines
+O42 500 lines 1085 s of 500 nodes, 145 lines
+G01 502 lines 1085 s of 502 nodes, 335 lines
+G19 502 lines 1540 s of 502 nodes, 297 lines
+O07 500 lines 1078 s of 500 nodes, 336 lines
+O25 502 lines 1080 s of 502 nodes, 311 lines
+O43 503 lines 1094 s of 503 nodes, 282 lines
+G02 501 lines 1115 s of 501 nodes, 351 lines
+G20 500 lines 1804 s of 500 nodes, 341 lines
+O08 500 lines 1037 s of 500 nodes, 335 lines
+O26 501 lines 1037 s of 501 nodes, 325 lines
+O44 500 lines 1045 s of 500 nodes, 340 lines
+G03 500 lines 1045 s of 500 nodes, 336 lines
+G21 502 lines 1650 s of 502 nodes, 297 lines
+O09 502 lines 1405 s of 502 nodes, 324 lines
+O27 500 lines 1405 s of 500 nodes, 309 lines
+O45 502 lines 1426 s of 502 nodes, 308 lines
+G04 500 lines 1440 s of 500 nodes, 341 lines
+G22 500 lines 2272 s of 500 nodes, 303 lines
+O10 501 lines 1072 s of 501 nodes, 335 lines
+O28 500 lines 1096 s of 500 nodes, 328 lines
+O46 501 lines 1096 s of 501 nodes, 297 lines
+G05 501 lines 1096 s of 501 nodes, 331 lines
+G23 500 lines 1774 s of 500 nodes, 343 lines
