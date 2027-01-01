@@ -1,0 +1,80 @@
+FAILED 1507 IndexError('list index out of range')
+Traceback (most recent call last):
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 583, in main
+    try: E = explain(int(i), g, raw, sans, meta['openings'][g[0]], g[5], (meta['players'][g[2]], meta['players'][g[3]]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 435, in explain
+    elif gap >= 100 and best > -150: see_ = ['s_only'] if C[1][0] < -60 else ['s_best']
+                                                          ~^^^
+IndexError: list index out of range
+FAILED 1530 IndexError('list index out of range')
+Traceback (most recent call last):
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 583, in main
+    try: E = explain(int(i), g, raw, sans, meta['openings'][g[0]], g[5], (meta['players'][g[2]], meta['players'][g[3]]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 435, in explain
+    elif gap >= 100 and best > -150: see_ = ['s_only'] if C[1][0] < -60 else ['s_best']
+                                                          ~^^^
+IndexError: list index out of range
+130 games 2 failed
+FAILED 5259 IndexError('list index out of range')
+Traceback (most recent call last):
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 583, in main
+    try: E = explain(int(i), g, raw, sans, meta['openings'][g[0]], g[5], (meta['players'][g[2]], meta['players'][g[3]]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 475, in explain
+    s2 = x.san(chess.Move.from_uci(C[1][1][0])); k2 = quiet_end(x, C[1][1], 2, 8); d2, w2 = swing(x, C[1][1][:k2]); D.append(['d_clearw', san, s2, pct(gap), w2] if d2 < 0 and w2 else ['d_clear', san, s2, pct(gap) if C[1][0] > -9000 else 'many'])
+                                   ~^^^
+IndexError: list index out of range
+130 games 1 failed
+FAILED 6048 IndexError('list index out of range')
+Traceback (most recent call last):
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 583, in main
+    try: E = explain(int(i), g, raw, sans, meta['openings'][g[0]], g[5], (meta['players'][g[2]], meta['players'][g[3]]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 475, in explain
+    s2 = x.san(chess.Move.from_uci(C[1][1][0])); k2 = quiet_end(x, C[1][1], 2, 8); d2, w2 = swing(x, C[1][1][:k2]); D.append(['d_clearw', san, s2, pct(gap), w2] if d2 < 0 and w2 else ['d_clear', san, s2, pct(gap) if C[1][0] > -9000 else 'many'])
+                                   ~^^^
+IndexError: list index out of range
+130 games 1 failed
+FAILED 6258 IndexError('list index out of range')
+Traceback (most recent call last):
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 583, in main
+    try: E = explain(int(i), g, raw, sans, meta['openings'][g[0]], g[5], (meta['players'][g[2]], meta['players'][g[3]]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 475, in explain
+    s2 = x.san(chess.Move.from_uci(C[1][1][0])); k2 = quiet_end(x, C[1][1], 2, 8); d2, w2 = swing(x, C[1][1][:k2]); D.append(['d_clearw', san, s2, pct(gap), w2] if d2 < 0 and w2 else ['d_clear', san, s2, pct(gap) if C[1][0] > -9000 else 'many'])
+                                   ~^^^
+IndexError: list index out of range
+131 games 1 failed
+FAILED 6547 IndexError('list index out of range')
+Traceback (most recent call last):
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 583, in main
+    try: E = explain(int(i), g, raw, sans, meta['openings'][g[0]], g[5], (meta['players'][g[2]], meta['players'][g[3]]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 435, in explain
+    elif gap >= 100 and best > -150: see_ = ['s_only'] if C[1][0] < -60 else ['s_best']
+                                                          ~^^^
+IndexError: list index out of range
+130 games 1 failed
+FAILED 706 IndexError('list index out of range')
+Traceback (most recent call last):
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 583, in main
+    try: E = explain(int(i), g, raw, sans, meta['openings'][g[0]], g[5], (meta['players'][g[2]], meta['players'][g[3]]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 475, in explain
+    s2 = x.san(chess.Move.from_uci(C[1][1][0])); k2 = quiet_end(x, C[1][1], 2, 8); d2, w2 = swing(x, C[1][1][:k2]); D.append(['d_clearw', san, s2, pct(gap), w2] if d2 < 0 and w2 else ['d_clear', san, s2, pct(gap) if C[1][0] > -9000 else 'many'])
+                                   ~^^^
+IndexError: list index out of range
+131 games 1 failed
+FAILED 944 IndexError('list index out of range')
+Traceback (most recent call last):
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 583, in main
+    try: E = explain(int(i), g, raw, sans, meta['openings'][g[0]], g[5], (meta['players'][g[2]], meta['players'][g[3]]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/chess-courses/chess-courses/app/tools/study/gamelab/explain.py", line 475, in explain
+    s2 = x.san(chess.Move.from_uci(C[1][1][0])); k2 = quiet_end(x, C[1][1], 2, 8); d2, w2 = swing(x, C[1][1][:k2]); D.append(['d_clearw', san, s2, pct(gap), w2] if d2 < 0 and w2 else ['d_clear', san, s2, pct(gap) if C[1][0] > -9000 else 'many'])
+                                   ~^^^
+IndexError: list index out of range
+130 games 1 failed
+44 files, 27652 KB
