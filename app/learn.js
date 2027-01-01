@@ -1045,11 +1045,11 @@ function learnHome() {
       const ls = p.lessons, d = passedIn(p);
       return `<button role="tab" class="${p.n === part ? 'on' : ''}" aria-selected="${p.n === part}" data-part="${p.n}"><b>${esc(p.title)}</b><small>${d}/${ls.length}</small></button>`; }).join('')}</div>`;
     if (section === 'opening') {
-      h += '<p class="opnote small">Openings are optional. Learn the ones you want, in any order. They do not hold up the main course.</p>';
+      h += '<div class="opnote small">Openings are optional. Learn the ones you want, in any order. They do not hold up the main course.</div>';
       if (window.Trainer) h += Trainer.card(true);
       if (window.Repertoire) h += Repertoire.card();
       h += openingBar();
-      if (openColor !== 'all') h += `<p class="opnote muted small">${openColor === 'white' ? "White's plans and White-to-move tasks come first." : "Black's plans and Black-to-move tasks come first."} Board: ${boardView === 'black' ? 'Black' : 'White'} at bottom.</p>`;
+      if (openColor !== 'all') h += `<div class="opnote muted small">${openColor === 'white' ? "White's plans and White-to-move tasks come first." : "Black's plans and Black-to-move tasks come first."} Board: ${boardView === 'black' ? 'Black' : 'White'} at bottom.</div>`;
     }
   }
   if (section === 'middlegame' && !middleParts.length) return h + emptyCard('♜', 'Middlegame Phase', 'New lessons for this phase will be added soon.');
