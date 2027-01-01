@@ -306,3 +306,9 @@ html:has(.pgame){scrollbar-gutter:stable;overflow-anchor:none}
 .evstrip i{display:block;height:100%;background:#fff;transition:width .4s}
 .evstrip::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#F0A93A}
 @media (prefers-reduced-motion:reduce){.evstrip i{transition:none}}
+
+/* "Add position to play from" (play/position.js) */
+.ppos>.pfbody{max-height:none}
+.ppos .linput{box-sizing:border-box;margin:4px 0 8px}
+.ppos .perr{margin:0 0 8px}
+.pprev{width:min(100%,260px);margin:0 auto 10px;pointer-events:none}

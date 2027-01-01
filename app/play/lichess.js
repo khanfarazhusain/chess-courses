@@ -127,17 +127,24 @@
       if (seek === ac) { seek = null; setTimeout(() => { if (!game && waiting) { waiting = null; msg = 'No opponent was found. Try again.'; draw(); } }, 3000); }
     } catch (e) { if (seek === ac) { seek = null; waiting = null; fail(e); } }
   }
+  /* "Add position to play from" (play/position.js): a challenge can start from a position, never rated. A random opponent
+     cannot be asked for one: Lichess's lobby has no such thing. */
+  const own = () => PlayFrom.fen;
+  const fromParams = () => Object.assign({ color: own() ? CF.color || 'random' : 'random' }, own() ? { variant: 'fromPosition', fen: own() } : {});
+  const badFen = () => { if (PlayFrom.err) { msg = PlayFrom.err; draw(); } return !!PlayFrom.err; };
   const clockParams = () => ({ 'clock.limit': tc().min * 60, 'clock.increment': tc().inc });
   async function challengeFriend() {
     const user = CF.friend.trim(); if (!user) { msg = 'Write your friend\'s Lichess username.'; return draw(); }
+    if (badFen()) return;
     startEvents();
     try {
-      const j = await (await post('/api/challenge/' + encodeURIComponent(user), Object.assign({ rated: CF.rated }, clockParams()))).json(), c = j.challenge || j;
+      const j = await (await post('/api/challenge/' + encodeURIComponent(user), Object.assign({ rated: CF.rated && !own() }, clockParams(), fromParams()))).json(), c = j.challenge || j;
       waiting = { id: c.id, user, label: `Challenge sent to ${user}. Waiting for an answer…`, url: c.url }; msg = ''; draw();
     } catch (e) { fail(e); }
   }
   async function playComputer() {
-    try { const j = await (await post('/api/challenge/ai', Object.assign({ level: CF.ai }, clockParams()))).json(); join(j.id); } catch (e) { fail(e); }
+    if (badFen()) return;
+    try { const j = await (await post('/api/challenge/ai', Object.assign({ level: CF.ai }, clockParams(), fromParams()))).json(); join(j.id); } catch (e) { fail(e); }
   }
   /* Rematch: Lichess's API has no rematch button, so it is a new challenge to the same player, same clock, colours swapped. */
   const opponent = () => { const f = game && game.full; return f ? (myColor() === 'w' ? f.black : f.white) : null; };
@@ -146,6 +153,7 @@
     const g = game, f = g.full, o = opponent(); if (!o || g.re) return;
     const color = myColor() === 'w' ? 'black' : 'white';
     const clk = f.clock ? { 'clock.limit': Math.round(f.clock.initial / 1000), 'clock.increment': Math.round(f.clock.increment / 1000) } : clockParams();
+    const began = startFen(); if (began) Object.assign(clk, { variant: 'fromPosition', fen: began });
     startEvents(); msg = '';
     if (o.aiLevel) {
       try { const j = await (await post('/api/challenge/ai', Object.assign({ level: o.aiLevel, color }, clk))).json(); join(j.id); } catch (e) { fail(e); }
@@ -159,7 +167,7 @@
         const c = ev.challenge || ev; if (c.id) re.id = c.id;
         if (ev.done === 'declined') gone(o.name + ' declined the rematch.');
         else if (ev.done === 'canceled') gone('The rematch was cancelled.');
-      }, form(Object.assign({ rated: !!f.rated, color, keepAliveStream: true }, clk), re.ac.signal));
+      }, form(Object.assign({ rated: !!f.rated && !began, color, keepAliveStream: true }, clk), re.ac.signal));
     } catch (e) { if (g.re === re) { g.re = null; fail(e); } return; }
     setTimeout(() => { if (game === g) gone(''); }, 3000);           // accepted: the new game opens by itself
   }
@@ -213,6 +221,7 @@
   }
   const over = () => !!(game && game.state && game.state.status !== 'started' && game.state.status !== 'created');
   const myColor = () => (game.full && me && game.full.black && game.full.black.id === me.id ? 'b' : 'w');
+  const startFen = () => { const f = game && game.full; return f && f.initialFen && f.initialFen !== 'startpos' && (!f.variant || ['standard', 'fromPosition'].includes(f.variant.key)) ? f.initialFen : undefined; };
   function replay(initialFen, list) {
     const c = !initialFen || initialFen === 'startpos' ? new Chess() : new Chess(initialFen);
     const fens = [c.fen()], moves = [], sans = [];
@@ -235,8 +244,8 @@
   function record() {
     try {
       const f = game.full || {}, s = game.state, who = p => (p ? p.name || (p.aiLevel ? 'Lichess computer ' + p.aiLevel : 'Anonymous') : '?') + (p && p.rating ? ` (${p.rating})` : '');
-      if (!window.Games || s.status === 'aborted' || (f.initialFen && f.initialFen !== 'startpos') || (f.variant && f.variant.key !== 'standard')) return;
-      Games.save({ id: 'li_' + game.id, t: f.createdAt || Date.now(), src: 'lichess', white: who(f.white), black: who(f.black), result: s.winner ? (s.winner === 'white' ? '1-0' : '0-1') : '1/2-1/2', why: s.status, me: myColor(), moves: game.pos.moves.slice() });
+      if (!window.Games || s.status === 'aborted' || (f.variant && !['standard', 'fromPosition'].includes(f.variant.key))) return;
+      Games.save({ id: 'li_' + game.id, t: f.createdAt || Date.now(), src: 'lichess', white: who(f.white), black: who(f.black), result: s.winner ? (s.winner === 'white' ? '1-0' : '0-1') : '1/2-1/2', why: s.status, me: myColor(), moves: game.pos.moves.slice(), startFen: startFen() });
     } catch (e) { /* a record must never stop the game */ }
   }
   const myTurn = () => !!(game && game.pos && !over() && !game.sending && game.pos.c.turn() === myColor());
@@ -278,7 +287,7 @@
   function times() {
     const s = game.state; if (!s || !game.full.clock) return null;
     let w = s.wtime, b = s.btime;
-    if (!over() && game.pos.moves.length >= 2) { const el = Date.now() - game.at; if (s.moves.split(' ').length % 2) b -= el; else w -= el; }
+    if (!over() && game.pos.moves.length >= 2) { const el = Date.now() - game.at; if ((s.moves.split(' ').length % 2 === 1) === (game.pos.fens[0].split(' ')[1] === 'w')) b -= el; else w -= el; }
     return { w, b };
   }
   function drawClocks() {
@@ -329,7 +338,7 @@
       </div>
       ${coachOn() ? Coach.html() : window.Coach && !over() ? Coach.onButton() : ''}
       ${stripOn() ? `<section class="card">${EvalStrip.switchHTML()}</section>` : ''}
-      <details class="card pfold" data-lfold ${movesOpen ? 'open' : ''}><summary>📝 Moves</summary><div class="pfbody"><div class="pmoves">${game.pos.sans.map((x, i) => (i % 2 ? '' : `<span class="mn">${i / 2 + 1}.</span>`) + `<span class="mv">${esc(x)}</span>`).join('') || '<span class="muted">No moves yet.</span>'}</div></div></details>
+      <details class="card pfold" data-lfold ${movesOpen ? 'open' : ''}><summary>📝 Moves</summary><div class="pfbody"><div class="pmoves">${game.pos.sans.map((x, i) => { const [, t, , , , n] = game.pos.fens[i].split(' '); return (t === 'w' ? `<span class="mn">${n}.</span>` : i ? '' : `<span class="mn">${n}…</span>`) + `<span class="mv">${esc(x)}</span>`; }).join('') || '<span class="muted">No moves yet.</span>'}</div></div></details>
     </div>`;
   }
   let movesOpen = false;
@@ -356,15 +365,18 @@
       + challenges.map(c => `<div class="lich-row"><span><b>${esc(c.challenger && c.challenger.name)}</b><small>challenges you · ${esc((c.timeControl && c.timeControl.show) || c.speed)}</small></span><button class="btn main" data-l="accept" data-id="${esc(c.id)}">Accept</button><button class="btn ghost" data-l="decline" data-id="${esc(c.id)}">Decline</button></div>`).join('');
     const who = CF.who || 'seek', blitz = kind(CF.tc) === 'Blitz';
     const rated = seg([[false, 'Casual'], [true, 'Rated']], CF.rated, 'data-lrated');
+    const from = PlayFrom.html(!own() ? '' : who === 'seek' ? '<p class="perr">Lichess does not let random games start from your own position. Choose A friend or Lichess computer, or remove the position.</p>'
+      : `<p class="small"><b>You play</b></p>${seg([['white', 'White'], ['random', 'Random'], ['black', 'Black']], CF.color || 'random', 'data-lcolor')}<p class="muted small">Games from your own position are casual, never rated.</p>`);
     const go = who === 'seek' ? `${rated}${blitz ? '<p class="muted small">Lichess does not let an app find random opponents for blitz. Choose 10+0 or slower.</p>' : ''}
-        <button class="btn main wide lgo" data-l="seek" ${blitz ? 'disabled' : ''}>Find an opponent · ${CF.tc}</button>`
-      : who === 'friend' ? `${rated}<input data-lfriend aria-label="Friend's Lichess username" placeholder="Friend's Lichess username" value="${esc(CF.friend)}" autocomplete="off">
+        <button class="btn main wide lgo" data-l="seek" ${blitz || own() ? 'disabled' : ''}>Find an opponent · ${CF.tc}</button>`
+      : who === 'friend' ? `${own() ? '' : rated}<input data-lfriend aria-label="Friend's Lichess username" placeholder="Friend's Lichess username" value="${esc(CF.friend)}" autocomplete="off">
         <button class="btn main wide lgo" data-l="friend">Send challenge · ${CF.tc}</button>`
       : `<p class="small"><b>Level</b></p>${seg([1, 2, 3, 4, 5, 6, 7, 8].map(n => [n, n]), CF.ai, 'data-lai')}<button class="btn main wide lgo" data-l="ai">Play level ${CF.ai} · ${CF.tc}</button>`;
     return page(`<section class="card lme"><div class="lich-row"><i class="lav">${esc(name.slice(0, 1).toUpperCase() || '…')}</i><span><b>${esc(name || 'Connecting…')}</b><small>${me ? '● Connected to Lichess' : ''}</small></span><button class="btn ghost" data-l="logout">Disconnect</button></div>${ratingsHTML()}</section>
       ${alerts ? `<section class="card">${alerts}</section>` : ''}
       <section class="card"><div class="chead"><h2>Opponent</h2></div>
         <div class="lwho">${WHO.map(([k, ic, t]) => `<button class="${who === k ? 'on' : ''}" data-lwho="${k}"><span>${ic}</span><b>${t}</b></button>`).join('')}</div></section>
+      ${from}
       <section class="card"><div class="chead"><h2>Time</h2></div>${times2()}${go}</section>
       ${window.Coach ? `<section class="card">${Coach.switchHTML()}</section>` : ''}`);
   }
@@ -393,6 +405,7 @@
     if ((b = e.target.closest('[data-lwho]'))) { CF.who = b.dataset.lwho; msg = ''; store(CFK, CF); return draw(); }
     if ((b = e.target.closest('[data-ltc]'))) { CF.tc = b.dataset.ltc; store(CFK, CF); return draw(); }
     if ((b = e.target.closest('[data-lrated]'))) { CF.rated = b.dataset.lrated === 'true'; store(CFK, CF); return draw(); }
+    if ((b = e.target.closest('[data-lcolor]'))) { CF.color = b.dataset.lcolor; store(CFK, CF); return draw(); }
     if ((b = e.target.closest('[data-lai]'))) { CF.ai = +b.dataset.lai; store(CFK, CF); return draw(); }
     if (!(b = e.target.closest('[data-l]'))) return;
     const a = b.dataset.l, id = b.dataset.id, act = path => post(`/api/board/game/${game.id}/${path}`).catch(fail);
@@ -400,7 +413,7 @@
     else if (a === 'norematch') cancelRematch();
     else if (a === 'back') { cancelWait(); cancelRematch(); close(); }
     else if (a === 'connect') connect();
-    else if (a === 'analyze' && game && over()) Analyze.open({ moves: game.pos.moves.slice(), white: game.full.white.name || 'Lichess computer', black: game.full.black.name || 'Lichess computer', me: myColor() });
+    else if (a === 'analyze' && game && over()) Analyze.open({ moves: game.pos.moves.slice(), white: game.full.white.name || 'Lichess computer', black: game.full.black.name || 'Lichess computer', me: myColor(), startFen: startFen() });
     else if (a === 'logout') { const old = token(); if (events) events.abort(); events = null; clearTimeout(evTimer); evTimer = null; me = null; T = {}; store(TOK, null); if (old) fetch(LICHESS + '/api/token', { method: 'DELETE', headers: { Authorization: 'Bearer ' + old } }).catch(() => {}); draw(); }
     else if (a === 'seek') findOpponent();
     else if (a === 'friend') challengeFriend();
