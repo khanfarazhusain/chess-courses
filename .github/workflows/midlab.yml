@@ -1,0 +1,46 @@
+name: Middlegame Lab
+# The chosen games of study/mid/index.json: tempting wrong moves and pawn moves, and Stockfish playing on from positions of every topic (app/tools/study/gamelab/midlab.py).
+# Starts when app/tools/study/gamelab/midlab-run.txt changes on the working branch, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-2kbh76]
+    paths: ['app/tools/study/gamelab/midlab-run.txt']
+permissions:
+  contents: write
+jobs:
+  labs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - run: |
+          curl -sSL --retry 4 -o /tmp/sf.tar https://github.com/official-stockfish/Stockfish/releases/download/sf_18/stockfish-ubuntu-x86-64-avx2.tar
+          tar xf /tmp/sf.tar -C /tmp; E=/tmp/stockfish/stockfish-ubuntu-x86-64-avx2; M=app/study/mid; rm -rf $M/x $M/sf
+          python app/tools/study/gamelab/midlab.py --engine $E --part ${{ matrix.part }}/18 | tee $M/log-${{ matrix.part }}.txt
+          python app/tools/study/gamelab/midlab.py --engine $E --self --part ${{ matrix.part }}/18 | tee -a $M/log-${{ matrix.part }}.txt
+          rm $M/index.json $M/quiz.json
+      - uses: actions/upload-artifact@v4
+        with: { name: 'mid-${{ matrix.part }}', path: app/study/mid, compression-level: 0 }
+  save:
+    needs: labs
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'mid-*', path: mid, merge-multiple: true }
+      - run: |
+          G=app/tools/study/gamelab; M=app/study/mid; rm -rf $M/x $M/sf; mkdir -p $M; cat mid/log-*.txt > $G/midlab-report.txt; cp -r mid/x mid/sf $M/; python $G/midlab.py --join | tee -a $G/midlab-report.txt
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A $M $G/midlab-report.txt; git commit -qm 'Middlegame Lab: chosen games and Stockfish games [skip ci]'; git pull -q --rebase; git push

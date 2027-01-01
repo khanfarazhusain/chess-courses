@@ -8,7 +8,7 @@
   const KEY = 'chesscourse.lab.v1', COL = { hit: '#d62828', guard: '#1565c0', line: '#8a3fc2', move: '#1a8f3c', his: '#555', own: '#e07b00', ok: '#1a8f3c' };
   const WORD = { hit: 'red: attacked', guard: 'blue: guarded', line: 'purple: a way or a line', move: 'green: your move', his: 'grey: his move or idea', own: 'orange: not yet in play', ok: 'green: a good square' };
   const h = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let ids = [], main = null, L = null, id = '', F = [], i = 0, sel = null, said = null, auto = false, timer = 0, ready = () => {};
+  let topic = '', ids = [], main = null, L = null, id = '', F = [], i = 0, sel = null, said = null, auto = false, timer = 0, ready = () => {};
   let S = { me: true, at: {}, ok: {}, no: {} }; try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY))); } catch (e) { /* first time */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
   const index = fetch('study/labs/index.json').then(r => r.json()).then(j => { ids = j; ready(); }).catch(() => {});
@@ -83,8 +83,46 @@
       out.push({ ply: o.ply, step: o.step, kind: o.kind, head: o.head, fen: c.fen(), last: u, ar: [arrow(u, mine ? 'move' : 'his'), ...w.ar], calc: { sans, k, start: o.ply + (o.after ? 1 : 0) }, cp: last ? o.e : null, t: [!k && o.t && `<b>The idea:</b> ${o.t}`, say, last && o.end, last && !o.quiet && gain(o.fen, c.fen())].filter(Boolean) }); });
     return out;
   }
+  /* which tool now: checks and captures (CCT), a target (Burger) or a plan? The answer comes from the lines of the lab, the reasons from the board */
+  function tool(fen, m, prev) {
+    const me = L.hero, best = m.c[0], mv = new Chess(fen).move(mk(best.u[0])), two = m.c[1], gap = two ? Math.abs(best.e - two.e) : 300, back = prev && mv.captured && prev.slice(2, 4) === mv.to, hard = /[+#]/.test(mv.san) || (mv.captured && !back);
+    const yc = checks(fen, me), yt = takes(fen, me), T2 = targets(fen, me), t = [...T2.win, ...T2.weak], k = back ? 3 : hard && gap >= 50 ? 0 : sort(fen, best.u[0]) === 'attack' && gap >= 25 ? 1 : 2, name = `<b>${h(best.s)}</b>`;
+    return { k, rows: [['First: checks and captures (CCT)', `${yc.length ? `Checks: ${cut(yc)}.` : 'No check.'} ${yt.length ? `Captures: ${cut(yt)}.` : 'No capture.'}`], ['Then: is there a target? (Burger)', t.length ? `${cut(t.map(x => `<b>${thing(fen, x.sq)}</b> (${count(x)})`), 3)}.` : 'Nothing of his is loose or short of guards.'],
+      ['So here', ['CCT decides. ' + name + ` is ${/[+#]/.test(mv.san) ? 'a check' : 'a capture'}, and no other move comes close. Calculate it to the end.`, 'No check or capture decides. But ' + name + ' goes at a target: this is a Burger position. Count attackers and guards, then calculate his answers.', 'Nothing forcing wins and no target falls now. It is time for a plan.', 'He has just taken something. First look if you can take back with ' + name + '.'][k]]] };
+  }
+  const FILES = 'abcdefgh', men = c => c.board().flat().map((p, k) => p && { ...p, sq: FILES[k & 7] + (8 - (k >> 3)) }).filter(Boolean);
+  function planning(fen, m) {
+    const me = L.hero, he = other(me), c = new Chess(fen), P = men(c), up = me === 'w' ? 1 : -1, pw = x => P.filter(p => p.type === 'p' && p.color === x), mine = pw(me), his = pw(he), f = p => FILES.indexOf(p.sq[0]), ra = p => +p.sq[1];
+    const weak = his.filter(p => { const side = his.filter(q => Math.abs(f(q) - f(p)) === 1); return !side.length || (side.every(q => (ra(q) - ra(p)) * up < 0) && mine.some(q => Math.abs(f(q) - f(p)) === 1 && (ra(q) - ra(p)) * up === -2) && !mine.some(q => f(q) === f(p))); });
+    const open = [...FILES].filter(x => !P.some(p => p.type === 'p' && p.sq[0] === x)), half = [...FILES].filter(x => his.some(p => p.sq[0] === x) && !mine.some(p => p.sq[0] === x));
+    const my = moves(fen, me), ot = moves(fen, he), work = P.filter(p => p.color === me && 'nbrq'.includes(p.type)).map(p => ({ ...p, n: my.filter(x => x.from === p.sq).length })).sort((a, b) => a.n - b.n)[0];
+    const brk = my.filter(x => x.piece === 'p' && !x.captured && his.some(q => Math.abs(f(q) - FILES.indexOf(x.to[0])) === 1 && (ra(q) - +x.to[1]) * up === 1));
+    const wing = [['queenside', 'abc'], ['centre', 'de'], ['kingside', 'fgh']].map(([n, fs]) => { const q = (l, far) => new Set(l.filter(x => fs.includes(x.to[0]) && far(+x.to[1]) && x.piece !== 'k').map(x => x.to)).size; return [n, q(my, r => (me === 'w' ? r > 4 : r < 5)), q(ot, r => (me === 'w' ? r < 5 : r > 4))]; }).sort((a, b) => b[1] - b[2] - a[1] + a[2])[0];
+    const K = x => P.find(p => p.type === 'k' && p.color === x), ring = k => P.length && [...FILES].flatMap((a, i) => Math.abs(i - f(k)) <= 1 ? [-1, 0, 1].map(d => a + (ra(k) + d)).filter(q => /[1-8]$/.test(q) && q.length === 2) : []), hk = K(he), Z = ring(hk), look = new Set(my.filter(x => Z.includes(x.to) && !'pk'.includes(x.piece)).map(x => x.from)), guard = P.filter(p => p.color === he && 'nbrq'.includes(p.type) && Math.max(Math.abs(f(p) - f(hk)), Math.abs(ra(p) - ra(hk))) <= 2), shield = his.filter(p => Math.abs(f(p) - f(hk)) <= 1 && (ra(p) - ra(hk)) * up < 0 && Math.abs(ra(p) - ra(hk)) <= 2);
+    const air = [], home = me === 'w' ? '8' : '1', has = t => P.some(p => p.type === t && p.color === me), dia = P.filter(p => p.type === 'b' && p.color === me && Z.some(q => q !== hk.sq && Math.abs(FILES.indexOf(q[0]) - f(p)) === Math.abs(+q[1] - ra(p))));
+    if (has('q') && look.size >= 2) { if (dia.length) air.push('queen guarded by the bishop'); if (P.some(p => p.type === 'n' && p.color === me && (my.some(x => x.from === p.sq && Z.includes(x.to)) || Math.max(Math.abs(f(p) - f(hk)), Math.abs(ra(p) - ra(hk))) <= 3))) air.push('queen guarded by the knight'); if (mine.some(p => Math.abs(f(p) - f(hk)) <= 1 && (ra(p) - 4.5) * up > 1)) air.push('queen guarded by the pawn'); }
+    if ((has('q') || has('r')) && hk.sq[1] === home && Z.filter(q => q[1] !== home).every(q => P.some(p => p.sq === q && p.color === he)) && (open.length || half.length) && guard.every(p => p.type !== 'r')) air.push('mate on the back rank');
+    if (look.size && has('r') && 'gh'.includes(hk.sq[0]) && !his.some(p => p.sq[0] === 'h')) air.push('mate on the h-file');
+    const way = m.g || m.p, rows = [['1. His weak pawns', weak.length ? `${cut(weak.map(p => p.sq))}: no pawn can guard ${weak.length > 1 ? 'them' : 'it'}.` : 'None. His pawns hold together.'],
+      ['2. His king', `On ${hk.sq}, ${shield.length} ${shield.length === 1 ? 'pawn' : 'pawns'} in front. ${look.size} of your pieces look at it, ${guard.length} of his stand near. ${look.size >= 2 && look.size > guard.length ? 'You have more there: an attack is possible.' : 'Not enough for an attack yet.'}${air.length ? ` Mates in the air: ${air.join(', ')}.` : ''}`],
+      ['3. Lines', `${open.length ? `Open: ${open.join(', ')}.` : 'No open file.'}${half.length ? ` Half-open for you: ${half.join(', ')}.` : ''}`], work && ['4. Your worst piece', `The ${PN[work.type]} on ${work.sq}: ${work.n === 1 ? '1 square' : `${work.n} squares`} to go to.`],
+      ['5. Pawn breaks', brk.length ? `${cut(brk.map(x => h(x.san)))}: ${brk.length > 1 ? 'each touches' : 'it touches'} an enemy pawn and can open a line.` : 'None now.'], ['Which wing?', wing[1] > wing[2] ? `The ${wing[0]}: you reach ${wing[1]} squares in his half there, he reaches ${wing[2]} in yours.` : 'Nobody is ahead on any wing. Improve your pieces first.'], ['What he chose', `<b>${h(m.now)}.</b> ${way || ''}`]].filter(Boolean);
+    return { rows, m: [...weak.map(p => [p.sq, 'hit']), ...(work ? [[work.sq, 'own']] : [])], ar: brk.slice(0, 3).map(x => arrow(x.from + x.to, 'line')) };
+  }
+  function ending(fen, m) {
+    const me = L.hero, he = other(me), c = new Chess(fen), P = men(c), up = me === 'w' ? 1 : -1, f = p => FILES.indexOf(p.sq[0]), ra = p => +p.sq[1], pw = x => P.filter(p => p.type === 'p' && p.color === x), K = x => P.find(p => p.type === 'k' && p.color === x), mid = p => Math.max(Math.abs(f(p) - 3.5), Math.abs(ra(p) - 4.5)) - .5, dir = x => (x === me ? up : -up);
+    const free = x => pw(x).filter(p => !pw(other(x)).some(q => Math.abs(f(q) - f(p)) <= 1 && (ra(q) - ra(p)) * dir(x) > 0)), weak = x => pw(x).filter(p => !pw(x).some(q => Math.abs(f(q) - f(p)) === 1 && (ra(q) - ra(p)) * dir(x) <= 0)), my = moves(fen, me), rest = P.filter(p => !'pk'.includes(p.type)), a = K(me), b = K(he), tell = x => free(x).map(p => { const end = dir(x) > 0 ? 8 : 1, left = Math.abs(end - ra(p)) - (ra(p) === (dir(x) > 0 ? 2 : 7) ? 1 : 0), k = K(other(x)), d = Math.max(Math.abs(f(k) - f(p)), Math.abs(ra(k) - end)) - (x === me ? 0 : 1); return `${p.sq} (${left} ${left === 1 ? 'move' : 'moves'} to go, ${x === me ? 'his' : 'your'} king is ${d <= left ? 'in time' : 'too late'})`; });
+    const d = [Math.abs(f(a) - f(b)), Math.abs(ra(a) - ra(b))], face = !rest.length && ((d[0] === 0 && d[1] === 2) || (d[1] === 0 && d[0] === 2)), rook = rest.find(p => p.type === 'r' && p.color === me), work = rest.filter(p => p.color === me).map(p => ({ ...p, n: my.filter(x => x.from === p.sq).length })).sort((x, y) => x.n - y.n)[0], w1 = weak(he), w2 = weak(me), n = pw(me).length - pw(he).length, back = rook && [...free(me), ...free(he)].find(p => f(p) === f(rook) && (ra(p) - ra(rook)) * dir(p.color) > 0);
+    return { rows: [['1. Kings', `Yours on ${a.sq}, his on ${b.sq}. ${mid(a) < mid(b) ? 'Yours is nearer to the centre.' : mid(a) > mid(b) ? 'His is nearer to the centre. Bring yours when nothing else is urgent.' : 'Both are equally near to the centre.'}${face ? ' They stand face to face and it is your move: he has the opposition.' : ''}`],
+      ['2. Your passed pawns', tell(me).length ? `${cut(tell(me), 3)}.` : 'None yet.'], ['3. His passed pawns', tell(he).length ? `${cut(tell(he), 3)}.` : 'None.'], ['4. Weak pawns', `${w1.length ? `His: ${cut(w1.map(p => p.sq))}.` : 'He has none.'} ${w2.length ? `Yours: ${cut(w2.map(p => p.sq))}.` : 'You have none.'}`],
+      rook ? ['5. Your rook', `On ${rook.sq}, ${my.filter(x => x.from === rook.sq).length} squares to go to.${back ? ` It stands behind the passed pawn on ${back.sq}: the best place.` : ''}`] : work && ['5. Your pieces', `The ${PN[work.type]} on ${work.sq} has ${work.n} ${work.n === 1 ? 'square' : 'squares'} to go to.`],
+      ['If all pieces were traded', rest.length ? `You would have ${pw(me).length} ${pw(me).length === 1 ? 'pawn' : 'pawns'} against ${pw(he).length}. ${n > 0 ? 'Think about trades: they help you, if the kings allow it.' : n < 0 ? 'Keep the pieces: trades help him.' : 'Count the kings before you trade.'}` : 'Only pawns are left: count to the end.'], ['What he chose', `<b>${h(m.now)}.</b> ${m.g || m.p || ''}`]].filter(Boolean),
+      m: [...w1.map(p => [p.sq, 'hit']), ...free(me).map(p => [p.sq, 'ok'])], ar: [] };
+  }
+  const pawns = (fen, v) => v.map(([l, e, t, bad], k) => { const u = ucis(l), good = !bad.length; return { u: u[0], s: new Chess(fen).move(mk(u[0])).san, e, good, t: `${all(t, k)}${good ? '' : ` <b>Not now:</b> ${all(bad, k)}`}` }; });
   function build() {
-    const c = new Chess(); F = []; L.fens = [c.fen()]; L.sans = [];
+    let planned = -9;
+    const c = L.fen ? new Chess(L.fen) : new Chess(); F = []; L.fens = [c.fen()]; L.sans = [];
     const chapter = p => L.chapters.filter(x => x.at === p).forEach(x => F.push({ ply: p, kind: 'Plan', head: x.h, fen: c.fen(), last: L.ucis[p - 1], m: x.m, ar: x.ar, t: x.t, cp: L.ev[p] }));
     L.ucis = [];
     L.moves.forEach((m, p) => {
@@ -94,11 +132,17 @@
         const s = look(fen, L.fens[p - 1], prev);
         F.push({ ply: p, step: 1, kind: 'Look', head: `${num(p)} Ask the board first`, fen, last: prev, rows: s.rows, m: s.m, t: [], cp: L.ev[p] });
         F.push({ ply: p, step: 1, kind: 'Your move', head: `${num(p)} You are to move`, fen, last: prev, ask: true, t: [`<b>The point of this position:</b> ${m.see}`], cp: L.ev[p] });
+        const ph = L.chapters.filter(x => x.at <= p && x.f).pop();
+        if (!L.op && ph && (ph.f === 'Middlegame' || ph.f === 'Endgame') && !c.in_check()) {
+          const w = tool(fen, m, prev); F.push({ ply: p, step: 1, kind: 'Which tool?', head: 'CCT, Burger or a plan?', fen, last: prev, rows: w.rows, t: [], cp: L.ev[p] });
+          if (w.k === 2 && p - planned >= 8) { planned = p; const q = (ph.f === 'Endgame' ? ending : planning)(fen, { ...m, now: L.names[p] }); F.push({ ply: p, step: 1, kind: 'Make a plan', head: 'Read the plan from the board', fen, last: prev, rows: q.rows, m: q.m, ar: q.ar, t: [], cp: L.ev[p] }); }
+        }
         F.push({ ply: p, step: 2, kind: 'Candidates', head: 'Which moves come into question?', fen, last: prev, ar: m.c.map((x, k) => arrow(x.u[0], 'line', k + 1)), list: m.c.map(x => [x.s, x.t, sort(fen, x.u[0])]), t: ['Look for checks first, then captures, then attacks, then quiet moves.'], cp: L.ev[p] });
         m.c.forEach((x, k) => { if (x.u.length > 1) F.push(...line({ ply: p, step: 3, kind: 'Calculation', head: `Candidate ${k + 1} of ${m.c.length}: ${x.s}`, fen, u: x.u, t: x.t, e: x.e, end: `<b>End of the line.</b> ${full(x.v)}` })); });
         if (m.w) F.push(...line({ ply: p, step: 3, kind: 'Tempting, but wrong', head: `Why not ${m.w.s}?`, fen, u: m.w.u, t: m.w.t, e: m.w.e, end: `<b>The point:</b> ${m.w.v}` }));
         const pick = m.c.findIndex(x => x.s === L.names[p]);
         F.push({ ply: p, step: 4, kind: 'The choice', head: `Compare, then play ${L.names[p]}`, fen, last: prev, ar: m.c.map((x, k) => arrow(x.u[0], k === pick ? 'move' : 'his', k + 1)), list: m.c.map(x => [x.s, x.u.length > 1 ? full(x.v) : x.t, x.e == null ? '' : sign(x.e)]), pick, t: [], after: `<b>Why ${h(L.names[p])}:</b> ${m.d}`, cp: L.ev[p] });
+        if (m.pp) { const q = pawns(fen, m.pp), did = q.find(x => x.s === L.names[p]), good = q.filter(x => x.good).map(x => h(x.s)); F.push({ ply: p, step: 4, kind: 'Pawn moves', head: 'Which pawn may go forward now?', fen, last: prev, ar: q.map((x, k) => arrow(x.u, x.good ? 'move' : 'hit', k + 1)), list: q.map(x => [x.s, x.t, `${x.good ? '✓' : '✗'} ${sign(x.e)}`]), t: ['Green: right now. Red: not now.', did ? `He played ${h(did.s)}, ${did.good ? 'one of the right ones' : 'although Stockfish does not like it'}.` : `He played ${h(L.names[p])} and left the pawns alone.${good.length ? ` Right ones were there: ${good.join(', ')}.` : ' That was wise: no pawn move is good here.'}`], cp: L.ev[p] }); }
       }
       const mv = c.move(L.names[p]), u = mv.from + mv.to + (mv.promotion || ''); L.ucis.push(u); L.fens.push(c.fen());
       const fell = cost(L.ev[p], L.ev[p + 1], !(p % 2));
@@ -111,7 +155,7 @@
     chapter(L.moves.length);
     if (L.pp && L.pp[1].length) {
       const x = new Chess(c.fen()); let was = ''; if (L.pp[0]) { const m = x.move(mk(L.go.u[0])); was = m ? m.san : ''; }
-      const rows = L.pp[1].map(([l, e, t, bad], k) => { const u = ucis(l), good = !bad.length; return { u: u[0], s: new Chess(x.fen()).move(mk(u[0])).san, e, good, t: `${all(t, k)}${good ? '' : ` <b>Not now:</b> ${all(bad, k)}`}` }; });
+      const rows = pawns(x.fen(), L.pp[1]);
       F.push({ ply: L.moves.length, kind: 'Pawn moves', head: `${was ? `After ${was}: which` : 'Which'} pawn may go forward now?`, fen: x.fen(), last: was ? L.go.u[0] : L.ucis[L.ucis.length - 1], ar: rows.map((q, k) => arrow(q.u, q.good ? 'move' : 'hit', k + 1)), list: rows.map(q => [q.s, q.t, `${q.good ? '✓' : '✗'} ${sign(q.e)}`]),
         t: ['A pawn cannot go back, so check every pawn move twice. Green: good now. Red: not now.'], cp: L.ev[L.moves.length] });
     }
@@ -142,7 +186,7 @@
   function html() {
     const f = F[i], flip = L.hero === 'b', live = asks(f), done = S.ok[id] || [], miss = S.no[id] || [], n = new Set(done.concat(miss)).size;
     const b = (v, t, x = '') => `<button class="btn ghost" data-lab="${v}" ${x}>${t}</button>`;
-    return `<div class="stack an"><div class="phead"><button class="btn ghost" data-go="${L.deep ? `learn/repertoire/${L.op}/deep` : L.op ? `study/lab/open/${L.op}` : `study/game/${id}`}" aria-label="Back">←</button><h2>🧪 ${h(L.title)}</h2></div>
+    return `<div class="stack an"><div class="phead"><button class="btn ghost" data-go="${topic ? `study/lab/${window.MidLab ? MidLab.home(topic) : 'mid'}/${topic}` : L.home ? L.home : L.deep ? `learn/repertoire/${L.op}/deep` : L.op ? `study/lab/open/${L.op}` : `study/game/${id}`}" aria-label="Back">←</button><h2>🧪 ${h(L.title)}</h2></div>
       <div class="anleft"><div>${boardHTML(f.fen, { above: window.EvalStrip ? EvalStrip.bar('lab' + id, f.cp) : '', inside: overlay(f.ar, f.m, flip), flip, noswitch: true, tap: live, sel: live ? sel : null, from: f.last && f.last.slice(0, 2), to: f.last && f.last.slice(2, 4), label: f.calc ? 'Calculation, not played' : '' })}</div>
         <div class="annav lbnav">${b('pm', '⏮', `aria-label="Previous move" ${i ? '' : 'disabled'}`)}${b('back', '◀', `aria-label="Back" ${i ? '' : 'disabled'}`)}<button class="btn main" data-lab="next" ${i < F.length - 1 ? '' : 'disabled'}>${live ? 'Show me ▶' : 'Next ▶'}</button>${b('nm', '⏭', `aria-label="Next move" ${i < F.length - 1 ? '' : 'disabled'}`)}</div></div>
       <div class="anright"><section class="card lbp" aria-live="polite">${panel(f)}</section>
@@ -190,7 +234,7 @@
     };
     const say = (s, i) => { let t = T.t[s[0]]; if (Array.isArray(t)) t = t[i % t.length]; return t.replace(/\{(\d)\}/g, (x, k) => word(s[+k + 1] == null ? '' : s[+k + 1], i)).replace(/\{O\}/g, other); };
     const all = (v, i) => (v ? v.map((x, k) => say(x, i + k)).join(' ') : ''), marks = s => n3(s).map(x => [x.slice(0, 2), KIND[x[2]]]), ars = s => n5(s).map(x => [x.slice(0, 2), x.slice(2, 4), KIND[x[4]]]);
-    const line = s => s.replace('as the game shows it', 'as the line shows it').replace('In the game this comes next', 'These moves come next'); say2 = (v, k) => all(v, k); const c = new Chess(), moves = g.sans.map((san, p) => {
+    const line = s => s.replace('as the game shows it', 'as the line shows it').replace('In the game this comes next', 'These moves come next'); say2 = (v, k) => all(v, k); const c = g.fen ? new Chess(g.fen) : new Chess(), moves = g.sans.map((san, p) => {
       const i = p >> 1, fen = c.fen(), m = { p: all(j.p[p], i), a: all(j.a[p], i), g: all(j.g[p], i), x: all(j.x[p], i), m: marks(j.m[p]), ar: ars(j.ar[p]) };
       if (j.r[p]) m.r = say([j.r[p]], i);
       if (j.cl[p]) { m.see = say(j.see[p], i); m.d = all(j.d[p], i); m.c = j.cl[p].split(' ').map((l, k) => { const u = ucis(l), x = new Chess(fen).move(mk(u[0])); return { s: x.san, t: all(j.ci[p][k], i + k), u, v: all(j.cv[p][k], i), e: j.ce[p][k] }; }); }
@@ -201,7 +245,7 @@
       return m;
     });
     const nm = s => (/,/.test(s) ? s.split(',')[0] : s);
-    return { hero, title: `${nm(g.white)} – ${nm(g.black)}${g.year ? ', ' + g.year : ''}`, names: g.sans, ev: j.ev, moves, note: 'Nobody can read a grandmaster\'s head. A program worked out these plans and reasons from the board, and every line comes from Stockfish.',
+    return { hero, fen: g.fen, title: `${nm(g.white)} – ${nm(g.black)}${g.year ? ', ' + g.year : ''}`, names: g.sans, ev: j.ev, moves, note: 'Nobody can read a grandmaster\'s head. A program worked out these plans and reasons from the board, and every line comes from Stockfish.',
       chapters: j.ch.map(([at, f, hd, t, m, a]) => ({ at, f: ['Opening', 'Middlegame', 'Endgame'][f], h: hd, t: t.map((x, k) => (typeof x === 'string' ? x : (j.go || j.op ? line(say(x, k)) : say(x, k)))), m: marks(m), ar: ars(a) })), ...(j.go ? { go: { u: ucis(j.go[0]), e: j.go[1] }, gm: j.gm, pp: j.pp } : {}) };
   }
   const OPEN = /^o([OSG]\d\d)([-~])(\w+)$/; let OL = null;
@@ -252,23 +296,38 @@
   }
   async function fetchLab(want) {
     if (OPEN.test(want)) return openLab(want);
+    if (/^t[a-z]+\d?$/.test(want)) {
+      const u = 'study/end/theory.gz'; packs[u] = packs[u] || pack(u).catch(e => { delete packs[u]; throw e; });
+      const [d, t] = await Promise.all([packs[u], MidLab.theory(want.slice(1)), T || json('study/labs/phrases.json').then(x => { T = x; })]), x = d[want.slice(1)]; if (!x) throw new Error('no lab');
+      return { ...unpack(x, { sans: x.sn.split(' '), white: 'You', black: 'Black', fen: x.fen }), title: t.t, sf: true, home: 'study/lab/end', note: 'You have White. Both sides are played by Stockfish. A program worked out the reasons from the board.' };
+    }
+    if (/^s[a-z0-9]+-\d+$/.test(want)) {
+      const tp = want.slice(1).split('-')[0], u = `study/${await MidLab.kindOf(tp)}/sf/${tp}.gz`; packs[u] = packs[u] || pack(u).catch(e => { delete packs[u]; throw e; });
+      const [d] = await Promise.all([packs[u], T || json('study/labs/phrases.json').then(x => { T = x; })]), x = d[want]; if (!x) throw new Error('no lab');
+      return { ...unpack(x, { sans: x.sn.split(' '), white: 'Stockfish', black: 'Stockfish' }), title: 'Stockfish shows the plan', sf: true, note: `The first ${x.st} half-moves are from a grandmaster game. Then Stockfish plays the side of the topic against a much weaker Stockfish. A program worked out the reasons from the board.` };
+    }
     if (ids.includes(+want)) { const x = await fetch(`study/labs/${want}.json`); if (!x.ok) throw new Error(x.status); return x.json(); }
     const n = /^r/.test(want) ? window.Recent && Recent.lab(want) : /^\d+$/.test(want) && `study/labs/all/${Math.floor(want / 50)}.gz`; if (!n) throw new Error('no lab');
     packs[n] = packs[n] || pack(n).catch(e => { delete packs[n]; throw e; });
     const [j, g] = await Promise.all([packs[n], Study.game(want), T || fetch('study/labs/phrases.json').then(x => x.json()).then(x => { T = x; })]);
-    if (!j[want]) throw new Error('no lab'); return unpack(j[want], g);
+    if (!j[want]) throw new Error('no lab'); let x = null;
+    if (/^\d+$/.test(want) && window.MidLab) for (const k of await MidLab.has(want)) { const u = `study/${k}/x/${want % 64}.gz`; packs[u] = packs[u] || pack(u).catch(() => ({})); const y = (await packs[u])[want]; if (y) x = { w: { ...(x || {}).w, ...y.w }, pp: { ...(x || {}).pp, ...y.pp } }; }      // the games of the Middlegame Lab know more
+    const R = unpack(x ? { ...j[want], w: x.w } : j[want], g); if (x) Object.entries(x.pp).forEach(([p, v]) => { if (R.moves[p] && R.moves[p].c) R.moves[p].pp = v; }); return R;
   }
   function view(el, r) {
     main = el; const want = r[0];
+    if (want === 'mid' || want === 'end') { L = null; id = ''; auto = false; return MidLab.view(el, r[1], want); }
     if (want === 'open') { L = null; id = ''; auto = false; return listView(el, r[1]); }
     if (L && id === want) return paint();
+    const from = +r[1] || 0; topic = r[2] || '';
     L = null; id = want; auto = false; el.innerHTML = '<p class="muted">Opening the lab…</p>';
-    index.then(() => fetchLab(want)).then(j => { if (id !== want) return; L = j; build(); i = Math.min(S.at[id] == null && L.start ? Math.max(0, F.findIndex(f => f.ply === L.start)) : S.at[id] || 0, F.length - 1); paint(); })
+    index.then(() => fetchLab(want)).then(j => { if (id !== want) return; L = j; build(); if (from) { i = Math.max(0, F.findIndex(f => f.ply >= from)); return paint(); } i = Math.min(S.at[id] == null && L.start ? Math.max(0, F.findIndex(f => f.ply === L.start)) : S.at[id] || 0, F.length - 1); paint(); })
       .catch(() => { if (on()) el.innerHTML = '<div class="stack"><button class="stback" data-go="study">‹ Study</button><p class="muted">The Game Lab of this game is not ready yet, or there is no internet. Try again later.</p></div>'; });
   }
   function click(e) {
     const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
     if (d.go) { auto = false; go(d.go); return; }
+    if (window.MidLab && MidLab.click(e)) return;
     if (!L) return;
     if (d.sq) { const f = F[i]; if (!asks(f)) return; if (sel && sel !== d.sq && Board.legalTargets(f.fen, sel).includes(d.sq)) { mine(sel, d.sq); return; } const p = new Chess(f.fen).get(d.sq); sel = p && p.color === L.hero && sel !== d.sq ? d.sq : null; paint(); }
     else if (d.lab === 'next') go2(i + 1); else if (d.lab === 'back') go2(i - 1);
@@ -278,5 +337,5 @@
   }
   document.addEventListener('keydown', e => { if (!on() || !L || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') go2(i + 1); else if (e.key === 'ArrowLeft') go2(i - 1); });
   window.addEventListener('hashchange', () => { if (!on()) { auto = false; clearTimeout(timer); } });
-  window.GameLab = { view, click, treeLink: (op, d, n) => { const e = OL && OL.find(y => y[0] === op), k = e && e[4] ? nodes(d).findIndex(x => x.k === n) : -1; return k < 0 ? '' : `study/lab/o${op}~${k}`; }, openings: () => openList().catch(() => {}), hasOpening: x => { const [o, l] = x.split('-'), e = OL && OL.find(y => y[0] === o); return !!e && (!l || e[3].some(y => y[0] === l)); }, has: x => /^\d+$/.test(x) || !!(window.Recent && Recent.lab(x)), row: () => (ids.length ? `<button class="strow big" data-go="study/lab/${ids[0]}"><span><b>🧪 Game Lab</b><small>Sit in the grandmaster\'s chair. Start with this sample, or open any library game and tap Game Lab</small></span><em>›</em></button><button class="strow big" data-go="study/lab/open"><span><b>🧪 Opening Lab</b><small>Openings, systems and gambits, every move explained</small></span><em>›</em></button>` : ''), onReady: f => { ready = f; if (ids.length) f(); } };
+  window.GameLab = { view, click, heroOf: async n => { const u = `study/labs/all/${Math.floor(n / 50)}.gz`; packs[u] = packs[u] || pack(u).catch(e => { delete packs[u]; throw e; }); return (await packs[u])[n].h; }, treeLink: (op, d, n) => { const e = OL && OL.find(y => y[0] === op), k = e && e[4] ? nodes(d).findIndex(x => x.k === n) : -1; return k < 0 ? '' : `study/lab/o${op}~${k}`; }, openings: () => openList().catch(() => {}), hasOpening: x => { const [o, l] = x.split('-'), e = OL && OL.find(y => y[0] === o); return !!e && (!l || e[3].some(y => y[0] === l)); }, has: x => /^\d+$/.test(x) || !!(window.Recent && Recent.lab(x)), row: () => (ids.length ? `<button class="strow big" data-go="study/lab/${ids[0]}"><span><b>🧪 Game Lab</b><small>Sit in the grandmaster\'s chair. Start with this sample, or open any library game and tap Game Lab</small></span><em>›</em></button><button class="strow big" data-go="study/lab/open"><span><b>🧪 Opening Lab</b><small>Openings, systems and gambits, every move explained</small></span><em>›</em></button><button class="strow big" data-go="study/lab/mid"><span><b>🧪 Middlegame Lab</b><small>Pawn structures, attacks, plans, mating patterns: lessons and games by topic</small></span><em>›</em></button><button class="strow big" data-go="study/lab/end"><span><b>🧪 Endgame Lab</b><small>Positions to know by heart, every type of ending, numbers and games</small></span><em>›</em></button>` : ''), onReady: f => { ready = f; if (ids.length) f(); } };
 })();

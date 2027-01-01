@@ -45,8 +45,8 @@ def asker(e):
         if key not in cache: cache[key] = e.search(fen, k, NODES[kind], keep)
         return cache[key]
     return ask
-def lines(ask, sans, h):
-    b = chess.Board(); rows = []
+def lines(ask, sans, h, fen=chess.STARTING_FEN):
+    b = chess.Board(fen); rows = []
     for san in sans + [None]:
         if b.is_game_over(claim_draw=False): rows.append([[], None])
         else:
