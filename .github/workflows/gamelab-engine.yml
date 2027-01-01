@@ -1,0 +1,36 @@
+name: Game Lab engine lines, all library games
+# Step 1 of the Game Lab: Stockfish 18 on every position (app/tools/study/gamelab/engine.py), 20 machines. Starts when this file or engine.py changes on the working branch, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-2kbh76]
+    paths: ['app/tools/study/gamelab/engine.py', '.github/workflows/gamelab-engine.yml']
+permissions:
+  contents: read
+jobs:
+  lines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - name: Stockfish 18
+        run: |
+          curl -sSL --retry 4 -o sf.tar https://github.com/official-stockfish/Stockfish/releases/download/sf_18/stockfish-ubuntu-x86-64-avx2.tar
+          tar xf sf.tar
+      - run: |
+          pids=(); for k in 0 1 2 3; do p=$(( ${{ matrix.job }} * 4 + k )); python app/tools/study/gamelab/engine.py --engine stockfish/stockfish-ubuntu-x86-64-avx2 --part $p/240 --out raw-$p.json.gz & pids+=($!); done
+          for x in "${pids[@]}"; do wait $x; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-${{ matrix.job }}
+          path: raw-*.json.gz
+          compression-level: 0
