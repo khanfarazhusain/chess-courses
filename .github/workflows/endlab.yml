@@ -1,0 +1,47 @@
+name: Endgame Lab
+# The chosen games of study/end/index.json: tempting wrong moves and pawn moves, Stockfish playing on from endings of every type, and the theory positions (app/tools/study/gamelab/endlab.py).
+# Starts when app/tools/study/gamelab/endlab-run.txt changes on the working branch, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-2kbh76]
+    paths: ['app/tools/study/gamelab/endlab-run.txt']
+permissions:
+  contents: write
+jobs:
+  labs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - run: |
+          curl -sSL --retry 4 -o /tmp/sf.tar https://github.com/official-stockfish/Stockfish/releases/download/sf_18/stockfish-ubuntu-x86-64-avx2.tar
+          tar xf /tmp/sf.tar -C /tmp; E=/tmp/stockfish/stockfish-ubuntu-x86-64-avx2; M=app/study/end; rm -rf $M/x $M/sf
+          python app/tools/study/gamelab/endlab.py --engine $E --part ${{ matrix.part }}/18 | tee $M/log-${{ matrix.part }}.txt
+          python app/tools/study/gamelab/endlab.py --engine $E --self --part ${{ matrix.part }}/18 | tee -a $M/log-${{ matrix.part }}.txt
+          python app/tools/study/gamelab/endlab.py --engine $E --theory --part ${{ matrix.part }}/18 | tee -a $M/log-${{ matrix.part }}.txt
+          rm $M/index.json
+      - uses: actions/upload-artifact@v4
+        with: { name: 'end-${{ matrix.part }}', path: app/study/end, compression-level: 0 }
+  save:
+    needs: labs
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'end-*', path: end, merge-multiple: true }
+      - run: |
+          G=app/tools/study/gamelab; M=app/study/end; rm -rf $M/x $M/sf; mkdir -p $M; cat end/log-*.txt > $G/endlab-report.txt; cp -r end/x end/sf $M/; python $G/endlab.py --join | tee -a $G/endlab-report.txt
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A $M $G/endlab-report.txt; git commit -qm 'Endgame Lab: chosen games and Stockfish games [skip ci]'; git pull -q --rebase; git push

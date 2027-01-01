@@ -59,3 +59,9 @@
 
 .stpick{outline:2px solid var(--p);outline-offset:-2px}
 .lbst.six{gap:2px}.lbst.six button{font-size:9.5px;letter-spacing:-.02em}@media(min-width:700px){.lbst.six button{font-size:11.5px}}
+
+/* Middlegame Lab */
+.mid h4 { margin: .9em 0 .3em; } .midol { margin: .3em 0 .8em; padding-left: 1.3em; } .midol li { margin: .3em 0; } #midboard { max-width: 380px; margin: 0 auto .8em; }
+.midt > div { display: grid; grid-template-columns: 4.2em 1fr auto; gap: 0 .6em; padding: .45em 0; border-top: 1px solid rgba(127, 127, 127, .2); align-items: baseline; } .midt em { font-style: normal; font-weight: 700; } .midt em.ok { color: #1a8f3c; } .midt em.no { color: #d62828; } .midt small { grid-column: 2 / 4; opacity: .75; }
+.midb > div { position: relative; display: flex; justify-content: space-between; padding: .45em .6em; margin: .3em 0; border-radius: 8px; overflow: hidden; background: rgba(127, 127, 127, .12); } .midb i { position: absolute; inset: 0 auto 0 0; background: rgba(20, 140, 120, .28); } .midb span, .midb b { position: relative; }
+.midq { display: flex; flex-wrap: wrap; gap: .5em; margin: .6em 0; } .midd summary { padding: .7em .2em; cursor: pointer; font-weight: 600; }

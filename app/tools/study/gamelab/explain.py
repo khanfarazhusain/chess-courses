@@ -347,9 +347,9 @@ def plans(G, p, h, hi=16):
     if len(tr) >= 2: out.append((p + 9, ['g_trade', '>'.join(tr[:3])]))
     out.sort(key=lambda x: x[0]); return [x[1] for x in out]
 
-def explain(g, meta, raw, sans, op, year, players, upto=None):
+def explain(g, meta, raw, sans, op, year, players, upto=None, fen=chess.STARTING_FEN):
     """upto: an opening line ends at this half-move (openlab.py): the only chapter is the board there"""
-    h = raw['h'] == 'w'; Q = raw['p']; b = chess.Board(); B, M = [b.copy()], []
+    h = raw['h'] == 'w'; Q = raw['p']; b = chess.Board(fen); B, M = [b.copy()], []
     for s in sans: M.append(b.push_san(s)); B.append(b.copy())
     G = {'b': B, 'm': M, 's': sans}; n = len(M); sign = lambda p: 1 if (p % 2 == 0) == h else -1                 # score for the side to move -> hero
     ev = []
