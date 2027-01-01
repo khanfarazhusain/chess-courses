@@ -59,8 +59,9 @@ ok(s && s.w < 25 && /Black/.test(s.t) && /Black/.test(s.card), `lost for White a
 await ply(1); const e = await strip(); ok(e.w > 40 && e.w < 65, `about equal after move 1: ${e.w}%`);
 await p.goto(BASE + '#study/game/rnothere'); await p.waitForTimeout(500); ok(/not found/.test(await p.innerText('#main')), 'a game that is no longer kept');
 // the Game Lab: walk through the whole sample game
-await p.goto(BASE + '#study/lab/18215'); await p.waitForSelector('.lbp', { timeout: 30000 });
-const seen = {}; let frames = 0;
-while (frames < 1500) { const k = (await p.innerText('.lbk')).split('\n')[0].toUpperCase(); seen[k] = (seen[k] || 0) + 1; frames++; if (await p.isDisabled('[data-lab=next]')) break; await p.click('[data-lab=next]'); }
-ok(frames < 1500 && seen.CALCULATION > 100 && seen.PLAYED > 30, `Game Lab from the first to the last picture: ${frames} (${JSON.stringify(seen)})`);
+for (const id of ['18215', '5', '31000']) {
+  await p.goto(BASE + '#study/lab/' + id); await p.waitForFunction(t => location.hash.endsWith('/' + t) && (document.querySelector('.lbp') || {}).innerText, id, { timeout: 30000 });
+  const r = await p.evaluate(() => { const seen = {}, bad = []; let n = 0; for (; n < 5000; n++) { const t = document.querySelector('.lbp').innerText, k = document.querySelector('.lbk').innerText.toUpperCase(); seen[k] = (seen[k] || 0) + 1; if (/undefined|NaN|[{}]|\[object/.test(t)) bad.push(t.slice(0, 200)); const b = document.querySelector('[data-lab=next]'); if (b.disabled) break; b.click(); } return { n, seen, bad: bad.slice(0, 3) }; });
+  ok(r.n < 5000 && r.seen.CALCULATION > 40 && r.seen.PLAYED > 15 && !r.bad.length, `Game Lab ${id}, first to last picture: ${r.n} ${JSON.stringify(r.seen)} ${r.bad.join()}`);
+}
 await browser.close(); console.log(bad ? `${bad} failed` : 'all good'); process.exit(bad ? 1 : 0);

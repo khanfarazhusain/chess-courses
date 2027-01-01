@@ -1,0 +1,31 @@
+name: Game Lab texts, all library games
+# Step 2 of the Game Lab: explains every move from the Stockfish lines of a finished "Game Lab engine lines" run (its id stands in app/tools/study/gamelab/run.txt). Starts when run.txt changes on the working branch, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-2kbh76]
+    paths: ['app/tools/study/gamelab/run.txt']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  texts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          run=$(cat app/tools/study/gamelab/run.txt)
+          for j in $(seq ${{ matrix.part }} 10 59); do gh run download $run -n raw-$j -D raw || echo "raw-$j is missing"; done
+          ls raw | xargs -P 4 -I{} python app/tools/study/gamelab/explain.py raw/{} --out lab
+          ls raw | wc -l; ls lab | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: 'lab-${{ matrix.part }}', path: lab, compression-level: 0 }

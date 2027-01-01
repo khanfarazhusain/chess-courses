@@ -1,6 +1,7 @@
 /* Game Lab (route study/lab/<game id>): a grandmaster game, played from his chair. Before each of his moves: what the board says, the candidate
    moves, every candidate calculated on the board move by move, the choice, then the purpose of the move, what it attacks, the plan, what was missed
-   and a rule to take home. The other side's moves are explained too. Text and lines: study/labs/<id>.json, made and checked by tools/study/build_lab.mjs. */
+   and a rule to take home. The other side's moves are explained too. A few games are written by hand (study/labs/<id>.json, tools/study/build_lab.mjs).
+   All other library games: study/labs/all/<id / 50>.gz with numbers of sentences, the sentences in study/labs/phrases.json (tools/study/gamelab). */
 (() => {
   const KEY = 'chesscourse.lab.v1', COL = { hit: '#d62828', guard: '#1565c0', line: '#8a3fc2', move: '#1a8f3c', his: '#555', own: '#e07b00', ok: '#1a8f3c' };
   const WORD = { hit: 'red: attacked', guard: 'blue: guarded', line: 'purple: a way or a line', move: 'green: your move', his: 'grey: his move or idea', own: 'orange: not yet in play', ok: 'green: a good square' };
@@ -8,7 +9,7 @@
   let ids = [], main = null, L = null, id = '', F = [], i = 0, sel = null, said = null, auto = false, timer = 0, ready = () => {};
   let S = { me: true, at: {}, ok: {}, no: {} }; try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY))); } catch (e) { /* first time */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
-  fetch('study/labs/index.json').then(r => r.json()).then(j => { ids = j; ready(); }).catch(() => {});
+  const index = fetch('study/labs/index.json').then(r => r.json()).then(j => { ids = j; ready(); }).catch(() => {});
   const on = () => /^#?\/?study\/lab\//.test(location.hash);
   const mk = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }), arrow = (u, k, n) => [u.slice(0, 2), u.slice(2, 4), k, n];
   const num = p => `${(p >> 1) + 1}${p % 2 ? '…' : '.'}`;
@@ -39,10 +40,45 @@
   function does(fen, u, next, mine) {                         // what a move of a line does, in the words and arrows of the Burger Lab
     try { const D = BurgerScan.does(fen, u, next).filter(d => !['bait', 'push', 'quiet'].includes(d.k)).slice(0, 2); if (!D.length) return { t: quiet(fen, u), ar: [] }; return { t: D.map(d => (mine ? d.t : HIS(d.t))).join(' ').replace(/^It also /, 'It '), ar: D.flatMap(d => d.ar).slice(0, 4) }; } catch (e) { return { t: '', ar: [] }; }
   }
+  /* the fixed questions before each move, answered from the board alone */
+  const START = { w: { n: 'b1 g1', b: 'c1 f1', r: 'a1 h1' }, b: { n: 'b8 g8', b: 'c8 f8', r: 'a8 h8' } };
+  const turn = (fen, c) => { const t = fen.split(' '); if (t[1] !== c) { t[1] = c; t[3] = '-'; } return t.join(' '); };
+  const other = c => (c === 'w' ? 'b' : 'w'), cut = (a, n = 5) => (a.length > n ? `${a.slice(0, n).join(', ')} and ${a.length - n} more` : a.join(', '));
+  const moves = (fen, c) => { try { const x = new Chess(turn(fen, c)); return x.moves({ verbose: true }); } catch (e) { return []; } };
+  const checks = (fen, c) => moves(fen, c).filter(x => /[+#]/.test(x.san)).map(x => h(x.san));
+  const takes = (fen, c) => moves(fen, c).filter(x => x.captured).map(x => h(x.san));
+  const thing = (fen, q) => { const p = new Chess(fen).get(q); return `${p ? PN[p.type] : 'piece'} ${q}`; };
+  function targets(fen, c) {                                  // what side c can win now, and what is only weak
+    try { const S = BurgerScan.scan(turn(fen, c)).his.filter(t => t.f === 0), home = Object.values(START[other(c)]).join(' ');
+      const win = S.filter(t => !['loose', 'equal'].includes(t.k));
+      return { win, weak: S.filter(t => ['loose', 'equal'].includes(t.k) && !(t.k === 'loose' && home.includes(t.sq))) }; } catch (e) { return { win: [], weak: [] }; }
+  }
+  const count = t => `attacked ${t.a} ${t.a === 1 ? 'time' : 'times'}, guarded ${t.d} ${t.d === 1 ? 'time' : 'times'}`;
+  function asleep(fen, c) { const x = new Chess(fen), out = []; for (const [t, qs] of Object.entries(START[c])) for (const q of qs.split(' ')) { const p = x.get(q); if (p && p.type === t && p.color === c && (t !== 'r' || [q[0]].every(f => { const a = x.get(f + (c === 'w' ? 2 : 7)); return a && a.type === 'p' && a.color === c; }))) out.push(q); } return out; }
+  function look(fen, before, last) {
+    const me = L.hero, he = other(me), mine = targets(fen, me), his = targets(fen, he), hc = checks(fen, he), yc = checks(fen, me), sl = asleep(fen, me), now = new Chess(fen).in_check();
+    const w = last ? does(before, last, null, false).t : '';
+    return { rows: [
+      last && ['What did his last move do?', w || 'Nothing new is attacked.'],
+      ['What can he take?', now ? 'First things first: you are in check.' : his.win.length ? cut(his.win.map(t => `<b>${thing(fen, t.sq)}</b> (${count(t)})`), 3) : 'Nothing for free.'],
+      !now && ['Which checks does he have?', hc.length ? `<b>${cut(hc)}</b>` : 'None.'],
+      ['What can you take?', mine.win.length ? cut(mine.win.map(t => `<b>${thing(fen, t.sq)}</b> (${count(t)})`), 3) : 'Nothing for free.'],
+      ['Which checks do you have?', yc.length ? `<b>${cut(yc)}</b>` : 'None.'],
+      ['What is weak in his camp?', mine.weak.length ? cut(mine.weak.map(t => `${thing(fen, t.sq)} (${t.k === 'loose' ? 'nobody guards it' : 'just enough guards'})`), 4) : 'Everything is well guarded.'],
+      sl.length && ['Which of your pieces still sleep?', cut(sl.map(q => thing(fen, q)))],
+    ].filter(Boolean), m: [...his.win.map(t => [t.sq, 'hit']), ...mine.win.map(t => [t.sq, 'ok']), ...sl.map(q => [q, 'own'])].filter((a, k, all) => all.findIndex(b => b[0] === a[0]) === k) };
+  }
+  const sort = (fen, u) => { const c = new Chess(fen), m = c.move(mk(u)); if (!m) return ''; if (/[+#]/.test(m.san)) return 'check'; if (m.captured) return 'capture'; if (/[kq]/.test(m.flags)) return 'castling';
+    let hit = false; try { hit = BurgerScan.does(fen, u).some(d => /attack|hits/i.test(d.t) && !/^It also/.test(d.t)); } catch (e) { /* no scan */ } if (hit) return 'attack'; return m.piece === 'p' ? 'pawn move' : 'nb'.includes(m.piece) && START[m.color][m.piece].includes(m.from) ? 'development' : 'better square'; };
+  const worth = (fen, c) => new Chess(fen).fen().split(' ')[0].split('').reduce((a, x) => { const v = { p: 1, n: 3, b: 3, r: 5, q: 9 }[x.toLowerCase()]; return v ? a + v * ((x < 'a') === (c === 'w') ? 1 : -1) : a; }, 0);
+  const gain = (a, b) => { const d = worth(b, L.hero) - worth(a, L.hero); return !d ? 'Material: nobody has won anything.' : `Material: you ${d > 0 ? 'win' : 'lose'} ${Math.abs(d)} ${Math.abs(d) === 1 ? 'point' : 'points'} in this line.`; };
+  const sign = v => (Math.abs(v) >= 9000 ? words(v) : `${v > 0 ? '+' : v < 0 ? '−' : ''}${(Math.abs(v) / 100).toFixed(1)}`);
+  const cost = (a, b, white) => { const d = (a - b) * (white ? 1 : -1); return Math.abs(b) >= 9000 || Math.abs(a) >= 9000 || (a > 0 === b > 0 && Math.min(Math.abs(a), Math.abs(b)) > 350) ? '' : d < 30 ? 'nothing was lost' : d < 70 ? 'a little was lost' : d < 150 ? 'a mistake' : 'a big mistake'; };
+  const safe = (fen) => { const he = other(L.hero), c = checks(fen, he), t = takes(fen, he), w = targets(fen, he).win; return `${c.length ? `Checks: ${cut(c)}.` : 'No check.'} ${t.length ? `Captures: ${cut(t)}.` : 'No capture.'} ${w.length ? `Look twice at the ${cut(w.map(x => thing(fen, x.sq)), 3)}.` : 'None of them wins anything by simple counting.'}`; };
   function line(o) {                                          // a calculation: one picture for each half-move
     const c = new Chess(o.fen), sans = [], out = []; o.u.forEach(u => sans.push(c.move(mk(u)).san)); c.load(o.fen);
     o.u.forEach((u, k) => { const mine = c.turn() === L.hero, w = does(c.fen(), u, o.u[k + 1], mine), say = `<b>${mine ? 'You play' : 'He plays'} ${h(sans[k])}.</b> ${w.t}`; c.move(mk(u)); const last = k === o.u.length - 1;
-      out.push({ ply: o.ply, kind: o.kind, head: o.head, fen: c.fen(), last: u, ar: [arrow(u, mine ? 'move' : 'his'), ...w.ar], calc: { sans, k, start: o.ply + (o.after ? 1 : 0) }, cp: last ? o.e : null, t: [!k && o.t && `<b>The idea:</b> ${o.t}`, say, last && o.end].filter(Boolean) }); });
+      out.push({ ply: o.ply, step: o.step, kind: o.kind, head: o.head, fen: c.fen(), last: u, ar: [arrow(u, mine ? 'move' : 'his'), ...w.ar], calc: { sans, k, start: o.ply + (o.after ? 1 : 0) }, cp: last ? o.e : null, t: [!k && o.t && `<b>The idea:</b> ${o.t}`, say, last && o.end, last && !o.quiet && gain(o.fen, c.fen())].filter(Boolean) }); });
     return out;
   }
   function build() {
@@ -53,16 +89,20 @@
       chapter(p);
       const fen = c.fen(), mine = c.turn() === L.hero, prev = L.ucis[p - 1];
       if (m.c) {
-        F.push({ ply: p, kind: 'Your move', head: `${num(p)} You are to move`, fen, last: prev, ask: true, t: [m.see], cp: L.ev[p] });
-        F.push({ ply: p, kind: 'Candidates', head: 'Which moves come into question?', fen, last: prev, ar: m.c.map((x, k) => arrow(x.u[0], 'line', k + 1)), list: m.c.map(x => [x.s, x.t]), t: [], cp: L.ev[p] });
-        m.c.forEach((x, k) => { if (x.u.length > 1) F.push(...line({ ply: p, kind: 'Calculation', head: `Candidate ${k + 1}: ${x.s}`, fen, u: x.u, t: x.t, e: x.e, end: `<b>End of the line.</b> ${full(x.v)}` })); });
+        const s = look(fen, L.fens[p - 1], prev);
+        F.push({ ply: p, step: 1, kind: 'Look', head: `${num(p)} Ask the board first`, fen, last: prev, rows: s.rows, m: s.m, t: [], cp: L.ev[p] });
+        F.push({ ply: p, step: 1, kind: 'Your move', head: `${num(p)} You are to move`, fen, last: prev, ask: true, t: [`<b>The point of this position:</b> ${m.see}`], cp: L.ev[p] });
+        F.push({ ply: p, step: 2, kind: 'Candidates', head: 'Which moves come into question?', fen, last: prev, ar: m.c.map((x, k) => arrow(x.u[0], 'line', k + 1)), list: m.c.map(x => [x.s, x.t, sort(fen, x.u[0])]), t: ['Look for checks first, then captures, then attacks, then quiet moves.'], cp: L.ev[p] });
+        m.c.forEach((x, k) => { if (x.u.length > 1) F.push(...line({ ply: p, step: 3, kind: 'Calculation', head: `Candidate ${k + 1} of ${m.c.length}: ${x.s}`, fen, u: x.u, t: x.t, e: x.e, end: `<b>End of the line.</b> ${full(x.v)}` })); });
         const pick = m.c.findIndex(x => x.s === L.names[p]);
-        F.push({ ply: p, kind: 'The choice', head: `He plays ${L.names[p]}`, fen, last: prev, ar: m.c.map((x, k) => arrow(x.u[0], k === pick ? 'move' : 'his', k + 1)), list: m.c.map(x => [x.s, x.u.length > 1 ? full(x.v) : x.t]), pick, t: [m.d], cp: L.ev[p] });
+        F.push({ ply: p, step: 4, kind: 'The choice', head: `Compare, then play ${L.names[p]}`, fen, last: prev, ar: m.c.map((x, k) => arrow(x.u[0], k === pick ? 'move' : 'his', k + 1)), list: m.c.map(x => [x.s, x.u.length > 1 ? full(x.v) : x.t, x.e == null ? '' : sign(x.e)]), pick, t: [], after: `<b>Why ${h(L.names[p])}:</b> ${m.d}`, cp: L.ev[p] });
       }
       const mv = c.move(L.names[p]), u = mv.from + mv.to + (mv.promotion || ''); L.ucis.push(u); L.fens.push(c.fen());
-      F.push({ ply: p, played: true, kind: mine ? 'Played' : 'His move', head: `${num(p)} ${mv.san}`, fen: c.fen(), last: u, m: m.m, ar: m.ar, cp: L.ev[p + 1],
-        t: [`<b>Purpose:</b> ${m.p}`, m.a && `<b>${mine ? 'What it attacks and guards' : 'What it does'}:</b> ${m.a}`, m.g && `<b>${mine ? 'Your plan' : 'His plan'}:</b> ${m.g}`, m.x && `<b>${mine ? 'What was missed' : 'His mistake'}:</b> ${m.x}`].filter(Boolean), rule: m.r });
-      if (m.t) F.push(...line({ ply: p, after: !m.t.back, kind: 'Calculation', head: m.t.h, fen: m.t.fen, u: m.t.u, e: m.t.e, end: m.t.n }));
+      const fell = cost(L.ev[p], L.ev[p + 1], !(p % 2));
+      F.push({ ply: p, step: mine ? 5 : 0, played: true, kind: mine ? 'Played' : 'His move', head: `${num(p)} ${mv.san}`, fen: c.fen(), last: u, m: m.m, ar: m.ar, cp: L.ev[p + 1],
+        t: [], rows: [['Purpose', m.p], m.a && [mine ? 'Attacks and guards' : 'What it does', m.a], m.g && [mine ? 'Your plan' : 'His plan', m.g], mine && !c.game_over() && ['Safety check: his answers', safe(c.fen())], m.x && [mine ? 'What was missed' : 'His mistake', m.x],
+          ['Stockfish', `${sign(L.ev[p])} before, ${sign(L.ev[p + 1])} after${fell ? `: ${fell}` : ''}`]].filter(Boolean), rule: m.r });
+      if (m.t) F.push(...line({ ply: p, quiet: true, after: !m.t.back, kind: 'Calculation', head: m.t.h, fen: m.t.fen, u: m.t.u, e: m.t.e, end: m.t.n }));
     });
     chapter(L.moves.length);
   }
@@ -72,15 +112,17 @@
   function overlay(ar = [], m = [], flip) {
     const xy = q => { const f = q.charCodeAt(0) - 97, r = +q[1]; return flip ? [7.5 - f, r - .5] : [f + .5, 8.5 - r]; };
     return `<svg class="lbov" viewBox="0 0 8 8" aria-hidden="true">${m.map(([q, k]) => { const [x, y] = xy(q); return `<rect x="${x - .46}" y="${y - .46}" width=".92" height=".92" rx=".12" fill="${COL[k]}" fill-opacity=".16" stroke="${COL[k]}" stroke-width=".08"/>`; }).join('')}${ar.map(([a, b, k, n]) => {
-      const [x1, y1] = xy(a), [x2, y2] = xy(b), t = Math.atan2(y2 - y1, x2 - x1), p = d => `${x2 - .42 * Math.cos(t + d)},${y2 - .42 * Math.sin(t + d)}`, mx = x2 - .85 * Math.cos(t), my = y2 - .85 * Math.sin(t);   // near the end: two arrows can share a line
+      const [x1, y1] = xy(a), [x2, y2] = xy(b), t = Math.atan2(y2 - y1, x2 - x1), p = d => `${x2 - .42 * Math.cos(t + d)},${y2 - .42 * Math.sin(t + d)}`, q = Math.min(.85, .45 * Math.hypot(x2 - x1, y2 - y1)), mx = x2 - q * Math.cos(t), my = y2 - q * Math.sin(t);   // near the end: two arrows can share a line
       return `<g opacity=".86"><line x1="${x1}" y1="${y1}" x2="${x2 - .25 * Math.cos(t)}" y2="${y2 - .25 * Math.sin(t)}" stroke="${COL[k]}" stroke-width=".12" stroke-linecap="round"/><polygon points="${x2},${y2} ${p(.5)} ${p(-.5)}" fill="${COL[k]}"/>${n ? `<circle cx="${mx}" cy="${my}" r=".22" fill="${COL[k]}" stroke="#fff" stroke-width=".04"/><text x="${mx}" y="${my + .1}" font-size=".28" font-weight="700" text-anchor="middle" fill="#fff">${n}</text>` : ''}</g>`; }).join('')}</svg>`;
   }
   const asks = f => f.ask && S.me && !auto && !said;
   function panel(f) {
     const calc = f.calc && `<p class="lbln">${f.calc.sans.map((s, k) => { const p = f.calc.start + k; return `${k === 0 || p % 2 === 0 ? num(p) : ''}<b class="${k === f.calc.k ? 'on' : ''}">${h(s)}</b>`; }).join(' ')}</p>`;
     const keys = [...new Set([...(f.ar || []).map(a => a[2]), ...(f.m || []).map(a => a[1])])];
-    return `<div class="lbh"><span class="lbk">${f.kind}</span><span>${Math.round(100 * i / (F.length - 1))}%</span></div><h3>${f.head}</h3>${calc || ''}${f.t.map(t => `<p>${t}</p>`).join('')}
-      ${f.list ? `<div class="lbl">${f.list.map(([s, t], k) => `<div class="${f.pick === k ? 'on' : ''}"><b>${k + 1}. ${h(s)}</b><small>${t}</small></div>`).join('')}</div>` : ''}
+    const ph = L.chapters.filter(x => x.at <= f.ply && x.f).pop();
+    const steps = f.step ? `<div class="lbst" role="group" aria-label="Steps of this move">${['Look', 'Candidates', 'Calculate', 'Compare', 'Play'].map((t, k) => `<button data-lab="step" data-k="${k + 1}" class="${f.step === k + 1 ? 'on' : f.step > k + 1 ? 'done' : ''}" ${f.step === k + 1 ? 'aria-current="step"' : ''}><i>${k + 1}</i>${t}</button>`).join('')}</div>` : '';
+    return `<div class="lbh"><span class="lbk">${f.kind}</span><span>${ph ? `${ph.f} · ` : ''}${Math.round(100 * i / (F.length - 1))}%</span></div>${steps}<h3>${f.head}</h3>${calc || ''}${f.t.map(t => `<p>${t}</p>`).join('')}${f.rows ? `<dl class="lbt">${f.rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''}
+      ${f.list ? `<div class="lbl">${f.list.map(([s, t, g], k) => `<div class="${f.pick === k ? 'on' : ''}"><b>${k + 1}. ${h(s)}</b>${g ? `<em>${g}</em>` : ''}<small>${t}</small></div>`).join('')}</div>` : ''}${f.after ? `<p>${f.after}</p>` : ''}${f.pick != null ? '<p class="lbkey">The numbers are Stockfish after each line (plus: White is better).</p>' : ''}
       ${f.calc && f.cp != null ? `<p><b>Stockfish:</b> ${Math.abs(f.cp) >= 9000 ? words(f.cp) : `${f.cp > 0 ? '+' : f.cp < 0 ? '−' : ''}${(Math.abs(f.cp) / 100).toFixed(1)}`} <span class="lbkey">(plus: White is better)</span></p>` : ''}${f.rule ? `<p class="lbrule"><b>Rule for your games:</b> ${f.rule}</p>` : ''}
       ${asks(f) ? '<p><b>What would you play?</b> Make your move on the board, or look at the candidates.</p>' : ''}${f.ask && said ? `<p class="lbrule" role="status">${said}</p>` : ''}
       ${keys.length ? `<p class="lbkey">${keys.map(k => WORD[k]).join(' · ')}</p>` : ''}`;
@@ -100,7 +142,7 @@
     if (!on() || !main || !L) return;
     main.innerHTML = html(); const cur = main.querySelector('.stmoves .on'); if (cur) cur.parentNode.scrollTop = cur.offsetTop - cur.parentNode.offsetTop - 30;
     clearTimeout(timer);
-    if (auto) { const f = F[i], n = [f.head, ...f.t, f.rule || '', ...(f.list || []).flat()].join(' ').replace(/<[^>]+>/g, '').length, was = i;
+    if (auto) { const f = F[i], n = [f.head, ...f.t, f.rule || '', f.after || '', ...(f.list || []).flat(), ...(f.rows || []).flat()].join(' ').replace(/<[^>]+>/g, '').length, was = i;
       timer = setTimeout(() => { if (!auto || i !== was || !on()) return; if (i < F.length - 1) go2(i + 1); else { auto = false; paint(); } }, Math.min(18000, 1800 + n * 50)); }
   }
   function go2(k) { i = Math.max(0, Math.min(F.length - 1, k)); sel = null; said = null; S.at[id] = i; save(); paint(); }
@@ -118,11 +160,53 @@
     }
     paint(); return true;
   }
+  /* ---------- the games explained by tools/study/gamelab: numbers of sentences become text ---------- */
+  const PC = { P: 'pawn', N: 'knight', B: 'bishop', R: 'rook', Q: 'queen', K: 'king' }, S64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', KIND = { h: 'hit', g: 'guard', l: 'line', m: 'move', x: 'his', o: 'own', k: 'ok' };
+  let T = null; const packs = {};
+  const and = a => (a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0]);
+  const one = s => (/^[PNBRQK]@/.test(s) ? `${PC[s[0]]} on ${s.slice(2)}` : PC[s] || h(s));
+  const sqs = s => { const i = S64.indexOf(s); return 'abcdefgh'[i & 7] + ((i >> 3) + 1); };
+  const ucis = s => (s.match(/[\w-]{2}[!#$%]?/g) || []).map(x => sqs(x[0]) + sqs(x[1]) + ({ '!': 'q', '#': 'r', $: 'b', '%': 'n' }[x[2]] || ''));
+  function unpack(j, g) {
+    const hero = j.h, other = hero === 'w' ? 'Black' : 'White', n3 = s => (s || '').match(/.{3}/g) || [], n5 = s => (s || '').match(/.{5}/g) || [];
+    const word = (a, i) => {
+      if (typeof a === 'number') return T.t[a];
+      if (Array.isArray(a)) { if (a.length > 1 && a.every(x => typeof x === 'number')) return and(a.map(x => T.t[x])); if (typeof a[0] === 'number') return say(a, i); const l = a.map(x => say(x, i)); return l.every(x => !/[.!?]$/.test(x)) ? and(l) : l.join(' '); }
+      if (a[0] === '#') { const k = /[12]/.test(a[1]) ? +a[1] : 0; return T.plans[a.slice(k ? 2 : 1)][k]; }
+      if (a.includes('>')) { const l = a.split('>').map(h); return l.every(x => /^[a-h][1-8]$/.test(x)) ? l.join('–') : l.join(', '); }
+      return and(a.split('|').map(one));
+    };
+    const say = (s, i) => { let t = T.t[s[0]]; if (Array.isArray(t)) t = t[i % t.length]; return t.replace(/\{(\d)\}/g, (x, k) => word(s[+k + 1] == null ? '' : s[+k + 1], i)).replace(/\{O\}/g, other); };
+    const all = (v, i) => (v ? v.map((x, k) => say(x, i + k)).join(' ') : ''), marks = s => n3(s).map(x => [x.slice(0, 2), KIND[x[2]]]), ars = s => n5(s).map(x => [x.slice(0, 2), x.slice(2, 4), KIND[x[4]]]);
+    const c = new Chess(), moves = g.sans.map((san, p) => {
+      const i = p >> 1, fen = c.fen(), m = { p: all(j.p[p], i), a: all(j.a[p], i), g: all(j.g[p], i), x: all(j.x[p], i), m: marks(j.m[p]), ar: ars(j.ar[p]) };
+      if (j.r[p]) m.r = say([j.r[p]], i);
+      if (j.cl[p]) { m.see = say(j.see[p], i); m.d = all(j.d[p], i); m.c = j.cl[p].split(' ').map((l, k) => { const u = ucis(l), x = new Chess(fen).move(mk(u[0])); return { s: x.san, t: all(j.ci[p][k], i + k), u, v: all(j.cv[p][k], i), e: j.ce[p][k] }; }); }
+      c.move(san);
+      if (j.t[p]) { const [k, pass, l, b] = j.t[p]; m.t = { h: say([k, b], i), fen: pass ? turn(c.fen(), fen.split(' ')[1]) : fen, u: ucis(l), e: null, n: '', back: !pass }; }
+      return m;
+    });
+    const nm = s => (/,/.test(s) ? s.split(',')[0] : s);
+    return { hero, title: `${nm(g.white)} – ${nm(g.black)}${g.year ? ', ' + g.year : ''}`, names: g.sans, ev: j.ev, moves, note: 'Nobody can read a grandmaster\'s head. A program worked out these plans and reasons from the board, and every line comes from Stockfish.',
+      chapters: j.ch.map(([at, f, hd, t, m, a]) => ({ at, f: ['Opening', 'Middlegame', 'Endgame'][f], h: hd, t: t.map((x, k) => say(x, k)), m: marks(m), ar: ars(a) })) };
+  }
+  async function pack(n) {
+    const r = await fetch(`study/labs/all/${n}.gz`); if (!r.ok) throw new Error(r.status);
+    const b = await r.arrayBuffer(), z = new Uint8Array(b);                       // some servers unpack .gz by themselves
+    return JSON.parse(z[0] === 0x1f && z[1] === 0x8b ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(b));
+  }
+  async function fetchLab(want) {
+    if (ids.includes(+want)) { const x = await fetch(`study/labs/${want}.json`); if (!x.ok) throw new Error(x.status); return x.json(); }
+    if (!/^\d+$/.test(want)) throw new Error('no lab');
+    const n = Math.floor(want / 50); packs[n] = packs[n] || pack(n).catch(e => { delete packs[n]; throw e; });
+    const [j, g] = await Promise.all([packs[n], Study.game(+want), T || fetch('study/labs/phrases.json').then(x => x.json()).then(x => { T = x; })]);
+    if (!j[want]) throw new Error('no lab'); return unpack(j[want], g);
+  }
   function view(el, r) {
     main = el; const want = r[0];
     if (L && id === want) return paint();
     L = null; id = want; auto = false; el.innerHTML = '<p class="muted">Opening the lab…</p>';
-    fetch(`study/labs/${encodeURIComponent(want)}.json`).then(x => { if (!x.ok) throw new Error(x.status); return x.json(); }).then(j => { if (id !== want) return; L = j; build(); i = Math.min(S.at[id] || 0, F.length - 1); paint(); })
+    index.then(() => fetchLab(want)).then(j => { if (id !== want) return; L = j; build(); i = Math.min(S.at[id] || 0, F.length - 1); paint(); })
       .catch(() => { if (on()) el.innerHTML = '<div class="stack"><button class="stback" data-go="study">‹ Study</button><p class="muted">This lab could not be loaded.</p></div>'; });
   }
   function click(e) {
@@ -132,9 +216,10 @@
     if (d.sq) { const f = F[i]; if (!asks(f)) return; if (sel && sel !== d.sq && Board.legalTargets(f.fen, sel).includes(d.sq)) { mine(sel, d.sq); return; } const p = new Chess(f.fen).get(d.sq); sel = p && p.color === L.hero && sel !== d.sq ? d.sq : null; paint(); }
     else if (d.lab === 'next') go2(i + 1); else if (d.lab === 'back') go2(i - 1);
     else if (d.lab === 'nm') go2(first(F[i].ply + 1)); else if (d.lab === 'pm') go2(first(i > first(F[i].ply) ? F[i].ply : F[i].ply - 1 < 0 ? 0 : F[i].ply - 1));
+    else if (d.lab === 'step') { const k = F.findIndex(f => f.ply === F[i].ply && f.step === +d.k); if (k >= 0) go2(k); }
     else if (d.lab === 'ply') { go2(first(+d.p)); if (innerWidth < 900) scrollTo(0, 0); } else if (d.lab === 'auto') { auto = !auto; paint(); } else if (d.lab === 'me') { S.me = !S.me; save(); paint(); }
   }
   document.addEventListener('keydown', e => { if (!on() || !L || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') go2(i + 1); else if (e.key === 'ArrowLeft') go2(i - 1); });
   window.addEventListener('hashchange', () => { if (!on()) { auto = false; clearTimeout(timer); } });
-  window.GameLab = { view, click, has: x => ids.includes(x), row: () => (ids.length ? `<button class="strow big" data-go="study/lab/${ids[0]}"><span><b>🧪 Game Lab</b><small>Sit in Carlsen's chair: candidates, calculation and the purpose of each move</small></span><em>›</em></button>` : ''), onReady: f => { ready = f; if (ids.length) f(); } };
+  window.GameLab = { view, click, has: x => /^\d+$/.test(x), row: () => (ids.length ? `<button class="strow big" data-go="study/lab/${ids[0]}"><span><b>🧪 Game Lab</b><small>Sit in the grandmaster\'s chair. Start with this sample, or open any library game and tap Game Lab</small></span><em>›</em></button>` : ''), onReady: f => { ready = f; if (ids.length) f(); } };
 })();
