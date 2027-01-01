@@ -61,8 +61,8 @@
   /* ---------- download the saved games as one PGN file ---------- */
   const inTab = () => list().filter(g => tabName === 'all' || g.src === tabName);
   function pgnOf(g) {
-    const c = new Chess(), out = [], two = n => String(n).padStart(2, '0');
-    for (const u of g.moves) { const m = move(c, u); if (!m) break; if (m.color === 'w') out.push(Math.ceil((out.length + 1) / 3) + '.'); out.push(m.san); }
+    const c = new Chess(g.startFen || START), out = [], two = n => String(n).padStart(2, '0');
+    for (const u of g.moves) { const m = move(c, u); if (!m) break; const n = m.color === 'w' ? c.fen().split(' ')[5] : c.fen().split(' ')[5] - 1; if (m.color === 'w') out.push(n + '.'); else if (!out.length) out.push(n + '...'); out.push(m.san); }
     const d = new Date(g.t), dated = g.t > 864e5 && !isNaN(d), li = g.src === 'lichess', tags = [];
     const tag = (k, v) => tags.push(`[${k} "${String(v).replace(/\s+/g, ' ').replace(/[\\"]/g, '\\$&')}"]`);
     // a Lichess name is stored as "name (rating)": the rating gets its own tag
@@ -73,6 +73,7 @@
     tag('Date', dated ? `${d.getFullYear()}.${two(d.getMonth() + 1)}.${two(d.getDate())}` : '????.??.??');
     tag('Round', '-'); tag('White', w); tag('Black', b); tag('Result', res);
     if (we) tag('WhiteElo', we); if (be) tag('BlackElo', be); if (g.why) tag('Termination', g.why);
+    if (g.startFen && g.startFen !== START) { tag('SetUp', '1'); tag('FEN', g.startFen); }
     const lines = ['']; out.concat(res).forEach(t => { const i = lines.length - 1; if (lines[i] && lines[i].length + t.length > 78) lines.push(t); else lines[i] += (lines[i] ? ' ' : '') + t; });
     return tags.join('\n') + '\n\n' + lines.join('\n') + '\n';
   }
@@ -127,11 +128,11 @@
     if (best.captured || best.san.includes('+')) return 'missed';
     return step === 1 ? 'threat' : 'other';
   }
-  function addMistakes(moves, moments) {
+  function addMistakes(moves, moments, startFen) {
     const L = mistakes();
     (moments || []).forEach(x => {
       if (x.lost < 150 || x.ply < 1) return;
-      const c = new Chess();
+      const c = new Chess(startFen || START);
       for (let i = 0; i < x.ply - 1; i++) move(c, moves[i]);
       const fen = c.fen(), opp = moves[x.ply - 1]; move(c, opp);
       const best = c.moves({ verbose: true }).find(m => m.san === x.best);

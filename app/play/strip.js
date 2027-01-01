@@ -7,7 +7,7 @@
 (function () {
   const KEY = 'chesscourse.strip.v1', EKEY = 'chesscourse.strip.eng', LANES = { adam2: 'adam2strip', fhk: 'fhkstrip' }, MS = 250;
   let eng = 'adam2'; try { if (LANES[localStorage.getItem(EKEY)]) eng = localStorage.getItem(EKEY); } catch (e) { /* no storage */ }
-  let on = true, want = null, busy = false, cur = '', doing = '', shown = { fen: '', pc: 50, cp: 0 };
+  let on = true;
   try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* no storage */ }
   const memo = new Map();                                      // fen -> centipawns for White
 
@@ -21,35 +21,50 @@
     if (c.in_checkmate()) return c.turn() === 'w' ? -1e6 : 1e6;
     return c.in_stalemate() || c.insufficient_material() ? 0 : null;
   }
-  function show(fen, cp) {
-    shown = { fen, cp, pc: width(cp) };
-    const el = document.getElementById('evstrip'); if (!el) return;
-    el.firstElementChild.style.width = shown.pc + '%'; el.title = label(cp); el.setAttribute('aria-label', 'Who is winning: ' + label(cp));
-  }
-  async function run() {
-    if (busy) return;
-    busy = true;
-    while (want) {                                             // only the newest position is worth calculating
-      const fen = doing = want; want = null;
-      try {
-        const by = eng, v = await Engines[by].value(fen, MS); if (by !== eng) { if (!want) want = fen; continue; }
-        const cp = fen.split(' ')[1] === 'w' ? v : -v;
-        if (memo.size > 400) memo.clear();
-        memo.set(fen, cp);
-        if (fen === cur && on) show(fen, cp);
-      } catch (e) { /* the strip keeps its last value */ }
-      doing = '';
+  /* one strip on the screen (the game, the calculation board): it values the position that it was last given */
+  function make(id) {
+    let want = null, busy = null, cur = '', doing = '', key = null, shown = { fen: '', pc: 50, cp: 0 };
+    function show(fen, cp) {
+      shown = { fen, cp, pc: width(cp) };
+      const el = document.getElementById(id); if (!el) return;
+      el.firstElementChild.style.width = shown.pc + '%'; el.title = label(cp); el.setAttribute('aria-label', 'Who is winning: ' + label(cp));
     }
-    busy = false;
+    async function run() {
+      if (busy) return;
+      const me = busy = {};
+      while (want) {                                           // only the newest position is worth calculating
+        const fen = doing = want; want = null;
+        try {
+          const by = eng, v = await Engines[by].value(fen, MS); if (busy !== me) return;
+          if (by !== eng) { if (!want) want = fen; continue; }
+          const cp = fen.split(' ')[1] === 'w' ? v : -v;
+          if (memo.size > 400) memo.clear();
+          memo.set(fen, cp);
+          if (fen === cur && on) show(fen, cp);
+        } catch (e) { /* the strip keeps its last value */ }
+        if (busy !== me) return;
+        doing = '';
+      }
+      busy = null;
+    }
+    /* the strip for this position. It starts at the last known value and moves when the new one is ready;
+       another k (another board) starts at equal */
+    function html(fen, k = null) {
+      if (!on) return '';
+      if (k !== key) { key = k; shown = { fen: '', pc: 50, cp: 0 }; }
+      cur = fen;
+      let cp = memo.get(fen); if (cp == null) cp = ended(fen);
+      if (cp != null) { want = null; if (shown.fen !== fen) requestAnimationFrame(() => { if (cur === fen) show(fen, cp); }); }
+      else if (doing !== fen) { want = fen; run(); } else want = null;
+      return `<div id="${id}" class="evstrip" role="img" title="${label(shown.cp)}" aria-label="Who is winning: ${label(shown.cp)}"><i style="width:${shown.pc}%"></i></div>`;
+    }
+    return { html, stop() { want = busy = null; doing = ''; }, state: () => ({ ...shown, busy: !!busy }) };
   }
-  /* the strip for this position; put it inside .pbwrap. It starts at the last known value and moves when the new one is ready */
-  function html(fen) {
-    if (!on) return '';
-    cur = fen;
-    let cp = memo.get(fen); if (cp == null) cp = ended(fen);
-    if (cp != null) { want = null; if (shown.fen !== fen) requestAnimationFrame(() => show(fen, cp)); }
-    else if (doing !== fen) { want = fen; run(); } else want = null;
-    return `<div id="evstrip" class="evstrip" role="img" title="${label(shown.cp)}" aria-label="Who is winning: ${label(shown.cp)}"><i style="width:${shown.pc}%"></i></div>`;
+  const game = make('evstrip'), calc = make('cmstrip'), html = fen => game.html(fen);   // html: put it inside .pbwrap
+  function set(v) {
+    on = v; try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (x) { /* storage full */ }
+    if (!on) { Object.values(LANES).forEach(l => Engines.stop(l)); game.stop(); calc.stop(); }
+    if (window.Play) Play.redraw();
   }
   /* the same strip for a page that has its own values (the game library: Stockfish). cp = centipawns for White, null while it is
    * being calculated; key = what is shown (a game), so that a new one starts at equal and not at the value of the last one */
@@ -70,9 +85,7 @@
   document.addEventListener('change', e => {
     if (e.target.matches && e.target.matches('[data-stripeng]')) { eng = e.target.value; try { localStorage.setItem(EKEY, eng); } catch (x) { /* storage full */ } memo.clear(); if (window.Play) Play.redraw(); return; }
     if (!e.target.matches || !e.target.matches('[data-stripsw]')) return;
-    on = e.target.checked; try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (x) { /* storage full */ }
-    if (!on) { want = null; Object.values(LANES).forEach(l => Engines.stop(l)); busy = false; doing = ''; }
-    if (window.Play) Play.redraw();
+    set(e.target.checked);
   });
-  window.EvalStrip = { html, bar, put, switchHTML, get on() { return on; }, state: () => ({ ...shown, busy }) };
+  window.EvalStrip = { html, bar, put, switchHTML, calc, set, get on() { return on; }, state: game.state };
 })();

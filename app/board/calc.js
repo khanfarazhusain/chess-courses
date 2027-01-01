@@ -1,6 +1,7 @@
 'use strict';
 /* Calculation mode, "CM" (board/calc.js): a copy of any board in the app, to try moves on for both sides.
-   Nothing done here reaches the game, the puzzle or its score, and no engine speaks here: it is for calculating yourself.
+   Nothing done here reaches the game, the puzzle or its score. No engine names a move here: it is for calculating yourself. Only the
+   winning strip (play/strip.js) above the board says who is better in the position shown; its button here is the app's one on/off switch.
    A board gets it with Calc.btn(fen, flipped): the button carries the position, a click on it is caught here before the page sees it.
    Lines are a tree: going back and playing another move starts a new line and keeps the old one. */
 (() => {
@@ -18,6 +19,9 @@
   }
   const load = fen => { const c = new Chess(); return c.load(fen) ? c : null; };
   const hasKings = fen => /K/.test(fen.split(' ')[0]) && /k/.test(fen.split(' ')[0]);
+  const strip = () => (window.EvalStrip && window.Engines ? EvalStrip : null);
+  // no strip for a diagram without kings, or where the side that just moved is still in check: an engine cannot value those
+  const real = fen => { if (!hasKings(fen)) return false; const f = fen.split(' '); f[1] = f[1] === 'w' ? 'b' : 'w'; f[3] = '-'; const c = load(f.join(' ')); return !!c && !c.in_check(); };
   const same = fen => fen.split(' ').slice(0, 2).join(' ');
   const btn = (fen, flip, cls = 'cmbtn') => (window.Chess && /[a-z]/i.test(String(fen).split(' ')[0]) ? `<button type="button" class="${cls}" data-cm="${esc(fen)}"${flip ? ' data-cmflip="1"' : ''} aria-label="Calculation mode: try moves on a copy of this board" title="Calculation mode">🧮 CM</button>` : '');
 
@@ -144,14 +148,14 @@
     const b = (a, t, off, l) => `<button type="button" class="cmb" data-cmdo="${a}" ${off ? 'disabled' : ''}${l ? ` aria-label="${l}"` : ''}>${t}</button>`;
     box.innerHTML = `<div class="cmwin">
       <div class="cmhead"><div><b>🧮 Calculation mode</b><small>A copy of the board. Nothing here is played in your game or puzzle.</small></div>${b('close', '✕ Close')}</div>
-      <div class="cmmain"><div class="cmbd"><div class="board tap" role="grid" aria-label="Calculation board">${squares(c)}</div>${promo ? `<div class="cmpromo" role="dialog" aria-label="Promote to">${['q', 'r', 'b', 'n'].map(x => `<button type="button" class="pc ${c.turn()} p-${x.toUpperCase()}" data-cmpromo="${x}" aria-label="${NAME[x]}"></button>`).join('')}</div>` : ''}</div>
+      <div class="cmmain"><div class="cmbd">${strip() && real(T.at.fen) ? strip().calc.html(T.at.fen, T.root.fen) : ''}<div class="board tap" role="grid" aria-label="Calculation board">${squares(c)}</div>${promo ? `<div class="cmpromo" role="dialog" aria-label="Promote to">${['q', 'r', 'b', 'n'].map(x => `<button type="button" class="pc ${c.turn()} p-${x.toUpperCase()}" data-cmpromo="${x}" aria-label="${NAME[x]}"></button>`).join('')}</div>` : ''}</div>
       <div class="cmside">
         ${moved ? `<div class="cmnew"><span>The real board has moved on.</span>${b('sync', 'Use the new position')}</div>` : ''}
         <div class="cmbtns">${b('reset', '↺ Reset', !n, 'Reset: back to the starting position')}${b('prev', '◀', !n, 'One move back')}${b('next', '▶', !T.at.kids.length, 'One move forward')}${b('flip', '⇅ Flip')}</div>
         ${T.hook ? `<div class="cmnew"><span role="status">${esc(T.hook.msg || 'Play your best move. Then play his best reply yourself.')}</span>${T.hook.wrong > 1 ? b('hint', '💡 Show the move') : ''}</div>` : ''}
         <p class="cmst"><b>${end ? end[0].toUpperCase() + end.slice(1) : `${SIDE[c.turn()]} to move${kings && c.in_check() ? ' · check!' : ''}`}</b><span>Material: <b>${matText(v)}</b>${v !== was ? ` <small>(at the start: ${matText(was)})</small>` : ''}</span></p>
         <div class="cmlines">${linesHTML()}</div>
-        ${T.root.kids.length ? b('clear', '🗑 Clear all lines') : ''}
+        <div class="cmend">${T.root.kids.length ? b('clear', '🗑 Clear all lines') : ''}${strip() && real(T.at.fen) ? b('strip', `◧ Winning strip: ${strip().on ? 'on' : 'off'}`) : ''}</div>
       </div></div></div>`;
     const s = box.querySelector('.cmside'); if (y) s.scrollTop = y;
     if (key) { const e = box.querySelector(key); if (e && !e.disabled) e.focus({ preventScroll: true }); else box.querySelector('[data-cmdo="close"]').focus({ preventScroll: true }); }
@@ -179,6 +183,7 @@
     else if (a === 'reset') go(T.root);
     else if (a === 'prev') { if (T.at.parent) go(T.at.parent); }
     else if (a === 'next') { const n = next(); if (n) go(n); }
+    else if (a === 'strip') { strip().set(!strip().on); draw(); }
     else if (a === 'flip') { T.flip = !T.flip; draw(); }
     else if (a === 'clear') { T.root.kids = []; T.line = null; go(T.root); }
     else if (a === 'sync' && moved) { start(moved.fen, moved.flip); draw(); }

@@ -21,6 +21,11 @@
   const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const escp = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // the game may start from the player's own position (play/position.js): G.fens[0] is where it began
+  const ownStart = g => !!g && g.fens[0] !== START;
+  const startOf = g => (ownStart(g) ? g.fens[0] : undefined);
+  const moveNo = (g, p) => { const f = g.fens[0].split(' '), k = p + (f[1] === 'b' ? 1 : 0); return `${+f[5] + Math.floor(k / 2)}${k % 2 ? '…' : '.'}`; };
+  const noStart = id => /^ac\d/.test(id);          // these read the game's moves from the first one, so they need the normal start
   const myElo = () => (window.Progress ? Progress.get().elo : 800);
   const temp = s => (s.varied ? 1 : 0);
 
@@ -117,9 +122,9 @@
   const stats = { illegal: 0, engineMoves: 0 };     // read by the tests
 
   function rebuild() {
-    ch = new Chess();
+    ch = new Chess(G ? G.fens[0] : START);
     if (!G) return;
-    for (const u of G.moves) if (!ch.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })) { G.moves.length = 0; G.fens = [START]; ch = new Chess(); break; }
+    for (const u of G.moves) if (!ch.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })) { G.moves.length = 0; G.fens = [G.fens[0]]; ch = new Chess(G.fens[0]); break; }
   }
   rebuild();
 
@@ -161,18 +166,18 @@
   const clockHTML = () => `<p class="small ptch"><b>⏱ Clock</b> <span class="muted">${D.set.tc && D.set.tc !== 'none' ? 'minutes + seconds added per move' : 'no clock'}</span></p>
     <div class="seg ptc">${[['none', 'None'], ['1+0', '1+0'], ['3+2', '3+2'], ['5+0', '5+0'], ['10+0', '10+0'], ['15+10', '15+10']].map(([k, t]) => `<button class="${(D.set.tc || 'none') === k ? 'on' : ''}" data-ptc="${k}">${t}</button>`).join('')}</div>`;
 
-  function newGame() {
+  function newGame(from = START) {
     const id = D.set.eng, s = Object.assign({}, strength(id));
     let color = D.set.color; if (color === 'r') color = Math.random() < 0.5 ? 'w' : 'b';
     const oppElo = E(id).eloOf(s);
-    G = D.game = { eng: id, s, color, moves: [], fens: [START], flip: false, undos: 0, result: null, why: '',
-      rated: oppElo != null, oppElo, start: Date.now(), clock: mkClock() };
+    G = D.game = { eng: id, s, color, moves: [], fens: [from], flip: false, undos: 0, result: null, why: '',
+      rated: oppElo != null && from === START, oppElo, start: Date.now(), clock: mkClock() };
     sel = promo = engErr = lastMs = null; sure = null; tok++; thinking = false;
     rebuild(); if (myTurn()) clockStart(); saveP(); view = 'game'; draw(); think();
   }
-  function newCvc() {
+  function newCvc(from = START) {
     const sides = {}; for (const c of ['w', 'b']) sides[c] = { eng: D.set.cvc[c].eng, s: Object.assign({}, sideStrength(c)) };
-    G = D.game = { mode: 'cvc', sides, color: 'w', moves: [], fens: [START], flip: false, undos: 0, result: null, why: '', rated: false, oppElo: null,
+    G = D.game = { mode: 'cvc', sides, color: 'w', moves: [], fens: [from], flip: false, undos: 0, result: null, why: '', rated: false, oppElo: null,
       start: Date.now(), paused: D.set.speed === 'next', speed: D.set.speed || 'normal', clock: mkClock() };
     sel = promo = engErr = lastMs = null; sure = null; tok++; thinking = false;
     rebuild(); saveP(); view = 'game'; draw(); if (!G.paused) think();
@@ -245,12 +250,12 @@
     try {
       const G = D.game; if (!window.Games || !G || !G.moves || G.moves.length < 2) return;
       const c = G.mode === 'cvc', who = x => (c ? pname(x) : x === G.color ? 'You' : `${E(G.eng).name} (${E(G.eng).level(G.s)})`);
-      Games.save({ id: 'g' + G.start, t: G.start, src: c ? 'cvc' : 'engine', white: who('w'), black: who('b'), result: G.result || '*', why: G.why || '', me: c ? null : G.color, moves: G.moves.slice() });
+      Games.save({ id: 'g' + G.start, t: G.start, src: c ? 'cvc' : 'engine', white: who('w'), black: who('b'), result: G.result || '*', why: G.why || '', me: c ? null : G.color, moves: G.moves.slice(), startFen: startOf(G) });
     } catch (e) { /* a record must never stop the game */ }
   }
   function pgnOf() {
-    const c = new Chess(); const out = [];
-    G.moves.forEach((u, i) => { const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); if (i % 2 === 0) out.push(`${i / 2 + 1}.`); out.push(m ? m.san : u); });
+    const c = new Chess(G.fens[0]); const out = [];
+    G.moves.forEach((u, i) => { const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); const n = moveNo(G, i); if (!i || n.endsWith('.')) out.push(n.replace('…', '...')); out.push(m ? m.san : u); });
     return out.join(' ');
   }
 
@@ -392,7 +397,7 @@
   /* looking back through the game: at = how many moves are shown, null = the live position. Nothing in the game changes. */
   let at = null, atGame = null;
   const shownN = () => { if (atGame !== G.start || at >= G.moves.length) at = null; return at == null ? G.moves.length : at; };
-  const shownPos = () => { const n = shownN(); if (at == null) return ch; const c = new Chess(); G.moves.slice(0, n).forEach(u => c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })); return c; };
+  const shownPos = () => { const n = shownN(); if (at == null) return ch; const c = new Chess(G.fens[0]); G.moves.slice(0, n).forEach(u => c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })); return c; };
   function goTo(n) {
     if (!G) return;
     n = Math.max(0, Math.min(G.moves.length, n));
@@ -435,10 +440,10 @@
   function material(color) {      // captured pieces shown next to each player, plus the point lead
     const cnt = { w: { p: 0, n: 0, b: 0, r: 0, q: 0 }, b: { p: 0, n: 0, b: 0, r: 0, q: 0 } };
     ch.board().forEach(row => row.forEach(p => { if (p && p.type !== 'k') cnt[p.color][p.type]++; }));
-    const full = { p: 8, n: 2, b: 2, r: 2, q: 1 }, opp = color === 'w' ? 'b' : 'w';
+    const opp = color === 'w' ? 'b' : 'w', began = G.fens[0].split(' ')[0];   // what the other side had at the start of this game
     let took = '', pts = 0;
     for (const t of ['q', 'r', 'b', 'n', 'p']) {
-      const gone = Math.max(0, full[t] - cnt[opp][t]); took += GL[t].repeat(gone);
+      const gone = Math.max(0, began.split(opp === 'w' ? t.toUpperCase() : t).length - 1 - cnt[opp][t]); took += GL[t].repeat(gone);
       pts += VAL[t] * (cnt[color][t] - cnt[opp][t]);
     }
     return `<span class="pcap ${opp}">${took}</span>${pts > 0 ? `<b class="plead">+${pts}</b>` : ''}`;
@@ -468,6 +473,7 @@
       if (rec.rated) extra = ` · Elo ${rec.eloBefore} → ${rec.eloAfter} (${rec.eloAfter >= rec.eloBefore ? '+' : ''}${rec.eloAfter - rec.eloBefore})`;
       else if (G.moves.length < 10) extra = ' · too short to count';
       else if (G.undos) extra = ' · not rated (takebacks used)';
+      else if (ownStart(G)) extra = ' · not rated (started from your own position)';
       else if (!G.rated) extra = ' · not rated (this bot has no true Elo)';
       if (rec.xp) extra += ` · +${rec.xp} XP`;
       return `<div class="pres"><b>${head}</b><span>${G.result} · ${escp(G.why)}${escp(extra)}</span></div>`;
@@ -479,10 +485,10 @@
   }
 
   function movesHTML() {
-    const c = new Chess(); let h = '';
+    const c = new Chess(G.fens[0]); let h = '';
     G.moves.forEach((u, i) => {
       const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
-      if (i % 2 === 0) h += `<span class="mn">${i / 2 + 1}.</span>`;
+      const n = moveNo(G, i); if (!i || n.endsWith('.')) h += `<span class="mn">${n}</span>`;
       h += `<span class="mv ${i === shownN() - 1 ? 'last' : ''}" data-pgo="${i + 1}">${escp(m ? m.san : u)}</span>`;
     });
     return h || '<span class="muted">No moves yet.</span>';
@@ -553,7 +559,7 @@
   function whysHTML() {
     const L = Object.entries(G.whys || {}).filter(([p, w]) => G.moves[p] === w.uci).sort((a, b) => b[0] - a[0]); if (!L.length) return '';
     const names = [...new Set(L.map(([, w]) => E(w.eng || 'fhk').name))], two = names.length > 1;
-    return fold('whys', `🧑‍🏫 Why ${names.join(' and ')} played each move <small>${L.length}</small>`, L.map(([p, w]) => `<p class="small"><b>${Math.floor(p / 2) + 1}${p % 2 ? '…' : '.'} ${escp(w.san)}</b>${two ? ` (${E(w.eng || 'fhk').name})` : ''} ${w.reasons.map(escp).join(' ')}</p>`).join(''), 'pwhy');
+    return fold('whys', `🧑‍🏫 Why ${names.join(' and ')} played each move <small>${L.length}</small>`, L.map(([p, w]) => `<p class="small"><b>${moveNo(G, +p)} ${escp(w.san)}</b>${two ? ` (${E(w.eng || 'fhk').name})` : ''} ${w.reasons.map(escp).join(' ')}</p>`).join(''), 'pwhy');
   }
   function whyCard() {
     const w = G.why2; if (!w || !(cvc() ? w.by || [G.sides.w.eng, G.sides.b.eng].some(isAdam) : explains(G.eng))) return '';
@@ -573,15 +579,15 @@
     const v = G.review, id = G.reviewer || CoachPick.get(), who = CoachPick.name(id), pick = cvc() || G.moves.length < 6 ? '' : CoachPick.select(undefined, id);
     if (!v) return fold('rev', `🧑‍🏫 ${who}'s review`, `${pick}<p class="muted small">${G.reviewing ? who + ' is reading your game…' + (id === 'fhk' ? ' It looks at every move at its highest level, so a long game takes a minute or two.' : '') : 'Too short to review.'}</p>`, 'pwhy');
     return fold('rev', `🧑‍🏫 ${who}'s review <small>${v.moments.length} moment${v.moments.length === 1 ? '' : 's'}</small>`, `${pick}<p><b>${escp(v.conclusion)}</b></p>
-      ${v.moments.slice(0, 6).map(m => `<p class="small"><b>${Math.floor(m.ply / 2) + 1}${m.ply % 2 ? '…' : '.'} ${escp(m.move)}</b> (${who}: ${escp(m.best)}): ${escp(m.note)}</p>`).join('')}`, 'pwhy');
+      ${v.moments.slice(0, 6).map(m => `<p class="small"><b>${moveNo(G, m.ply)} ${escp(m.move)}</b> (${who}: ${escp(m.best)}): ${escp(m.note)}</p>`).join('')}`, 'pwhy');
   }
   async function runReview() {
     if (!G || !G.result || G.review || G.reviewing || !Engines.adam2 || G.moves.length < 6 || cvc()) return;
     const g = G, coach = g.reviewer = CoachPick.get(); g.reviewing = true; draw();
-    try { g.review = await Engines[coach].review(g.moves.slice(), { color: g.color, level: Engines[coach].level() }); } catch (e) { g.review = { moments: [], conclusion: E(coach).name + ' could not review this game: ' + (e.message || e) }; }
+    try { g.review = await Engines[coach].review(g.moves.slice(), { color: g.color, level: Engines[coach].level(), startFen: startOf(g) }); } catch (e) { g.review = { moments: [], conclusion: E(coach).name + ' could not review this game: ' + (e.message || e) }; }
     g.reviewing = false; if (g.reviewer !== CoachPick.get()) { g.review = null; if (G === g) runReview(); return; }   // another coach was chosen meanwhile
     saveP();
-    try { if (window.Games) Games.addMistakes(g.moves, g.review && g.review.moments); } catch (e) { /* the review still shows */ } if (G === g) draw();
+    try { if (window.Games) Games.addMistakes(g.moves, g.review && g.review.moments, startOf(g)); } catch (e) { /* the review still shows */ } if (G === g) draw();
   }
 
   CoachPick.onChange((v, el) => { if (!G || !el.closest('.play')) return; if (el.closest('[data-fold="rev"]') && !G.reviewing) { G.review = null; runReview(); } else draw(); });
@@ -630,10 +636,15 @@
       <p class="pnote small">${escp(e.tag)}${i && !i.builtin ? (i.cached ? ' · ✓ saved' : ` · needs a one-time download of about ${i.mb} MB`) : ''}</p>
       ${strengthHTML(x.eng, sd)}</section>`;
   }
+  // "Add position to play from", with a warning when a chosen bot cannot do it
+  const cannot = ids => (PlayFrom.fen && PlayFrom.fen !== START ? ids.filter(noStart).map(id => E(id).name)[0] : null);
+  const cannotText = n => `${n} can only play from the normal start. Choose another bot, or remove the position.`;
+  const fromHTML = ids => PlayFrom.html(cannot(ids) ? `<p class="perr">${escp(cannotText(cannot(ids)))}</p>` : '');
   function setupCvcHTML() {
     const cv = D.hist.filter(r => r.mode === 'cvc');
     return `<div class="stack play">` + tabHero('t-play', '♚', 'Play a game', 'Computer vs computer', 'Pick an engine and a strength for each side, then watch') + `
       ${modeHTML()}
+      ${fromHTML([D.set.cvc.w.eng, D.set.cvc.b.eng])}
       ${cvcSideHTML('w')}${cvcSideHTML('b')}
       <section class="card"><div class="chead"><h2>▶ Watch</h2></div>
         <div class="seg pspeed">${[['next', '👆 Next'], ['slow', '🐢 Slow'], ['normal', 'Normal'], ['fast', '⚡ Fast']].map(([k, t]) => `<button class="${(D.set.speed || 'normal') === k ? 'on' : ''}" data-pspeed="${k}">${t}</button>`).join('')}</div>
@@ -667,6 +678,7 @@
     const rec = D.hist.filter(r => r.eng === id && r.mode !== 'cvc'), w = rec.filter(r => r.score === 1).length, d = rec.filter(r => r.score === 0.5).length;
     return `<div class="stack play">` + tabHero('t-play', '♚', 'Play a game', 'Play vs computer', 'Pick an opponent, set its strength, and play') + `
       ${modeHTML()}
+      ${fromHTML([D.set.eng])}
       <section class="card"><div class="chead"><h2>🤖 Opponent</h2></div>
         <div class="pengs">${ENG.map(x => { const i = inf[x.id];
           return `<button class="peng ${x.id === id ? 'on' : ''}" data-peng="${x.id}"><span class="pei">${x.ic}</span><span class="pet"><b>${escp(x.name)}</b><small>${escp(x.tag)}</small></span>
@@ -729,26 +741,29 @@
     if (a !== 'resign' && a !== 'new') sure = null;
     if (a === 'back') return leaveGame();
     if (a === 'addpz') {                                  // the position on the board is saved in the Puzzle Lab
-      const q = new URLSearchParams({ save: 1, fen: shownPos().fen(), name: `${pname('w')} v ${pname('b')}, move ${Math.floor(shownN() / 2) + 1}` });
+      const q = new URLSearchParams({ save: 1, fen: shownPos().fen(), name: `${pname('w')} v ${pname('b')}, move ${shownPos().fen().split(' ')[5]}` });
       window.open('puzzle-lab/#' + q, '_blank'); return;
     }
     if (a.startsWith('nav-')) return goTo(a === 'nav-first' ? 0 : a === 'nav-last' ? G.moves.length : shownN() + (a === 'nav-prev' ? -1 : 1));
     if (a === 'start') {
       const ids = D.set.mode === 'cvc' ? [...new Set([D.set.cvc.w.eng, D.set.cvc.b.eng])] : [D.set.eng];
+      const no = PlayFrom.err || (cannot(ids) && cannotText(cannot(ids)));
+      if (no) { toast(no); const el = document.querySelector('[data-ppos]'); if (el) { el.open = true; el.scrollIntoView({ block: 'center' }); } return; }
       for (const id of ids) if (!(await Engines.isCached(id))) {
         const ok = await EngineUI.askDownload(id);
         cachedInfo = null;
         if (!ok) { draw(); return; }
       }
-      if (D.set.mode === 'cvc') newCvc(); else newGame();
+      if (D.set.mode === 'cvc') newCvc(PlayFrom.fen || START); else newGame(PlayFrom.fen || START);
     }
     else if (a === 'skip') nextMove();
     else if (a === 'pause') { if (!G.paused) clockStop(); G.paused = !G.paused; saveP(); tok++; thinking = false; draw(); if (!G.paused) think(); }
     else if (a === 'step1') { if (G.paused && !thinking) { G.paused = false; const g = G; think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); }); } } else if (a === 'resume') { view = 'game'; if (cvc()) G.paused = G.speed === 'next'; else if (!G.result && myTurn()) clockStart(); draw(); if (cvc() ? !G.paused : engTurn()) think(); }
     else if (a === 'setup') { view = 'setup'; D.set.mode = cvc() ? 'cvc' : 'human'; cachedInfo = null; draw(); }
     else if (a === 'again') {
-      if (cvc()) { for (const c of ['w', 'b']) { D.set.cvc[c].eng = G.sides[c].eng; D.set.cvc[c].ss[G.sides[c].eng] = Object.assign({}, G.sides[c].s); } D.set.mode = 'cvc'; newCvc(); }
-      else { D.set.eng = G.eng; D.set.s[G.eng] = Object.assign({}, G.s); D.set.mode = 'human'; newGame(); }
+      const from = G.fens[0];
+      if (cvc()) { for (const c of ['w', 'b']) { D.set.cvc[c].eng = G.sides[c].eng; D.set.cvc[c].ss[G.sides[c].eng] = Object.assign({}, G.sides[c].s); } D.set.mode = 'cvc'; newCvc(from); }
+      else { D.set.eng = G.eng; D.set.s[G.eng] = Object.assign({}, G.s); D.set.mode = 'human'; newGame(from); }
     }
     else if (a === 'undo') undo();
     else if (a === 'flip') { G.flip = !G.flip; saveP(); draw(); }
@@ -764,9 +779,9 @@
     } else if (a === 'retry') { engErr = null; think(); }
     else if (a === 'promo') { const { from, to } = promo; promo = null; play(from + to + el.dataset.p); }
     else if (a === 'promo-x') { promo = null; sel = null; draw(); }
-    else if (a === 'analyze') Analyze.open({ moves: G.moves.slice(), white: pname('w'), black: pname('b'), me: cvc() ? null : G.color });
+    else if (a === 'analyze') Analyze.open({ moves: G.moves.slice(), white: pname('w'), black: pname('b'), me: cvc() ? null : G.color, startFen: startOf(G) });
     else if (a === 'pgn') {
-      const t = `[White "${pname('w')}"]\n[Black "${pname('b')}"]\n[Result "${G.result}"]\n\n${pgnOf()} ${G.result}`;
+      const t = `[White "${pname('w')}"]\n[Black "${pname('b')}"]\n[Result "${G.result}"]\n${ownStart(G) ? `[SetUp "1"]\n[FEN "${G.fens[0]}"]\n` : ''}\n${pgnOf()} ${G.result}`;
       (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('PGN copied'), () => toast('Could not copy'));
     }
   }

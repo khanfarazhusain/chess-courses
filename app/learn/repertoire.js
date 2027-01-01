@@ -190,7 +190,7 @@
   }
   let left = null, note = '';                                 // what the page mine/games found: { h, all, ok, other, rows }
   function scan() {
-    const all = window.Games ? Games.list().filter(g => g.me && g.moves) : [], h = `${mine().join()}:${all.length}:${all.length ? all[0].id : ''}`; if (left && left.h === h) return left;
+    const all = window.Games ? Games.list().filter(g => g.me && g.moves && !g.startFen) : [], h = `${mine().join()}:${all.length}:${all.length ? all[0].id : ''}`; if (left && left.h === h) return left;
     const X = { h, all: all.length, ok: 0, other: 0, rows: [] }, R = {}, seen = P.repSeen || 0; let fresh = seen, hurt = false;
     for (const g of all) {
       const r = compare(g); fresh = Math.max(fresh, g.t);
