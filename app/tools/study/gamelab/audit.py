@@ -21,8 +21,8 @@ def main():
 def line(n, l): l = list(l); print(f'{n:34}{len(l):6}  right {100 * sum(v < 35 for v in l) / max(1, len(l)):5.1f}%  mistake {100 * sum(v >= 80 for v in l) / max(1, len(l)):5.1f}%  average {sum(min(v, 500) for v in l) / max(1, len(l)):6.1f}')
 def join(files):
     D = [x for f in files for x in json.load(open(f))]; json.dump(D, open('/tmp/audit-all.json', 'w'))
-    for end in (False, True):
-        X = [x for x in D if x['end'] == end]; print('\n==', 'ENDGAME' if end else 'MIDDLEGAME', len(X)); line('grandmaster', (x['gml'] for x in X)); T = collections.defaultdict(list)
+    for end, quiet in ((False, False), (False, True), (True, False), (True, True)):
+        X = [x for x in D if x['end'] == end and (not quiet or x['k'] == 2)]; print('\n==', 'ENDGAME' if end else 'MIDDLEGAME', 'quiet positions, where the lab shows the plan' if quiet else 'all positions', len(X)); line('grandmaster', (x['gml'] for x in X)); T = collections.defaultdict(list)
         for x in X:
             for t, u, v, l in x['S']: T[t].append(l); T[t.split(':')[0] + ' all'].append(l) if ':' in t else None; (T[f'{t} power {min(v, 12) // 3 * 3}+'].append(l) if t == 'burger1' else None); (T[f'{t} wins {min(v, 9)}'].append(l) if t == 'capture' else None); (T[f'plan, attack verdict {v}'].append(l) if t.startswith('plan') else None); (T[f'home, way free {v}'].append(l) if t.startswith('home') else None)
         for t in sorted(T): line(t, T[t])
