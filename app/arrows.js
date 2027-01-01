@@ -1,0 +1,2 @@
+/* Arrows with numbers: every arrow is drawn first, all numbers after them. So a number is always on top of its own arrow and of every other one. Used by all boards that draw arrows. */
+window.numbersOnTop = s => { const top = []; return s.replace(/<g([^>]*)>((?:(?!<\/?g\b).)*?)(<(?:circle|ellipse)[^>]*\/><text[^>]*>[^<]*<\/text>)<\/g>/gs, (_, a, arrow, n) => { top.push(`<g${a.replace(/ opacity="[^"]*"/, '')}>${n}</g>`); return `<g${a}>${arrow}</g>`; }) + top.join(''); };

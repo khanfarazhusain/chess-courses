@@ -291,9 +291,9 @@
   function arrows(list, flip) {
     const xy = q => { const f = q.charCodeAt(0) - 97, r = +q[1] - 1; return flip ? [7.5 - f, r + .5] : [f + .5, 7.5 - r]; }, moves = list.filter(a => a[2] !== 'look').length;
     let n = 0;
-    return `<svg class="lparrows repar" viewBox="0 0 8 8" aria-hidden="true"><defs>${Object.keys(KINDS).map(k => `<marker id="rpa-${k}" class="ra-${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>`).join('')}</defs>${list.map(([a, b, k]) => {
+    return `<svg class="lparrows repar" viewBox="0 0 8 8" aria-hidden="true"><defs>${Object.keys(KINDS).map(k => `<marker id="rpa-${k}" class="ra-${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>`).join('')}</defs>${numbersOnTop(list.map(([a, b, k]) => {
       const [x, y] = xy(a), [X, Y] = xy(b), l = Math.hypot(X - x, Y - y), u = (X - x) / l, w = (Y - y) / l, num = k !== 'look' && moves > 1 ? ++n : 0, m = l < 1.6 ? .5 : .45;
-      return `<g class="la ra-${k}"><line x1="${x + u * .25}" y1="${y + w * .25}" x2="${X - u * .32}" y2="${Y - w * .32}" marker-end="url(#rpa-${k})"/>${num ? `<circle cx="${x + (X - x) * m}" cy="${y + (Y - y) * m}" r=".2"/><text x="${x + (X - x) * m}" y="${y + (Y - y) * m + .09}">${num}</text>` : ''}</g>`; }).join('')}</svg>`;
+      return `<g class="la ra-${k}"><line x1="${x + u * .25}" y1="${y + w * .25}" x2="${X - u * .32}" y2="${Y - w * .32}" marker-end="url(#rpa-${k})"/>${num ? `<circle cx="${x + (X - x) * m}" cy="${y + (Y - y) * m}" r=".2"/><text x="${x + (X - x) * m}" y="${y + (Y - y) * m + .09}">${num}</text>` : ''}</g>`; }).join(''))}</svg>`;
   }
   function coach(id) {
     M = null; const d = DATA[id], c = COACH[id], { secs, out } = points(d, c); if (!C || C.id !== id) C = { id, at: 0, open: -1 };

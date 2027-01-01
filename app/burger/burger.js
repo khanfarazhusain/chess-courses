@@ -205,8 +205,8 @@
   const xy = (q, flip) => { const f = q.charCodeAt(0) - 97, r = +q[1]; return flip ? [7.5 - f, r - .5] : [f + .5, 8.5 - r]; };
   function overlay(ar, sq, flip) {
     const rings = sq.map(([q, k]) => { const [x, y] = xy(q, flip); return `<circle cx="${x}" cy="${y}" r=".44" fill="none" stroke="${COL[k] || k}" stroke-width=".09"/>`; }).join('');
-    return `<svg viewBox="0 0 8 8" aria-hidden="true">${rings}${ar.map(([a, b, k, n]) => { const [x1, y1] = xy(a, flip), [x2, y2] = xy(b, flip), c = COL[k] || k, t = Math.atan2(y2 - y1, x2 - x1), h = d => `${x2 - .42 * Math.cos(t + d)},${y2 - .42 * Math.sin(t + d)}`, mx = x1 + (x2 - x1) * .42, my = y1 + (y2 - y1) * .42;
-      return `<g opacity=".86"><line x1="${x1}" y1="${y1}" x2="${x2 - .25 * Math.cos(t)}" y2="${y2 - .25 * Math.sin(t)}" stroke="${c}" stroke-width=".12" stroke-linecap="round"/><polygon points="${x2},${y2} ${h(.5)} ${h(-.5)}" fill="${c}"/>${n ? `<circle cx="${mx}" cy="${my}" r=".2" fill="${c}" stroke="#fff" stroke-width=".04"/><text x="${mx}" y="${my + .09}" font-size=".26" font-weight="700" text-anchor="middle" fill="#fff">${n}</text>` : ''}</g>`; }).join('')}</svg>`;
+    return `<svg viewBox="0 0 8 8" aria-hidden="true">${rings}${numbersOnTop(ar.map(([a, b, k, n]) => { const [x1, y1] = xy(a, flip), [x2, y2] = xy(b, flip), c = COL[k] || k, t = Math.atan2(y2 - y1, x2 - x1), h = d => `${x2 - .42 * Math.cos(t + d)},${y2 - .42 * Math.sin(t + d)}`, mx = x1 + (x2 - x1) * .42, my = y1 + (y2 - y1) * .42;
+      return `<g opacity=".86"><line x1="${x1}" y1="${y1}" x2="${x2 - .25 * Math.cos(t)}" y2="${y2 - .25 * Math.sin(t)}" stroke="${c}" stroke-width=".12" stroke-linecap="round"/><polygon points="${x2},${y2} ${h(.5)} ${h(-.5)}" fill="${c}"/>${n ? `<circle cx="${mx}" cy="${my}" r=".2" fill="${c}" stroke="#fff" stroke-width=".04"/><text x="${mx}" y="${my + .09}" font-size=".26" font-weight="700" text-anchor="middle" fill="#fff">${n}</text>` : ''}</g>`; }).join(''))}</svg>`;
   }
   function board(c, flip, o = {}) {
     const tg = o.sel ? Board.legalTargets(c.fen(), o.sel) : [], chk = c.in_check() ? c.turn() : ''; let out = '';

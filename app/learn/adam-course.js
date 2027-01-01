@@ -360,7 +360,7 @@
     const arrows = ar.filter(a => a[0] && a[1]).map(([a, b, k, n, fade]) => {
       const [x1, y1] = xy(a, flip), [x2, y2] = xy(b, flip), c = COL[k] || k, t = Math.atan2(y2 - y1, x2 - x1), h = d => `${x2 - .42 * Math.cos(t + d)},${y2 - .42 * Math.sin(t + d)}`, [mx, my] = [.42, .56, .28, .68, .14].map(z => [x1 + (x2 - x1) * z, y1 + (y2 - y1) * z]).find((p, i) => i === 4 || used.every(z => Math.hypot(z[0] - p[0], z[1] - p[1]) > .42)); if (n) used.push([mx, my]);
       return `<g opacity="${fade === 'trail' ? .42 : .88}"><line x1="${x1}" y1="${y1}" x2="${x2 - .25 * Math.cos(t)}" y2="${y2 - .25 * Math.sin(t)}" stroke="${c}" stroke-width=".13" stroke-linecap="round"${fade === 'off' ? ' stroke-dasharray=".22 .2"' : ''}/><polygon points="${x2},${y2} ${h(.5)} ${h(-.5)}" fill="${c}"/>${n ? `<circle cx="${mx}" cy="${my}" r=".2" fill="${c}" stroke="#fff" stroke-width=".04"/><text x="${mx}" y="${my + .09}" font-size=".26" font-weight="700" text-anchor="middle" fill="#fff">${n}</text>` : ''}</g>`; }).join('');
-    return `<svg viewBox="0 0 8 8" aria-hidden="true">${rings}${arrows}</svg>`;
+    return `<svg viewBox="0 0 8 8" aria-hidden="true">${rings}${numbersOnTop(arrows)}</svg>`;
   }
   function boardHTML(c, flip, o = {}) {
     const tg = o.sel && !o.blind ? Board.legalTargets(c.fen(), o.sel) : [], chk = c.in_check() ? c.turn() : ''; let out = '';

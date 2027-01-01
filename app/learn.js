@@ -493,7 +493,7 @@ function walkBoard(st, forceFlip, opening) {
   const full = Object.keys(labs).length > 16;
   const opCls = opening ? ' opboard' + (boardTextOpacity <= 0 ? ' wkcap-off' : '') : '';
   const capBtn = opening ? capBtnHTML() : '';
-  return `<div class="bwrap wkwrap${opCls}"><div class="board wkboard${full ? ' wklabfull' : ''}" role="img" aria-label="${esc(st.h)}"${st.anim ? ' data-wkanim="1"' : ''}>${h}${st.anim ? '<span class="wkanim"></span>' : st.cap ? `<span class="wkanim">${esc(st.cap)}</span>` : ''}${arrows ? `<svg class="lparrows" viewBox="0 0 8 8" aria-hidden="true">${arrows}</svg>` : ''}</div>` +
+  return `<div class="bwrap wkwrap${opCls}"><div class="board wkboard${full ? ' wklabfull' : ''}" role="img" aria-label="${esc(st.h)}"${st.anim ? ' data-wkanim="1"' : ''}>${h}${st.anim ? '<span class="wkanim"></span>' : st.cap ? `<span class="wkanim">${esc(st.cap)}</span>` : ''}${arrows ? `<svg class="lparrows" viewBox="0 0 8 8" aria-hidden="true">${numbersOnTop(arrows)}</svg>` : ''}</div>` +
     (st.anim && st.anim.manual ? `<div class="wkmanual"><button class="btn ghost" data-wkstep="-1" disabled>‹ Back</button><span class="wkcount"></span><button class="btn main" data-wkstep="1">Next step ›</button></div>` : '') +
     `<div class="bturn"><i class="${flip ? 'tb' : 'tw'}"></i>${flip ? 'Black' : 'White'} side at the bottom${sw}${capBtn}${window.Calc ? Calc.btn(st.fen, flip) : ''}</div></div>`;
 }
