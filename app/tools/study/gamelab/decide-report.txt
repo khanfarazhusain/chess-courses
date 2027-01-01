@@ -1,0 +1,51 @@
+31520 games
+e:ahead 165894 right 88 | best {'piece': 24, 'king': 24, 'hit': 13, 'check': 11, 'capture': 9, 'pawn': 8, 'push': 8, 'trade': 2, 'castle': 0} | gm {'king': (24, 91), 'piece': (23, 85), 'hit': (14, 85), 'check': (11, 90), 'capture': (10, 91), 'pawn': (8, 83), 'push': (8, 87), 'trade': (2, 91), 'castle': (0, 84)}
+e:all 486335 right 90 | best {'piece': 25, 'king': 21, 'hit': 15, 'capture': 13, 'pawn': 10, 'check': 9, 'push': 4, 'trade': 3, 'castle': 0} | gm {'piece': (24, 88), 'king': (21, 92), 'hit': (15, 88), 'capture': (14, 93), 'pawn': (9, 87), 'check': (9, 91), 'push': (5, 88), 'trade': (3, 94), 'castle': (0, 89)}
+e:behind 107607 right 90 | best {'piece': 23, 'capture': 20, 'king': 20, 'hit': 16, 'check': 10, 'pawn': 7, 'trade': 3, 'push': 2, 'castle': 0} | gm {'capture': (22, 94), 'piece': (21, 87), 'king': (20, 91), 'hit': (16, 87), 'check': (10, 92), 'pawn': (6, 85), 'trade': (3, 94), 'push': (2, 88), 'castle': (0, 93)}
+e:calm 12125 right 93 | best {'piece': 38, 'king': 19, 'check': 13, 'pawn': 11, 'hit': 10, 'push': 6, 'trade': 2, 'capture': 1, 'castle': 0} | gm {'piece': (36, 92), 'king': (19, 94), 'check': (13, 96), 'hit': (11, 90), 'pawn': (10, 92), 'push': (7, 90), 'trade': (2, 96), 'capture': (1, 95), 'castle': (0, 100)}
+e:danger 113147 right 92 | best {'king': 34, 'piece': 22, 'capture': 14, 'hit': 13, 'trade': 7, 'check': 7, 'pawn': 1, 'push': 1, 'castle': 0} | gm {'king': (34, 94), 'piece': (21, 90), 'capture': (14, 95), 'hit': (13, 89), 'trade': (8, 95), 'check': (7, 92), 'pawn': (1, 87), 'push': (1, 88), 'castle': (0, 88)}
+e:hisrun 42611 right 87 | best {'piece': 25, 'king': 21, 'hit': 19, 'check': 13, 'push': 11, 'pawn': 9, 'capture': 2, 'trade': 1, 'castle': 0} | gm {'piece': (23, 85), 'king': (22, 89), 'hit': (20, 85), 'check': (13, 90), 'push': (11, 88), 'pawn': (8, 84), 'capture': (2, 90), 'trade': (1, 92), 'castle': (0, 89)}
+e:kingback 75799 right 92 | best {'piece': 28, 'king': 20, 'hit': 18, 'pawn': 17, 'check': 11, 'push': 3, 'capture': 2, 'trade': 1, 'castle': 0} | gm {'piece': (26, 91), 'king': (22, 93), 'hit': (19, 91), 'pawn': (16, 90), 'check': (11, 94), 'push': (3, 89), 'capture': (3, 93), 'trade': (1, 92), 'castle': (0, 71)}
+e:level 212834 right 91 | best {'piece': 27, 'king': 19, 'hit': 15, 'pawn': 13, 'capture': 12, 'check': 8, 'trade': 4, 'push': 3, 'castle': 0} | gm {'piece': (26, 90), 'king': (20, 93), 'hit': (16, 90), 'capture': (13, 93), 'pawn': (12, 90), 'check': (7, 93), 'trade': (4, 95), 'push': (3, 89), 'castle': (0, 90)}
+e:myrun 49717 right 86 | best {'piece': 27, 'king': 22, 'hit': 14, 'push': 13, 'check': 12, 'pawn': 8, 'capture': 2, 'trade': 1, 'castle': 0} | gm {'piece': (26, 83), 'king': (22, 88), 'push': (15, 88), 'hit': (14, 84), 'check': (11, 88), 'pawn': (8, 81), 'capture': (2, 86), 'trade': (1, 89), 'castle': (0, 73)}
+e:pieces0 4552 right 96 | best {'king': 61, 'pawn': 14, 'capture': 13, 'push': 10, 'check': 2} | gm {'king': (57, 97), 'pawn': (15, 91), 'capture': (14, 97), 'push': (12, 97), 'check': (3, 95)}
+e:pieces1 4775 right 94 | best {'king': 40, 'capture': 19, 'push': 14, 'piece': 13, 'check': 5, 'pawn': 4, 'hit': 4} | gm {'king': (38, 93), 'capture': (21, 98), 'push': (16, 95), 'piece': (10, 93), 'check': (6, 93), 'pawn': (5, 87), 'hit': (4, 91)}
+e:pieces2 119366 right 93 | best {'king': 32, 'piece': 22, 'check': 11, 'hit': 10, 'capture': 10, 'pawn': 9, 'push': 6, 'trade': 0} | gm {'king': (33, 93), 'piece': (19, 93), 'capture': (11, 94), 'hit': (10, 92), 'check': (10, 93), 'pawn': (9, 90), 'push': (7, 91), 'trade': (1, 96)}
+e:pieces3 34969 right 91 | best {'king': 24, 'piece': 22, 'capture': 18, 'check': 14, 'hit': 10, 'push': 5, 'pawn': 4, 'trade': 2, 'castle': 0} | gm {'king': (24, 92), 'piece': (20, 90), 'capture': (20, 95), 'check': (13, 93), 'hit': (11, 86), 'push': (6, 87), 'pawn': (5, 82), 'trade': (2, 97), 'castle': (0, 100)}
+e:pieces4 162296 right 90 | best {'piece': 26, 'king': 20, 'hit': 16, 'capture': 11, 'check': 11, 'pawn': 10, 'push': 4, 'trade': 3, 'castle': 0} | gm {'piece': (24, 88), 'king': (20, 91), 'hit': (17, 88), 'capture': (12, 93), 'check': (10, 91), 'pawn': (10, 88), 'push': (4, 85), 'trade': (3, 93), 'castle': (0, 67)}
+e:pieces5 30270 right 89 | best {'capture': 30, 'piece': 18, 'hit': 14, 'king': 12, 'check': 10, 'trade': 7, 'pawn': 6, 'push': 3, 'castle': 0} | gm {'capture': (31, 95), 'piece': (18, 82), 'hit': (13, 83), 'king': (12, 89), 'check': (9, 89), 'trade': (7, 96), 'pawn': (5, 79), 'push': (3, 84), 'castle': (0, 100)}
+e:pieces6 130107 right 87 | best {'piece': 31, 'hit': 19, 'pawn': 13, 'capture': 12, 'king': 10, 'check': 6, 'trade': 6, 'push': 2, 'castle': 0} | gm {'piece': (31, 85), 'hit': (20, 86), 'capture': (13, 90), 'pawn': (11, 86), 'king': (11, 89), 'trade': (6, 93), 'check': (6, 88), 'push': (2, 82), 'castle': (0, 90)}
+e:weak 112756 right 89 | best {'piece': 33, 'hit': 18, 'pawn': 17, 'king': 16, 'check': 8, 'capture': 3, 'push': 2, 'trade': 2, 'castle': 0} | gm {'piece': (32, 88), 'hit': (19, 88), 'king': (17, 91), 'pawn': (16, 87), 'check': (8, 91), 'capture': (3, 91), 'push': (3, 87), 'trade': (2, 92), 'castle': (0, 89)}
+e:win 80180 right 90 | best {'capture': 50, 'piece': 11, 'check': 9, 'hit': 9, 'king': 8, 'pawn': 7, 'push': 3, 'trade': 3, 'castle': 0} | gm {'capture': (56, 93), 'piece': (10, 81), 'hit': (8, 84), 'check': (8, 90), 'king': (7, 86), 'pawn': (6, 84), 'push': (3, 85), 'trade': (3, 94), 'castle': (0, 100)}
+m:all 603468 right 88 | best {'piece': 34, 'pawn': 18, 'capture': 17, 'hit': 12, 'trade': 9, 'king': 3, 'toking': 3, 'castle': 2, 'check': 1, 'push': 1} | gm {'piece': (36, 86), 'capture': (18, 93), 'pawn': (16, 86), 'hit': (13, 86), 'trade': (9, 93), 'toking': (3, 85), 'king': (3, 86), 'castle': (2, 92), 'check': (1, 88), 'push': (1, 81)}
+m:attack1 3969 right 79 | best {'piece': 38, 'hit': 20, 'pawn': 20, 'trade': 6, 'capture': 4, 'toking': 4, 'check': 4, 'king': 3, 'push': 1, 'castle': 1} | gm {'piece': (40, 77), 'hit': (21, 81), 'pawn': (17, 79), 'trade': (6, 88), 'capture': (4, 79), 'toking': (4, 82), 'check': (4, 86), 'king': (3, 73), 'castle': (1, 88), 'push': (1, 75)}
+m:attack2 857 right 79 | best {'piece': 39, 'hit': 22, 'pawn': 16, 'capture': 5, 'check': 5, 'trade': 5, 'king': 3, 'toking': 3, 'push': 2, 'castle': 1} | gm {'piece': (40, 78), 'hit': (23, 78), 'pawn': (14, 83), 'check': (5, 86), 'capture': (5, 88), 'king': (4, 78), 'trade': (4, 83), 'toking': (3, 76), 'push': (2, 57), 'castle': (1, 86)}
+m:calm 70018 right 90 | best {'piece': 42, 'pawn': 28, 'hit': 8, 'trade': 7, 'toking': 5, 'capture': 4, 'castle': 4, 'king': 2, 'check': 1, 'push': 0} | gm {'piece': (45, 90), 'pawn': (24, 90), 'hit': (8, 89), 'trade': (6, 93), 'toking': (5, 87), 'castle': (4, 94), 'capture': (4, 91), 'king': (2, 87), 'check': (1, 91), 'push': (0, 85)}
+m:danger 136200 right 91 | best {'piece': 31, 'capture': 26, 'trade': 16, 'hit': 14, 'king': 4, 'pawn': 3, 'toking': 3, 'check': 2, 'push': 0, 'castle': 0} | gm {'piece': (31, 89), 'capture': (27, 94), 'trade': (16, 94), 'hit': (13, 88), 'king': (4, 92), 'pawn': (3, 86), 'toking': (3, 88), 'check': (2, 89), 'push': (0, 79), 'castle': (0, 92)}
+m:open 118055 right 86 | best {'piece': 39, 'pawn': 21, 'hit': 18, 'trade': 7, 'toking': 4, 'king': 3, 'capture': 3, 'check': 2, 'castle': 1, 'push': 1} | gm {'piece': (40, 85), 'pawn': (19, 86), 'hit': (18, 85), 'trade': (7, 91), 'toking': (5, 85), 'king': (3, 84), 'capture': (3, 88), 'castle': (2, 93), 'check': (2, 87), 'push': (1, 81)}
+m:shut 248455 right 87 | best {'piece': 41, 'pawn': 28, 'hit': 11, 'capture': 6, 'trade': 5, 'toking': 3, 'castle': 3, 'king': 3, 'check': 1, 'push': 0} | gm {'piece': (44, 86), 'pawn': (24, 87), 'hit': (11, 85), 'capture': (6, 89), 'trade': (5, 91), 'castle': (3, 93), 'toking': (3, 84), 'king': (3, 84), 'check': (1, 87), 'push': (0, 83)}
+m:weak 291666 right 86 | best {'piece': 40, 'pawn': 25, 'hit': 14, 'trade': 6, 'capture': 5, 'toking': 3, 'king': 3, 'castle': 2, 'check': 1, 'push': 1} | gm {'piece': (42, 85), 'pawn': (22, 86), 'hit': (15, 85), 'trade': (6, 91), 'capture': (5, 88), 'toking': (3, 84), 'king': (3, 83), 'castle': (2, 92), 'check': (1, 86), 'push': (1, 82)}
+m:win 100758 right 88 | best {'capture': 50, 'piece': 15, 'trade': 12, 'pawn': 9, 'hit': 8, 'king': 2, 'toking': 1, 'castle': 1, 'check': 1, 'push': 1} | gm {'capture': (52, 93), 'piece': (14, 79), 'trade': (12, 94), 'hit': (8, 81), 'pawn': (8, 81), 'king': (2, 78), 'toking': (1, 80), 'castle': (1, 90), 'check': (1, 87), 'push': (1, 79)}
+attack -1 3058 points 51.1 won 26.0 score 13
+attack -2 904 points 50.1 won 25.9 score 15
+attack -3 154 points 44.5 won 20.1 score 12
+attack 0 5277 points 50.4 won 23.4 score 10
+attack 1 3877 points 50.4 won 23.0 score 8
+attack 2 870 points 49.9 won 22.1 score 7
+attack 3 58 points 48.3 won 19.0 score 2
+attack few 59065 points 49.9 won 24.2 score 5
+keep e:centre [474936, 36191] changes on 7.6 of 100 moves, so it holds about 13.1 moves
+keep e:files [474936, 80893] changes on 17.0 of 100 moves, so it holds about 5.9 moves
+keep e:kings [474936, 53506] changes on 11.3 of 100 moves, so it holds about 8.9 moves
+keep e:passed [474936, 55246] changes on 11.6 of 100 moves, so it holds about 8.6 moves
+keep e:queens [474936, 8571] changes on 1.8 of 100 moves, so it holds about 55.4 moves
+keep e:target [474936, 115460] changes on 24.3 of 100 moves, so it holds about 4.1 moves
+keep e:type [474936, 47595] changes on 10.0 of 100 moves, so it holds about 10.0 moves
+keep e:weak [474936, 93378] changes on 19.7 of 100 moves, so it holds about 5.1 moves
+keep m:attack [604736, 16268] changes on 2.7 of 100 moves, so it holds about 37.2 moves
+keep m:centre [604736, 90737] changes on 15.0 of 100 moves, so it holds about 6.7 moves
+keep m:files [604736, 115962] changes on 19.2 of 100 moves, so it holds about 5.2 moves
+keep m:kings [604736, 27271] changes on 4.5 of 100 moves, so it holds about 22.2 moves
+keep m:queens [604736, 15848] changes on 2.6 of 100 moves, so it holds about 38.2 moves
+keep m:target [604736, 160420] changes on 26.5 of 100 moves, so it holds about 3.8 moves
+keep m:weak [604736, 108639] changes on 18.0 of 100 moves, so it holds about 5.6 moves

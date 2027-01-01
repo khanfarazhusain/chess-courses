@@ -198,6 +198,7 @@
       ${way('burger-lab/', '🔬', 'Burger Lab', 'Thousands of puzzles, every step explained')}
       ${way('burger-mine/', '🪞', 'Mistakes from my games', 'Paste a game. The engine finds your mistakes, you learn the target you missed.')}
       ${Bu.help}
+      ${BurgerScan.sameCard()}
       ${PARTS.map((p, i) => `<details class="card acpart" ${i === op ? 'open' : ''}><summary><span><b>${p[0]}</b><small>${p[1]}</small></span><em>${p[2].filter(l => T.les[l[0]]).length}/${p[2].length}</em></summary>${p[2].map(l => `<a class="acles" href="#${START}/l/${l[0]}"><i>${T.les[l[0]] ? '✓' : ''}</i><span>${l[1]}<small>${l[2]}</small></span></a>`).join('')}</details>`).join('')}
       ${way(ready() ? `#${START}/exam` : `#${START}/wall`, '🏆', 'Final exam', T.exam ? `Best ${T.exam.s} percent${T.ex && T.ex.left.length ? '. One is open: go on.' : ''}` : ready() ? '24 puzzles without names. 80 percent to pass.' : 'Opens when all 24 patterns have come back twice in the revision.')}
       <p class="acnote">The three steps follow the Burger Technique of CM Azel Chua. The five fingers and the revision plan are made for this app. Puzzles: Lichess.</p>`, 'achome');

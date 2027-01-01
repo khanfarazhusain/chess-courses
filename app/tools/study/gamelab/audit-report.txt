@@ -1,0 +1,157 @@
+
+== MIDDLEGAME all positions 4628
+grandmaster                         4628  right  87.5%  mistake   3.1%  average   15.2
+break                               1425  right  21.8%  mistake  58.6%  average  135.3
+burger1                             3558  right  43.9%  mistake  36.3%  average   90.1
+burger1 power 0+                    1608  right  38.7%  mistake  37.1%  average   86.9
+burger1 power 12+                     57  right  64.9%  mistake  31.6%  average   87.1
+burger1 power 3+                    1070  right  48.7%  mistake  34.1%  average   87.5
+burger1 power 6+                     588  right  43.5%  mistake  41.2%  average  106.7
+burger1 power 9+                     235  right  53.2%  mistake  29.4%  average   83.3
+burger2                             2436  right  32.9%  mistake  45.9%  average  119.4
+burger3                             1500  right  25.6%  mistake  57.7%  average  162.6
+capture                             1353  right  57.4%  mistake  31.5%  average   88.8
+capture wins -4                        2  right   0.0%  mistake 100.0%  average  209.0
+capture wins 1                       671  right  48.6%  mistake  39.5%  average  111.7
+capture wins 2                        70  right  50.0%  mistake  40.0%  average  122.1
+capture wins 3                       448  right  66.1%  mistake  22.3%  average   61.8
+capture wins 4                         6  right  83.3%  mistake  16.7%  average   89.0
+capture wins 5                        86  right  77.9%  mistake  14.0%  average   43.7
+capture wins 6                         5  right  80.0%  mistake  20.0%  average   19.6
+capture wins 8                         1  right 100.0%  mistake   0.0%  average    3.0
+capture wins 9                        64  right  67.2%  mistake  26.6%  average   65.4
+home all                            4346  right  34.8%  mistake  42.9%  average  115.7
+home, way free 0                      36  right  11.1%  mistake  83.3%  average  297.8
+home, way free 1                    4310  right  35.0%  mistake  42.5%  average  114.2
+home:b                              1174  right  30.0%  mistake  43.9%  average  118.7
+home:k                               545  right  35.8%  mistake  50.5%  average  151.7
+home:n                              1109  right  36.2%  mistake  41.4%  average  106.4
+home:q                               141  right  28.4%  mistake  46.1%  average  116.1
+home:r                              1377  right  38.1%  mistake  39.9%  average  106.4
+pawn                                2749  right  26.7%  mistake  53.1%  average  129.0
+plan all                            2524  right  33.2%  mistake  44.4%  average  116.3
+plan, attack verdict 0              3315  right  46.7%  mistake  33.7%  average   91.2
+plan, attack verdict 1                22  right  40.9%  mistake  45.5%  average   97.4
+plan:break                           259  right  21.6%  mistake  57.1%  average  137.3
+plan:king                             25  right  40.0%  mistake  44.0%  average  103.4
+plan:pass                            142  right  30.3%  mistake  51.4%  average  120.2
+plan:weak                           1793  right  35.0%  mistake  42.6%  average  112.1
+plan:worst                           305  right  33.8%  mistake  41.3%  average  122.1
+planlab                              813  right  88.4%  mistake   0.9%  average   13.5
+threat                              2177  right  32.1%  mistake  46.4%  average  123.6
+worst                               1589  right  33.0%  mistake  42.9%  average  114.5
+step 1 says safe=True: 2780, he really threatens 1.0 or more in 34%
+step 1 says safe=False: 1848, he really threatens 1.0 or more in 88%
+
+== MIDDLEGAME quiet positions, where the lab shows the plan 3115
+grandmaster                         3115  right  87.0%  mistake   2.6%  average   15.6
+break                               1114  right  24.6%  mistake  52.7%  average  112.0
+burger1                             2189  right  33.2%  mistake  40.0%  average   94.9
+burger1 power 0+                    1369  right  36.4%  mistake  36.8%  average   85.2
+burger1 power 12+                     13  right  30.8%  mistake  61.5%  average  130.2
+burger1 power 3+                     484  right  26.9%  mistake  44.4%  average  116.8
+burger1 power 6+                     245  right  25.7%  mistake  50.2%  average  109.8
+burger1 power 9+                      78  right  38.5%  mistake  33.3%  average   77.0
+burger2                             1377  right  30.0%  mistake  42.8%  average   99.5
+burger3                              764  right  32.1%  mistake  46.6%  average  112.1
+capture                              217  right  24.9%  mistake  53.5%  average  147.5
+capture wins 1                       189  right  27.0%  mistake  52.9%  average  145.2
+capture wins 2                         9  right   0.0%  mistake  66.7%  average  172.1
+capture wins 3                        18  right  16.7%  mistake  50.0%  average  162.1
+capture wins 6                         1  right   0.0%  mistake 100.0%  average   86.0
+home all                            3249  right  41.9%  mistake  32.2%  average   81.7
+home, way free 0                      22  right  18.2%  mistake  72.7%  average  233.8
+home, way free 1                    3227  right  42.1%  mistake  31.9%  average   80.6
+home:b                               900  right  36.0%  mistake  33.6%  average   85.1
+home:k                               396  right  46.2%  mistake  38.1%  average  109.1
+home:n                               847  right  40.7%  mistake  33.2%  average   80.1
+home:q                                99  right  34.3%  mistake  33.3%  average   73.7
+home:r                              1007  right  47.2%  mistake  27.8%  average   69.9
+pawn                                2105  right  29.4%  mistake  47.6%  average  106.9
+plan all                            1875  right  39.1%  mistake  34.7%  average   82.5
+plan, attack verdict 0              2564  right  52.6%  mistake  25.3%  average   63.5
+plan, attack verdict 1                16  right  43.8%  mistake  43.8%  average   91.4
+plan:break                           210  right  26.2%  mistake  51.4%  average  114.0
+plan:king                             17  right  41.2%  mistake  41.2%  average   88.2
+plan:pass                            101  right  34.7%  mistake  41.6%  average   83.9
+plan:weak                           1318  right  41.2%  mistake  32.1%  average   76.8
+plan:worst                           229  right  40.6%  mistake  30.6%  average   85.7
+planlab                              705  right  88.4%  mistake   0.9%  average   13.6
+threat                              1466  right  34.6%  mistake  39.3%  average   91.0
+worst                               1141  right  41.7%  mistake  30.3%  average   74.6
+step 1 says safe=True: 2116, he really threatens 1.0 or more in 22%
+step 1 says safe=False: 999, he really threatens 1.0 or more in 81%
+
+== ENDGAME all positions 1836
+grandmaster                         1836  right  91.4%  mistake   2.3%  average   11.2
+burger1                             1253  right  57.1%  mistake  29.1%  average   83.0
+burger1 power 0+                     639  right  55.2%  mistake  27.5%  average   75.8
+burger1 power 12+                     12  right  50.0%  mistake  41.7%  average  137.2
+burger1 power 3+                     330  right  64.2%  mistake  26.1%  average   74.8
+burger1 power 6+                     210  right  51.0%  mistake  37.1%  average  109.1
+burger1 power 9+                      62  right  59.7%  mistake  30.6%  average  102.1
+burger2                              776  right  45.0%  mistake  38.5%  average  116.0
+burger3                              457  right  35.4%  mistake  48.8%  average  152.7
+capture                              327  right  67.3%  mistake  25.7%  average   85.4
+capture wins -4                        2  right 100.0%  mistake   0.0%  average    0.0
+capture wins 1                       218  right  61.0%  mistake  28.9%  average   94.0
+capture wins 2                        12  right  75.0%  mistake  25.0%  average   82.0
+capture wins 3                        39  right  71.8%  mistake  28.2%  average   93.7
+capture wins 4                         3  right  33.3%  mistake  66.7%  average  279.0
+capture wins 5                        39  right  87.2%  mistake  12.8%  average   47.1
+capture wins 9                        14  right  92.9%  mistake   0.0%  average    9.1
+home all                            1519  right  49.4%  mistake  32.2%  average   95.8
+home, way free 1                    1519  right  49.4%  mistake  32.2%  average   95.8
+home:b                               165  right  42.4%  mistake  38.8%  average  104.8
+home:k                               559  right  51.5%  mistake  29.9%  average   88.6
+home:n                               232  right  53.0%  mistake  30.6%  average   94.4
+home:q                                38  right  34.2%  mistake  50.0%  average  128.1
+home:r                               525  right  48.8%  mistake  32.0%  average   99.0
+pawn                                 623  right  34.8%  mistake  45.4%  average  109.3
+plan all                             863  right  49.9%  mistake  31.6%  average   96.2
+plan, attack verdict 0              1188  right  61.3%  mistake  23.1%  average   72.7
+plan:break                            15  right  33.3%  mistake  40.0%  average  104.1
+plan:pass                            317  right  49.5%  mistake  34.4%  average   99.6
+plan:weak                            504  right  50.4%  mistake  29.8%  average   94.6
+plan:worst                            27  right  55.6%  mistake  29.6%  average   79.7
+planlab                              325  right  91.4%  mistake   0.3%  average   10.3
+threat                               858  right  44.3%  mistake  38.8%  average  111.1
+worst                                974  right  48.9%  mistake  34.5%  average   99.8
+step 1 says safe=True: 1164, he really threatens 1.0 or more in 24%
+step 1 says safe=False: 672, he really threatens 1.0 or more in 77%
+
+== ENDGAME quiet positions, where the lab shows the plan 1341
+grandmaster                         1341  right  91.3%  mistake   1.9%  average   11.1
+burger1                              816  right  51.3%  mistake  30.9%  average   85.2
+burger1 power 0+                     554  right  54.9%  mistake  26.4%  average   74.5
+burger1 power 12+                      3  right   0.0%  mistake 100.0%  average  268.0
+burger1 power 3+                     153  right  47.7%  mistake  38.6%  average  103.3
+burger1 power 6+                      81  right  35.8%  mistake  42.0%  average  107.8
+burger1 power 9+                      25  right  52.0%  mistake  40.0%  average  116.7
+burger2                              475  right  48.8%  mistake  31.2%  average   87.5
+burger3                              252  right  44.4%  mistake  37.7%  average  108.1
+capture                               84  right  42.9%  mistake  42.9%  average  140.6
+capture wins 1                        70  right  44.3%  mistake  38.6%  average  115.9
+capture wins 2                         6  right  66.7%  mistake  33.3%  average  132.8
+capture wins 3                         3  right   0.0%  mistake 100.0%  average  377.0
+capture wins 4                         2  right   0.0%  mistake 100.0%  average  418.5
+capture wins 5                         3  right  33.3%  mistake  66.7%  average  310.0
+home all                            1176  right  57.9%  mistake  23.0%  average   65.8
+home, way free 1                    1176  right  57.9%  mistake  23.0%  average   65.8
+home:b                               126  right  50.8%  mistake  31.7%  average   81.6
+home:k                               449  right  60.6%  mistake  21.6%  average   59.3
+home:n                               175  right  62.3%  mistake  18.9%  average   60.8
+home:q                                26  right  38.5%  mistake  42.3%  average   82.0
+home:r                               400  right  56.5%  mistake  22.5%  average   69.3
+pawn                                 491  right  39.3%  mistake  39.3%  average   85.5
+plan all                             660  right  58.0%  mistake  22.6%  average   66.8
+plan, attack verdict 0               943  right  68.3%  mistake  15.8%  average   49.7
+plan:break                            13  right  30.8%  mistake  38.5%  average  102.2
+plan:pass                            251  right  55.0%  mistake  28.7%  average   75.0
+plan:weak                            376  right  60.4%  mistake  18.4%  average   62.0
+plan:worst                            20  right  70.0%  mistake  15.0%  average   32.5
+planlab                              283  right  92.2%  mistake   0.0%  average    9.6
+threat                               620  right  49.2%  mistake  31.5%  average   85.4
+worst                                743  right  58.1%  mistake  24.0%  average   69.3
+step 1 says safe=True: 928, he really threatens 1.0 or more in 14%
+step 1 says safe=False: 413, he really threatens 1.0 or more in 69%

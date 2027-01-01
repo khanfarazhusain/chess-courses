@@ -388,10 +388,10 @@
 
   /* ---------- making questions ---------- */
   /* make me solve it: asked at every step, and every check, capture and threat is played by hand */
-  const STEPS = ['Count the material: cross out equal pairs and see who is ahead.', 'Find his targets: pieces with no defender or too few, and his king.', 'Turn round: find your own pieces that are his targets.', 'Look at every forcing move: checks, then captures, then threats.', 'Calculate the line to the end, with his best reply every time.', 'Play the move that works against the target.'];
+  const STEPS = ['<b>1 Count</b> the material: cross out equal pairs and see who is ahead.', '<b>2 Find the targets, his:</b> pieces with no defender or too few, and his king.', '<b>2 Find the targets, yours:</b> turn round and find your own pieces that he can hit.', '<b>3 Find the move, list:</b> every forcing move that hits a target: checks, then captures, then threats.', '<b>3 Find the move, calculate:</b> the line to the end, with his best reply every time.', '<b>3 Find the move, play:</b> the one that works against the target.'];
   function quiz(p) {
     const s = { p, set: 1 }, sets = window.CalcCourse.sets(p.fen);
-    const step = i => ({ k: 'ask', ...s, title: `Step ${i + 1} of ${STEPS.length}`, q: 'Which step comes now?', opts: shuffle([i, ...shuffle(STEPS.map((y, j) => j).filter(j => j !== i)).slice(0, 2)]).map(j => [STEPS[j], j === i]) });
+    const step = i => ({ k: 'ask', ...s, title: `The burger: step ${[1, 2, 2, 3, 3, 3][i]} of 3`, q: 'Which step comes now?', opts: shuffle([i, ...shuffle(STEPS.map((y, j) => j).filter(j => j !== i)).slice(0, 2)]).map(j => [STEPS[j], j === i]) });
     const hunt = kind => ({ k: 'hunt', kind, L: sets[kind], ...s });
     return [step(0), { k: 'pairs', ...s }, step(1), { k: 'tap', side: 'his', ...s }, ...(p.pats.length ? [{ k: 'finger', ...s }] : []), step(2), { k: 'tap', side: 'own', ...s }, step(3), hunt('check'), hunt('capture'), hunt('threat'), { k: 'cands', sets, ...s }, step(4), { k: 'cm', ...s }, step(5), { k: 'move', ...s }];
   }

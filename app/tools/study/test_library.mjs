@@ -69,6 +69,6 @@ await p.goto(BASE + '#study/game/rnothere'); await p.waitForTimeout(500); ok(/no
 for (const id of ['18215', '5', '31000']) {
   await p.goto(BASE + '#study/lab/' + id); await p.waitForFunction(t => location.hash.endsWith('/' + t) && (document.querySelector('.lbp') || {}).innerText, id, { timeout: 30000 });
   const r = await p.evaluate(() => { const seen = {}, bad = []; let n = 0; for (; n < 5000; n++) { const t = document.querySelector('.lbp').innerText, k = document.querySelector('.lbk').innerText.toUpperCase(); seen[k] = (seen[k] || 0) + 1; if (/undefined|NaN|[{}]|\[object/.test(t)) bad.push(t.slice(0, 200)); const b = document.querySelector('[data-lab=next]'); if (b.disabled) break; b.click(); } return { n, seen, bad: bad.slice(0, 3) }; });
-  ok(r.n < 5000 && r.seen.CALCULATION > 40 && r.seen.PLAYED > 15 && !r.bad.length, `Game Lab ${id}, first to last picture: ${r.n} ${JSON.stringify(r.seen)} ${r.bad.join()}`);
+  ok(r.n < 5000 && (r.seen.CALCULATION || 0) + (r.seen['6 MOVE: PLAY IT OUT'] || 0) > 40 && r.seen.PLAYED > 15 && !r.bad.length, `Game Lab ${id}, first to last picture: ${r.n} ${JSON.stringify(r.seen)} ${r.bad.join()}`);
 }
 await browser.close(); console.log(bad ? `${bad} failed` : 'all good'); process.exit(bad ? 1 : 0);
