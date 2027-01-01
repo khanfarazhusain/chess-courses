@@ -275,7 +275,7 @@
     const g = head(i) || head(0);
     return `<div class="stack">${back(...g.back)}
       <div><b>${h(g.white)}</b> ${G.elo[0] ? `<small class="muted">${h(G.elo[0])}</small>` : ''} – <b>${h(g.black)}</b> ${G.elo[1] ? `<small class="muted">${h(G.elo[1])}</small>` : ''} · <b>${RES[g.res]}</b><br><small class="muted">${h(G.event)} ${h(g.date)}</small></div>
-      ${window.GameLab && GameLab.has(i) ? `<button class="stbtn" data-go="study/lab/${i}">🧪 Game Lab: play this game move by move</button>` : ''}
+      ${window.GameLab && GameLab.has(i) ? `<button class="stbtn" data-go="study/lab/${i}">🧪 Game Lab: every move explained</button>` : ''}
       <div id="stboard">${boardPart()}</div><div id="stinfo" class="stack">${infoHTML()}</div></div>`;
   }
   // redraw the board and notes in place (keeps the page from jumping)
@@ -385,5 +385,6 @@
 
   if (window.Recent) Recent.onChange(() => { if (on() && meta && (!route[0] || route[0] === 'recent')) redraw(); });
   if (window.GameLab) GameLab.onReady(() => { if (on() && meta && (!route[0] || route[0] === 'game' && G)) redraw(); });
-  window.Study = { view, click, value: async fen => whiteCp(fen, await engine(fen)) };
+  window.Study = { view, click, value: async fen => whiteCp(fen, await engine(fen)),
+    game: async i => { if (!meta) meta = await fetch('study/data/meta.json').then(r => r.json()); const g = await openGame(i); return { ...head(i), sans: g.moves.map(m => m.san) }; } };
 })();
