@@ -27,4 +27,4 @@ jobs:
         run: |
           python3 -m http.server 8013 -d app >/dev/null 2>&1 &
           sleep 2; R="node app/tools/study/gamelab/explain.mjs http://127.0.0.1:8013/"; S=${STEP:-$(cat app/tools/study/gamelab/explain.step)}
-          set +e; $R rest ${{ matrix.k }} 20; a=$?; $R all ${{ matrix.k }} 20 "$S"; b=$?; exit $((a + b))
+          set +e; $R rest ${{ matrix.k }} 20; a=$?; $R all ${{ matrix.k }} 20 "${S%% *}"; b=$?; exit $((a + b))
