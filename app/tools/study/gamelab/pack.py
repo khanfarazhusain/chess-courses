@@ -7,7 +7,7 @@ from phrases import P, RULES
 from openings import plan
 from explain import APP, KEYS
 OUT = f'{APP}/study/labs'; meta = json.load(open(f'{APP}/study/data/meta.json'))
-json.dump({'t': [P[k] if k in P else RULES[k[2:]] for k in KEYS], 'plans': {n: plan(n) for n in meta['openings']}}, open(f'{OUT}/phrases.json', 'w'), separators=(',', ':'), ensure_ascii=False)
+json.dump({'t': [P[k] if k in P else RULES[k[2:]] for k in KEYS], 'plans': {n: plan(n) for n in meta['openings'] + ['']}}, open(f'{OUT}/phrases.json', 'w'), separators=(',', ':'), ensure_ascii=False)
 if '--phrases-only' not in sys.argv:
     G = {}
     for f in glob.glob(os.path.join(sys.argv[1], '*.json.gz')): G.update(json.load(gzip.open(f)))

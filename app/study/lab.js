@@ -172,7 +172,7 @@
     const word = (a, i) => {
       if (typeof a === 'number') return T.t[a];
       if (Array.isArray(a)) { if (a.length > 1 && a.every(x => typeof x === 'number')) return and(a.map(x => T.t[x])); if (typeof a[0] === 'number') return say(a, i); const l = a.map(x => say(x, i)); return l.every(x => !/[.!?]$/.test(x)) ? and(l) : l.join(' '); }
-      if (a[0] === '#') { const k = /[12]/.test(a[1]) ? +a[1] : 0; return T.plans[a.slice(k ? 2 : 1)][k]; }
+      if (a[0] === '#') { const k = /[12]/.test(a[1]) ? +a[1] : 0; return (T.plans[a.slice(k ? 2 : 1)] || T.plans[''])[k]; }
       if (a.includes('>')) { const l = a.split('>').map(h); return l.every(x => /^[a-h][1-8]$/.test(x)) ? l.join('–') : l.join(', '); }
       return and(a.split('|').map(one));
     };
@@ -190,16 +190,16 @@
     return { hero, title: `${nm(g.white)} – ${nm(g.black)}${g.year ? ', ' + g.year : ''}`, names: g.sans, ev: j.ev, moves, note: 'Nobody can read a grandmaster\'s head. A program worked out these plans and reasons from the board, and every line comes from Stockfish.',
       chapters: j.ch.map(([at, f, hd, t, m, a]) => ({ at, f: ['Opening', 'Middlegame', 'Endgame'][f], h: hd, t: t.map((x, k) => say(x, k)), m: marks(m), ar: ars(a) })) };
   }
-  async function pack(n) {
-    const r = await fetch(`study/labs/all/${n}.gz`); if (!r.ok) throw new Error(r.status);
+  async function pack(url) {
+    const r = await fetch(url); if (!r.ok) throw new Error(r.status);
     const b = await r.arrayBuffer(), z = new Uint8Array(b);                       // some servers unpack .gz by themselves
     return JSON.parse(z[0] === 0x1f && z[1] === 0x8b ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(b));
   }
   async function fetchLab(want) {
     if (ids.includes(+want)) { const x = await fetch(`study/labs/${want}.json`); if (!x.ok) throw new Error(x.status); return x.json(); }
-    if (!/^\d+$/.test(want)) throw new Error('no lab');
-    const n = Math.floor(want / 50); packs[n] = packs[n] || pack(n).catch(e => { delete packs[n]; throw e; });
-    const [j, g] = await Promise.all([packs[n], Study.game(+want), T || fetch('study/labs/phrases.json').then(x => x.json()).then(x => { T = x; })]);
+    const n = /^r/.test(want) ? window.Recent && Recent.lab(want) : /^\d+$/.test(want) && `study/labs/all/${Math.floor(want / 50)}.gz`; if (!n) throw new Error('no lab');
+    packs[n] = packs[n] || pack(n).catch(e => { delete packs[n]; throw e; });
+    const [j, g] = await Promise.all([packs[n], Study.game(want), T || fetch('study/labs/phrases.json').then(x => x.json()).then(x => { T = x; })]);
     if (!j[want]) throw new Error('no lab'); return unpack(j[want], g);
   }
   function view(el, r) {
@@ -221,5 +221,5 @@
   }
   document.addEventListener('keydown', e => { if (!on() || !L || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') go2(i + 1); else if (e.key === 'ArrowLeft') go2(i - 1); });
   window.addEventListener('hashchange', () => { if (!on()) { auto = false; clearTimeout(timer); } });
-  window.GameLab = { view, click, has: x => /^\d+$/.test(x), row: () => (ids.length ? `<button class="strow big" data-go="study/lab/${ids[0]}"><span><b>🧪 Game Lab</b><small>Sit in the grandmaster\'s chair. Start with this sample, or open any library game and tap Game Lab</small></span><em>›</em></button>` : ''), onReady: f => { ready = f; if (ids.length) f(); } };
+  window.GameLab = { view, click, has: x => /^\d+$/.test(x) || !!(window.Recent && Recent.lab(x)), row: () => (ids.length ? `<button class="strow big" data-go="study/lab/${ids[0]}"><span><b>🧪 Game Lab</b><small>Sit in the grandmaster\'s chair. Start with this sample, or open any library game and tap Game Lab</small></span><em>›</em></button>` : ''), onReady: f => { ready = f; if (ids.length) f(); } };
 })();

@@ -1,10 +1,7 @@
 name: Game Lab engine lines, all library games
-# Step 1 of the Game Lab: Stockfish 18 on every position (app/tools/study/gamelab/engine.py), 20 machines. Starts when this file or engine.py changes on the working branch, or by hand.
+# Step 1 of the Game Lab: Stockfish 18 on every position (app/tools/study/gamelab/engine.py), 20 machines. Started by hand.
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-2kbh76]
-    paths: ['app/tools/study/gamelab/engine.py', '.github/workflows/gamelab-engine.yml']
 permissions:
   contents: read
 jobs:

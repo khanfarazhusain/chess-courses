@@ -37,6 +37,27 @@ def hero(g, m):
     w, b = (int(x) if str(x).isdigit() else 0 for x in m[1:3])
     return 'b' if b > w else 'w'
 
+def asker(e):
+    cache = {}
+    def ask(kind, fen, k, keep):
+        if len(cache) > 150000: cache.clear()
+        key = (kind, fen.rsplit(' ', 2)[0])
+        if key not in cache: cache[key] = e.search(fen, k, NODES[kind], keep)
+        return cache[key]
+    return ask
+def lines(ask, sans, h):
+    b = chess.Board(); rows = []
+    for san in sans + [None]:
+        if b.is_game_over(claim_draw=False): rows.append([[], None])
+        else:
+            mine = (b.turn == chess.WHITE) == (h == 'w'); row = ask('hero' if mine else 'other', b.fen(), 3 if mine else 1, 12); th = None
+            if not b.is_check():
+                c = b.copy(stack=False); c.turn = not c.turn; c.ep_square = None
+                if c.is_valid() and any(c.legal_moves): th = ask('threat', c.fen(), 1, 7); th = th[0] if th else None
+            rows.append([row, th])
+        if san: b.push_san(san)
+    return {'h': h, 'p': rows}
+
 def main():
     a = argparse.ArgumentParser(); a.add_argument('--engine', required=True); a.add_argument('--part', default='0/1'); a.add_argument('--out', required=True); a.add_argument('--games'); a.add_argument('--minutes', type=float, default=330); o = a.parse_args()
     meta = json.load(open(f'{APP}/study/data/meta.json')); G = meta['games']; part, parts = map(int, o.part.split('/')); chunks = {}
@@ -45,25 +66,10 @@ def main():
         if n not in chunks: chunks.clear(); chunks[n] = json.load(open(f'{APP}/study/data/moves/{n:02d}.json'))
         return chunks[n][i - n * meta['chunk']]
     ids = [int(x) for x in o.games.split(',')] if o.games else range(len(G) * part // parts, len(G) * (part + 1) // parts)
-    e, cache, out, t0 = Engine(o.engine), {}, {}, time.time()
-    def ask(kind, fen, k, keep):
-        key = (kind, fen.rsplit(' ', 2)[0])
-        if key not in cache: cache[key] = e.search(fen, k, NODES[kind], keep)
-        return cache[key]
+    e, out, t0 = Engine(o.engine), {}, time.time(); ask = asker(e)
     for i in ids:
         if time.time() - t0 > 60 * o.minutes: print('out of time at', i); break
-        m = moves(i); h = hero(G[i], m); b = chess.Board(); rows = []
-        for san in m[3].split(' ') + [None]:
-            if b.is_game_over(claim_draw=False): rows.append([[], None])
-            else:
-                mine = (b.turn == chess.WHITE) == (h == 'w'); row = ask('hero' if mine else 'other', b.fen(), 3 if mine else 1, 12); th = None
-                if not b.is_check():
-                    c = b.copy(stack=False); c.turn = not c.turn; c.ep_square = None
-                    if c.is_valid() and any(c.legal_moves): th = ask('threat', c.fen(), 1, 7); th = th[0] if th else None
-                rows.append([row, th])
-            if san: b.push_san(san)
-        out[i] = {'h': h, 'p': rows}
-        if len(cache) > 150000: cache.clear()
+        m = moves(i); h = hero(G[i], m); out[i] = lines(ask, m[3].split(' '), h)
     with gzip.open(o.out, 'wt', compresslevel=9) as f: json.dump(out, f, separators=(',', ':'))
     print(len(out), 'games', round(time.time() - t0), 's', os.path.getsize(o.out), 'bytes'); e.say('quit')
-main()
+if __name__ == '__main__': main()

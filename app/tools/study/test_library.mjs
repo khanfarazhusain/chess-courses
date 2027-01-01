@@ -11,23 +11,26 @@ const T = (id, name, tier, info, rounds) => ({ tour: { id, name, tier, info, dat
 const LIST = [
   T('bigTour1', 'Super Masters', 5, { fideTC: 'standard' }, [round('roundAA1', 'Round 1', 30, true), round('roundAA2', 'Round 2', 3, false), { id: 'roundAA3', name: 'Round 3', startsAt: now + 20 * H }]),
   T('smallT01', 'Village Open', 3, { fideTC: 'standard' }, [round('roundBB1', 'Round 1', 3, true)]),
-  T('blitzT01', 'World Blitz', 5, { fideTC: 'blitz' }, [round('roundCC1', 'Round 1', 3, true)]),
-  T('rapidT01', 'World Rapid & Blitz | Rapid', 5, { fideTC: 'rapid' }, [round('roundDD1', 'Round 1', 60, true)])];
+  T('blitzT01', 'World Blitz', 5, { fideTC: 'blitz' }, [round('roundCC1', 'Round 1', 5, true)]),
+  T('rapidT01', 'World Rapid & Blitz | Rapid', 5, { fideTC: 'rapid' }, [round('roundDD1', 'Round 1', 60, true)]),
+  T('onlineT1', 'Titled Tuesday Blitz', 5, {}, [round('roundEE1', 'Round 1', 3, true)])];
 const GROUP = { blitzT01: { tours: [{ id: 'blitzT01', name: 'Blitz' }, { id: 'rapidT01', name: 'Rapid' }] } };
 const PGN = {
   roundAA1: pgn('game0001', 'Alpha, A', 'Beta, B', '1-0') + pgn('game0002', 'Weak, W', 'Beta, B', '0-1', { WhiteTitle: 'FM', WhiteElo: 2300 }) + pgn('game0003', 'Gamma, <b>G', 'Delta, D', '1/2-1/2'),
+  roundCC1: pgn('game0008', 'Blitz, B', 'Beta, B', '1-0', { TimeControl: '3+2' }) + pgn('game0009', 'Bullet, B', 'Beta, B', '1-0', { TimeControl: '1+0' }),
   roundDD1: pgn('game0006', 'Rapid, R', 'Beta, B', '1-0') + pgn('game0007', 'Engine, E', 'Beta, B', '1-0', { WhiteElo: 3500 }),
   roundAA2: pgn('game0004', 'Alpha, A', 'Gamma, G', '0-1') + pgn('game0005', 'Beta, B', 'Delta, D', '*') };
 const browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }), p = await ctx.newPage();
 if (!LIVE) await p.addInitScript(() => { window.RECENT_GAP = 20; });
 p.on('pageerror', e => ok(false, 'page error: ' + e.message));
 let down = false;
+if (!LIVE) await ctx.route(/study\/recent\/games\.json/, r => r.abort());   // GitHub's own list: not part of this test
 if (!LIVE) await ctx.route('https://lichess.org/**', r => {
   const u = r.request().url(); calls.push(u);
   if (down) return r.abort();
   const id = (u.match(/round\/(\w+)\.pgn/) || [])[1], headers = { 'access-control-allow-origin': '*' };
   const one = LIST.find(x => u.endsWith('/' + x.tour.id));
-  const top = page => JSON.stringify({ active: page > 1 ? [] : LIST.slice(0, 2).map(x => ({ tour: x.tour, round: x.rounds[0] })), past: { currentPageResults: page > 1 ? [] : [{ tour: LIST[2].tour, round: LIST[2].rounds[0], group: 'World Rapid & Blitz' }] } });
+  const top = page => JSON.stringify({ active: page > 1 ? [] : [LIST[0], LIST[1], LIST[4]].map(x => ({ tour: x.tour, round: x.rounds[0] })), past: { currentPageResults: page > 1 ? [] : [{ tour: LIST[2].tour, round: LIST[2].rounds[0], group: 'World Rapid & Blitz' }] } });
   return r.fulfill({ body: id ? PGN[id] || '' : one ? JSON.stringify({ ...one, group: GROUP[one.tour.id] }) : top(+u.split('page=')[1]), headers });
 });
 const strip = () => p.evaluate(() => { const e = document.getElementById('ownstrip'); return e && { w: parseInt(e.firstElementChild.style.width), t: e.title, card: (document.querySelector('.steval') || {}).textContent || '' }; });
@@ -39,15 +42,15 @@ const rows = () => p.$$eval('.strow', l => l.map(e => e.innerText.replace(/\s+/g
 let r = await rows(); console.log(r.slice(0, 8).join('\n'));
 if (LIVE) {
   ok(r.length > 0, `${r.length} rows from the real Lichess`);
-  console.log(await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('chesscourse.recent.v2')), n = {}; s.games.forEach(g => { const k = `${g.t} · ${g.r} · ${g.d}`; n[k] = (n[k] || 0) + 1; }); return JSON.stringify(n, null, 1) + JSON.stringify(s).length; }));
+  console.log(await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('chesscourse.recent.v3')), n = {}; s.games.forEach(g => { const k = `${g.t} · ${g.r} · ${g.d}`; n[k] = (n[k] || 0) + 1; }); return JSON.stringify(n, null, 1) + JSON.stringify(s).length; }));
 } else {
-  ok(r.length === 4 && /Rapid, R/.test(r[3]), 'only finished grandmaster games of the big tournaments, the rapid one found through its group');
+  ok(r.length === 5 && /Rapid, R/.test(r[4]) && /Blitz, B/.test(r[1]), 'only finished grandmaster games of the big tournaments, World Blitz too, the rapid one found through its group');
   ok(/Gamma, G/.test(r[0]) && /0-1/.test(r[0]) && /NEW/.test(r[0]), 'newest round first, marked NEW');
-  ok(!calls.some(u => /AA3|BB1|CC1/.test(u)), 'no request for small, blitz or future rounds');
+  ok(!calls.some(u => /AA3|BB1|EE1/.test(u)), 'no request for small, online blitz or future rounds');
   const n = calls.length; await p.click('[data-recent=now]'); await p.waitForFunction(() => /Checked/.test(document.getElementById('main').innerText));
-  ok(calls.length === n + 3 && !calls.slice(n).some(u => /AA1|DD1|rapidT01/.test(u)), 'a finished round is not asked for again');
+  ok(calls.length === n + 3 && !calls.slice(n).some(u => /AA1|CC1|DD1|rapidT01/.test(u)), 'a finished round is not asked for again');
   down = true; await p.click('[data-recent=now]'); await p.waitForFunction(() => /could not be reached/.test(document.getElementById('main').innerText));
-  ok((await rows()).length === 4, 'without Lichess the saved games stay');
+  ok((await rows()).length === 5, 'without Lichess the saved games stay');
   await p.click('[data-recent=seen]'); ok(!/NEW/.test((await rows()).join()), 'mark all as seen');
 }
 await p.click('.strow'); await p.waitForSelector('#stboard .board'); await p.waitForSelector('.steval', { timeout: 60000 });
