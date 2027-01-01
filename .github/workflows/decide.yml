@@ -1,0 +1,41 @@
+name: When is what decided, counted over all games
+# study/decide.json (app/tools/study/gamelab/decide.py). Starts when decide-run.txt changes on the working branch, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-2kbh76]
+    paths: ['app/tools/study/gamelab/decide-run.txt']
+permissions:
+  contents: write
+jobs:
+  count:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - run: |
+          mkdir s; cd app/tools/study/gamelab; P=${{ matrix.part }}
+          for k in 0 1 2 3; do python decide.py --part $((P * 4 + k))/64 --out ../../../../s/$((P * 4 + k)).json & J="$J $!"; done; for j in $J; do wait $j || exit 1; done
+      - uses: actions/upload-artifact@v4
+        with: { name: 'decide-${{ matrix.part }}', path: s }
+  save:
+    needs: count
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'decide-*', path: s, merge-multiple: true }
+      - run: |
+          G=app/tools/study/gamelab; python $G/decide.py --join s/*.json | tee $G/decide-report.txt
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app/study/decide.json $G/decide-report.txt; git commit -qm 'When is what decided, counted over all games [skip ci]'; git pull -q --rebase; git push
