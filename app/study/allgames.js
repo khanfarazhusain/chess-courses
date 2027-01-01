@@ -3,7 +3,7 @@
    {i: game numbers as steps, p: half move, f: digit, 1 = the player of the lab is on the other side of the topic, 2 = he has Black}. */
 (() => {
   const h = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), n0 = n => n.toLocaleString('en'), RES = ['1-0', '½-½', '0-1'], DATA = {};
-  let A = null, el = null, meta = null, job = 0;            // A: the open topic {key, kind, t, rows, two, q, res, op, list, at, shown}
+  let A = null, el = null, meta = null, job = 0, came = '';            // A: the open topic {key, kind, t, rows, two, q, res, op, list, at, shown}
   const on = () => A && location.hash.replace(/^#\/?/, '') === `study/lab/${A.key}/games`;
   const names = g => `${meta.players[g[2]]} – ${meta.players[g[3]]}`, moveNo = p => `${(p >> 1) + 1}`;
   async function rows(kind, id) {
@@ -24,13 +24,14 @@
     try {
       const x = await Study.game(String(r.g)), c = new Chess(); let last = null; x.sans.slice(0, r.p).forEach(s => { last = c.move(s); }); if (me !== job || !on()) return;
       const g = meta.games[r.g], white = c.turn() === 'w';
-      box.innerHTML = `${boardHTML(c.fen(), { flip: r.black, noswitch: true, from: last && last.from, to: last && last.to })}<div class="annav midnav"><button class="btn ghost" data-mid="ag-back" ${A.at ? '' : 'disabled'}>◀ Back</button><button class="btn ghost" data-mid="ag-any">Random</button><button class="btn main" data-mid="ag-fwd" ${A.at < A.list.length - 1 ? '' : 'disabled'}>Next ▶</button></div>
+      box.innerHTML = `<div>${boardHTML(c.fen(), { flip: r.black, noswitch: true, from: last && last.from, to: last && last.to })}</div><div class="annav midnav"><button class="btn ghost" data-mid="ag-back" ${A.at ? '' : 'disabled'}>◀ Back</button><button class="btn ghost" data-mid="ag-any">Random</button><button class="btn main" data-mid="ag-fwd" ${A.at < A.list.length - 1 ? '' : 'disabled'}>Next ▶</button></div>
         <p><b>${n0(A.at + 1)} of ${n0(A.list.length)}:</b> ${h(names(g))}, ${g[5] || '?'}, ${RES[g[4]]}. ${h(meta.openings[g[0]])}.</p><p>Move ${moveNo(r.p)}, ${white ? 'White' : 'Black'} to move. You have ${r.black ? 'Black' : 'White'}${A.two ? `, and ${r.away ? 'you play against it' : 'you have it'}` : ''}.</p>
         <button class="btn main" data-go="study/lab/${r.g}/${r.p}/${A.t.id}">Play this position in the Game Lab</button><button class="btn ghost" data-go="study/game/${r.g}">The whole game</button>`;
     } catch (e) { if (me === job && on()) box.innerHTML = '<p class="muted">This position could not be loaded. Check the connection and try again.</p>'; }
   }
   const redo = () => { const l = document.getElementById('aglist'); if (l) l.innerHTML = listHTML(); };
   function paint() {
+    came = A.key;
     const cnt = new Map(); A.rows.forEach(r => { const o = meta.games[r.g][0]; cnt.set(o, (cnt.get(o) || 0) + 1); });
     const chips = [['', 'All'], ...(A.two ? [['with', 'The side that has it won'], ['against', 'The other side won']] : [['white', 'White won'], ['black', 'Black won']]), ['draw', 'Draw']];
     el.innerHTML = `<div class="stack an mid allg"><div class="phead"><button class="btn ghost" data-go="study/lab/${A.key}" aria-label="Back">←</button><h2>${h(A.t.t)}: all games</h2></div>
@@ -56,6 +57,6 @@
   }
   document.addEventListener('input', e => { if (!on()) return; if (e.target.id === 'agq') { A.q = e.target.value; filter(); redo(); board(); } else if (e.target.id === 'agop') { A.op = +e.target.value; filter(); redo(); board(); } });
   document.addEventListener('keydown', e => { if (!on() || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') to(A.at + 1); else if (e.key === 'ArrowLeft') to(A.at - 1); });
-  let came = ''; window.addEventListener('hashchange', e => { const x = (e.oldURL.match(/#\/?study\/lab\/((?:mid|end)\/[^/]+)\/games$/) || [])[1]; if (x) came = x; else if (!/#\/?study\/lab\/\d+\//.test(e.newURL) && !/\/games$/.test(e.newURL)) came = ''; });
+  window.addEventListener('hashchange', e => { if (!/#\/?study\/lab\/\d+\//.test(e.newURL) && !/\/games$/.test(e.newURL)) came = ''; });
   window.AllGames = { view, click, back: topic => (came.split('/')[1] === topic ? '/games' : '') };      // back: a game opened from this list goes back to it
 })();
