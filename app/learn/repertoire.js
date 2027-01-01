@@ -12,7 +12,7 @@
    Lesson: read each step and tap any move to see the answer. Drill: the app plays any move, common ones more often, you answer.
    Saved in the course progress as P.rep['O01'] = { r: { step: 1 when read }, m: { 'step:black move': times right (2 = known, 0 = missed) }, d: { same key: day of the next revision } }.
    A known answer comes back after 1, 3, 7, 21 and 60 days; each time it is right m goes up. P.repMine = { w, e, d }: the openings of "My repertoire", for White,
-   against 1.e4 and against the other first moves. */
+   against 1.e4 and against the other first moves. P.repSeen: time of the newest own game already compared with it (page mine/games). */
 (() => {
   const START = 'learn/repertoire', KNOWN = 2, ROUND = 10, REST = [1, 3, 7, 21, 60];
   const DATA = {}, COACH = {};                                // COACH[id]: the coach page of an opening or a variation
@@ -83,7 +83,7 @@
   function view(r) {
     const [id, what, k] = r;
     if (failed) { failed = false; main.innerHTML = page('Opening Repertoire', 'learn', emptyCard('📡', 'Not loaded', 'Open it once with internet so it can be saved on this device.')); return; }
-    if (id === 'mine') { myView(what); return; }
+    if (id === 'mine') { myView(what, k); return; }
     const all = (what === 'drill' && k === 'all') || what === 'find', need = !LIST ? ['index'] : !id || !entry(id) ? [] : [...new Set([top(id), id])].filter(x => !DATA[x]);
     if (all && LIST && DATA[id] && DATA[id].vars) need.push(...mixed(id).filter(x => !DATA[x]));
     if (need.length) { fetchAll(need); return; }
@@ -105,17 +105,19 @@
   /* the lines of one repertoire: the main line, and everything the other side can choose. Your own other choices are left out: one move for one position */
   const mixed = id => [id, ...DATA[id].vars.filter(v => v[2] !== 'mine').map(v => v[0])];
   const started = id => known(id) || Object.keys(saved(id).r).length;
-  function myView(what) {
+  function myView(what, k) {
     const ids = LIST ? mine() : [], need = !LIST ? ['index'] : ids.filter(x => !DATA[x]);
     if (!need.length) need.push(...lines('mine').filter(x => !DATA[x]));
     if (need.length) { fetchAll(need); return; }
-    if (what === 'drill' && ids.length) { drill('mine', 'all'); return; }
+    if (what === 'drill' && ids.length) { drill('mine', k === 'games' ? 'games' : 'all'); return; }
+    if (what === 'games' && ids.length) { gamesView(); return; }
     if (what === 'find' && ids.length) { finder('mine'); return; }
     L = D = F = M = null;
     const all = lines('mine'), n = all.reduce((t, x) => t + known(x), 0), sum = all.reduce((t, x) => t + total(DATA[x]), 0), due = all.reduce((t, x) => t + dueOf(x), 0);
     main.innerHTML = page('My repertoire', START, `<section class="card tintro"><b>Three openings are enough</b><p>Choose one for White and two for Black. Drill only these until they are easy. Answers you know come back after 1, 3, 7 and 21 days.</p></section>
       ${ids.length ? `<section class="card thead"><p class="tline"><b>${n} / ${sum} answers known</b><span>${due ? `${due} to revise today` : 'Nothing to revise today'}</span></p>${bar(n, sum)}</section>
-        <a class="btn main wide" href="#${START}/mine/drill">🎯 Drill my repertoire</a><a class="btn ghost wide" href="#${START}/mine/find">🔎 Find my answer in a position</a>` : ''}
+        <a class="btn main wide" href="#${START}/mine/drill">🎯 Drill my repertoire</a><a class="btn ghost wide" href="#${START}/mine/find">🔎 Find my answer in a position</a>
+        <a class="card trow" href="#${START}/mine/games"><span class="tpc">🧭</span><span class="tn"><b>Where I left my repertoire</b><small>Your own games: the first move that was not your line, and a drill of these</small></span><span class="tst">›</span></a>` : ''}
       ${SLOTS.map(([k, t]) => { const id = (P.repMine || {})[k], x = id && entry(id);
       return `<h3 class="tgh">${t}</h3>${x ? `<a class="card trow" href="#${START}/${id}"><span class="tn"><b>${esc(x[1])}</b><small>${mixed(id).reduce((a, v) => a + known(v), 0)} answers known</small></span><span class="tst">›</span></a>` : ''}
         <select class="linput" data-slot="${k}" aria-label="Opening ${t}"><option value="">${x ? 'Change it…' : 'Choose an opening…'}</option>${LIST.filter(y => slotOf(y) === k && y[0] !== id).map(y => `<option value="${y[0]}">${esc(y[1])}</option>`).join('')}</select>`; }).join('')}`, 'topen');
@@ -144,10 +146,10 @@
     const c = new Chess(now), all = lines(id).filter(x => DATA[x].side === c.turn()), k = keyOf(c);
     if (last) {
       const b = new Chess(before), kb = keyOf(b);
-      for (const x of all) { const s = indexOf(x).they[kb]; if (s === undefined) continue; const q = movesOf(DATA[x].steps[s]).find(m => m.b === last); if (q) return { id: x, s, a: q.a, why: q.why, on: q.on }; }
+      for (const x of all) { const s = indexOf(x).they[kb]; if (s === undefined) continue; const q = movesOf(DATA[x].steps[s]).find(m => m.b === last); if (q) return { id: x, s, a: q.a, why: q.why, on: q.on, q }; }
     }
-    for (const x of all) { const o = indexOf(x).often[k]; if (o) { const q = movesOf(DATA[x].steps[o.s]).find(m => m.b === o.b); return { id: x, s: o.s, a: q.a, why: q.why, swap: true }; } }
-    for (const x of all) { const q = indexOf(x).you[k]; if (q) { const s = DATA[x].steps.findIndex(y => y.ply === q.i - 1), m = s >= 0 && movesOf(DATA[x].steps[s]).find(y => y.a === q.a && y.b === DATA[x].line[q.i - 1]); return { id: x, s, a: q.a, why: m ? m.why : '', swap: q.i > 1 }; } }
+    for (const x of all) { const o = indexOf(x).often[k]; if (o) { const q = movesOf(DATA[x].steps[o.s]).find(m => m.b === o.b); return { id: x, s: o.s, a: q.a, why: q.why, swap: true, q }; } }
+    for (const x of all) { const q = indexOf(x).you[k]; if (q) { const s = DATA[x].steps.findIndex(y => y.ply === q.i - 1), m = s >= 0 && movesOf(DATA[x].steps[s]).find(y => y.a === q.a && y.b === DATA[x].line[q.i - 1]); return { id: x, s, a: q.a, why: m ? m.why : '', swap: q.i > 1, q: m }; } }
     return null;
   }
   function finder(id) {
@@ -164,6 +166,47 @@
       <div class="tnav"><button class="btn ghost" data-rp="fback" ${F.moves.length ? '' : 'disabled'}>‹ Take back</button><button class="btn ghost" data-rp="fnew" ${F.moves.length ? '' : 'disabled'}>Start again</button></div>`, 'trun');
   }
   function put(san, slide = true) { F.moves.push(san); F.sel = null; F.slide = slide; F.n = ++serial; redraw(); }
+
+  /* ---------- my own games: where did I leave the line? ---------- */
+  /* one game: null (not my opening), or { at: half-move, ...lookup, played } for the first own move that is not the repertoire's, or { end: own moves that were in it } */
+  function compare(g) {
+    const c = new Chess(); let before = '', last = '', n = 0;
+    for (let i = 0; i < Math.min(g.moves.length, 40); i++) {
+      const now = c.fen(), hit = c.turn() === g.me ? lookup('mine', before, last, now) : null;
+      if (c.turn() === g.me && !hit) return n > 1 ? { end: n } : null;
+      const u = g.moves[i], m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); if (!m) return null;
+      if (hit && m.san !== hit.a) return !n ? null : hit.q && hit.q.ok.includes(m.san) ? { end: n + 1 } : { at: i, hit, played: m.san, before: now };
+      if (hit) n++;
+      before = now; last = m.san;
+    }
+    return { end: n };
+  }
+  let left = null, note = '';                                 // what the page mine/games found: { h, all, ok, other, rows }
+  function scan() {
+    const all = window.Games ? Games.list().filter(g => g.me && g.moves) : [], h = `${mine().join()}:${all.length}:${all.length ? all[0].id : ''}`; if (left && left.h === h) return left;
+    const X = { h, all: all.length, ok: 0, other: 0, rows: [] }, R = {}, seen = P.repSeen || 0; let fresh = seen, hurt = false;
+    for (const g of all) {
+      const r = compare(g); fresh = Math.max(fresh, g.t);
+      if (!r) X.other++; else if (r.end) X.ok++; else {
+        const k = `${r.before.split(' ').slice(0, 3).join(' ')}|${r.played}`, row = R[k] || (R[k] = Object.assign({ n: 0, games: [] }, r)); row.n++; row.games.push(g);
+        const q = r.hit.q; if (q && g.t > seen && saved(r.hit.id).m[`${r.hit.s}:${q.b}`] === undefined || q && seen && g.t > seen) { state(r.hit.id).m[`${r.hit.s}:${q.b}`] = 0; delete (state(r.hit.id).d || {})[`${r.hit.s}:${q.b}`]; hurt = true; }
+      }
+    }
+    X.rows = Object.values(R).sort((a, b) => b.n - a.n || b.games[0].t - a.games[0].t);
+    if (fresh !== seen || hurt) { P.repSeen = fresh; save(); }
+    return (left = X);
+  }
+  const asked = () => [...new Map(scan().rows.filter(r => r.hit.q).map(r => [`${r.hit.id}|${r.hit.s}:${r.hit.q.b}`, Object.assign({}, r.hit.q, { id: r.hit.id, k: r.hit.s, key: `${r.hit.s}:${r.hit.q.b}` })])).values()];
+  function gamesView() {
+    L = D = F = M = null; const X = scan(); let name = ''; try { name = localStorage.getItem('lichess_name') || ''; } catch (e) { /* none */ }
+    const score = g => (g.result === '1/2-1/2' ? 'draw' : (g.result === '1-0') === (g.me === 'w') ? 'won' : 'lost');
+    main.innerHTML = page('Where I left my repertoire', `${START}/mine`, `<section class="card tintro"><b>${X.all ? `${X.all} games compared` : 'No games yet'}</b><p>${X.all ? `${X.ok} followed your repertoire to its end, ${X.rows.reduce((a, r) => a + r.n, 0)} left it too early, ${X.other} began with another opening.` : 'Play a game here, or get your games from Lichess.'}</p></section>
+      <div class="prow"><input class="linput" id="rpname" aria-label="Lichess username" placeholder="Lichess username" value="${esc(name)}" autocomplete="off"><button class="btn ghost" data-rp="pull">Get my games</button></div>${note ? `<p class="repr" aria-live="polite">${esc(note)}</p>` : ''}
+      ${asked().length ? `<a class="btn main wide" href="#${START}/mine/drill/games">🎯 Drill ${asked().length === 1 ? 'this position' : `these ${asked().length} positions`}</a>` : ''}
+      ${X.rows.slice(0, 30).map(r => { const g = r.games[0]; const c = new Chess(), sans = g.moves.slice(0, r.at).map(u => c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san);
+      return `<section class="card repg"><p class="rept"><b>You played ${esc(no(r.at, r.played))}</b><em class="ttag">${r.n === 1 ? 'once' : `${r.n} times`}</em></p><p class="repr">${sans.map((x, i) => (i % 2 ? '' : `${i / 2 + 1}.`) + esc(x)).join(' ')}</p>
+        <p class="repl"><b>Your repertoire: ${esc(no(r.at, r.hit.a))}</b> ${esc(r.hit.why)}</p><p class="repr">${r.games.slice(0, 3).map(y => `<a href="#study/analyze/${esc(y.id)}">${esc(y.me === 'w' ? y.black : y.white)}, ${score(y)}</a>`).join(' · ')}</p>${r.hit.s >= 0 ? `<a class="btn ghost" href="#${START}/${r.hit.id}/read/${r.hit.s}">Open this step: ${esc(titleOf(r.hit.id))}</a>` : ''}</section>`; }).join('')}`, 'topen');
+  }
 
   function hub() {
     L = D = F = M = null; const begun = LIST.filter(x => P.rep && [x[0], ...x[4].map(v => `${x[0]}-${v}`)].some(started));
@@ -282,7 +325,7 @@
   }
   function drill(id, step) {
     const route = `${id}:${step}`; L = F = M = null;
-    if (!D || D.route !== route) { D = { route, id, step, queue: choose(id, step), right: 0, missed: 0, asked: 0 }; D.all = D.queue.length; nextQ(); }
+    if (!D || D.route !== route) { D = { route, id, step, queue: step === 'games' ? asked() : choose(id, step), right: 0, missed: 0, asked: 0 }; D.all = D.queue.length; nextQ(); }
     drawDrill();
   }
   function nextQ() {
@@ -310,8 +353,8 @@
   function drawDrill() {
     const d = DATA[D.end ? (D.id === 'mine' ? mine()[0] : D.id) : D.q.id], back = `${START}/${D.id}`;
     if (D.end) {
-      main.innerHTML = page('Drill', back, `<section class="card tend"><span class="tbig">${D.missed ? '✅' : '🏆'}</span><h3>Round done</h3><p>${D.right} right at once · ${D.missed} missed</p><p class="repr">${D.step === 'all' ? '' : `${known(D.id)} / ${total(d)} answers known. `}An answer is known after ${KNOWN} right in a row, and comes back after 1, 3, 7 and 21 days.</p>
-        <button class="btn main wide" data-rp="again">Another ${ROUND}</button><a class="btn ghost wide" href="#${back}">${D.id === 'mine' ? 'Back to my repertoire' : 'Back to the opening'}</a></section>`, 'trun');
+      main.innerHTML = page('Drill', back, `<section class="card tend"><span class="tbig">${D.missed ? '✅' : '🏆'}</span><h3>Round done</h3><p>${D.right} right at once · ${D.missed} missed</p><p class="repr">${D.step === 'all' || D.step === 'games' ? '' : `${known(D.id)} / ${total(d)} answers known. `}An answer is known after ${KNOWN} right in a row, and comes back after 1, 3, 7 and 21 days.</p>
+        <button class="btn main wide" data-rp="again">${D.step === 'games' ? 'Again' : `Another ${ROUND}`}</button><a class="btn ghost wide" href="#${back}">${D.id === 'mine' ? 'Back to my repertoire' : 'Back to the opening'}</a></section>`, 'trun');
       return;
     }
     const q = D.q, s = d.steps[q.k], hint = D.fix && !D.over ? new Chess(D.c.fen()).move(q.a) : null, left = D.queue.length + (D.over ? 0 : 1);
@@ -332,6 +375,7 @@
     else if (what === 'next') { nextQ(); if (D.end) Progress.addXP(5); else redraw(); }
     else if (what === 'again') { D = null; redraw(); }
     else if (what === 'take') { take(a.dataset.v); redraw(); }
+    else if (what === 'pull') { note = 'Getting your games from Lichess…'; const v = document.getElementById('rpname').value.trim(); redraw(); Games.pull(v).then(t => { note = t; left = null; redraw(); }); }
     else if (what === 'fplay') put(a.dataset.v);
     else if (what === 'fback') { F.moves.pop(); F.sel = null; F.slide = false; F.n = ++serial; redraw(); }
     else if (what === 'fnew') { F.moves = []; F.sel = null; F.slide = false; F.n = ++serial; redraw(); }

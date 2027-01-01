@@ -154,5 +154,5 @@
     return k ? { title: KINDS[k][0], theme: KINDS[k][1], n: n[k] } : null;
   }
 
-  window.Games = { START, list, save, importOld, html, addMistakes, gradeMistake, dueMistakes, mistakes, commonMistake };
+  window.Games = { START, list, save, pull: name => fetchLichess(name).then(() => note), importOld, html, addMistakes, gradeMistake, dueMistakes, mistakes, commonMistake };
 })();
