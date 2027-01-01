@@ -223,6 +223,6 @@
     return { here, so: [f.reason ? `Play ${B(p.s)}. ${f.reason}` : `Play ${B(p.s)}.`, 'Before you touch the piece, look once more at his checks and captures after it.'] };
   }
   const LABEL = [['see', '👀 Look for'], ['here', '♟ On this board'], ['so', '➡️ So']];
-  const html = s => `<div class="teach">${LABEL.map(([k, n]) => { const l = Array.isArray(s[k]) ? s[k] : s[k] ? [s[k]] : []; return l.length ? `<section class="tc-${k}"><h4>${n}</h4>${k === 'here' && l.length > 2 ? `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${l.join(' ')}</p>`}</section>` : ''; }).join('')}</div>`;
+  const html = s => `<div class="teach">${LABEL.map(([k, n]) => { const l = Array.isArray(s[k]) ? s[k] : s[k] ? [s[k]] : []; return l.length ? `<section class="tc-${k}"><h4>${n}</h4>${k === 'here' && l.length > 1 ? `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${l.join(' ')}</p>`}</section>` : ''; }).join('')}</div>`;
   window.Teach = { add, html, move, none, full, WHY };
 })();
