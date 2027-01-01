@@ -1,0 +1,120 @@
+{
+ "pos": {
+  "t": "An open f-file and a bishop on d3",
+  "line": "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 Be7 O-O",
+  "marks": [
+   "d3",
+   "f1",
+   "g5",
+   "h7",
+   "e5"
+  ],
+  "p": [
+   "You have a pawn less, two open files and free pieces. The attack goes to h7 and along the f-file.",
+   "He has a solid position. The bishop on c8 is behind e6 and takes long to develop.",
+   "You always have the same attackers: Qe1-h4, Bg5, Ne5, Rf3."
+  ]
+ },
+ "you": [
+  [
+   "Bg5",
+   "Puts pressure on the guard of h7."
+  ],
+  [
+   "Qe1 and Qh4",
+   "The queen comes near the king. Together with Bd3 and Bg5 the threat is real."
+  ],
+  [
+   "Ne5",
+   "Opens the rook on f1."
+  ],
+  [
+   "Rad1",
+   "Guards d4, every piece plays."
+  ],
+  [
+   "Ne4",
+   "Against the knight on f6."
+  ]
+ ],
+ "them": [
+  [
+   "...c5",
+   "He hits d4. dxc5 or Kh1 and go on with the attack. Do not defend for three moves."
+  ],
+  [
+   "...Nc6 and ...Nb4",
+   "He goes for your bishop on d3. Keep a3 in mind."
+  ],
+  [
+   "...h6",
+   "Do not go back at once: Bxf6 or even Qh4 may work. Calculate."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "When it opens lines for all pieces while he is undeveloped.",
+   "Not when he takes and you have nothing."
+  ],
+  [
+   "Kh1",
+   "When ...Qxd4+ or ...Bc5 is a threat.",
+   "Not as a waste of time."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d3",
+   "h7."
+  ],
+  [
+   "Bishop on g5",
+   "f6."
+  ],
+  [
+   "Queen on h4",
+   "The mate square."
+  ],
+  [
+   "Rooks on f1 and d1",
+   "The open file and d4."
+  ]
+ ],
+ "bad": [
+  "The pawn on d4",
+  "With check on the diagonal g1-a7 he can win it. Know whether the king has to be on h1."
+ ],
+ "trades": [
+  [
+   "bad",
+   "The bishop on d3",
+   "Without it there is no mate on h7."
+  ],
+  [
+   "bad",
+   "Queens",
+   "A healthy pawn less."
+  ],
+  [
+   "good",
+   "The knight on f6 with Bxf6",
+   "If h7 then falls."
+  ]
+ ],
+ "slips": [
+  [
+   "Attacking before Qe1-h4 is ready",
+   "Bring four pieces."
+  ],
+  [
+   "Hoping for a mistake against good players",
+   "Objectively Black is fine. It works best in quick games."
+  ],
+  [
+   "Playing f3 when he has answered ...e5 or ...c6",
+   "Look at the position first, not at the recipe."
+  ]
+ ],
+ "end": "Worse for you with a pawn less. Keep queens on."
+}

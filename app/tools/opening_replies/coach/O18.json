@@ -1,0 +1,120 @@
+{
+ "pos": {
+  "t": "A small centre from far away",
+  "line": "e4 g6 d4 Bg7 Nc3 d6 Nf3 Nf6 Be2 O-O O-O c6",
+  "marks": [
+   "e4",
+   "d4",
+   "d6",
+   "c6",
+   "g7"
+  ],
+  "p": [
+   "White has two pawns in the centre and easy development. You have a position without weak points, and you wait for the right hit.",
+   "...c6 takes d5 and b5 away from his knight and prepares ...b5 or ...d5.",
+   "You must know your pawn break. In this line it is ...e5, supported by ...Nbd7 and ...Qc7."
+  ]
+ },
+ "you": [
+  [
+   "...Nbd7",
+   "Supports e5."
+  ],
+  [
+   "...Qc7",
+   "Helps e5 and leaves d8 for a rook."
+  ],
+  [
+   "...e5",
+   "After this the centre is equal. If he takes, you take with the d-pawn."
+  ],
+  [
+   "...Re8",
+   "Against e4 after the centre opens."
+  ],
+  [
+   "...b5 or ...a5",
+   "Space on the queenside. ...b5 chases the knight that guards e4."
+  ]
+ ],
+ "them": [
+  [
+   "a4",
+   "He stops ...b5. Play ...a5 yourself and use c5 and b4 for your knights."
+  ],
+  [
+   "e5",
+   "If he pushes before you, take and trade. His centre becomes thin."
+  ],
+  [
+   "h3 and Be3, Qd2",
+   "He wants Bh6. Keep the bishop: answer Bh6 with ...Bh8 only if the rook on f8 is safe."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "When it is guarded twice.",
+   "Not when dxe5 dxe5 opens the d-file against an undefended queen on d8."
+  ],
+  [
+   "...d5",
+   "When he has played slowly and e5 by him leaves d4 weak.",
+   "Not when exd5 opens the centre while your pieces are at home."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g7",
+   "Looks at d4 and e5."
+  ],
+  [
+   "Knight on d7",
+   "Then c5, where it attacks e4."
+  ],
+  [
+   "Queen on c7",
+   "Supports e5 and b5."
+  ],
+  [
+   "Rook on e8",
+   "Opposite e4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "After ...Nbd7 it waits. Play ...b6 and ...Bb7, or give it for the knight on f3 with ...Bg4."
+ ],
+ "trades": [
+  [
+   "good",
+   "The light bishop for the knight on f3",
+   "d4 and e5 become easier for you."
+  ],
+  [
+   "good",
+   "One pair of knights on e5",
+   "More room for the rest."
+  ],
+  [
+   "bad",
+   "The bishop on g7 for the one on c1",
+   "Your king then needs new guards."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nbd7 and ...c6 and then nothing",
+   "Make a date with yourself: ...e5 by move 9."
+  ],
+  [
+   "...Bg4 too early when h3 wins time",
+   "Only go there if you want to take on f3."
+  ],
+  [
+   "Leaving d6 alone after ...e5",
+   "Keep one piece on it."
+  ]
+ ],
+ "end": "Equal if ...e5 worked. Your bishop on g7 is a bad piece when your own pawn is on e5: bring it to f8 or h6."
+}

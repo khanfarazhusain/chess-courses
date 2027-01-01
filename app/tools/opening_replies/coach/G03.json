@@ -1,0 +1,116 @@
+{
+ "pos": {
+  "t": "Two bishops like two swords",
+  "line": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 exd5 Nf6",
+  "marks": [
+   "b2",
+   "c4",
+   "g7",
+   "f7",
+   "d5"
+  ],
+  "p": [
+   "Two pawns are gone, and two bishops look at his king side: one at f7, one at g7.",
+   "Black gave one pawn back with ...d5. That is the best defence, because your bishop on c4 is now blocked by your own pawn on d5.",
+   "You are still a pawn down. So develop with every move and castle, maybe long."
+  ]
+ },
+ "you": [
+  [
+   "Nc3",
+   "Guards d5 and brings a piece."
+  ],
+  [
+   "Nf3 or Nge2",
+   "Then the king can go."
+  ],
+  [
+   "Qd2 or Qc2 and O-O-O",
+   "The rook comes to d1 behind the passed d-pawn."
+  ],
+  [
+   "Bb5+",
+   "If he has to block badly, you win a little time."
+  ]
+ ],
+ "them": [
+  [
+   "...Bb4+ and ...O-O",
+   "He castles quickly. Play Nc3 and do not fear the pin: castle too."
+  ],
+  [
+   "...Bg4",
+   "He pins the knight. Qb3 or h3 asks the question."
+  ],
+  [
+   "...c6 and then ...Nxc6",
+   "He gives the pawn for speed. Take it only when your king is safe."
+  ]
+ ],
+ "breaks": [
+  [
+   "d6",
+   "When it opens the bishop on c4 to f7.",
+   "Not when it just loses the pawn."
+  ],
+  [
+   "f4 and f5",
+   "When you have castled long and he short.",
+   "Not when your king is on e1."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b2",
+   "Your best piece. Keep the long diagonal open."
+  ],
+  [
+   "Bishop on c4 or b5",
+   "f7 or a pin."
+  ],
+  [
+   "Rook on d1",
+   "Behind the d-pawn."
+  ],
+  [
+   "Queen on d4, e2 or c2",
+   "d4 doubles on the diagonal to g7."
+  ]
+ ],
+ "bad": [
+  "The pawn on d5",
+  "It holds space but blocks your bishop on c4. Guard it or use it as a passed pawn."
+ ],
+ "trades": [
+  [
+   "bad",
+   "The bishop on b2 for a knight",
+   "It is most of your compensation."
+  ],
+  [
+   "bad",
+   "Queens without winning something",
+   "His extra pawn then counts."
+  ],
+  [
+   "good",
+   "His knight on f6",
+   "g7 and h7 lose their guard."
+  ]
+ ],
+ "slips": [
+  [
+   "Taking on d5 with the bishop",
+   "Then ...Nf6 and the trick ...Bxf7+ lines give an ending where nothing is left of your attack."
+  ],
+  [
+   "Playing it against a well prepared player",
+   "With ...d5 he is fine. It is a good training weapon, not a safe one."
+  ],
+  [
+   "Castling late",
+   "Your own king is open too: no c- and d-pawn."
+  ]
+ ],
+ "end": "Equal at best if the d-pawn is strong. Aim for rooks behind it."
+}

@@ -136,6 +136,16 @@ All other openings are built by `tools/opening_replies/build_all.py --replies DI
 runs into two folders first. It shares one answer between moves when that costs at most 0.4 of a pawn, writes the reasons from the board, links a move that
 leads into another opening, and adds counts and plan to `O01.json`. A main-line move the engine likes much less (mostly gambits) keeps its place and says so.
 
+**Variations.** `build_all.py` also builds (`--variations O01,O02` only for these) every variation of the course (`engine_all.py --set variations`) as its own line with an answer to every
+move: `learn/repertoire/<ID>-<line>.json`. The page of an opening groups them: the other side leaves the main line, your other choices, the main line goes on.
+
+**My repertoire** (`#learn/repertoire/mine`, `P.repMine`): one opening for White, one against 1.e4, one against 1.d4. The drill, the revision and the finder then use only these.
+**Find my answer** (`/<ID>/find`): play the moves as they happened at the board; the same position by another order of moves is found too. Revision comes after 1, 3, 7, 21 and 60 days.
+
+**Understand it** (`/<ID>/coach`, `/<ID>/game`): plans of both sides, pawn breaks, where the pieces belong, the problem piece, trades, usual mistakes, the endgame, and a model game with
+questions. The texts are written by hand in `tools/opening_replies/coach/<ID>.json`; `plans.py` gives the facts from the game library (what masters play from there),
+`coach.py --engine SF` checks lines and questions with Stockfish and writes `learn/repertoire/coach/`.
+
 ## Learn like Adam (`learn/adam-course.js`, route `#learn/adam`)
 
 A course in which the player finds Adam's moves. Every move goes through his six steps: Guard, Strike, Read, Aim, Improve, Move.

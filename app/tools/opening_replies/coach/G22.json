@@ -1,0 +1,115 @@
+{
+ "pos": {
+  "t": "Quick pieces for a pawn",
+  "line": "e4 e5 Nf3 d5 exd5 Bd6 Nc3 Ne7 d4 exd4 Qxd4 O-O",
+  "marks": [
+   "d5",
+   "d6",
+   "f8",
+   "e8",
+   "g7"
+  ],
+  "p": [
+   "White has the pawn on d5 more. You have castled, he has not, and the e-file is open.",
+   "His pawn on d5 takes c6 from your knight, but it is also your target.",
+   "His queen stands in the centre. Each attack on her gives you a move."
+  ]
+ },
+ "you": [
+  [
+   "...Nf5",
+   "Attacks the queen and comes to the king side."
+  ],
+  [
+   "...Re8+",
+   "Uses the open file before he castles."
+  ],
+  [
+   "...Nd7 and ...Nf6 or ...Bc5",
+   "The second knight comes by d7."
+  ],
+  [
+   "...a6 and ...b5",
+   "Against the bishop that defends d5."
+  ],
+  [
+   "...Bg4",
+   "Against the knight on f3."
+  ]
+ ],
+ "them": [
+  [
+   "Bg5",
+   "He pins. ...f6 or ...Nbc6 with attack on the queen: see what works."
+  ],
+  [
+   "Bd3 or Be2 and O-O",
+   "He finishes. Now attack d5 with ...Nf5-..., ...Nd7-f6."
+  ],
+  [
+   "Qe4 or Qh4",
+   "He looks at your king. ...Nf5 or ...Ng6 is a good answer."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c6",
+   "Opens the game when you are developed.",
+   "Not when dxc6 simply makes it two pawns."
+  ],
+  [
+   "...f5",
+   "Takes e4.",
+   "Not when e6 then is a hole for his pieces."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d6",
+   "h2."
+  ],
+  [
+   "Rook on e8",
+   "The open file."
+  ],
+  [
+   "Knight on f5",
+   "Looks at d4 and h4."
+  ],
+  [
+   "Knight on f6",
+   "Attacks d5, guards h7."
+  ]
+ ],
+ "bad": [
+  "The missing pawn",
+  "The engine gives White a clear plus. You need activity all the time."
+ ],
+ "trades": [
+  [
+   "bad",
+   "Queens",
+   "The pawn on d5 is then a healthy extra pawn."
+  ],
+  [
+   "good",
+   "His bishop that guards d5",
+   "The pawn may fall."
+  ]
+ ],
+ "slips": [
+  [
+   "Taking on d5 with the queen on move 3",
+   "You lose time. That is why ...Bd6 is the move."
+  ],
+  [
+   "Going passive",
+   "Every move should bring a threat."
+  ],
+  [
+   "Forgetting h7",
+   "His bishop on d3 and queen on e4 or h4 look there."
+  ]
+ ],
+ "end": "A pawn less. Your chance is d5: win it and it is level."
+}

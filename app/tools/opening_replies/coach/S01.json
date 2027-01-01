@@ -1,0 +1,125 @@
+{
+ "pos": {
+  "t": "The triangle and the bishop outside",
+  "line": "d4 d5 Nf3 Nf6 Bf4 e6 e3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O",
+  "marks": [
+   "c3",
+   "d4",
+   "e3",
+   "g3",
+   "e5",
+   "d5"
+  ],
+  "p": [
+   "Your pawns on c3, d4 and e3 form a triangle that is very hard to break. Your dark bishop is outside it, which is the whole point of the London.",
+   "e5 is your square. The d-pawn, the knight on f3 and the bishop on g3 all control it.",
+   "You play the same first moves almost always, but not blindly: look each time at ...Qb6 and ...Nh5."
+  ]
+ },
+ "you": [
+  [
+   "Bd3",
+   "Looks at h7. Now Black's king has to be careful."
+  ],
+  [
+   "Ne5",
+   "Put the knight on your square. Support it with f4 or with the bishop."
+  ],
+  [
+   "f4 or Qf3",
+   "When the knight on e5 stands firmly, bring more pieces near the king."
+  ],
+  [
+   "e4",
+   "The other plan: open the centre when Black's pieces are on the queenside."
+  ],
+  [
+   "h4 and Ng5",
+   "Only when the centre is closed."
+  ]
+ ],
+ "them": [
+  [
+   "...Bxg3",
+   "Take with the h-pawn. Your rook on h1 has an open file against h7."
+  ],
+  [
+   "...Qb6",
+   "He attacks b2. Answer Qb3 or Qc2, or Rb1. Do not forget it for a move."
+  ],
+  [
+   "...b6 and ...Ba6",
+   "He trades your good bishop on d3. Play Bb5 or Ba6 yourself, or keep the queen on e2."
+  ],
+  [
+   "...Nh5",
+   "He hunts your bishop. Go back to g5, e5 or g3 and use the time he lost."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "When Nbd2 and a rook or queen stand behind it.",
+   "Not when ...cxd4 and ...dxe4 leaves your d-pawn alone without activity."
+  ],
+  [
+   "dxc5",
+   "When it makes his bishop move twice and e4 comes next.",
+   "Not when it only gives him the centre."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g3 or h2",
+   "Safe, and still on the diagonal to d6 and e5."
+  ],
+  [
+   "Bishop on d3",
+   "The attacker."
+  ],
+  [
+   "Knight on e5",
+   "The heart of the attack."
+  ],
+  [
+   "Queen on f3, e2 or c2",
+   "f3 for the attack, e2 for e4."
+  ]
+ ],
+ "bad": [
+  "The knight on d2",
+  "It guards e4 but blocks other pieces. Move it to f3 after the other knight has gone to e5."
+ ],
+ "trades": [
+  [
+   "good",
+   "His dark bishop for yours when you get the h-file",
+   "The open file is worth more."
+  ],
+  [
+   "bad",
+   "The bishop on d3",
+   "Then your attack is over."
+  ],
+  [
+   "good",
+   "His knight on f6",
+   "The guard of h7."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing by heart",
+   "After ...Qb6 or ...c5 and ...cxd4, think. Most London losses come from b2 or c2."
+  ],
+  [
+   "Ne5 when he can take and win the pawn on e5",
+   "Count the guards: pawn, bishop, knight."
+  ],
+  [
+   "Bxh7+ without the knight on g5 and the queen on h5",
+   "You need all three."
+  ]
+ ],
+ "end": "Solid and equal. Your structure has no hole. With the h-file open you even have play in an endgame."
+}

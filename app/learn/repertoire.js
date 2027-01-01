@@ -6,27 +6,33 @@
    A variation is a file of the same form, <ID>-<line id>.json, without vars. It has only the steps that are new in it. 'their': the other side leaves the main line;
    'mine': you choose another move; 'deep': the main line goes on. Its plan, their and key are those of the variation.
    ply is the other side's half-move in the main line. Groups put the moves with the same answer together; the first group is the usual answer.
+   learn/repertoire/coach/<ID>.json (made by tools/opening_replies/coach.py from hand-written pages; index.json lists them): the kind of position, both plans,
+   pawn breaks, pieces, trades, slips, endgame, and a model game: { n: number in the library, t, intro, who: [white, black, year, result], m: moves,
+     stops: [[half-move, question, explanation, [moves as good]]], last }
    Lesson: read each step and tap any move to see the answer. Drill: the app plays any move, common ones more often, you answer.
    Saved in the course progress as P.rep['O01'] = { r: { step: 1 when read }, m: { 'step:black move': times right (2 = known, 0 = missed) }, d: { same key: day of the next revision } }.
    A known answer comes back after 1, 3, 7, 21 and 60 days; each time it is right m goes up. P.repMine = { w, e, d }: the openings of "My repertoire", for White,
    against 1.e4 and against the other first moves. */
 (() => {
   const START = 'learn/repertoire', KNOWN = 2, ROUND = 10, REST = [1, 3, 7, 21, 60];
-  const DATA = {};
-  let LIST = null, query = '';
+  const DATA = {}, COACH = {};                                // COACH[id]: the coach page of an opening or a variation
+  let LIST = null, PAGES = [], query = '';
   let loading = '', failed = false, serial = 0;
   let L = null;                                               // lesson page: { id, k, pick, c, last }
   let D = null;                                               // drill: { route, id, queue, q, c, last, sel, bad, say, over, fix, right, missed }
   let F = null;                                               // finder: { id, c, moves, last, sel, n }
+  let M = null;                                               // model game: { id, ply, sel, bad, say, fix, done: {ply: 1}, n }
   let drag = null;
 
-  const loadList = () => fetch('learn/repertoire/index.json').then(r => { if (!r.ok) throw new Error('index'); return r.json(); }).then(j => { LIST = j; });
+  const loadList = () => fetch('learn/repertoire/index.json').then(r => { if (!r.ok) throw new Error('index'); return r.json(); }).then(j => { LIST = j; })
+    .then(() => fetch('learn/repertoire/coach/index.json')).then(r => (r.ok ? r.json() : [])).then(j => { PAGES = j; });
   const sideName = s => (s === 'w' ? 'White' : 'Black');
   const other = s => (s === 'w' ? 'Black' : 'White');
   const top = id => id.split('-')[0];                          // the opening a variation belongs to
   const entry = id => LIST.find(x => x[0] === top(id) && (x[0] === id || x[4].includes(id.slice(x[0].length + 1))));
   const titleOf = id => { const x = entry(id); return !x ? '' : x[0] === id ? x[1] : DATA[x[0]].vars.find(v => v[0] === id)[1]; };
   const load = id => fetch(`learn/repertoire/${id}.json`).then(r => { if (!r.ok) throw new Error(id); return r.json(); }).then(d => { DATA[id] = d; });
+  const loadCoach = id => fetch(`learn/repertoire/coach/${id}.json`).then(r => { if (!r.ok) throw new Error(id); return r.json(); }).then(d => { COACH[id] = d; });
   const saved = id => (P.rep && P.rep[id]) || { r: {}, m: {} };
   const state = id => { P.rep = P.rep || {}; return (P.rep[id] = P.rep[id] || { r: {}, m: {} }); };
   const movesOf = s => s.groups.flatMap(g => g.m.map(m => ({ g, b: m[0], a: m[1], why: m[2] || g.r, ok: m[3], ev: m[4], w: m[5], line: m[6] ? m[6].split(' ') : [], y: m[7] || [], pc: m[8], to: m[9] || '', on: m[10] || '' })));
@@ -82,15 +88,19 @@
     if (all && LIST && DATA[id] && DATA[id].vars) need.push(...mixed(id).filter(x => !DATA[x]));
     if (need.length) { fetchAll(need); return; }
     if (!id || !entry(id)) { hub(); return; }
+    if ((what === 'coach' || what === 'game') && PAGES.includes(id)) {
+      if (!COACH[id]) { fetchAll([id], loadCoach); return; }
+      L = D = F = null; if (what === 'coach') coach(id); else game(id); return;
+    }
     const step = /^\d+$/.test(k || '') && DATA[id].steps[+k] ? +k : -1;
     if (what === 'read' && step >= 0) lesson(id, step);
     else if (what === 'find' && DATA[id].vars) finder(id);
     else if (what === 'drill') drill(id, all && DATA[id].vars ? 'all' : step);
-    else { L = D = F = null; opening(id); }
+    else { L = D = F = M = null; opening(id); }
   }
-  function fetchAll(need) {
+  function fetchAll(need, get = load) {
     main.innerHTML = page('Opening Repertoire', LIST ? START : 'learn', '<p class="muted center">Loading…</p>');
-    const h = need.join(); if (loading !== h) { loading = h; (LIST ? Promise.all(need.map(load)) : loadList()).catch(() => { failed = true; }).then(() => { loading = ''; redraw(); }); }
+    const h = need.join(); if (loading !== h) { loading = h; (LIST ? Promise.all(need.map(get)) : loadList()).catch(() => { failed = true; }).then(() => { loading = ''; redraw(); }); }
   }
   /* the lines of one repertoire: the main line, and everything the other side can choose. Your own other choices are left out: one move for one position */
   const mixed = id => [id, ...DATA[id].vars.filter(v => v[2] !== 'mine').map(v => v[0])];
@@ -101,7 +111,7 @@
     if (need.length) { fetchAll(need); return; }
     if (what === 'drill' && ids.length) { drill('mine', 'all'); return; }
     if (what === 'find' && ids.length) { finder('mine'); return; }
-    L = D = F = null;
+    L = D = F = M = null;
     const all = lines('mine'), n = all.reduce((t, x) => t + known(x), 0), sum = all.reduce((t, x) => t + total(DATA[x]), 0), due = all.reduce((t, x) => t + dueOf(x), 0);
     main.innerHTML = page('My repertoire', START, `<section class="card tintro"><b>Three openings are enough</b><p>Choose one for White and two for Black. Drill only these until they are easy. Answers you know come back after 1, 3, 7 and 21 days.</p></section>
       ${ids.length ? `<section class="card thead"><p class="tline"><b>${n} / ${sum} answers known</b><span>${due ? `${due} to revise today` : 'Nothing to revise today'}</span></p>${bar(n, sum)}</section>
@@ -141,7 +151,7 @@
     return null;
   }
   function finder(id) {
-    L = D = null; if (!F || F.id !== id) F = { id, moves: [], n: ++serial };
+    L = D = M = null; if (!F || F.id !== id) F = { id, moves: [], n: ++serial };
     const c = new Chess(); let before = '', m = null; for (const x of F.moves) { before = c.fen(); m = c.move(x); } F.c = c;
     const sides = [...new Set(lines(id).map(x => DATA[x].side))], side = sides.length === 1 ? sides[0] : F.side || 'w', yours = sides.includes(c.turn()) && (sides.length === 1 || c.turn() === side);
     F.view = side; const hit = yours ? lookup(id, before, m && m.san, c.fen()) : null;
@@ -156,7 +166,7 @@
   function put(san, slide = true) { F.moves.push(san); F.sel = null; F.slide = slide; F.n = ++serial; redraw(); }
 
   function hub() {
-    L = D = F = null; const begun = LIST.filter(x => P.rep && [x[0], ...x[4].map(v => `${x[0]}-${v}`)].some(started));
+    L = D = F = M = null; const begun = LIST.filter(x => P.rep && [x[0], ...x[4].map(v => `${x[0]}-${v}`)].some(started));
     main.innerHTML = page('Opening Repertoire', 'learn', `<section class="card tintro"><b>An answer to every move</b><p>Learn the main line first. At every step, learn what to play against each move the other side can make. Then add the variations, the common ones first.</p></section>
       <a class="card trow" href="#${START}/mine"><span class="tpc">⭐</span><span class="tn"><b>My repertoire</b><small>${mine().length ? mine().map(x => esc(titleOf(x))).join(' · ') : 'Choose 1 opening for White and 2 for Black'}</small></span><span class="tst">›</span></a>
       ${begun.length ? `<section class="tsec"><h3 class="tgh">Started</h3>${begun.map(([id, t, s, n]) => `<a class="card trow" href="#${START}/${id}"><span class="tpc">${s === 'w' ? '♔' : '♚'}</span><span class="tn"><b>${esc(t)}</b><small>${sideName(s)} · ${known(id)} / ${n} answers known</small>${bar(known(id), n)}</span><span class="tst">›</span></a>`).join('')}</section>` : ''}
@@ -170,6 +180,48 @@
   }
   const planHTML = d => `<section class="card repg"><p class="rept"><b>After the opening: your plan</b></p><p class="repl">${esc(d.plan)}</p><p class="rept"><b>Their plan</b></p><p class="repl">${esc(d.their)}</p>${d.vars ? `<p class="rept"><b>Watch</b></p><p class="repl">${esc(d.key)}</p>` : ''}
     <div class="tnav"><a class="btn ghost" href="#learn/${top(d.id)}">Open the lesson</a><a class="btn ghost" href="#learn/trainer/${top(d.id)}/${d.side}">All lines (Trainer)</a></div></section>`;
+  /* ---------- the coach's page: what the position is about ---------- */
+  function coach(id) {
+    M = null; const d = DATA[id], c = COACH[id], list = l => l.map(([b, t]) => `<p class="rept"><b>${esc(b)}</b></p><p class="repl">${esc(t)}</p>`).join('');
+    const sec = (t, inner, lead = '') => `<h3 class="tgh">${t}</h3><section class="card repg">${lead ? `<p class="repr">${lead}</p>` : ''}${inner}</section>`;
+    main.innerHTML = page('Understand it', `${START}/${id}`, `${board(new Chess(c.pos.fen), d, { n: 'k' + id })}
+      <section class="card repg"><p class="rept"><b>${esc(c.pos.t)}</b></p>${c.pos.p.map(t => `<p class="repl">${esc(t)}</p>`).join('')}</section>
+      ${sec('Your plan, in this order', `<ol class="repc">${c.you.map(([b, t]) => `<li><b>${esc(b)}</b> ${esc(t)}</li>`).join('')}</ol>`)}
+      ${sec(`What ${other(d.side)} wants, and your answer`, list(c.them))}
+      ${sec('The pawn move that opens the game', c.breaks.map(([b, y, n]) => `<p class="rept"><b>${esc(b)}</b></p><p class="repl">✓ ${esc(y)}</p>${n ? `<p class="repl">✗ ${esc(n)}</p>` : ''}`).join(''))}
+      ${sec('Where your pieces belong', list(c.pieces))}
+      ${sec('Your problem piece', list([c.bad]))}
+      ${sec('Trades', c.trades.map(([k, b, t]) => `<p class="rept"><b>${k === 'good' ? '✓' : '✗'} ${esc(b)}</b></p><p class="repl">${esc(t)}</p>`).join(''))}
+      ${sec('Usual mistakes', list(c.slips))}
+      ${sec('The endgame', `<p class="repl">${esc(c.end)}</p>`)}
+      ${c.game ? sec('A model game', `<p class="rept"><b>${esc(c.game.t)}</b></p><p class="repr">${esc(c.game.who[0])} – ${esc(c.game.who[1])}, ${c.game.who[2]}, ${c.game.who[3]}</p><p class="repl">${esc(c.game.intro)}</p><a class="btn main wide" href="#${START}/${id}/game">Play it with ${c.game.stops.length} questions</a>`) : ''}`, 'trun');
+    c.pos.marks.forEach(q => { const e = main.querySelector(`.rpboard [data-sq=${q}]`); if (e) e.classList.add('repk'); });
+  }
+  /* the model game: it runs to the next question, you find the move */
+  function game(id) {
+    const d = DATA[id], g = COACH[id].game, mv = g.m.split(' '); if (!M || M.id !== id) M = { id, ply: 0, max: 0, done: {}, right: 0, n: ++serial };
+    const at = M.ply, c = new Chess(); let m = null; for (const x of mv.slice(0, at)) m = c.move(x); M.c = c;
+    const stop = g.stops.find(x => x[0] === at), ask = stop && !M.done[at], told = g.stops.find(x => x[0] === at - 1 && M.done[x[0]]), next = g.stops.find(x => x[0] >= at && !M.done[x[0]]), end = at === mv.length;
+    const hint = M.fix && ask ? new Chess(c.fen()).move(mv[at]) : null;
+    main.innerHTML = page(g.t, `${START}/${id}/coach`, `<p class="trtop"><span><b>${esc(g.who[0])} – ${esc(g.who[1])}</b><small>${g.who[2]} · ${g.who[3]} · you are ${sideName(d.side)}</small></span><em class="ttag">${Object.keys(M.done).length} / ${g.stops.length}</em></p>
+      ${board(c, d, { last: m ? m.from + m.to : '', slide: M.slide, n: 'g' + M.n, sel: M.sel, bad: M.bad, hint })}
+      <section class="card tsay" aria-live="polite">${M.say ? `<p class="tmsg ${M.say.k}">${esc(M.say.t)}</p>` : ''}${ask ? `<b>${esc(stop[1])}</b><p class="repr">Play your move on the board.</p>` : told ? `<b>${esc(no(at - 1, mv[at - 1]))}</b><p>${esc(told[2])}</p>` : at ? `<b>${esc(no(at - 1, mv[at - 1]))}</b>` : `<p>${esc(g.intro)}</p>`}${end ? `<p>${esc(g.last)}</p><p class="repr">${M.right} of ${g.stops.length} found at once.</p>` : ''}</section>
+      ${ask ? `<div class="tnav"><button class="btn ghost" data-rp="gtell" ${M.fix ? 'disabled' : ''}>💡 Show me</button></div>` : end ? `<a class="btn main wide" href="#${START}/${id}">Back to the opening</a>` : `<button class="btn main wide" data-rp="gnext" data-v="${next ? next[0] : mv.length}">${next ? 'Go to the next question' : 'Play to the end'} →</button>`}
+      <div class="tnav"><button class="btn ghost" data-rp="gstep" data-v="-1" ${at ? '' : 'disabled'}>‹ Back</button><button class="btn ghost" data-rp="gstep" data-v="1" ${ask || end ? 'disabled' : ''}>Next move ›</button></div>`, 'trun');
+  }
+  function gameTap(q) {
+    const g = COACH[M.id].game, stop = g.stops.find(x => x[0] === M.ply); if (!stop || M.done[M.ply]) return;
+    const p = M.c.get(q), san = g.m.split(' ')[M.ply], x = M.sel && M.c.moves({ square: M.sel, verbose: true }).find(y => y.to === q); M.bad = null; M.slide = false;
+    if (!x) M.sel = p && p.color === DATA[M.id].side && M.sel !== q ? q : null;
+    else if (x.san === san || (!M.fix && stop[3].includes(x.san))) {
+      M.say = { k: 'good', t: x.san === san ? 'Yes.' : `${x.san} is just as good. The game went on with ${san}.` }; if (!M.fix) M.right++;
+      M.done[M.ply] = 1; M.sel = null; M.fix = false; M.ply++; M.slide = true; M.n = ++serial; if (Object.keys(M.done).length === g.stops.length) { redraw(); Progress.addXP(10); return; }
+    } else { M.sel = null; M.bad = q; M.fix = true; M.say = { k: 'bad', t: `Not ${x.san}. Play ${san}.` }; }
+    redraw();
+  }
+  /* run on to half-move `to`, one move after the other */
+  function run(to) { const me = M, n = M.n; if (M.ply >= to) return; M.ply++; M.say = null; M.slide = true; M.n = ++serial; redraw(); const k = M.n; setTimeout(() => { if (M === me && M.n === k) run(to); }, 650); }
+
   /* the variations of an opening, in three groups */
   function varsHTML(d) {
     const row = v => `<a class="card trow" href="#${START}/${v[0]}"><span class="tn"><b>${esc(v[1])}</b><small>${v[3] ? `${v[2] === 'mine' ? 'You play' : v[2] === 'their' ? `${other(d.side)} plays` : 'Goes on with'} ${esc(v[3])}${v[4] === null ? '' : ` · ${v[4] < 1 ? 'less than 1' : Math.round(v[4])}% of games`}` : ''}</small><small>${known(v[0])} / ${v[5]} answers known</small></span><span class="tst">›</span></a>`;
@@ -187,6 +239,7 @@
       ${next < 0 ? '' : `<a class="btn ghost wide" href="#${START}/${id}/drill">🎯 Drill all steps</a>`}
       ${d.vars && d.vars.length ? `<a class="btn ghost wide" href="#${START}/${id}/drill/all">🎲 Drill main line and variations together</a>` : ''}
       ${d.vars ? `<div class="tnav"><a class="btn ghost" href="#${START}/${id}/find">🔎 Find my answer</a><button class="btn ghost" data-rp="take" data-v="${id}">${mine().includes(id) ? '★ In my repertoire' : '☆ Add to my repertoire'}</button></div>` : ''}
+      ${PAGES.includes(id) ? `<a class="card trow" href="#${START}/${id}/coach"><span class="tpc">🧠</span><span class="tn"><b>Understand it</b><small>Plans, pawn breaks, where the pieces belong, usual mistakes, a model game</small></span><span class="tst">›</span></a>` : ''}
       <h3 class="tgh">${d.vars ? 'The steps of the main line' : 'The steps that are new here'}</h3>
       <section class="tsteps">${d.steps.map((s, i) => { const m = movesOf(s).length, kn = known(id, i);
       return `<div class="tstep ${kn === m ? 'done' : i === next ? 'now' : ''}"><span class="tic">${kn === m ? '✓' : i + 1}</span><a class="tn" href="#${START}/${id}/read/${i}"><b>${esc(after(d, s))}</b><small>${esc(s.lead)}</small><small>${kn} / ${m} answers known</small></a><a class="tgo" href="#${START}/${id}/drill/${i}">Drill</a></div>`; }).join('')}</section>${d.vars ? varsHTML(d) : ''}${planHTML(d)}`, 'topen');
@@ -194,7 +247,7 @@
 
   /* the lesson: the usual answer first, then the exceptions; tap a Black move to see it on the board */
   function lesson(id, k) {
-    const d = DATA[id], s = d.steps[k]; D = null;
+    const d = DATA[id], s = d.steps[k]; D = F = M = null;
     if (!L || L.id !== id || L.k !== k) { L = { id, k, pick: null, n: ++serial }; Object.assign(L, chessAt(d, s.ply)); L.slide = true; }
     const p = L.pick;
     main.innerHTML = page(after(d, s), `${START}/${id}`, `${board(L.c, d, { last: L.last, slide: L.slide, n: 'r' + L.n })}
@@ -228,7 +281,7 @@
     return pool.map(m => [Math.random() ** (1 / weight(m)), m]).sort((a, b) => b[0] - a[0]).slice(0, ROUND).map(x => x[1]);
   }
   function drill(id, step) {
-    const route = `${id}:${step}`; L = F = null;
+    const route = `${id}:${step}`; L = F = M = null;
     if (!D || D.route !== route) { D = { route, id, step, queue: choose(id, step), right: 0, missed: 0, asked: 0 }; D.all = D.queue.length; nextQ(); }
     drawDrill();
   }
@@ -282,11 +335,15 @@
     else if (what === 'fplay') put(a.dataset.v);
     else if (what === 'fback') { F.moves.pop(); F.sel = null; F.slide = false; F.n = ++serial; redraw(); }
     else if (what === 'fnew') { F.moves = []; F.sel = null; F.slide = false; F.n = ++serial; redraw(); }
+    else if (what === 'gnext') run(+a.dataset.v);
+    else if (what === 'gstep') { M.ply += +a.dataset.v; M.say = null; M.sel = null; M.fix = false; M.slide = +a.dataset.v > 0; M.n = ++serial; redraw(); }
+    else if (what === 'gtell') { M.fix = true; M.say = { k: 'info', t: `Play ${COACH[M.id].game.m.split(' ')[M.ply]}.` }; redraw(); }
     else if (what === 'fside') { F.side = a.dataset.v; F.sel = null; F.n = ++serial; redraw(); }
     else if (what === 'tell' && canMove()) { D.missed++; mark(D.q, false); D.queue.splice(Math.min(3, D.queue.length), 0, D.q); D.fix = true; D.say = { k: 'info', t: `Play ${D.q.a}. ${D.q.why}` }; redraw(); }
     return true;
   }
   function tap(q) {
+    if (M) { gameTap(q); return; }
     if (F) {
       const p = F.c.get(q), m = F.sel && F.c.moves({ square: F.sel, verbose: true }).find(x => x.to === q);
       if (m) put(m.san); else { F.sel = p && p.color === F.c.turn() && F.sel !== q ? q : null; F.slide = false; redraw(); }
@@ -331,7 +388,7 @@
   window.Repertoire = {
     view, click,
     card: () => `<a class="card trow tcard" href="#${START}"><span class="tpc">📒</span><span class="tn"><b>Opening Repertoire</b><small>An answer to every move, in 87 openings with their variations</small></span><span class="tst">›</span></a>`,
-    files: () => (LIST ? Promise.resolve() : loadList()).then(() => ['learn/repertoire/index.json', ...LIST.flatMap(x => [x[0], ...x[4].map(v => `${x[0]}-${v}`)]).map(x => `learn/repertoire/${x}.json`)]),
-    state: () => ({ D, L, F, DATA }),                            // read by the tests
+    files: () => (LIST ? Promise.resolve() : loadList()).then(() => ['learn/repertoire/index.json', ...LIST.flatMap(x => [x[0], ...x[4].map(v => `${x[0]}-${v}`)]).map(x => `learn/repertoire/${x}.json`), 'learn/repertoire/coach/index.json', ...PAGES.map(x => `learn/repertoire/coach/${x}.json`)]),
+    state: () => ({ D, L, F, M, DATA, COACH }),                            // read by the tests
   };
 })();

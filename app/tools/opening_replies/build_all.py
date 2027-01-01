@@ -327,9 +327,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--replies', required=True)
     ap.add_argument('--counts', required=True)
+    ap.add_argument('--variations', help='only the variations of these openings, O01,O02')
     A = ap.parse_args()
     rep = {}
-    for f in glob.glob(f'{A.replies}/all-*.json'):
+    for f in sorted(glob.glob(f'{A.replies}/all-*.json')):    # a later file wins
         rep.update(json.load(open(f)))
     freq = counts(A.counts)
     print(len(rep), 'positions;', len(freq), 'positions with counts;', sum(freq[key(chess.Board())].values()), 'games')
@@ -349,7 +350,8 @@ def main():
         links[k] = sorted(v, key=lambda o: ('OSG'.index(o[0]), o))[0]
     for f in OUT.glob('*-*.json'):
         f.unlink()
-    index, bad, var = [], [], variations()
+    index, bad = [], []
+    var = [(o, l) for o, l in variations() if not A.variations or o in A.variations.split(',')]
 
     def finish(C, d, known):
         C.lines = var

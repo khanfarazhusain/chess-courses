@@ -1,0 +1,120 @@
+{
+ "pos": {
+  "t": "Everything waits for e4",
+  "line": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2 Bd6 O-O O-O",
+  "marks": [
+   "d3",
+   "b2",
+   "d4",
+   "e4",
+   "e5"
+  ],
+  "p": [
+   "You close your dark bishop in with e3, then give it a new road on b2. Both bishops point at the black king.",
+   "Your key squares are e5 and e4. The knight goes to e5, the pawn goes to e4.",
+   "Black has the same setup. The one who opens the centre with better pieces wins the argument."
+  ]
+ },
+ "you": [
+  [
+   "Nbd2",
+   "Supports e4 and e5."
+  ],
+  [
+   "Ne5",
+   "Blocks his ...e5 and looks at f7."
+  ],
+  [
+   "f4 and Rf3",
+   "The attacking plan. The rook goes to h3 or g3."
+  ],
+  [
+   "c4",
+   "The plan strong players choose: open the c-file and press on d5."
+  ],
+  [
+   "Qe2 and Rad1",
+   "Good squares before the centre opens."
+  ]
+ ],
+ "them": [
+  [
+   "...cxd4 and ...Nb4",
+   "He takes your bishop on d3. Play a3 in time."
+  ],
+  [
+   "...Ne4",
+   "He blocks. Trade it and then attack the pawn on e4."
+  ],
+  [
+   "...b6 and ...Ba6",
+   "He wants to trade your best piece. c4 or Qe2 makes him pay."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "When the knight on d2, the bishop and a rook support it.",
+   "Not when ...cxd4 and ...Nb4 comes with time."
+  ],
+  [
+   "c4",
+   "When you have castled and the queen is off the d-file.",
+   "Not when it leaves d4 weak."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishops on d3 and b2",
+   "The two long roads to the king."
+  ],
+  [
+   "Knight on e5",
+   "The outpost."
+  ],
+  [
+   "Queen on e2",
+   "Guards the bishop and supports e4."
+  ],
+  [
+   "Rook on d1 or f3",
+   "d1 for the centre, f3 for the attack."
+  ]
+ ],
+ "bad": [
+  "The bishop on b2",
+  "The pawn on d4 blocks it. Every trade on d4 or c5 gives it light."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f6",
+   "h7 is then weak."
+  ],
+  [
+   "bad",
+   "Your bishop on d3 for a knight",
+   "Play a3 when ...Nb4 is possible."
+  ],
+  [
+   "good",
+   "Pawns in the centre",
+   "Your bishops want open lines."
+  ]
+ ],
+ "slips": [
+  [
+   "A slow build without ...e4 or Ne5",
+   "Black gets ...e5 and has a good game."
+  ],
+  [
+   "Forgetting c2 and d3 after ...Nb4",
+   "a3 is a small move with a big effect."
+  ],
+  [
+   "f4 when e4 and e3 are then weak",
+   "Do it only with the knight on e5."
+  ]
+ ],
+ "end": "Fine when the centre pawns are traded and your bishops see far. Bad when you are left with a bishop behind d4 and e3."
+}

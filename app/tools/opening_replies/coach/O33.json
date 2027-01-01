@@ -1,0 +1,120 @@
+{
+ "pos": {
+  "t": "An easy development, a question on b4",
+  "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 O-O Bg2 d5 O-O Nc6",
+  "marks": [
+   "b4",
+   "d2",
+   "c4",
+   "d5",
+   "e4"
+  ],
+  "p": [
+   "You gave check and got your bishop out with time. White has more space, but all your pieces have a job.",
+   "You will give the dark bishop for his bishop or knight. After that put your pawns on dark squares: d6 and e5.",
+   "The queen on e7 guards b4 and supports ...e5."
+  ]
+ },
+ "you": [
+  [
+   "...Bxd2",
+   "When he threatens to win time with a3, or when his queen must take back."
+  ],
+  [
+   "...d6 and ...e5",
+   "Or ...d5 and ...dxc4. Choose one centre and stay with it."
+  ],
+  [
+   "...Rd8 or ...Re8",
+   "Behind your centre pawn."
+  ],
+  [
+   "...a5",
+   "Keeps b4, and makes a good square for a knight."
+  ],
+  [
+   "...Bd7",
+   "Quiet. The bishop then goes to c6 or e8."
+  ]
+ ],
+ "them": [
+  [
+   "e4",
+   "He takes the centre. Hit it with ...e5: after d5 the knight goes to b8 and c5 becomes yours."
+  ],
+  [
+   "a3",
+   "He asks the bishop. Take on d2."
+  ],
+  [
+   "Qc2 and Rd1",
+   "He prepares e4. Take on c4, and if the queen takes back, win time with ...Bd7 and ...b5 or ...Ne4."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "After ...d6, when he cannot win the pawn.",
+   "Not when his bishop on g2 gets the whole diagonal and your queenside is undeveloped."
+  ],
+  [
+   "...dxc4",
+   "When his queen must spend a move to take back.",
+   "Not when he then plays e4 for free."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on e7",
+   "Supports both b4 and e5."
+  ],
+  [
+   "Knight on c6",
+   "Attacks d4, goes to b8 and d7 if chased."
+  ],
+  [
+   "Knight on e4",
+   "If he lets you."
+  ],
+  [
+   "Bishop on d7 or b7",
+   "Against his diagonal."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "Free it with ...e5 or ...b6. In this line ...Bd7-e8 is also fine."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your dark bishop for his",
+   "He has a strong square less, and your pawns go to d6 and e5."
+  ],
+  [
+   "good",
+   "Knights on e4",
+   "More room."
+  ],
+  [
+   "bad",
+   "The dark bishop for nothing when your pawns are on e6 and d5",
+   "Then your dark squares are empty."
+  ]
+ ],
+ "slips": [
+  [
+   "Moving the bishop back to e7 without need",
+   "You gave the check to trade or to win time."
+  ],
+  [
+   "...Nc6 in front of the c-pawn and then ...d5 with no plan",
+   "Know that ...dxc4 comes next."
+  ],
+  [
+   "Leaving c7 and b7 alone",
+   "His bishop on g2 waits for the long diagonal."
+  ]
+ ],
+ "end": "Equal. Your good bishop is the light one when pawns are on d6 and e5. Trade his knight that could reach d5."
+}

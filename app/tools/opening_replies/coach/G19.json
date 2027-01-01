@@ -1,0 +1,124 @@
+{
+ "pos": {
+  "t": "A thorn on d4",
+  "line": "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 a3 Be6 Nbd2 Qe7",
+  "marks": [
+   "d4",
+   "e5",
+   "c4",
+   "c3",
+   "e3"
+  ],
+  "p": [
+   "Your pawn on d4 takes e3 and c3 away from White. His normal development is not possible, and this is what you got for a pawn.",
+   "You want e5 back or quick long castling with the rook behind the d-pawn.",
+   "White will castle short with g3 and Bg2 and then run with b4. So it becomes a race."
+  ]
+ },
+ "you": [
+  [
+   "...O-O-O",
+   "The rook supports d4."
+  ],
+  [
+   "...Nge7 and ...Ng6",
+   "Attacks e5 a second or third time."
+  ],
+  [
+   "...Nxe5",
+   "As soon as it is safe."
+  ],
+  [
+   "...f6",
+   "If you need open files: after exf6 your pieces come fast."
+  ],
+  [
+   "...Bh3 and ...h5",
+   "Against g3 and Bg2."
+  ]
+ ],
+ "them": [
+  [
+   "g3 and Bg2",
+   "Play ...Qd7 or stay on e7, and ...Bh3. Trade his best defender."
+  ],
+  [
+   "b4 and b5",
+   "He chases your knight on c6. Then e5 and d4 need another guard: ...Ng6."
+  ],
+  [
+   "Nb3",
+   "He attacks d4. Long castling or ...Bxc4 is the answer."
+  ],
+  [
+   "e3",
+   "Look for ...d3 or ...dxe3, and the trap with ...Bb4+."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d3",
+   "When e2 cannot take and it cuts his position in two.",
+   "Not when the pawn is just lost."
+  ],
+  [
+   "...f6",
+   "When you are developed.",
+   "Not before castling."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on d8",
+   "Behind the d-pawn."
+  ],
+  [
+   "Knight on c6 and knight on g6",
+   "Both look at e5."
+  ],
+  [
+   "Bishop on e6 or h3",
+   "c4, or the trade of Bg2."
+  ],
+  [
+   "Queen on e7 or d7",
+   "e5, or h3."
+  ]
+ ],
+ "bad": [
+  "Your king on c8",
+  "b4-b5 and Qa4 come there. Be first with your play or keep the king on g8."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on g2 with ...Bh3",
+   "His king is then weak."
+  ],
+  [
+   "bad",
+   "The knight on c6 for his knight without winning e5",
+   "d4 is then weak."
+  ],
+  [
+   "bad",
+   "Queens when you are a pawn down",
+   "The d-pawn becomes a target."
+  ]
+ ],
+ "slips": [
+  [
+   "Losing d4",
+   "Then you have nothing. Count the guards each move."
+  ],
+  [
+   "Only remembering the trap after e3",
+   "Nf3 players do not fall for it."
+  ],
+  [
+   "A slow ...Nge7 when b4-b5 already comes",
+   "Look at the clock of the race."
+  ]
+ ],
+ "end": "Good if the d-pawn is well supported and e5 is back. Otherwise you have a pawn less."
+}

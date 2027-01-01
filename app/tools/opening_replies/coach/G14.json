@@ -1,0 +1,115 @@
+{
+ "pos": {
+  "t": "Not a real gambit: pressure on d5",
+  "line": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6",
+  "marks": [
+   "d5",
+   "c4",
+   "h4",
+   "c1",
+   "d4"
+  ],
+  "p": [
+   "No pawn is lost: if he takes c4 you get it back. What you have is pressure on d5.",
+   "His bishop will go to b7. If the centre gets closed on d5, this bishop is blind.",
+   "You have more space and easier development. Small things count here."
+  ]
+ },
+ "you": [
+  [
+   "cxd5 and Nxd5",
+   "Fix his pawn on d5, then the bishop on b7 looks at a wall."
+  ],
+  [
+   "Be2 or Bd3, O-O",
+   "Normal development."
+  ],
+  [
+   "Rc1",
+   "On the file that will open."
+  ],
+  [
+   "Bxf6",
+   "At the right time: it takes away the guard of d5."
+  ],
+  [
+   "Ne5",
+   "When the centre is firm."
+  ]
+ ],
+ "them": [
+  [
+   "...Ne4",
+   "He trades to get space. Bxe7 and then Nxe4 or Rc1."
+  ],
+  [
+   "...c5",
+   "He breaks. Look at dxc5 and at the pawns c5 and d5: they can be weak side by side."
+  ],
+  [
+   "...dxc4",
+   "Bxc4, and his bishop on b7 is open. Aim for e4."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "When c4 is taken and your pieces support it.",
+   "Not when d4 stays alone and weak."
+  ],
+  [
+   "b4",
+   "Against the pawns c7 or c5 after the exchange on d5.",
+   "Not when c4 then becomes his square."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on c1",
+   "The c-file."
+  ],
+  [
+   "Bishop on d3 or e2",
+   "d3 looks at h7, e2 is safer."
+  ],
+  [
+   "Queen on b3 or c2",
+   "b3 attacks d5."
+  ],
+  [
+   "Knight on e5",
+   "The outpost."
+  ]
+ ],
+ "bad": [
+  "Nothing bad yet",
+  "But be careful: too many trades give him an easy game."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on h4 for the knight on f6, when d5 is then weak",
+   "He loses an important guard."
+  ],
+  [
+   "bad",
+   "All small pieces",
+   "Then your space means nothing."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing without a plan after move 10",
+   "Decide: pawn on d5 as a target, or e4."
+  ],
+  [
+   "cxd5 too early when exd5 opens his bishop from c8",
+   "Here, after ...b6, it is good, because that bishop is on the wrong road."
+  ],
+  [
+   "Forgetting ...Ne4",
+   "Know which pieces you trade."
+  ]
+ ],
+ "end": "With his pawns on c5 and d5 as targets you can press for a long time."
+}

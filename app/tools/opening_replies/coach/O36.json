@@ -1,0 +1,120 @@
+{
+ "pos": {
+  "t": "Two long diagonals",
+  "line": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2 Nc6",
+  "marks": [
+   "g2",
+   "b2",
+   "d5",
+   "c4",
+   "e5"
+  ],
+  "p": [
+   "Both your bishops look at the centre from the side. You let Black put pawns there and then attack them.",
+   "The tension between c4 and d5 is yours to solve: take, push d4, or wait.",
+   "e5 is your best square. The bishop on b2 and the knight on f3 both look at it."
+  ]
+ },
+ "you": [
+  [
+   "e3",
+   "Supports d4 and lets the queen go to e2."
+  ],
+  [
+   "cxd5",
+   "When he has to take with the e-pawn: then d5 can be attacked. If a knight takes, you play d4."
+  ],
+  [
+   "d4",
+   "Opens the game for your bishops."
+  ],
+  [
+   "Nc3 and Rc1",
+   "Develop against d5 and on the c-file."
+  ],
+  [
+   "Qe2 and Rfd1",
+   "Your rook stands opposite his queen or d-pawn."
+  ]
+ ],
+ "them": [
+  [
+   "...d4",
+   "He takes space. Attack the pawn with e3, and use a3 and b4 on the side."
+  ],
+  [
+   "...b6 and ...Bb7",
+   "He copies you. Open the centre with d4 while your king is safer."
+  ],
+  [
+   "...dxc4",
+   "Take with the b-pawn: you have more centre and the b-file."
+  ]
+ ],
+ "breaks": [
+  [
+   "d4",
+   "When you can take back with a piece and get the d- or c-file.",
+   "Not when you get a weak pawn on d4 without activity."
+  ],
+  [
+   "e4",
+   "Rare. When his pawn is on d4 and you want to close, or d5 is pinned.",
+   "Not when it only shuts your bishop."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishops on g2 and b2",
+   "Leave them there until the centre opens."
+  ],
+  [
+   "Knight on c3",
+   "Against d5."
+  ],
+  [
+   "Knight on e5",
+   "With help from the bishop."
+  ],
+  [
+   "Rooks on c1 and d1",
+   "Where the pawns will go."
+  ]
+ ],
+ "bad": [
+  "The bishop on b2",
+  "If he puts a pawn on d4 it is shut. Then attack that pawn with e3 or bring the bishop to a3."
+ ],
+ "trades": [
+  [
+   "good",
+   "One of his knights for a knight on e5",
+   "His hold on the centre is weaker."
+  ],
+  [
+   "bad",
+   "Your bishop on g2 for a knight",
+   "The king and d5 both need it."
+  ],
+  [
+   "good",
+   "His dark bishop for your knight",
+   "c5 becomes weak."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting too long",
+   "Without d4 or cxd5 he plays ...d4 and you have no space."
+  ],
+  [
+   "g3 and b3 together with c4 in front of a queen trade",
+   "Check the c-file and a1-h8 tactics on your rook."
+  ],
+  [
+   "Nc3 when ...d4 chases it",
+   "Look at this before you put it there."
+  ]
+ ],
+ "end": "With hanging or isolated black pawns on c5 and d5 the endgame is yours. Put a rook opposite each pawn."
+}

@@ -1,0 +1,120 @@
+{
+ "pos": {
+  "t": "A Sicilian with one move more",
+  "line": "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7",
+  "marks": [
+   "g2",
+   "e5",
+   "b6",
+   "d3",
+   "c6"
+  ],
+  "p": [
+   "You traded your c-pawn for the d-pawn. It is the open Sicilian with colours turned, and you have an extra move.",
+   "The c-file is half open for your rook. Your bishop on g2 looks at c6 and b7.",
+   "Black has a little more space in the centre. Your game is on the queenside."
+  ]
+ },
+ "you": [
+  [
+   "d3",
+   "Opens the road of the bishop on c1 and controls e4."
+  ],
+  [
+   "a3 and b4",
+   "Space, and b5 will chase the knight on c6, which guards e5."
+  ],
+  [
+   "Be3 or Bb2",
+   "e3 looks at b6 and c5. b2 looks at e5."
+  ],
+  [
+   "Rc1",
+   "To the half-open file. Then Ne4 and Nc5 follow."
+  ],
+  [
+   "Ne4 and Nc5",
+   "The knight attacks b7 and e6."
+  ]
+ ],
+ "them": [
+  [
+   "...Be6 and ...f6",
+   "He wants a firm centre and ...Qd7. Use the time on the queenside with b4."
+  ],
+  [
+   "...Nd4",
+   "He trades on your f3 or d4. Take, and his pawn on d4 blocks his own bishop."
+  ],
+  [
+   "...f5 and ...g5",
+   "He attacks. Hit the centre with d4, or e5 with b5."
+  ]
+ ],
+ "breaks": [
+  [
+   "b5",
+   "When the knight on c6 then leaves e5 or b7 alone.",
+   "Not when it gives c5 to his bishop."
+  ],
+  [
+   "d4",
+   "When your pieces are out and his king or e5 is loose.",
+   "Not when ...e4 locks your bishop."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g2",
+   "Against b7 and c6."
+  ],
+  [
+   "Rook on c1",
+   "On the half-open file."
+  ],
+  [
+   "Knight on e4, then c5",
+   "Against b7."
+  ],
+  [
+   "Queen on c2 or b3",
+   "c2 supports the file, b3 looks at e6 and b7."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "Wait for d3, then pick e3, d2 or b2, depending on where his pieces stand."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on e6 for your knight on c5 or g5",
+   "You keep two bishops and the light squares."
+  ],
+  [
+   "bad",
+   "The bishop on g2",
+   "Your whole queenside play needs it."
+  ],
+  [
+   "good",
+   "Knights on e4 or d5",
+   "The c-file becomes stronger."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing for mate",
+   "Your attack is on b7 and c7, not on the king."
+  ],
+  [
+   "e4 without need",
+   "It closes your bishop and leaves d3 weak."
+  ],
+  [
+   "Allowing ...e4 with a gain of time",
+   "Keep d3 or a knight that can go to d4."
+  ]
+ ],
+ "end": "Good for you: the c-file, the bishop on g2 and the pawns a3-b4-b5 are all queenside trumps. Trade queens without fear."
+}
