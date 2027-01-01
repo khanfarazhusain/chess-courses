@@ -248,4 +248,7 @@ RULES = {
 }
 MORE = {
 'd_one': ['{0} is the move Stockfish sees at once. Play its line to the end and ask why.'],
+'d_gamb': ['{0} is the move of this opening. Stockfish likes {1} a little more, by {2} pawns. You choose {0} on purpose: the other side must now find good answers, and you know the position.'],
+'w_bad': ['{O} answers {0}{1}.'],
+'w_less': ['{O} answers {0}. You have lost nothing yet, but it is {1} pawns worse than the best move.'],
 }

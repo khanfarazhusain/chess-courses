@@ -1,6 +1,8 @@
 /* Game Lab (route study/lab/<game id>): a grandmaster game, played from his chair. Before each of his moves: what the board says, the candidate
    moves, every candidate calculated on the board move by move, the choice, then the purpose of the move, what it attacks, the plan, what was missed
    and a rule to take home. The other side's moves are explained too. A few games are written by hand (study/labs/<id>.json, tools/study/build_lab.mjs).
+   Openings (study/lab/o<ID>-<line>, lists study/lab/open and study/lab/open/<ID>): learn/lab/<ID>.gz from tools/study/gamelab/openlab.py, the same form and more:
+   w the tempting wrong move, b what the other side can play instead, go how it goes on, gm grandmaster games with this opening.
    All other library games: study/labs/all/<id / 50>.gz with numbers of sentences, the sentences in study/labs/phrases.json (tools/study/gamelab). */
 (() => {
   const KEY = 'chesscourse.lab.v1', COL = { hit: '#d62828', guard: '#1565c0', line: '#8a3fc2', move: '#1a8f3c', his: '#555', own: '#e07b00', ok: '#1a8f3c' };
@@ -94,6 +96,7 @@
         F.push({ ply: p, step: 1, kind: 'Your move', head: `${num(p)} You are to move`, fen, last: prev, ask: true, t: [`<b>The point of this position:</b> ${m.see}`], cp: L.ev[p] });
         F.push({ ply: p, step: 2, kind: 'Candidates', head: 'Which moves come into question?', fen, last: prev, ar: m.c.map((x, k) => arrow(x.u[0], 'line', k + 1)), list: m.c.map(x => [x.s, x.t, sort(fen, x.u[0])]), t: ['Look for checks first, then captures, then attacks, then quiet moves.'], cp: L.ev[p] });
         m.c.forEach((x, k) => { if (x.u.length > 1) F.push(...line({ ply: p, step: 3, kind: 'Calculation', head: `Candidate ${k + 1} of ${m.c.length}: ${x.s}`, fen, u: x.u, t: x.t, e: x.e, end: `<b>End of the line.</b> ${full(x.v)}` })); });
+        if (m.w) F.push(...line({ ply: p, step: 3, kind: 'Tempting, but wrong', head: `Why not ${m.w.s}?`, fen, u: m.w.u, t: m.w.t, e: m.w.e, end: `<b>The point:</b> ${m.w.v}` }));
         const pick = m.c.findIndex(x => x.s === L.names[p]);
         F.push({ ply: p, step: 4, kind: 'The choice', head: `Compare, then play ${L.names[p]}`, fen, last: prev, ar: m.c.map((x, k) => arrow(x.u[0], k === pick ? 'move' : 'his', k + 1)), list: m.c.map(x => [x.s, x.u.length > 1 ? full(x.v) : x.t, x.e == null ? '' : sign(x.e)]), pick, t: [], after: `<b>Why ${h(L.names[p])}:</b> ${m.d}`, cp: L.ev[p] });
       }
@@ -102,9 +105,12 @@
       F.push({ ply: p, step: mine ? 5 : 0, played: true, kind: mine ? 'Played' : 'His move', head: `${num(p)} ${mv.san}`, fen: c.fen(), last: u, m: m.m, ar: m.ar, cp: L.ev[p + 1],
         t: [], rows: [['Purpose', m.p], m.a && [mine ? 'Attacks and guards' : 'What it does', m.a], m.g && [mine ? 'Your plan' : 'His plan', m.g], mine && !c.game_over() && ['Safety check: his answers', safe(c.fen())], m.x && [mine ? 'What was missed' : 'His mistake', m.x],
           ['Stockfish', `${sign(L.ev[p])} before, ${sign(L.ev[p + 1])} after${fell ? `: ${fell}` : ''}`]].filter(Boolean), rule: m.r });
+      (m.b || []).forEach((x, k) => F.push(...line({ ply: p, step: 6, after: true, kind: x.gift ? 'His mistake' : 'He plays something else', head: `What if he plays ${x.s}?`, fen: c.fen(), u: x.u, t: `${x.pc ? `${x.pc}% of club players choose this. ` : ''}${x.gift ? `It is a mistake, and ${h(x.a)} uses it.` : `Your answer is ${h(x.a)}.`}`, e: x.e, end: `<b>Why ${h(x.a)}:</b> ${h(x.v)}` })));
       if (m.t) F.push(...line({ ply: p, quiet: true, after: !m.t.back, kind: 'Calculation', head: m.t.h, fen: m.t.fen, u: m.t.u, e: m.t.e, end: m.t.n }));
     });
     chapter(L.moves.length);
+    if (L.go && L.go.u.length) { const n = L.moves.length; F.push(...line({ ply: n, kind: 'How it goes on', head: 'Both sides play on with good moves', fen: c.fen(), u: L.go.u, e: L.go.e, t: 'Look for the plans you have just read.', end: 'This is one good way, not the only one. Now you have a middlegame that you understand.' })); }
+    if (L.gm && L.gm.length) F.push({ ply: L.moves.length, kind: 'Take home', head: 'See it in a real game', fen: c.fen(), last: L.ucis[L.ucis.length - 1], t: ['Grandmasters have played this position. Open a game in the Game Lab and look how the plan works.'], gm: L.gm, cp: L.ev[L.moves.length] });
   }
   const full = v => { const t = v[0].toUpperCase() + v.slice(1); return /[.!]$/.test(t) ? t : t + '.'; };
 
@@ -120,9 +126,9 @@
     const calc = f.calc && `<p class="lbln">${f.calc.sans.map((s, k) => { const p = f.calc.start + k; return `${k === 0 || p % 2 === 0 ? num(p) : ''}<b class="${k === f.calc.k ? 'on' : ''}">${h(s)}</b>`; }).join(' ')}</p>`;
     const keys = [...new Set([...(f.ar || []).map(a => a[2]), ...(f.m || []).map(a => a[1])])];
     const ph = L.chapters.filter(x => x.at <= f.ply && x.f).pop();
-    const steps = f.step ? `<div class="lbst" role="group" aria-label="Steps of this move">${['Look', 'Candidates', 'Calculate', 'Compare', 'Play'].map((t, k) => `<button data-lab="step" data-k="${k + 1}" class="${f.step === k + 1 ? 'on' : f.step > k + 1 ? 'done' : ''}" ${f.step === k + 1 ? 'aria-current="step"' : ''}><i>${k + 1}</i>${t}</button>`).join('')}</div>` : '';
+    const steps = f.step ? `<div class="lbst${L.moves[f.ply] && L.moves[f.ply].b ? ' six' : ''}" role="group" aria-label="Steps of this move">${['Look', 'Candidates', 'Calculate', 'Compare', 'Play'].concat(L.moves[f.ply] && L.moves[f.ply].b ? ['What if?'] : []).map((t, k) => `<button data-lab="step" data-k="${k + 1}" class="${f.step === k + 1 ? 'on' : f.step > k + 1 ? 'done' : ''}" ${f.step === k + 1 ? 'aria-current="step"' : ''}><i>${k + 1}</i>${t}</button>`).join('')}</div>` : '';
     return `<div class="lbh"><span class="lbk">${f.kind}</span><span>${ph ? `${ph.f} · ` : ''}${Math.round(100 * i / (F.length - 1))}%</span></div>${steps}<h3>${f.head}</h3>${calc || ''}${f.t.map(t => `<p>${t}</p>`).join('')}${f.rows ? `<dl class="lbt">${f.rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''}
-      ${f.list ? `<div class="lbl">${f.list.map(([s, t, g], k) => `<div class="${f.pick === k ? 'on' : ''}"><b>${k + 1}. ${h(s)}</b>${g ? `<em>${g}</em>` : ''}<small>${t}</small></div>`).join('')}</div>` : ''}${f.after ? `<p>${f.after}</p>` : ''}${f.pick != null ? '<p class="lbkey">The numbers are Stockfish after each line (plus: White is better).</p>' : ''}
+      ${f.list ? `<div class="lbl">${f.list.map(([s, t, g], k) => `<div class="${f.pick === k ? 'on' : ''}"><b>${k + 1}. ${h(s)}</b>${g ? `<em>${g}</em>` : ''}<small>${t}</small></div>`).join('')}</div>` : ''}${f.gm ? f.gm.map(([n, t, y]) => `<button class="stbtn" data-go="study/lab/${n}">🧪 ${h(t)}, ${y}</button>`).join('') : ''}${f.after ? `<p>${f.after}</p>` : ''}${f.pick != null ? '<p class="lbkey">The numbers are Stockfish after each line (plus: White is better).</p>' : ''}
       ${f.calc && f.cp != null ? `<p><b>Stockfish:</b> ${Math.abs(f.cp) >= 9000 ? words(f.cp) : `${f.cp > 0 ? '+' : f.cp < 0 ? '−' : ''}${(Math.abs(f.cp) / 100).toFixed(1)}`} <span class="lbkey">(plus: White is better)</span></p>` : ''}${f.rule ? `<p class="lbrule"><b>Rule for your games:</b> ${f.rule}</p>` : ''}
       ${asks(f) ? '<p><b>What would you play?</b> Make your move on the board, or look at the candidates.</p>' : ''}${f.ask && said ? `<p class="lbrule" role="status">${said}</p>` : ''}
       ${keys.length ? `<p class="lbkey">${keys.map(k => WORD[k]).join(' · ')}</p>` : ''}`;
@@ -130,11 +136,11 @@
   function html() {
     const f = F[i], flip = L.hero === 'b', live = asks(f), done = S.ok[id] || [], miss = S.no[id] || [], n = new Set(done.concat(miss)).size;
     const b = (v, t, x = '') => `<button class="btn ghost" data-lab="${v}" ${x}>${t}</button>`;
-    return `<div class="stack an"><div class="phead"><button class="btn ghost" data-go="study/game/${id}" aria-label="Back to the game">←</button><h2>🧪 ${h(L.title)}</h2></div>
+    return `<div class="stack an"><div class="phead"><button class="btn ghost" data-go="${L.op ? `study/lab/open/${L.op}` : `study/game/${id}`}" aria-label="Back">←</button><h2>🧪 ${h(L.title)}</h2></div>
       <div class="anleft"><div>${boardHTML(f.fen, { above: window.EvalStrip ? EvalStrip.bar('lab' + id, f.cp) : '', inside: overlay(f.ar, f.m, flip), flip, noswitch: true, tap: live, sel: live ? sel : null, from: f.last && f.last.slice(0, 2), to: f.last && f.last.slice(2, 4), label: f.calc ? 'Calculation, not played' : '' })}</div>
         <div class="annav lbnav">${b('pm', '⏮', `aria-label="Previous move" ${i ? '' : 'disabled'}`)}${b('back', '◀', `aria-label="Back" ${i ? '' : 'disabled'}`)}<button class="btn main" data-lab="next" ${i < F.length - 1 ? '' : 'disabled'}>${live ? 'Show me ▶' : 'Next ▶'}</button>${b('nm', '⏭', `aria-label="Next move" ${i < F.length - 1 ? '' : 'disabled'}`)}</div></div>
       <div class="anright"><section class="card lbp" aria-live="polite">${panel(f)}</section>
-        <section class="card"><div class="stchips"><button data-lab="auto" class="${auto ? 'on' : ''}">${auto ? '⏸ Stop' : '▶ Auto play'}</button><button data-lab="me" class="${S.me ? 'on' : ''}">🎯 I choose first: ${S.me ? 'on' : 'off'}</button></div>${n ? `<p class="muted">You found his move ${done.length} of ${n} times.</p>` : ''}
+        <section class="card"><div class="stchips"><button data-lab="auto" class="${auto ? 'on' : ''}">${auto ? '⏸ Stop' : '▶ Auto play'}</button><button data-lab="me" class="${S.me ? 'on' : ''}">🎯 I choose first: ${S.me ? 'on' : 'off'}</button></div>${n ? `<p class="muted">You found ${L.op ? 'the move' : 'his move'} ${done.length} of ${n} times.</p>` : ''}
         <div class="stmoves">${L.names.map((s, p) => `${p % 2 ? '' : `<i>${p / 2 + 1}.</i>`}<button data-lab="ply" data-p="${p}" class="${f.ply === p ? 'on' : ''}">${h(s)}</button>`).join('')}</div>
         <small class="muted">${L.note}</small></section></div></div>`;
   }
@@ -151,8 +157,8 @@
     const f = F[i], p = f.ply, m = L.moves[p], c = new Chess(f.fen), mv = c.move({ from, to, promotion: 'q' }); if (!mv) return false;
     const good = mv.san === L.names[p], x = m.c.find(y => y.s === mv.san), key = good ? 'ok' : 'no', other = good ? 'no' : 'ok'; sel = null;
     if (!(S.ok[id] || []).concat(S.no[id] || []).includes(p)) S[key][id] = (S[key][id] || []).concat(p); save();
-    if (good) said = `<b>${h(mv.san)}: his move too.</b> Now see if your reasons were the same.`;
-    else if (x) said = `<b>${h(mv.san)}</b> is one of the candidates. ${x.t} He played something else. Go on and compare the calculations.`;
+    if (good) said = `<b>${h(mv.san)}: ${L.op ? 'right, the move of this opening' : 'his move too'}.</b> Now see if your reasons were the same.`;
+    else if (x) said = `<b>${h(mv.san)}</b> is one of the candidates. ${x.t} ${L.op ? 'This opening plays another move.' : 'He played something else.'} Go on and compare the calculations.`;
     else {
       said = `<b>${h(mv.san)}</b>: Stockfish is looking…`; paint(); const at = i;
       let t; try { const v = await Study.value(c.fen()), lost = (L.ev[p] - v) * (L.hero === 'w' ? 1 : -1); t = `${words(v)} after it; before it: ${words(L.ev[p])}. ${lost < 40 ? 'A good move as well.' : lost < 120 ? 'It gives away a part of the advantage.' : 'It is a mistake. Look for his best answer.'}`; } catch (e) { t = 'It is not one of the main candidates.'; }
@@ -183,12 +189,29 @@
       if (j.r[p]) m.r = say([j.r[p]], i);
       if (j.cl[p]) { m.see = say(j.see[p], i); m.d = all(j.d[p], i); m.c = j.cl[p].split(' ').map((l, k) => { const u = ucis(l), x = new Chess(fen).move(mk(u[0])); return { s: x.san, t: all(j.ci[p][k], i + k), u, v: all(j.cv[p][k], i), e: j.ce[p][k] }; }); }
       c.move(san);
+      if (j.w && j.w[p]) { const [t, l, e, v] = j.w[p], u = ucis(l); m.w = { s: new Chess(fen).move(mk(u[0])).san, t: all(t, i), u, e, v: all(v, i) }; }
+      if (j.b && j.b[p]) m.b = j.b[p].map(([l, e, pc, v, gift]) => { const u = ucis(l), x = new Chess(c.fen()), s = x.move(mk(u[0])).san; return { s, a: x.move(mk(u[1])).san, u, e, pc, v, gift }; });
       if (j.t[p]) { const [k, pass, l, b] = j.t[p]; m.t = { h: say([k, b], i), fen: pass ? turn(c.fen(), fen.split(' ')[1]) : fen, u: ucis(l), e: null, n: '', back: !pass }; }
       return m;
     });
     const nm = s => (/,/.test(s) ? s.split(',')[0] : s);
     return { hero, title: `${nm(g.white)} – ${nm(g.black)}${g.year ? ', ' + g.year : ''}`, names: g.sans, ev: j.ev, moves, note: 'Nobody can read a grandmaster\'s head. A program worked out these plans and reasons from the board, and every line comes from Stockfish.',
-      chapters: j.ch.map(([at, f, hd, t, m, a]) => ({ at, f: ['Opening', 'Middlegame', 'Endgame'][f], h: hd, t: t.map((x, k) => say(x, k)), m: marks(m), ar: ars(a) })) };
+      chapters: j.ch.map(([at, f, hd, t, m, a]) => ({ at, f: ['Opening', 'Middlegame', 'Endgame'][f], h: hd, t: t.map((x, k) => (typeof x === 'string' ? x : say(x, k))), m: marks(m), ar: ars(a) })), ...(j.go ? { go: { u: ucis(j.go[0]), e: j.go[1] }, gm: j.gm } : {}) };
+  }
+  const OPEN = /^o([OSG]\d\d)-(\w+)$/; let OL = null;
+  const openList = () => OL || fetch('learn/lab/index.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { OL = j; return j; });
+  async function openLab(want) {
+    const [, op, l] = OPEN.exec(want), url = `learn/lab/${op}.gz`; packs[url] = packs[url] || pack(url).catch(e => { delete packs[url]; throw e; });
+    const [d] = await Promise.all([packs[url], T || fetch('study/labs/phrases.json').then(x => x.json()).then(x => { T = x; })]), x = d.lines.find(y => y[0] === l); if (!x) throw new Error('no line');
+    return { ...unpack(d.labs[l], { sans: x[3].split(' '), white: '', black: '' }), op, title: `${d.t}: ${x[1]}`, note: 'The moves are those of the course. A program worked out the reasons from the board, the lines come from Stockfish, and the answers are the same as in your Opening Repertoire.' };
+  }
+  const KINDS = [['main', 'The main line'], ['var', 'Variations'], ['reply', 'If somebody leaves the line']], GROUPS = [['O', 'Openings'], ['S', 'Systems'], ['G', 'Gambits']];
+  async function listView(el, op) {
+    el.innerHTML = '<p class="muted">Opening the lab…</p>'; let all; try { all = await openList(); } catch (e) { el.innerHTML = '<p class="muted">The Opening Lab needs the internet once. Try again later.</p>'; return; }
+    if (!on()) return; const head = (t, back) => `<div class="phead"><button class="btn ghost" data-go="${back}" aria-label="Back">←</button><h2>🧪 ${h(t)}</h2></div>`, one = all.find(x => x[0] === op);
+    const mark = k => (S.at[k] ? '<em>▶</em>' : '<em>›</em>');
+    el.innerHTML = one ? `<div class="stack">${head(one[1], 'study/lab/open')}<p class="muted">You have ${one[2] === 'w' ? 'White' : 'Black'}. Start with the main line, then take one variation at a time.</p>${KINDS.map(([k, t]) => { const L2 = one[3].filter(l => l[2] === k); return L2.length ? `<section class="card"><h3>${t}</h3>${L2.map(l => `<button class="strow" data-go="study/lab/o${op}-${l[0]}"><span><b>${h(l[1])}</b></span>${mark(`o${op}-${l[0]}`)}</button>`).join('')}</section>` : ''; }).join('')}<button class="stbtn" data-go="learn/repertoire/${op}">Opening Repertoire: train the answers</button></div>`
+      : `<div class="stack">${head('Opening Lab', 'study')}<p class="muted">Play an opening from the chair of the player: look, choose, calculate, compare. See what punishes the tempting moves and what to do when the other side plays something else.</p>${GROUPS.map(([g, t]) => { const L2 = all.filter(x => x[0][0] === g); return L2.length ? `<section class="card"><h3>${t}</h3>${L2.map(x => `<button class="strow" data-go="study/lab/open/${x[0]}"><span><b>${h(x[1])}</b><small>${x[2] === 'w' ? 'White' : 'Black'} · ${x[3].length} ${x[3].length === 1 ? 'line' : 'lines'}</small></span><em>›</em></button>`).join('')}</section>` : ''; }).join('')}</div>`;
   }
   async function pack(url) {
     const site = 'https://khanfarazhusain.github.io/chess-courses/app/';         // the PC app and a fresh copy: what is not here comes from the site
@@ -199,6 +222,7 @@
     return JSON.parse(z[0] === 0x1f && z[1] === 0x8b ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(b));
   }
   async function fetchLab(want) {
+    if (OPEN.test(want)) return openLab(want);
     if (ids.includes(+want)) { const x = await fetch(`study/labs/${want}.json`); if (!x.ok) throw new Error(x.status); return x.json(); }
     const n = /^r/.test(want) ? window.Recent && Recent.lab(want) : /^\d+$/.test(want) && `study/labs/all/${Math.floor(want / 50)}.gz`; if (!n) throw new Error('no lab');
     packs[n] = packs[n] || pack(n).catch(e => { delete packs[n]; throw e; });
@@ -207,6 +231,7 @@
   }
   function view(el, r) {
     main = el; const want = r[0];
+    if (want === 'open') { L = null; id = ''; auto = false; return listView(el, r[1]); }
     if (L && id === want) return paint();
     L = null; id = want; auto = false; el.innerHTML = '<p class="muted">Opening the lab…</p>';
     index.then(() => fetchLab(want)).then(j => { if (id !== want) return; L = j; build(); i = Math.min(S.at[id] || 0, F.length - 1); paint(); })
@@ -224,5 +249,5 @@
   }
   document.addEventListener('keydown', e => { if (!on() || !L || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') go2(i + 1); else if (e.key === 'ArrowLeft') go2(i - 1); });
   window.addEventListener('hashchange', () => { if (!on()) { auto = false; clearTimeout(timer); } });
-  window.GameLab = { view, click, has: x => /^\d+$/.test(x) || !!(window.Recent && Recent.lab(x)), row: () => (ids.length ? `<button class="strow big" data-go="study/lab/${ids[0]}"><span><b>🧪 Game Lab</b><small>Sit in the grandmaster\'s chair. Start with this sample, or open any library game and tap Game Lab</small></span><em>›</em></button>` : ''), onReady: f => { ready = f; if (ids.length) f(); } };
+  window.GameLab = { view, click, openings: () => openList().catch(() => {}), hasOpening: x => { const [o, l] = x.split('-'), e = OL && OL.find(y => y[0] === o); return !!e && (!l || e[3].some(y => y[0] === l)); }, has: x => /^\d+$/.test(x) || !!(window.Recent && Recent.lab(x)), row: () => (ids.length ? `<button class="strow big" data-go="study/lab/${ids[0]}"><span><b>🧪 Game Lab</b><small>Sit in the grandmaster\'s chair. Start with this sample, or open any library game and tap Game Lab</small></span><em>›</em></button><button class="strow big" data-go="study/lab/open"><span><b>🧪 Opening Lab</b><small>Openings, systems and gambits, every move explained</small></span><em>›</em></button>` : ''), onReady: f => { ready = f; if (ids.length) f(); } };
 })();

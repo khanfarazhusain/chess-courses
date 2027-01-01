@@ -1,0 +1,45 @@
+name: Opening Lab, all openings
+# Explains every line of the 87 openings (app/tools/study/gamelab/openlab.py) and saves app/learn/lab/ in the branch the run was started on.
+# Starts when app/tools/study/gamelab/openlab-run.txt changes on the working branch, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-2kbh76]
+    paths: ['app/tools/study/gamelab/openlab-run.txt']
+permissions:
+  contents: write
+jobs:
+  labs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - run: |
+          curl -sSL --retry 4 -o /tmp/sf.tar https://github.com/official-stockfish/Stockfish/releases/download/sf_18/stockfish-ubuntu-x86-64-avx2.tar
+          tar xf /tmp/sf.tar -C /tmp; rm -rf app/learn/lab; mkdir -p app/learn/lab
+          python app/tools/study/gamelab/openlab.py --engine /tmp/stockfish/stockfish-ubuntu-x86-64-avx2 --part ${{ matrix.part }}/18 | tee app/learn/lab/log-${{ matrix.part }}.txt
+          rm app/learn/lab/index.json
+      - uses: actions/upload-artifact@v4
+        with: { name: 'open-${{ matrix.part }}', path: app/learn/lab, compression-level: 0 }
+  save:
+    needs: labs
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'open-*', path: lab, merge-multiple: true }
+      - run: |
+          G=app/tools/study/gamelab; rm -rf app/learn/lab; mkdir -p app/learn/lab; cat lab/log-*.txt > $G/openlab-report.txt; cp lab/*.gz app/learn/lab/; python $G/openlab.py --index
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A app/learn/lab $G/openlab-report.txt; git commit -qm 'Opening Lab: all lines [skip ci]'; git pull -q --rebase; git push
