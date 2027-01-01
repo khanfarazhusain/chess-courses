@@ -103,5 +103,70 @@
    "g5 then belongs to him for the whole game."
   ]
  ],
- "end": "Without queens you are fine or better: c3, c2 and a2 are weak."
+ "end": "Without queens you are fine or better: c3, c2 and a2 are weak.",
+ "game": {
+  "auto": 1,
+  "t": "Fodor, Tamas Jr. plays your side",
+  "who": [
+   "Smith, Olivia",
+   "Fodor, Tamas Jr.",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/2024-london-chess-classic--masters/round-2/epfLarfT/2iXPwxgq",
+  "ev": "2024 London Chess Classic | Masters",
+  "m": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Bb4 e5 h6 Bd2 Bxc3 bxc3 Ne4 Qg4 g6 Bd3 Nxd2 Kxd2 c5 Nf3 c4 Be2 Nc6 Rhb1 Qe7 a4 b6 h4 Bd7 Qf4 O-O-O a5 Nxa5 Ke1 Nc6 Qc1 Kc7 g3 Rb8 Rb5 Rb7 Rb2 a5 Kf1 h5 Ng5 Rhb8 Qf4 Be8 Bxc4 dxc4 Ne4 Rd8 Rab1 Rbb8 Nd2 Nxd4 cxd4 c3 d5 Rxd5",
+  "intro": "Fodor, Tamas Jr. (2518) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    19,
+    "The king took on d2. What do you play?",
+    "...c5. Fights for the centre from the side and attacks the pawn on d4. The engine goes on 10...c5 11. h4 c4 12. Be2 Nc6.",
+    [
+     "Qe7",
+     "h5",
+     "b6"
+    ]
+   ],
+   [
+    31,
+    "The queen went to f4. What do you play?",
+    "...O-O-O. Castles: the king is safer and the rook joins the game. The engine goes on 16...O-O-O 17. Nh2 Rdf8 18. Qf6 Qxf6.",
+    [
+     "Kd8"
+    ]
+   ],
+   [
+    35,
+    "The king went to e1. What do you play?",
+    "...Nc6. Brings the knight to c6 and attacks the pawn on e5. The engine goes on 18...Nc6 19. Nh2 Rdf8 20. Qg3 f5.",
+    []
+   ],
+   [
+    43,
+    "The rook went to b2. What do you play?",
+    "...a5. Moves the pawn to a5 and takes space on the queen's side. The engine goes on 22...a5 23. Qe3 Na7 24. Nh2 h5.",
+    [
+     "b5",
+     "f6",
+     "f5"
+    ]
+   ],
+   [
+    53,
+    "The knight went to e4. What do you play?",
+    "...Rd8. Brings the rook to d8 and attacks the pawn on d4. The engine goes on 27...Rd8 28. Nd2 b5 29. Rab1 Rdb8.",
+    [
+     "b5"
+    ]
+   ],
+   [
+    59,
+    "The pawn took on d4. What do you play?",
+    "...c3. Supports the centre square d5 and attacks the rook on b2. Everything else is much weaker. The engine goes on 30...c3 31. Rb3 cxd2 32. c4 d1=R+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nc6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

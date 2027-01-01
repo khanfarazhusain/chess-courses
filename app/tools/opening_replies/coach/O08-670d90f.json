@@ -98,5 +98,58 @@
    "Then ...Bxc3 and ...dxe4 win a pawn for him."
   ]
  ],
- "end": "Equal. His pawns on c6 and d5 are easy to attack if you trade all minor pieces except a knight."
+ "end": "Equal. His pawns on c6 and d5 are easy to attack if you trade all minor pieces except a knight.",
+ "game": {
+  "auto": 1,
+  "t": "Paravyan, David plays your side",
+  "who": [
+   "Paravyan, David",
+   "Caruana, Fabiano",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/chesscom-rapid-chess-championship-2022--week-5/round-3-swiss/E0oVaSST/uwfEojUx",
+  "ev": "Chess.com Rapid Chess Championship 2022 | Week 5",
+  "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 O-O O-O cxd5 Bg5 c6 Qf3 Bd6 Rae1 h6 Bxf6 Qxf6 Qxf6 gxf6 Nd1 Rb8 b3 Be6 Ne3 h5 Nf5 Bc5 h3 Kh8 Re2 Rg8 Rfe1 Rg5 Rxe6 fxe6 Rxe6 Rbg8 Nh4 Re5 Rxf6 Re1+ Kh2 Rf8 Ng6+ Kg7 Nxf8 Bxf8 Rxc6 h4 g3 Be7 Kg2 a5 a4 Re5 Kf3 Re1 Kg4 Rg1 Kf4 Rg2 Kf3 Rh2 Bf1",
+  "intro": "Paravyan, David (2784) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    24,
+    "The pawn went to h6. Your bishop on g5 is attacked. What do you play?",
+    "Bxf6. Takes the knight on f6 and attacks the queen on d8.",
+    []
+   ],
+   [
+    30,
+    "The rook went to b8. What do you play?",
+    "b3. Moves the pawn to b3.",
+    []
+   ],
+   [
+    42,
+    "The rook went to g5. What do you play?",
+    "Rxe6. Takes the bishop on e6 and attacks the pawn on f6. The engine goes on 22. Rxe6 fxe6 23. Rxe6 Rbg8 24. Nh4.",
+    []
+   ],
+   [
+    46,
+    "The rook went to g8. What do you play?",
+    "Nh4. Brings the knight to h4 and guards g2. The engine goes on 24. Nh4 Re5 25. Rxf6 Re1+ 26. Kh2.",
+    []
+   ],
+   [
+    52,
+    "The rook went to f8. Your rook on f6 is attacked. What do you play?",
+    "Ng6+. Brings the knight to g6, gives check and attacks the rook on f8. Everything else is much weaker.",
+    []
+   ],
+   [
+    72,
+    "The rook went to h2. What do you play?",
+    "Bf1. Brings the bishop to f1 and protects the pawn on h3. The engine goes on 37. Bf1 Bf6 38. gxh4 Bxh4 39. Bg2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with exd5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

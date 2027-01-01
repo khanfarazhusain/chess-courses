@@ -103,5 +103,64 @@
    "One pawn is enough. Develop."
   ]
  ],
- "end": "Good for you: an extra pawn and a passed or strong d-pawn."
+ "end": "Good for you: an extra pawn and a passed or strong d-pawn.",
+ "game": {
+  "auto": 1,
+  "t": "Hidalgo Diaz, Daniel plays your side",
+  "who": [
+   "Gonzalez Arroyo, Lenin",
+   "Hidalgo Diaz, Daniel",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/lxxi-campeonato-abierto-mexicano-queretaro-2026--internacional/round-4/tdXS2gDN/jNEmDHS5",
+  "ev": "LXXI Campeonato Abierto Mexicano \\\"Querétaro 2026\\\"  | Internacional",
+  "m": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7 Bd3 cxd4 cxd4 Qb6 O-O Nxd4 Nxd4 Qxd4 Nc3 a6 Qe2 Ne7 Rd1 Nc6 Bxa6 Qxe5 Bxb7 Qxe2 Nxe2 Rb8 Bxc6 Bxc6 Bf4 Ra8 Rdc1 Bd7 Be3 Bd6 Bc5 Ke7 b4 Bxc5 Rxc5 Rhb8 Nc3 Kd6 Rd1 Rxb4 Nxd5 Rd4 Rxd4 Kxc5",
+  "intro": "Hidalgo Diaz, Daniel (2362) wins with this line. The game follows it for 12 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    27,
+    "The bishop took on b7. Your rook on a8 is attacked. What do you play?",
+    "...Qxe2. Takes the queen on e2. Everything else is much weaker. The engine goes on 14...Qxe2 15. Nxe2 Rb8 16. Bxc6 Bxc6.",
+    []
+   ],
+   [
+    33,
+    "The bishop went to f4. Your rook on b8 is attacked. What do you play?",
+    "...Ra8. Moves the rook away from the attack, to a8, against the pawn on the a-file. The engine goes on 17...Ra8 18. Rdc1 Bd7 19. a4 f6.",
+    [
+     "Rxb2",
+     "Rb4",
+     "Rb6"
+    ]
+   ],
+   [
+    39,
+    "The bishop went to c5. Your bishop on d6 is attacked. What do you play?",
+    "...Ke7. Brings the king to e7 and protects the bishop on d6. The engine goes on 20...Ke7 21. Bxd6+ Kxd6 22. Rd1 Rhc8.",
+    [
+     "Bxc5"
+    ]
+   ],
+   [
+    43,
+    "The rook took on c5. What do you play?",
+    "...Rhb8. Brings the rook to b8 and attacks the pawn on b4. The engine goes on 22...Rhb8 23. Nc3 d4 24. Ne4 Rxb4.",
+    []
+   ],
+   [
+    47,
+    "The rook went to d1. What do you play?",
+    "...Rxb4. Takes the pawn on b4.",
+    []
+   ],
+   [
+    51,
+    "The rook took on d4. What do you play?",
+    "...Kxc5. Takes the rook on c5 and attacks the rook on d4. Everything else is much weaker. The engine goes on 26...Kxc5 27. Nc7 Kxd4 28. Nxa8 Kc5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Qxe5 after Bxa6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

@@ -1,0 +1,169 @@
+{
+ "pos": {
+  "t": "Scheveningen: the small centre holds",
+  "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 Be7 O-O O-O f4 Nc6 Be3 a6 a4 Qc7 Kh1 Re8 Bf3",
+  "marks": [
+   "e5",
+   "d4",
+   "b8",
+   "b5",
+   "e8"
+  ],
+  "p": [
+   "Pawns on d6 and e6 keep his pieces out. He has f4 and wants g4 or e5.",
+   "Trade on d4 and play ...e5: that is the clean solution.",
+   "Almost equal."
+  ]
+ },
+ "you": [
+  [
+   "...Nxd4",
+   "Trade the strong knight."
+  ],
+  [
+   "...e5",
+   "After it, at d4 and f4."
+  ],
+  [
+   "...Be6",
+   "Then at d5 and a2."
+  ],
+  [
+   "...Rb8 and ...b5",
+   "The other way."
+  ],
+  [
+   "...Bf8",
+   "Helps the rook on e8."
+  ],
+  [
+   "...Na5-c4",
+   "At b2 and e3."
+  ]
+ ],
+ "them": [
+  [
+   "g4 and g5",
+   "...Nd7 and ...b5. Your rook on e8 waits for e6xf5."
+  ],
+  [
+   "e5",
+   "...dxe5 and ...Nd7. Count d5 and e5."
+  ],
+  [
+   "Qd2 and Nb3, a5",
+   "He squeezes. ...e5 or ...Na5."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "After the trade on d4.",
+   "Not when d5 is his and f5 comes with time."
+  ],
+  [
+   "...d5",
+   "When he has spent moves on g4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e8",
+   "Behind e5 and against f4-f5."
+  ],
+  [
+   "Queen on c7",
+   "e5 and c-file."
+  ],
+  [
+   "Knight on f6, or d7 after g5",
+   "At e5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "It waits. ...e5 or ...b5 opens its road."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on d4",
+   "Half of his attack."
+  ],
+  [
+   "bad",
+   "Your dark bishop",
+   "d6 and the king."
+  ]
+ ],
+ "slips": [
+  [
+   "Slow moves with the h-pawn",
+   "He uses it to open files."
+  ],
+  [
+   "Leaving e4-e5 uncounted",
+   "It is his main tactic."
+  ]
+ ],
+ "end": "Good for you with a good e5 square.",
+ "game": {
+  "auto": 1,
+  "t": "Pena Gomez, Manuel plays your side",
+  "who": [
+   "Perpinya Rofes, Lluis Maria",
+   "Pena Gomez, Manuel",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/sant-marti-open/round-3/ckSVV2vk/kGSFG4Ws",
+  "ev": "Sant Marti Open",
+  "m": "e4 c5 Nc3 Nc6 Nge2 e6 d4 cxd4 Nxd4 Qc7 Be2 a6 O-O Nf6 Kh1 Be7 f4 d6 Be3 O-O a4 Re8 Bd3 Nb4 Qf3 e5 fxe5 dxe5 Nf5 Bxf5 Qxf5 Rad8 Bg5 Qd7 Qf3 Qg4 Bxf6 Qxf3 Rxf3 Bxf6 Raf1 Rd4 g4 h6 Ne2 Rd6 Ng3 Nxd3 cxd3 Red8 Rd1 Rb6 Nf5 Rd7 Rf2 Rb4 Nxh6+ gxh6 Rxf6 Rxe4 Rxh6 Rxa4 Rh5 e4 Re1 exd3 Re8+ Kg7 Rg5+ Kf6 Rf5+ Kg6 Rg8+ Kh7",
+  "intro": "Pena Gomez, Manuel (2492) wins with this line. The game follows it for 11 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    25,
+    "The queen went to f3. What do you play?",
+    "...e5. Puts a pawn in the centre on e5 and attacks the knight on d4. The engine goes on 13...e5 14. Nde2 Bg4 15. Qf2 Rac8.",
+    [
+     "b6"
+    ]
+   ],
+   [
+    31,
+    "The queen took on f5. What do you play?",
+    "...Rad8. Brings the rook to d8, on the open file.",
+    [
+     "Qd7"
+    ]
+   ],
+   [
+    37,
+    "The bishop took on f6. Your queen on g4 is attacked. What do you play?",
+    "...Qxf3. Takes the queen on f3, pins the pawn on g2 and attacks the bishop on f6. Everything else is much weaker.",
+    []
+   ],
+   [
+    61,
+    "The rook took on h6. Your rook on e4 is attacked. What do you play?",
+    "...Rxa4. Takes the pawn on a4 and attacks the pawn on g4. The engine goes on 31...Rxa4 32. g5 Rb4 33. g6 Kg7.",
+    [
+     "Rxg4"
+    ]
+   ],
+   [
+    65,
+    "The rook went to e1. What do you play?",
+    "...exd3. Takes the pawn on d3. Everything else is much weaker. The engine goes on 33...exd3 34. Rg5+ Kf8 35. Kg2 Rb4.",
+    []
+   ],
+   [
+    69,
+    "You are in check. What is the best answer?",
+    "...Kf6. Moves the king away from the attack, to f6 and attacks the rook on g5. Everything else is much weaker. The engine goes on 35...Kf6 36. h4 Rf4 37. Re1 d2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nxd4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

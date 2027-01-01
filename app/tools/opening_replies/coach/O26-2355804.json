@@ -103,5 +103,64 @@
    "He trades it and attacks d4 with ...Ng4."
   ]
  ],
- "end": "Equal. The f-pawns need the king near them."
+ "end": "Equal. The f-pawns need the king near them.",
+ "game": {
+  "auto": 1,
+  "t": "Spasic, Petar plays your side",
+  "who": [
+   "Spasic, Petar",
+   "Kovacevic, Sinisa",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/serbian-super-league-2026-open/round-3/XRi23cAe/OpwsJsZX",
+  "ev": "Serbian Super League 2026 | Open",
+  "m": "d4 d5 Nf3 Nf6 c4 e6 g3 c6 Bg2 Bd6 O-O Nbd7 Nbd2 O-O Qc2 Qe7 Re1 e5 cxd5 cxd5 e4 dxe4 Nxe4 Nxe4 Qxe4 Re8 Qc2 Qf8 Ng5 g6 Bd5 Re7 dxe5 Nxe5 Bf4 Kg7 Nxf7 Nf3+ Bxf3 Bxf4 Bd5 Rxf7 Bxf7 Qxf7 gxf4 Be6 Qe4 Bxa2 Rxa2",
+  "intro": "Spasic, Petar (2372) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    12,
+    "The knight went to d7. What do you play?",
+    "Nbd2. Develops the knight to d2 and protects the pawn on c4. The engine goes on 7. Nbd2 O-O 8. Re1 e5 9. cxd5.",
+    [
+     "Qc2",
+     "Nc3"
+    ]
+   ],
+   [
+    16,
+    "The queen went to e7. What do you play?",
+    "Re1. Brings the rook to e1, on the file of his queen. The engine goes on 9. Re1 e5 10. cxd5 cxd5 11. e4.",
+    []
+   ],
+   [
+    20,
+    "The pawn took on d5. What do you play?",
+    "e4. Puts a pawn in the centre on e4 and attacks the pawn on d5. The engine goes on 11. e4 Nxe4 12. Nxe4 dxe4 13. Qxe4.",
+    []
+   ],
+   [
+    28,
+    "The queen went to f8. What do you play?",
+    "Ng5. Brings the knight to g5. It looks at e4. The engine goes on 15. Ng5 g6 16. Bd2 Nf6 17. Qb3.",
+    []
+   ],
+   [
+    34,
+    "The knight took on e5. What do you play?",
+    "Bf4. Develops the bishop to f4. It looks at e5. The engine goes on 18. Bf4 Bf5 19. Qd2 Rae8 20. Rxe5.",
+    []
+   ],
+   [
+    44,
+    "The queen took on f7. What do you play?",
+    "gxf4. Takes the bishop on f4. The engine goes on 23. gxf4 Bg4 24. Rac1 Rf8 25. Qc7.",
+    [
+     "Qc3+",
+     "Qc5"
+    ]
+   ]
+  ],
+  "last": "Your plan on this page starts with Nbd2 or Nc3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

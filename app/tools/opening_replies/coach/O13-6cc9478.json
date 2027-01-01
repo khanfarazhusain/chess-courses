@@ -1,0 +1,179 @@
+{
+ "pos": {
+  "t": "Kan with c4: a Hedgehog",
+  "line": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Qe2 d6 c4 g6 Nc3 Bg7 Rd1 O-O",
+  "marks": [
+   "d6",
+   "b5",
+   "e5",
+   "c5",
+   "d5"
+  ],
+  "p": [
+   "He has pawns on c4 and e4, you have the wall ...a6, ...d6, ...e6 and a strong bishop on g7.",
+   "You wait and hit at the right moment with ...b5 or ...d5.",
+   "He has more space and a small plus."
+  ]
+ },
+ "you": [
+  [
+   "...Nbd7 or ...Nc6",
+   "d7 for c5 and e5, c6 for trades."
+  ],
+  [
+   "...b6 and ...Bb7",
+   "At e4."
+  ],
+  [
+   "...Re8 and ...Rac8",
+   "Rooks behind the breaks."
+  ],
+  [
+   "...Ne5",
+   "At c4 and d3."
+  ],
+  [
+   "...b5",
+   "The sting."
+  ],
+  [
+   "...Nc5",
+   "At d3 and e4."
+  ]
+ ],
+ "them": [
+  [
+   "Be3 and Rac1",
+   "He guards all. Do not hurry."
+  ],
+  [
+   "f4",
+   "e4 loses a guard. ...Nc5 and ...Bb7."
+  ],
+  [
+   "Nb3 and c5",
+   "He breaks. ...dxc5 and use d-file squares."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "When c4 has only one guard.",
+   "Not when a6 and b5 fall."
+  ],
+  [
+   "...d5",
+   "When his rooks stand badly on the d-file."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g7",
+   "The long diagonal, and it covers the king."
+  ],
+  [
+   "Knight on d7",
+   "To c5 and e5."
+  ],
+  [
+   "Queen on c7",
+   "c4."
+  ]
+ ],
+ "bad": [
+  "The pawn on d6",
+  "Two guards are needed on the half-open file."
+ ],
+ "trades": [
+  [
+   "good",
+   "A pair of knights",
+   "Your wall gets room."
+  ],
+  [
+   "bad",
+   "The g7 bishop",
+   "d6 and the king need it."
+  ]
+ ],
+ "slips": [
+  [
+   "Passive for ever",
+   "Choose your break and prepare it."
+  ],
+  [
+   "...e5 without need",
+   "d5 becomes his."
+  ]
+ ],
+ "end": "Even. c4 and e4 need pieces to guard them.",
+ "game": {
+  "auto": 1,
+  "t": "Zakarian, Dimitrios Levon plays your side",
+  "who": [
+   "Lee, Richard W Y",
+   "Zakarian, Dimitrios Levon",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/4ncl-2024-2025--division-2/round-8/8zZk5DB1/XsaCrK0Y",
+  "ev": "4NCL 2024 - 2025 | Division 2",
+  "m": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Qe2 d6 c4 g6 Nc3 Bg7 Rd1 O-O Nf3 b6 Bf4 Nh5 Bd2 Bb7 Rac1 Nd7 Be3 Rfe8 Nd4 Ne5 Na4 Nxd3 Qxd3 Nf6 f3 Nd7 b3 Rad8 Qd2 Qb8 Nc3 Nf6 Nde2 Bc6 Nd4 Ba8 Qf2 d5 exd5 exd5 cxd5 Nxd5 Nxd5 Rxd5 Nc2 Rh5 h3 Be5 Bxb6 Bg3 Qd4 Rd5 Qb4 Rb5",
+  "intro": "Zakarian, Dimitrios Levon (2068) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    19,
+    "The rook went to d1. What do you play?",
+    "...O-O. Castles: the king is safer and the rook joins the game. The engine goes on 10...O-O 11. Be3 Nbd7 12. Rac1 Ne5.",
+    [
+     "Nbd7",
+     "Bd7",
+     "Nc6"
+    ]
+   ],
+   [
+    25,
+    "The bishop went to d2. What do you play?",
+    "...Bb7. Develops the bishop to b7 and attacks the pawn on e4. The engine goes on 13...Bb7 14. Rac1 Nd7 15. b4 Rac8.",
+    [
+     "Nd7",
+     "Nf6",
+     "Re8"
+    ]
+   ],
+   [
+    37,
+    "The pawn went to f3. What do you play?",
+    "...Nd7. Brings the knight to d7. It looks at e5. The engine goes on 19...Nd7 20. Qd2 Rac8 21. b3 Qb8.",
+    [
+     "Rab8",
+     "Bf8",
+     "Reb8"
+    ]
+   ],
+   [
+    43,
+    "The knight went to c3. What do you play?",
+    "...Nf6. Brings the knight to f6 and attacks the pawn on e4. The engine goes on 22...Nf6 23. Nde2 d5 24. Bxb6 Rc8.",
+    [
+     "Ba8",
+     "Bf8",
+     "Rc8"
+    ]
+   ],
+   [
+    49,
+    "The queen went to f2. What do you play?",
+    "...d5. Puts a pawn in the centre on d5 and attacks the pawn on e4. The engine goes on 25...d5 26. exd5 exd5 27. Nde2 dxc4.",
+    []
+   ],
+   [
+    63,
+    "The queen went to d4. What do you play?",
+    "...Rd5. Brings the rook to d5 and attacks the queen on d4. Everything else is much weaker. The engine goes on 32...Rd5 33. Ne1 Rxd4 34. Bxd4 Qf4.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nbd7 or ...Nc6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

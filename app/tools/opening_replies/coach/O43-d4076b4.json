@@ -106,5 +106,58 @@
    "He has a free hand at your king."
   ]
  ],
- "end": "Good for you: d4 is a target and your king is near."
+ "end": "Good for you: d4 is a target and your king is near.",
+ "game": {
+  "auto": 1,
+  "t": "Goutham Krishna H plays your side",
+  "who": [
+   "Van Foreest, Jorden",
+   "Goutham Krishna H",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/fide-world-rapid--blitz-championships-2025--blitz-open-1-30/round-13/CZ7bYBmC/gydXIgIC",
+  "ev": "FIDE World Rapid & Blitz Championships 2025 | Blitz Open 1-30",
+  "m": "e4 b6 d4 Bb7 Bd3 e6 Nf3 d5 e5 c5 c3 Ne7 h4 Qd7 h5 Ba6 h6 gxh6 Bxh6 Bxd3 Qxd3 Bxh6 Rxh6 Nf5 Rh3 Nc6 Nbd2 O-O-O a3 Rdg8 g3 cxd4 cxd4 Rg4 Rc1 Kb7 Nb3 a6 Kf1 h5 a4 Nb4 Qc3 a5 Nbd2 Na2 Qc2 Nxc1 Qxc1 Nxd4 Nxd4 Rxd4 b3 Qc7 Qxc7+ Kxc7 Ke2 Rb4 f4 Kd7 Kd3 h4 Ke3 Rg8 gxh4 Rg4 h5 Rgxf4 Nf3 Rxf3+ Rxf3 Rxb3+ Kf4 Rxf3+ Kxf3 Ke7 h6 Kf8 Kg4 Kg8 Kg5 Kh7 Kf6 d4",
+  "intro": "Goutham Krishna H (2336) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    21,
+    "The queen took on d3. What do you play?",
+    "...Bxh6. Takes the bishop on h6. The engine goes on 11...Bxh6 12. Rxh6 Nbc6 13. Na3 cxd4.",
+    []
+   ],
+   [
+    39,
+    "The king went to f1. What do you play?",
+    "...h5. Moves the pawn to h5 and takes space on the king's side. The engine goes on 20...h5 21. Ke1 h4 22. Kd2 Qd8.",
+    []
+   ],
+   [
+    45,
+    "The knight went to d2. What do you play?",
+    "...Na2. Brings the knight to a2 and attacks the queen on c3. Everything else is much weaker. The engine goes on 23...Na2 24. Qa3 Nxc1 25. b4 axb4.",
+    []
+   ],
+   [
+    73,
+    "The king went to f4. Your rook on b3 is attacked. What do you play?",
+    "...Rxf3+. Takes the rook on f3 and gives check. Everything else is much weaker. The engine goes on 37...Rxf3+ 38. Kxf3 Ke7 39. Kg4 Kf8.",
+    []
+   ],
+   [
+    77,
+    "The pawn went to h6. What do you play?",
+    "...Kf8. Brings the king to f8. Everything else is much weaker. The engine goes on 39...Kf8 40. h7 Kg7 41. h8=R Kxh8.",
+    []
+   ],
+   [
+    83,
+    "The king went to f6. What do you play?",
+    "...d4. Puts a pawn in the centre on d4. The engine goes on 42...d4 43. Kxf7 d3 44. Kxe6 d2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nf5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

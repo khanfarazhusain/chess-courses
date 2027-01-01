@@ -106,5 +106,42 @@
    "Re1 pins all."
   ]
  ],
- "end": "Good for you: an exchange more."
+ "end": "Good for you: an exchange more.",
+ "game": {
+  "auto": 1,
+  "t": "GoodBestBetter plays your side",
+  "who": [
+   "drdelle",
+   "GoodBestBetter",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/XlgBL7FC",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "e4 e5 f4 d5 exd5 e4 d3 Nf6 dxe4 Nxe4 Qd3 Nf6 c4 Bc5 Nf3 O-O a3 Re8+ Be2 Ne4 Rf1 Bf5 b4 Ng3 Qb3",
+  "intro": "GoodBestBetter (1925) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    15,
+    "The knight went to f3. What do you play?",
+    "...O-O. Castles: the king is safer and the rook joins the game. The engine goes on 8...O-O 9. Nc3 Re8+ 10. Be2 Nbd7.",
+    []
+   ],
+   [
+    19,
+    "The bishop went to e2. What do you play?",
+    "...Ne4. Brings the knight to e4, closer to the king. The engine goes on 10...Ne4 11. b4 Bf5 12. Qb3 Nd7.",
+    [
+     "Ng4"
+    ]
+   ],
+   [
+    23,
+    "The pawn went to b4. Your bishop on c5 is attacked. What do you play?",
+    "...Ng3. Brings the knight to g3, pins the bishop on e2 and attacks the rook on f1. Everything else is much weaker. The engine goes on 12...Ng3 13. Qxf5 Rxe2+ 14. Kd1 Nxf5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nxh1. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

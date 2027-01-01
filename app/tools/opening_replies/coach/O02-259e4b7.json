@@ -107,5 +107,67 @@
    "With Re1 and Bxd5 White simply wins the pawn on e5 or d5. Prepare it."
   ]
  ],
- "end": "The endgame is equal. An open f-file after ...fxe6, or a knight on f4, gives you the better chances."
+ "end": "The endgame is equal. An open f-file after ...fxe6, or a knight on f4, gives you the better chances.",
+ "game": {
+  "auto": 1,
+  "t": "LevonAronian plays your side",
+  "who": [
+   "LyonBeast",
+   "LevonAronian",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/the-2020-speed-chess-championship-aronian-vs-vachier-lagrave/-/Xhqki9Qw/nnlV6kJH",
+  "ev": "The 2020 Speed Chess Championship - Aronian vs. Vachier-Lagrave",
+  "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 O-O d6 c3 O-O Re1 a5 Nbd2 Be6 Bb5 Qb8 Nf1 Qa7 Be3 Bxe3 Nxe3 a4 Qc2 Ne7 Bc4 Bxc4 dxc4 Qc5 b4 axb3 axb3 Qc6 Nd2 g6 g3 Kg7 Qd3 h5 h4 Ra6 b4 Rfa8 Nc2 Rxa1 Rxa1 Rxa1+ Nxa1 Qa4 Nc2 b6 Ne3 Ng4 Nxg4 Qd1+ Nf1 Qxd3",
+  "intro": "LevonAronian (3124) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    15,
+    "The knight went to d2. What do you play?",
+    "...Be6. Develops the bishop to e6. It looks at d5. The engine goes on 8...Be6 9. h3 Bxc4 10. Nxc4 h6.",
+    [
+     "Ng4",
+     "Bb6"
+    ]
+   ],
+   [
+    19,
+    "The knight went to f1. What do you play?",
+    "...Qa7. Brings the queen to a7. The engine goes on 10...Qa7 11. Qc2 a4 12. Bg5 Ng4.",
+    []
+   ],
+   [
+    31,
+    "The pawn went to b4. Your queen on c5 is attacked. What do you play?",
+    "...axb3. Takes the pawn on b3 and attacks the queen on c2.",
+    []
+   ],
+   [
+    39,
+    "The queen went to d3. What do you play?",
+    "...h5. Moves the pawn to h5 and takes space on the king's side. The engine goes on 20...h5 21. h3 b6 22. Rf1 Ra5.",
+    [
+     "b6",
+     "Rfe8",
+     "h6"
+    ]
+   ],
+   [
+    43,
+    "The pawn went to b4. What do you play?",
+    "...Rfa8. Brings the rook to a8, on the open file. The engine goes on 22...Rfa8 23. Rxa6 Qxa6 24. Nf3 Nc8.",
+    [
+     "Raa8"
+    ]
+   ],
+   [
+    57,
+    "The knight went to f1. Your queen on d1 is attacked. What do you play?",
+    "...Qxd3. Takes the queen on d3 and attacks the pawn on e4. Everything else is much weaker. The engine goes on 29...Qxd3 30. Nge3 Qxe4 31. Nd2 Qa8.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...h6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

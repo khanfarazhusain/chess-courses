@@ -103,5 +103,66 @@
    "e4 and your pieces are tight."
   ]
  ],
- "end": "Equal after the centre is traded. The knight on c6 is then a good piece."
+ "end": "Equal after the centre is traded. The knight on c6 is then a good piece.",
+ "game": {
+  "auto": 1,
+  "t": "Kanyamarala, Tarun plays your side",
+  "who": [
+   "Wadhwa, Ananya",
+   "Kanyamarala, Tarun",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/2026-mind-sports-olympiad-london-rapid-blitz-sat/round-9/ZAKxrnKM/5K3rlSFW",
+  "ev": "2026 Mind Sports Olympiad London Rapid - Blitz (Sat)",
+  "m": "d4 d5 c4 e6 Nf3 Nc6 e3 Nf6 Nc3 Bd6 Bd3 O-O O-O dxc4 Bxc4 a6 a3 h6 b4 e5 d5 Ne7 Bb2 Ng6 Qc2 Qe7 e4 Nh5 Rfe1 Nhf4 Bf1 Bg4 Nd2 Qg5 Kh1 Nh4 f3 Bh5 Rad1 Nfxg2 Re2 Ne3 Rf2 Nxc2",
+  "intro": "Kanyamarala, Tarun (2316) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    13,
+    "The other king castled. What do you play?",
+    "...dxc4. Takes the pawn on c4 and attacks the bishop on d3. The engine goes on 7...dxc4 8. Bxc4 e5 9. d5 Ne7.",
+    [
+     "Re8"
+    ]
+   ],
+   [
+    19,
+    "The pawn went to b4. What do you play?",
+    "...e5. Puts a pawn in the centre on e5 and attacks the pawn on d4. The engine goes on 10...e5 11. Bb2 Bg4 12. h3 exd4.",
+    []
+   ],
+   [
+    27,
+    "The pawn went to e4. What do you play?",
+    "...Nh5. Brings the knight to h5. The engine goes on 14...Nh5 15. Rfe1 b5 16. Bf1 f5.",
+    [
+     "Bg4",
+     "b5",
+     "Bd7"
+    ]
+   ],
+   [
+    33,
+    "The knight went to d2. What do you play?",
+    "...Qg5. Brings the queen to g5. The engine goes on 17...Qg5 18. f3 Nh3+ 19. Kh1 Nf2+.",
+    [
+     "a5"
+    ]
+   ],
+   [
+    37,
+    "The pawn went to f3. Your bishop on g4 is attacked. What do you play?",
+    "...Bh5. Moves the bishop away from the attack, to h5. The engine goes on 19...Bh5 20. g4 Bg6 21. Ne2 h5.",
+    []
+   ],
+   [
+    43,
+    "The rook went to f2. What do you play?",
+    "...Nxc2. Takes the queen on c2. Everything else is much weaker. The engine goes on 22...Nxc2 23. f4 exf4 24. Be2 Ne3.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...dxc4 and ...e5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

@@ -106,5 +106,58 @@
    "Count the guards before the knight leaves f3."
   ]
  ],
- "end": "Good for you: space. But the king's side attack is better."
+ "end": "Good for you: space. But the king's side attack is better.",
+ "game": {
+  "auto": 1,
+  "t": "Koch, Max plays your side",
+  "who": [
+   "Koch, Max",
+   "Schoeneich, Mika",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/93-pfalzischer-schachkongress-ht-ii/runde-1/L20fHlI7/pE4jaGJp",
+  "ev": "93. Pfälzischer Schachkongress - HT II",
+  "m": "e4 e6 d4 d5 Bd3 Nf6 e5 Nfd7 Nf3 c5 c3 Nc6 O-O Be7 Re1 O-O Nbd2 c4 Bb1 Re8 Nf1 f6 exf6 Bxf6 Ne3 b5 Ng4 e5 dxe5 Ndxe5 Ngxe5 Nxe5 Nxe5 Rxe5 Rxe5 Bxe5 Bxh7+ Kxh7 Qh5+ Kg8 Qxe5 a5 Be3 Ra6 Bd4 Qd7 Qg5 Qf7 Qd8+ Qf8 Qxd5+ Kh7 Re1 Rg6 Re4 Bf5 Rh4+ Rh6 Rxh6+ gxh6 Qb7+ Kg6 Qxb5 Qe7 h3 Qe1+ Kh2 Qe4 Qxc4 Qf4+ g3 Qe4 Qg8+ Kh5 g4+ Kh4 Bf6#",
+  "intro": "Koch, Max (1955) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    26,
+    "The pawn went to b5. What do you play?",
+    "Ng4. Brings the knight to g4. It looks at e5. The engine goes on 14. Ng4 a5 15. Bf4 Nf8 16. Re3.",
+    []
+   ],
+   [
+    38,
+    "The king took on h7. What do you play?",
+    "Qh5+. Brings the queen to h5, gives check and attacks the bishop on e5. Everything else is much weaker. The engine goes on 20. Qh5+ Kg8 21. Qxe5 Qd7 22. Be3.",
+    []
+   ],
+   [
+    50,
+    "The queen went to f8. Your queen on d8 is attacked. What do you play?",
+    "Qxd5+. Takes the pawn on d5, gives check and attacks the pawn on b5. The engine goes on 26. Qxd5+ Re6 27. Qxb5 Qf7 28. Qb8.",
+    []
+   ],
+   [
+    56,
+    "The bishop went to f5. Your rook on e4 is attacked. What do you play?",
+    "Rh4+. Moves the rook away from the attack, to h4 and gives check. The engine goes on 29. Rh4+ Rh6 30. Rf4 Rh5 31. h3.",
+    []
+   ],
+   [
+    68,
+    "The queen went to e4. What do you play?",
+    "Qxc4. Takes the pawn on c4. The engine goes on 35. Qxc4 Qa8 36. Qc7 Qg8 37. Qd6+.",
+    []
+   ],
+   [
+    72,
+    "The queen went to e4. What do you play?",
+    "Qg8+. Brings the queen to g8 and gives check. Everything else is much weaker. The engine goes on 37. Qg8+ Kh5 38. Qf7+ Bg6 39. g4+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with h4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

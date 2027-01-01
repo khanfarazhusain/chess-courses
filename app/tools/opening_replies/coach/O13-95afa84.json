@@ -1,0 +1,163 @@
+{
+ "pos": {
+  "t": "Kalashnikov: you traded the bad bishop",
+  "line": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6 c4 Be7 N1c3 a6 Na3 Be6 Be2 Bg5 Nc2 Bxc1 Rxc1 Nf6",
+  "marks": [
+   "g5",
+   "d6",
+   "f5",
+   "b6",
+   "c8"
+  ],
+  "p": [
+   "You got rid of your dark bishop, the bad one in this structure. d6 is your only weak point.",
+   "He holds d5 with c4 and e4.",
+   "He has a small plus."
+  ]
+ },
+ "you": [
+  [
+   "...O-O",
+   "First."
+  ],
+  [
+   "...Qb6",
+   "At b2 and f2, and d6 is free for a rook."
+  ],
+  [
+   "...Rad8 or ...Rc8",
+   "d8 for d6, c8 at c4."
+  ],
+  [
+   "...Nd4",
+   "Trade a guard of d5."
+  ],
+  [
+   "...b5",
+   "The break against c4."
+  ],
+  [
+   "...f5",
+   "The break against e4."
+  ]
+ ],
+ "them": [
+  [
+   "Qd2 and Rfd1",
+   "At d6. Cover it or give it for activity."
+  ],
+  [
+   "Nd5",
+   "Trade with ...Bxd5, and then your knight comes to d4 or e7."
+  ],
+  [
+   "Ne3",
+   "A second knight for d5."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "When c4 is attacked twice.",
+   "Not when a6 falls after it."
+  ],
+  [
+   "...f5",
+   "With the king on h8 or g8 and e6 covered."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on b6",
+   "Active dark squares."
+  ],
+  [
+   "Rook on c8",
+   "At c4."
+  ],
+  [
+   "Knight on d4",
+   "The post."
+  ]
+ ],
+ "bad": [
+  "The pawn on d6",
+  "Attack something, then he has no time to take it."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knights that go to d5",
+   "The hole gets smaller."
+  ],
+  [
+   "bad",
+   "Your knight for the e2 bishop",
+   "His knights are the strong pieces."
+  ]
+ ],
+ "slips": [
+  [
+   "...Qb8 or ...h6 slowly",
+   "He doubles on the d-file."
+  ],
+  [
+   "Forgetting d6",
+   "It hangs more often than you think."
+  ]
+ ],
+ "end": "A little his: d6. Keep rooks active.",
+ "game": {
+  "auto": 1,
+  "t": "Fawzy, Adham plays your side",
+  "who": [
+   "Lasya.G",
+   "Fawzy, Adham",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/1st-bangalore-international-grandmasters-open--group-a/round-9/X4FNcE9T/9dqyIesx",
+  "ev": "1st Bangalore International Grandmasters Open | Group A",
+  "m": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6 c4 Be7 N1c3 a6 Na3 Be6 Be2 Bg5 Nc2 h6 Bg4 Bxc4 Bxg5 hxg5 Ne3 Be6 Bxe6 fxe6 Nc4 Nd4 Ne2 b5 Nxd4 exd4 Nd2 Nf6 a4 g4 Qb3 Kf7 axb5 axb5 O-O Rh5 f4 Rxa1 Rxa1 Qc7 f5 d5 fxe6+ Kg6 e5 Qxe5 Qd3+ Ne4 Nf1 Rf5 Re1 Qxe6 Qxd4 Qf6 Qxf6+ Nxf6 Rd1 Re5 Nd2 Re3 Kf2 d4 Re1 Nd5 Rd1 Nf4 Kf1 Kf5 g3 Nd3 b3 Ke5 Ra1 Kd5 Rb1 Ne5 Kf2 Rc3 Ke2 Rc2 Kd1 Ra2 Rc1 Nf3 Rc2 Rxc2 Kxc2 Nxd2 Kxd2",
+  "intro": "Fawzy, Adham (2522) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    25,
+    "The knight went to e3. Your bishop on c4 is attacked. What do you play?",
+    "...Be6. Moves the bishop away from the attack, to e6. The engine goes on 13...Be6 14. Bxe6 fxe6 15. Nc4 Ke7.",
+    []
+   ],
+   [
+    49,
+    "The pawn went to f5. What do you play?",
+    "...d5. Puts a pawn in the centre on d5 and attacks the pawn on e4. The engine goes on 25...d5 26. fxe6+ Kg6 27. e5 Ne4.",
+    []
+   ],
+   [
+    77,
+    "The pawn went to g3. Your knight on f4 is attacked. What do you play?",
+    "...Nd3. Moves the knight away from the attack, to d3 and attacks the pawn on b2. The engine goes on 39...Nd3 40. Nb3 Ke4 41. Nd2+ Ke5.",
+    []
+   ],
+   [
+    87,
+    "The king went to e2. What do you play?",
+    "...Rc2. Brings the rook to c2 and pins the knight on d2. The engine goes on 44...Rc2 45. Kd1 Ra2 46. b4 Nc4.",
+    []
+   ],
+   [
+    91,
+    "The rook went to c1. What do you play?",
+    "...Nf3. Brings the knight to f3 and attacks the pawn on h2. The engine goes on 46...Nf3 47. Nxf3 gxf3 48. Ke1 Re2+.",
+    []
+   ],
+   [
+    95,
+    "The king took on c2. What do you play?",
+    "...Nxd2. Takes the knight on d2. Everything else is much weaker. The engine goes on 48...Nxd2 49. Kb2 Nf3 50. Kc2 Ke4.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...O-O. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

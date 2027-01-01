@@ -102,5 +102,58 @@
    "Ask whether you can meet it with c4."
   ]
  ],
- "end": "Even. With the pawn on e5 or f4 you have more space."
+ "end": "Even. With the pawn on e5 or f4 you have more space.",
+ "game": {
+  "auto": 1,
+  "t": "Firouzja, Alireza plays your side",
+  "who": [
+   "Firouzja, Alireza",
+   "Giri, Anish",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/total-chess-world-championship-tour-pilot-2026-finals/game-9-blitz/PMRWWn3S/mL3YRNym",
+  "ev": "Total Chess World Championship Tour Pilot 2026 | Finals",
+  "m": "Nf3 d5 b3 Nf6 Bb2 e6 e3 Be7 g4 O-O g5 Ne4 h4 c5 Nc3 Nxc3 dxc3 Nc6 Qd2 a6 c4 dxc4 Qc3 Qa5 Qxa5 Nxa5 bxc4 b5 cxb5 Bb7 Rh3 axb5 Bxb5 Rfb8 a4 Ba6 Ne5 Bxb5 axb5 Rxb5 Bc3 Ra7 Rf3 Bd8 Rf4 c4 Nxc4 Nc6 Rxa7 Nxa7 Nd6 Rb1+ Ke2 Nb5 Nxb5 Rxb5 Ra4 Rb8 Bd4 f6 f4 h5 c4 e5 fxe5 fxg5 hxg5 Bxg5 Ra7 Re8 c5 Re6 Kf3 Bh6 Ke4 h4 Kd5 Rg6 c6 h3 c7 h2 c8=Q+ Kh7 Qh3",
+  "intro": "Firouzja, Alireza (2797) wins with this line. The game follows it for 4 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    30,
+    "The bishop went to b7. Your knight on f3 is attacked. What do you play?",
+    "Rh3. Brings the rook to h3 and protects the knight on f3. The engine goes on 16. Rh3 axb5 17. Bxb5 Ba6 18. Bxa6.",
+    []
+   ],
+   [
+    34,
+    "The rook went to b8. What do you play?",
+    "a4. Moves the pawn to a4 and takes space on the queen's side. The engine goes on 18. a4 Be4 19. Be5 Rc8 20. Kd1.",
+    []
+   ],
+   [
+    48,
+    "The knight went to c6. What do you play?",
+    "Rxa7. Takes the rook on a7. Everything else is much weaker. The engine goes on 25. Rxa7 Nxa7 26. Nd6 Rb1+ 27. Kd2.",
+    []
+   ],
+   [
+    60,
+    "The pawn went to f6. What do you play?",
+    "f4. Fights for the centre from the side. The engine goes on 31. f4 Kf7 32. Kd3 Rc8 33. gxf6.",
+    []
+   ],
+   [
+    78,
+    "The rook went to g6. What do you play?",
+    "c6. Supports the centre square d4. The engine goes on 40. c6 Rg2 41. c7 Rc2 42. Bc5.",
+    []
+   ],
+   [
+    82,
+    "The pawn went to h2. What do you play?",
+    "c8=Q+. Promotes to a queen and gives check. Everything else is much weaker. The engine goes on 42. c8=Q+ Kh7 43. Qh3 Rg4 44. Qxh2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with d4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

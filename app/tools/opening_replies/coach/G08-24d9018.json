@@ -110,5 +110,49 @@
    "Act while his knights are in each other's way."
   ]
  ],
- "end": "Good for you: space and a strong e5."
+ "end": "Good for you: space and a strong e5.",
+ "game": {
+  "auto": 1,
+  "t": "Venividivici995 plays your side",
+  "who": [
+   "Venividivici995",
+   "rocato",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/cUBVdnNY",
+  "ev": "Lichess, Rated Blitz tournament",
+  "m": "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 g5 d4 g4 Bc4 gxf3 Qxf3 Qh4+ g3 Qe7 Bxf4 c6 O-O Bh6 Ne4 Bxf4 Qxf4 Kd8 Nd6 Kc7 Nxf7",
+  "intro": "Venividivici995 (2081) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    8,
+    "The knight went to g8. What do you play?",
+    "Nf3. Develops the knight to f3. It looks at d4 and e5.",
+    [
+     "Qe2",
+     "Bc4"
+    ]
+   ],
+   [
+    16,
+    "You are in check. What is the best answer?",
+    "g3. Moves the pawn to g3 and attacks the queen on h4. Everything else is much weaker. The engine goes on 9. g3 Qh3 10. Qxf4 d5 11. Nxd5.",
+    []
+   ],
+   [
+    22,
+    "The bishop went to h6. What do you play?",
+    "Ne4. Brings the knight to e4. The engine goes on 12. Ne4 Kd8 13. Nd6 Kc7 14. Nxf7.",
+    []
+   ],
+   [
+    26,
+    "The king went to d8. What do you play?",
+    "Nd6. Brings the knight to d6. It looks at e4. The engine goes on 14. Nd6 Kc7 15. Nxf7 Qb4 16. Bb3.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Bxf4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

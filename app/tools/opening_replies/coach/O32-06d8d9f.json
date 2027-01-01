@@ -108,5 +108,58 @@
    "Attack e5 three times instead."
   ]
  ],
- "end": "With e5 blocked and your bishop out, equal. With the bishop on c8, bad."
+ "end": "With e5 blocked and your bishop out, equal. With the bishop on c8, bad.",
+ "game": {
+  "auto": 1,
+  "t": "Zhou, Jianchao plays your side",
+  "who": [
+   "Ngo, Bach",
+   "Zhou, Jianchao",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/11th-annual-washington-international-2024/round-4/yZAThM4W/AeMWEOPO",
+  "ev": "11th Annual Washington International 2024",
+  "m": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nc3 O-O Bf4 Bxf4 gxf4 Nbd7 e3 b6 Qa4 Bb7 Ne5 Nxe5 fxe5 Ne4 cxd5 Nxc3 bxc3 cxd5 f4 Qc8 Rfc1 Ba6 Bf1 Bxf1 Kxf1 Rf7 Ke2 Rc7 Kd2 Rc4 Qa3 Qd7 Rab1 Rac8 Rb4 R4c7 Rb2 h6 Kd3 Rc4 Rg1 Qc7 Rc1 Kh7 Rb4 Rc6 Rb2 a6 Rg2 b5 Kd2 a5 Rcg1 g5 fxg5 Rxc3 Qd6 Rc2+ Kd1 Rc1+ Ke2 Qc2+ Kf3 Qe4+ Kg3 Qg4+",
+  "intro": "Zhou, Jianchao (2576) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    21,
+    "The queen went to a4. What do you play?",
+    "...Bb7. Develops the bishop to b7 and protects the pawn on c6.",
+    []
+   ],
+   [
+    25,
+    "The pawn took on e5. Your knight on f6 is attacked. What do you play?",
+    "...Ne4. Moves the knight away from the attack, to e4, closer to the king.",
+    []
+   ],
+   [
+    29,
+    "The pawn took on c3. What do you play?",
+    "...cxd5. Takes the pawn on d5. The engine goes on 15...cxd5 16. Rab1 f4 17. Kh1 Qe8.",
+    []
+   ],
+   [
+    65,
+    "The rook went to g1. What do you play?",
+    "...g5. Moves the pawn to g5 and prepares the pawn move to f4. The engine goes on 33...g5 34. Rc1 b4 35. Qb3 gxf4.",
+    []
+   ],
+   [
+    69,
+    "The queen went to d6. What do you play?",
+    "...Rc2+. Brings the rook to c2, gives check and attacks the pawn on a2. Everything else is much weaker. The engine goes on 35...Rc2+ 36. Kd1 Rc1+ 37. Ke2 Qc2+.",
+    []
+   ],
+   [
+    73,
+    "The king went to e2. What do you play?",
+    "...Qc2+. Brings the queen to c2, gives check and attacks the pawn on a2. Everything else is much weaker. The engine goes on 37...Qc2+ 38. Kf3 Qe4+ 39. Kg3 Qg4+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Ne4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

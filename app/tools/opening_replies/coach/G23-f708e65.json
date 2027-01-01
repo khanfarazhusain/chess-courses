@@ -106,5 +106,46 @@
    "Weak squares on c5 and d4 help him."
   ]
  ],
- "end": "His pawn more. Double rooks on the e-file and press."
+ "end": "His pawn more. Double rooks on the e-file and press.",
+ "game": {
+  "auto": 1,
+  "t": "kabunja plays your side",
+  "who": [
+   "adrianofrancesco",
+   "kabunja",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/bOD2vtaT",
+  "ev": "Lichess, Rated Rapid game",
+  "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bg5 Qc5 Nc3 Nxe5 Nxe5 Qxe5 Bh4 Bb4 Bg3 Bxc3+ bxc3 Qxc3+ Qd2 Qxa1+ Qd1 Qxd1+ Kxd1 d6 e3",
+  "intro": "kabunja (1778) wins with this line. The game follows it for 4 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    9,
+    "The knight went to c3. What do you play?",
+    "...Nxe5. Takes the pawn on e5, and the knight stands in the centre. The engine goes on 5...Nxe5 6. Be3 Nxf3+ 7. exf3 Qa5.",
+    []
+   ],
+   [
+    15,
+    "The bishop went to g3. Your queen on e5 is attacked. What do you play?",
+    "...Bxc3+. Takes the knight on c3, gives check and attacks the pawn on b2. Everything else is much weaker. The engine goes on 8...Bxc3+ 9. bxc3 Qxc3+ 10. Qd2 Qxa1+.",
+    []
+   ],
+   [
+    19,
+    "The queen went to d2. Your queen on c3 is attacked. What do you play?",
+    "...Qxa1+. Takes the rook on a1, gives check and attacks the pawn on a2. Everything else is much weaker. The engine goes on 10...Qxa1+ 11. Qd1 Qxd1+ 12. Kxd1 d6.",
+    []
+   ],
+   [
+    23,
+    "The king took on d1. What do you play?",
+    "...d6. Supports the centre and opens a line for a bishop. The engine goes on 12...d6 13. e4 Nf6 14. e5 dxe5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nc4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

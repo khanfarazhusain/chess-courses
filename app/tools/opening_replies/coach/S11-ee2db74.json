@@ -106,5 +106,60 @@
    "Your plus is space. Keep it."
   ]
  ],
- "end": "Better for you: a free hand in the centre and d6 as a target."
+ "end": "Better for you: a free hand in the centre and d6 as a target.",
+ "game": {
+  "auto": 1,
+  "t": "Erigaisi Arjun plays your side",
+  "who": [
+   "Erigaisi Arjun",
+   "Papadiamandis Elliot",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/master-tournament--biel-chess-festival/round-5/WI7FmjvK/GREwqTPZ",
+  "ev": "Master Tournament | Biel Chess Festival",
+  "m": "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 Bc1 e6 e4 exd5 exd5 Bd6 Na3 a6 Nc4 Qc7 a4 b6 Bg5 Bb7 Qd2 b5 Bxf6 gxf6 Nxd6+ Qxd6 O-O-O Kd8 Ne2 bxa4 Ng3 Re8 Bc4 a5 Ne4 Rxe4 fxe4 Ba6 Qe2 a3 bxa3 Bxc4 Qxc4 Na6 Kc2 Nc7 g3 Ke7 Rhf1 Ne8 a4 h5 Rb1 Rc8 Rb7 h4 Qb5 hxg3 hxg3 Rd8 Qxa5 Qxg3 Qxc5+ Nd6 Rb6 Qg2+ Rf2 Qxe4+ Kd2",
+  "intro": "Erigaisi Arjun (2567) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    10,
+    "The knight went to f6. What do you play?",
+    "d5. Puts a pawn in the centre on d5.",
+    []
+   ],
+   [
+    14,
+    "The pawn went to e6. What do you play?",
+    "e4. Puts a pawn in the centre on e4.",
+    [
+     "c4"
+    ]
+   ],
+   [
+    28,
+    "The pawn went to b5. Your knight on c4 is attacked. What do you play?",
+    "Bxf6. Takes the knight on f6 and attacks the pawn on g7. The engine goes on 15. Bxf6 gxf6 16. Nxd6+ Qxd6 17. O-O-O.",
+    []
+   ],
+   [
+    36,
+    "The pawn took on a4. What do you play?",
+    "Ng3. Brings the knight to g3. It looks at e4. The engine goes on 19. Ng3 Qb6 20. Qf4 Re8 21. Ne4.",
+    []
+   ],
+   [
+    68,
+    "The queen took on g3. What do you play?",
+    "Qxc5+. Takes the pawn on c5 and gives check. The engine goes on 35. Qxc5+ Nd6 36. Rb6 Rc8 37. Qxd6+.",
+    []
+   ],
+   [
+    72,
+    "You are in check. What is the best answer?",
+    "Rf2. Moves the rook away from the attack, to f2 and attacks the queen on g2. The engine goes on 37. Rf2 Qg3 38. a5 Re8 39. a6.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with d5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

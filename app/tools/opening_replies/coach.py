@@ -4,7 +4,8 @@
     python coach.py --engine stockfish [--only O01,...]
 
 coach/<ID>.json is written by hand: the kind of position, both plans, pawn breaks, where the pieces belong, the bad piece, trades, usual slips,
-the endgame, and a model game with questions: from the library (app/study/data, n) or from Lichess (who, m, src, ev). The facts come from plans.py and from the engine.
+the endgame, and a model game with questions: from the library (app/study/data, n) or from Lichess (who, m, src, ev).
+The games of the variations come from variation_games.py. The facts come from plans.py and from the engine.
 The script stops when a line or game is not legal, a question is not on a move of the student's side, or the move of a
 question is more than WORSE below the best (and below WON). It adds the game's moves and, for each question, the moves that are as good (CLOSE).
 """
@@ -20,7 +21,7 @@ from engine_all import TRAIN
 
 HERE, OUT = Path(__file__).resolve().parent / 'coach', TRAIN.parent / 'repertoire' / 'coach'
 DATA = TRAIN.parents[1] / 'study' / 'data'
-CLOSE, WORSE, WON, NODES = 20, 60, 500, 1_500_000  # a move that keeps +5 or more is fine, also when another wins faster
+CLOSE, WORSE, WON, NODES = 20, 60, 450, 1_500_000  # a move that keeps +4.5 or more is fine, also when another wins faster
 
 
 def main():
@@ -53,7 +54,9 @@ def main():
             mv = g['m'].split()                          # a game from outside the library brings who, m, src (link) and ev (event)
             b, at = chess.Board(), {s[0]: s for s in g['stops']}
             for ply, san in enumerate(mv):
-                if ply in at:
+                if ply in at and len(at[ply]) == 4:          # from variation_games.py: checked there
+                    at[ply][3] = [s for s in at[ply][3] if s != san]
+                elif ply in at:
                     if (b.turn == chess.WHITE) != me:
                         bad.append(f'{f.stem}: question at {ply} is for the other side')
                     r = [(b.san(x['pv'][0]), x['score'].pov(b.turn).score(mate_score=10000)) for x in en.analyse(b, chess.engine.Limit(nodes=NODES), multipv=6, game=object())]

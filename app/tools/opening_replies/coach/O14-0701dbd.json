@@ -103,5 +103,60 @@
    "White's plan is easy. You must be first with ...c5."
   ]
  ],
- "end": "Good when the bishop pair has open lines. Equal pawns, no weaknesses."
+ "end": "Good when the bishop pair has open lines. Equal pawns, no weaknesses.",
+ "game": {
+  "auto": 1,
+  "t": "Bluebaum, Matthias plays your side",
+  "who": [
+   "Svane, Frederik",
+   "Bluebaum, Matthias",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/fide-world-rapid--blitz-championships-2024--blitz-open-31/round-9/pS3qsgsJ/LOgSOHPV",
+  "ev": "FIDE World Rapid & Blitz Championships 2024 | Blitz Open 31+",
+  "m": "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 Bxf6 Nf3 Nd7 Qd2 Be7 O-O-O O-O h4 c5 h5 h6 Kb1 cxd4 Nxd4 Nf6 Nxf6+ Bxf6 Be2 Qb6 Qe3 Rd8 c3 e5 Nc2 Bf5 Qxb6 axb6 Bf3 Bd3 Bxb7 Ra7 Be4 Bxe4 f3 Bf5 b4 Rad7 Rxd7 Rxd7 g4 Bh7 Rh2 Rd3 Kb2 Rxf3 Na3 e4 Nb5 e3 Kb3 Bd3 a4 e2 Rxe2 Bxe2 Nd6 Rxc3+ Ka2 Bxg4 Ne4 Be6+ Kb1 Bf5 Ka2 Bxe4 a5 Bd5+ Kb1 bxa5 bxa5 Ra3 a6 Be4+ Kc1 Bc3",
+  "intro": "Bluebaum, Matthias (2621) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    21,
+    "The pawn went to h5. What do you play?",
+    "...h6. Moves the pawn to h6, so that his knight cannot go to g5. The engine goes on 11...h6 12. g4 Nf6 13. Nxf6+ Bxf6.",
+    []
+   ],
+   [
+    53,
+    "The rook went to h2. What do you play?",
+    "...Rd3. Brings the rook to d3 and attacks the pawn on f3. The engine goes on 27...Rd3 28. a4 Rxc3 29. a5 bxa5.",
+    [
+     "Rc7"
+    ]
+   ],
+   [
+    59,
+    "The knight went to b5. What do you play?",
+    "...e3. Supports the centre and opens a line for a bishop. The engine goes on 30...e3 31. Rh1 Bd3 32. Nd4 Rf2+.",
+    []
+   ],
+   [
+    63,
+    "The pawn went to a4. What do you play?",
+    "...e2. Moves the pawn to e2 and takes space on the king's side. The engine goes on 32...e2 33. Rxe2 Bxe2 34. Nd6 Rxc3+.",
+    []
+   ],
+   [
+    71,
+    "The knight went to e4. Your rook on c3 is attacked. What do you play?",
+    "...Be6+. Brings the bishop to e6 and gives check. The engine goes on 36...Be6+ 37. Kb2 Rb3+ 38. Kc2 Rb2+.",
+    []
+   ],
+   [
+    75,
+    "The king went to a2. Your rook on c3 is attacked. What do you play?",
+    "...Bxe4. Takes the knight on e4. Everything else is much weaker. The engine goes on 38...Bxe4 39. b5 Rc8 40. a5 bxa5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...b6 and ...Bb7. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

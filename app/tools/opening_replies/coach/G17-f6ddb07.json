@@ -106,5 +106,63 @@
    "The centre with e5 rolls."
   ]
  ],
- "end": "Even. b2 against your a-pawn."
+ "end": "Even. b2 against your a-pawn.",
+ "game": {
+  "auto": 1,
+  "t": "Milanovic, Danilo plays your side",
+  "who": [
+   "Stefanovic, Milan",
+   "Milanovic, Danilo",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/39th-belgrade-trophy/round-6/WtfioVzI/xc2xsEDz",
+  "ev": "39th BELGRADE TROPHY",
+  "m": "d4 Nf6 Nf3 c5 d5 g6 c4 b5 cxb5 a6 b6 d6 Nc3 Nbd7 e4 Bg7 a4 Qxb6 a5 Qb4 Ra4 Qb7 Be2 O-O O-O Ne8 Ra3 Rb8 Nd2 Qa7 Nc4 Nc7 Bg4 Rb4 Bxd7 Rxc4 Ba4 Rb4 Qe2 Qb8 Qc2 Nb5 Bxb5 axb5 Bd2 Ba6 b3 Rd4 Be3 b4",
+  "intro": "Milanovic, Danilo (2368) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    21,
+    "The rook went to a4. Your queen on b4 is attacked. What do you play?",
+    "...Qb7. Moves the queen away from the attack, to b7 and attacks the pawn on d5. The engine goes on 11...Qb7 12. Bc4 O-O 13. O-O Rb8.",
+    []
+   ],
+   [
+    27,
+    "The rook went to a3. What do you play?",
+    "...Rb8. Brings the rook to b8, against the pawn on the b-file. The engine goes on 14...Rb8 15. Bc4 Nc7 16. Rb3 Qa7.",
+    [
+     "Nc7",
+     "h6"
+    ]
+   ],
+   [
+    31,
+    "The knight went to c4. What do you play?",
+    "...Nc7. Develops the knight to c7 and attacks the pawn on d5. The engine goes on 16...Nc7 17. Na4 Nb5 18. Rb3 Nf6.",
+    []
+   ],
+   [
+    37,
+    "The bishop went to a4. What do you play?",
+    "...Rb4. Brings the rook to b4 and attacks the pawn on e4. The engine goes on 19...Rb4 20. Qe2 Qb8 21. Re1 Nb5.",
+    [
+     "Qb8"
+    ]
+   ],
+   [
+    45,
+    "The bishop went to d2. What do you play?",
+    "...Ba6. Develops the bishop to a6 and guards b5. The engine goes on 23...Ba6 24. Ra2 f5 25. Re1 Rd4.",
+    []
+   ],
+   [
+    49,
+    "The bishop went to e3. Your rook on d4 is attacked. What do you play?",
+    "...b4. Moves the pawn to b4 and attacks the rook on a3. Everything else is much weaker. The engine goes on 25...b4 26. Rfa1 bxc3 27. h4 h5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...a5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

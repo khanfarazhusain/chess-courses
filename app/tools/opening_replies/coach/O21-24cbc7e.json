@@ -103,5 +103,66 @@
    "The knight is chased by ...a6."
   ]
  ],
- "end": "Equal. Two bishops for him, active rooks for you."
+ "end": "Equal. Two bishops for him, active rooks for you.",
+ "game": {
+  "auto": 1,
+  "t": "Martirosyan, Haik M. plays your side",
+  "who": [
+   "Martirosyan, Haik M.",
+   "Vokhidov, Shamsiddin",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/fide-world-rapid--blitz-championships-2024--blitz-open-1-30/round-13/lA9rZq3M/pFqvct44",
+  "ev": "FIDE World Rapid & Blitz Championships 2024 | Blitz Open 1-30",
+  "m": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Bb4 Bg5 h6 Bxf6 Qxf6 e3 O-O Rc1 dxc4 Bxc4 c5 O-O cxd4 Ne4 Qe7 a3 Ba5 Qxd4 Rd8 Qc5 Qxc5 Nxc5 Nd7 Nb3 Bb6 a4 a5 Bb5 Kf8 Rc2 Nf6 Ne5 Nd5 Rfc1 Ke7 Nc4 Bc7 Ncxa5 Be5 Nc4 Bf6 Rd2 Bd7 Bxd7 Rxd7 e4 Bg5 exd5 Bxd2 Nbxd2 Rc8 Re1 Rc5 d6+ Kd8 a5 Rb5 b3 g6 g3 Rd5 h4 Rd3 Ne4",
+  "intro": "Martirosyan, Haik M. (2692) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    22,
+    "The queen went to e7. What do you play?",
+    "a3. Moves the pawn to a3 and attacks the bishop on b4. The engine goes on 12. a3 Ba5 13. Qxd4 Nc6 14. Qc5.",
+    [
+     "exd4",
+     "Nxd4",
+     "Qxd4"
+    ]
+   ],
+   [
+    42,
+    "The king went to e7. What do you play?",
+    "Nc4. Brings the knight to c4. It looks at e5.",
+    []
+   ],
+   [
+    48,
+    "The bishop went to f6. What do you play?",
+    "Rd2. Brings the rook to d2, on the open file. The engine goes on 25. Rd2 Rb8 26. e4 Nb4 27. e5.",
+    []
+   ],
+   [
+    52,
+    "The rook took on d7. What do you play?",
+    "e4. Puts a pawn in the centre on e4 and attacks the knight on d5. Everything else is much weaker. The engine goes on 27. e4 Bg5 28. exd5 Bxd2 29. Nbxd2.",
+    []
+   ],
+   [
+    62,
+    "The king went to d8. What do you play?",
+    "a5. Moves the pawn to a5 and takes space on the queen's side. The engine goes on 32. a5 Rb5 33. Kf1 h5 34. b3.",
+    [
+     "Kf1",
+     "b3",
+     "Ra1"
+    ]
+   ],
+   [
+    70,
+    "The rook went to d3. What do you play?",
+    "Ne4. Brings the knight to e4 and guards g3. The engine goes on 36. Ne4 Rd5 37. Kf1 Rf5 38. Kg2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Ne4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

@@ -106,5 +106,58 @@
    "After ...cxd4 a check may come."
   ]
  ],
- "end": "Even. Active rooks on e- and f-file help you."
+ "end": "Even. Active rooks on e- and f-file help you.",
+ "game": {
+  "auto": 1,
+  "t": "Jackson, Oliver A plays your side",
+  "who": [
+   "Jackson, Oliver A",
+   "Moore, John C",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/ecf-english-seniors-championship-over-65/round-7/of6tZxx9/V22N6Nk2",
+  "ev": "ECF English Seniors Championship - Over 65",
+  "m": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 d4 Be6 Bb3 c6 c4 Nb6 Qe2 O-O Bxf4 a5 Nbd2 Bf6 Rad1 Bf5 Ne4 Bxe4 Qxe4 Re8 Ne5 a4 Bc2 g6 Bh6 N8d7 Qf4 Qe7 Ng4 Bg7 b3 axb3 Bxb3 Rad8 a4 Ra8 Rde1 Qf8 Bxg7 Qxg7 Nh6+ Kh8 Nxf7+ Kg8 Nh6+ Kh8 a5 Rxe1 Rxe1 Rf8 Qe3 Nc8 Ng4 Nd6 Ne5 Nf5 Qc3 Nd6 Nxd7 Qxd7 d5+ Kg8 c5 Nf7 d6 Qf5 Be6 h5",
+  "intro": "Jackson, Oliver A (2035) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    12,
+    "The bishop went to e7. What do you play?",
+    "d4. Puts a pawn in the centre on d4. The engine goes on 7. d4 c6 8. Nc3 O-O 9. Nxd5.",
+    []
+   ],
+   [
+    20,
+    "The other king castled. What do you play?",
+    "Bxf4. Takes the pawn on f4. The engine goes on 11. Bxf4 Bf6 12. Nbd2 Bxd4+ 13. Kh1.",
+    []
+   ],
+   [
+    32,
+    "The pawn went to a4. Your bishop on b3 is attacked. What do you play?",
+    "Bc2. Moves the bishop away from the attack, to c2. It looks at e4.",
+    []
+   ],
+   [
+    38,
+    "The queen went to e7. What do you play?",
+    "Ng4. Brings the knight to g4. It looks at e5. The engine goes on 20. Ng4 Bg7 21. Rde1 Qf8 22. Bxg7.",
+    []
+   ],
+   [
+    70,
+    "The queen took on d7. What do you play?",
+    "d5+. Puts a pawn in the centre on d5 and gives check. The engine goes on 36. d5+ Qg7 37. Qxg7+ Kxg7 38. c5.",
+    []
+   ],
+   [
+    74,
+    "The knight went to f7. What do you play?",
+    "d6. Supports the centre and opens a line for a bishop and pins the knight on f7. Everything else is much weaker. The engine goes on 38. d6 h5 39. Rf1 Kh7 40. Qf6.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Nc3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

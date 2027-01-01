@@ -102,5 +102,63 @@
    "The pawn falls."
   ]
  ],
- "end": "Even with a small space plus for you."
+ "end": "Even with a small space plus for you.",
+ "game": {
+  "auto": 1,
+  "t": "meloddyzzmalkawi123 plays your side",
+  "who": [
+   "meloddyzzmalkawi123",
+   "Al3abed",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/U34NZWHE",
+  "ev": "Lichess, Rated Rapid game",
+  "m": "b4 e6 Bb2 Nf6 a3 Be7 e3 d5 Nf3 O-O c4 c6 Be2 Nbd7 O-O dxc4 Bxc4 b5 Be2 Bb7 h3 a6 d3 c5 bxc5 Nxc5 d4 Nce4 Nbd2 Rc8 Rc1 Qd5 Qb3 Qd7 Bd3 Nxd2 Nxd2 Bd5 Qd1 Qb7 f3 b4 a4 Bc6 Qe2 Ra8 a5 Nh5 f4 Ng3 Qg4 Nxf1 d5 f6 dxc6 Qa7 Nxf1 Bc5 Qxe6+ Kh8 Qc4 Bxe3+ Nxe3 Qxe3+ Kh1",
+  "intro": "meloddyzzmalkawi123 (2115) wins with this line. The game follows it for 4 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    6,
+    "The bishop went to e7. What do you play?",
+    "e3. Supports the centre and opens a line for a bishop. The engine goes on 4. e3 a5 5. b5 c6 6. Nf3.",
+    [
+     "c4",
+     "Nf3"
+    ]
+   ],
+   [
+    10,
+    "The other king castled. What do you play?",
+    "c4. Fights for the centre from the side and attacks the pawn on d5. The engine goes on 6. c4 b6 7. cxd5 exd5 8. d4.",
+    [
+     "Be2"
+    ]
+   ],
+   [
+    38,
+    "The bishop went to d5. Your queen on b3 is attacked. What do you play?",
+    "Qd1. Moves the queen away from the attack, to d1 and guards c1. The engine goes on 20. Qd1 Qb7 21. f3 Bc4 22. Qe2.",
+    []
+   ],
+   [
+    44,
+    "The bishop went to c6. What do you play?",
+    "Qe2. Brings the queen to e2. The engine goes on 23. Qe2 Ra8 24. a5 Bb5 25. Bxb5.",
+    []
+   ],
+   [
+    50,
+    "The knight went to g3. Your queen on e2 is attacked. What do you play?",
+    "Qg4. Moves the queen away from the attack, to g4, pins the pawn on g7 and attacks the knight on g3. Everything else is much weaker. The engine goes on 26. Qg4 Bxg2 27. Qxg3 Bxf1 28. Rxf1.",
+    []
+   ],
+   [
+    58,
+    "The bishop went to c5. What do you play?",
+    "Qxe6+. Takes the pawn on e6 and gives check. Everything else is much weaker. The engine goes on 30. Qxe6+ Rf7 31. Kh2 g6 32. Bc4.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Be2 and O-O. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

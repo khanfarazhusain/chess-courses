@@ -98,5 +98,58 @@
    "gxh8 wins a whole rook. Watch the pawn on g7 on every move."
   ]
  ],
- "end": "Connected passed pawns on d3 and c4 win endgames, also when you are an exchange down."
+ "end": "Connected passed pawns on d3 and c4 win endgames, also when you are an exchange down.",
+ "game": {
+  "auto": 1,
+  "t": "Valle, Efrain plays your side",
+  "who": [
+   "Toro Suarez, Frank Sebastian",
+   "Valle, Efrain",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/irt-centro-comercial-av-chile-2026--4to/round-2/X6i3ujpk/cP2a5TTd",
+  "ev": "IRT Centro Comercial AV. Chile 2026 | 4to",
+  "m": "e4 Nc6 d4 e5 Nf3 exd4 Bc4 Bc5 O-O Nf6 e5 d5 exf6 dxc4 Re1+ Be6 Ng5 Qd5 Nc3 Qf5 g4 Qg6 Nce4 Bb6 f4 O-O-O f5 Bxf5 gxf5 Qxf5 Qf3 Qxf3 Nxf3 gxf6 Nxf6 Rd6 Bg5 d3+ Kh1 Nb4 Ne5 Nxc2 Nxf7 Nxe1 Nxd6+ cxd6 Rxe1 Bd4 Re4 Bxf6 Rxc4+ Kd7 Bxf6 d2 Rd4 Rf8 Rxd2 Rxf6 Kg2 Kc6 Kg3 d5 b4 b6 Rd4 Kd6 Rh4 h6 Rh5 a5 a3 Kc6 Kg2 axb4 axb4 Rd6 Kf3 Kb5 Ke2 Kc4 Rh4+ d4 Kd2 b5 h3 Kxb4 Kd3 Ka3 Rh5 Ka4 Rc5 b4",
+  "intro": "Valle, Efrain (2095) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    19,
+    "The knight went to c3. Your queen on d5 is attacked. What do you play?",
+    "...Qf5. Moves the queen away from the attack, to f5 and attacks the pawn on f6. Everything else is much weaker.",
+    []
+   ],
+   [
+    33,
+    "The knight took on f3. What do you play?",
+    "...gxf6. Takes the pawn on f6. The engine goes on 17...gxf6 18. Bd2 d3+ 19. Kh1 dxc2.",
+    []
+   ],
+   [
+    41,
+    "The knight went to e5. What do you play?",
+    "...Nxc2. Takes the pawn on c2 and attacks the rook on e1. The engine goes on 21...Nxc2 22. Nxc4 Rc6 23. Ne5 Re6.",
+    []
+   ],
+   [
+    49,
+    "The rook went to e4. Your bishop on d4 is attacked. What do you play?",
+    "...Bxf6. Takes the knight on f6 and attacks the bishop on g5. Everything else is much weaker. The engine goes on 25...Bxf6 26. Rxc4+ Kd7 27. Bxf6 d2.",
+    []
+   ],
+   [
+    53,
+    "The bishop took on f6. Your rook on h8 is attacked. What do you play?",
+    "...d2. Moves the pawn to d2 and takes space on the queen's side. Everything else is much weaker. The engine goes on 27...d2 28. Rd4 Rf8 29. Rxd2 Rxf6.",
+    []
+   ],
+   [
+    57,
+    "The rook took on d2. What do you play?",
+    "...Rxf6. Takes the bishop on f6. Everything else is much weaker. The engine goes on 29...Rxf6 30. Kg2 Rf5 31. Rd3 Kc6.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Rhg8 after fxg7. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

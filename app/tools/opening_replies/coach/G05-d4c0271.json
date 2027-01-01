@@ -106,5 +106,42 @@
    "After Nxe4 d5 he wins back the piece."
   ]
  ],
- "end": "His pawn more. You need active rooks to hold it."
+ "end": "His pawn more. You need active rooks to hold it.",
+ "game": {
+  "auto": 1,
+  "t": "zymalex plays your side",
+  "who": [
+   "zymalex",
+   "Korovin61",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/iseusOjF",
+  "ev": "Lichess, Rated Rapid game",
+  "m": "e4 e5 Nf3 Nc6 d4 exd4 c3 dxc3 Nxc3 Bb4 Bc4 Nf6 O-O O-O e5 Bxc3 bxc3 d5 exf6 dxc4 fxg7 Kxg7 Qc2 Be6 Ng5 Qf6 Qxh7#",
+  "intro": "zymalex (1801) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    14,
+    "The other king castled. What do you play?",
+    "e5. Puts a pawn in the centre on e5 and attacks the knight on f6. The engine goes on 8. e5 Bxc3 9. bxc3 d5 10. exf6.",
+    [
+     "Nd5"
+    ]
+   ],
+   [
+    20,
+    "The pawn took on c4. What do you play?",
+    "fxg7. Takes the pawn on g7 and attacks the rook on f8. The engine goes on 11. fxg7 Re8 12. Qxd8 Rxd8 13. Bf4.",
+    []
+   ],
+   [
+    26,
+    "The queen went to f6. What do you play?",
+    "Qxh7#. Checkmate. Everything else is much weaker.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with e5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

@@ -106,5 +106,43 @@
    "Now is the moment."
   ]
  ],
- "end": "Even. Pawns equal and active rooks."
+ "end": "Even. Pawns equal and active rooks.",
+ "game": {
+  "auto": 1,
+  "t": "MARK0007 plays your side",
+  "who": [
+   "MARK0007",
+   "partisan54",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/HmXY5Sle",
+  "ev": "Lichess, Rapid swiss",
+  "m": "e4 e5 Bc4 Nf6 d4 exd4 Nf3 Nxe4 Qxd4 Nf6 Bg5 Be7 Nc3 Nc6 Qh4 d5 O-O-O O-O Nxd5 Nxd5 Bxd5 Bxg5+ Nxg5 Qxg5+ Qxg5 Be6 Bxe6 fxe6 Rd7 Rf7 Rxf7 Kxf7 Qf4+ Kg8 Qxc7 Nd4 Rd1 Ne2+ Kb1 Rf8 Rd8",
+  "intro": "MARK0007 (1955) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    18,
+    "The other king castled. Your bishop on c4 is attacked. What do you play?",
+    "Nxd5. Takes the pawn on d5, and the knight stands in the centre. Everything else is much weaker. The engine goes on 10. Nxd5 Nxd5 11. Bxd5 Qd6 12. Bxf7+.",
+    []
+   ],
+   [
+    28,
+    "The pawn took on e6. What do you play?",
+    "Rd7. Brings the rook to d7 and attacks the pawn on c7. The engine goes on 15. Rd7 g6 16. Qh4 h5 17. b4.",
+    []
+   ],
+   [
+    36,
+    "The knight went to d4. What do you play?",
+    "Rd1. Brings the rook to d1 and attacks the knight on d4. The engine goes on 19. Rd1 Ne2+ 20. Kb1 h6 21. Qxb7.",
+    [
+     "Qxb7",
+     "Kb1"
+    ]
+   ]
+  ],
+  "last": "Your plan on this page starts with Bxd5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

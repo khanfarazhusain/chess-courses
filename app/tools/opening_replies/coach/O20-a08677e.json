@@ -103,5 +103,58 @@
    "He gets more space and no problems."
   ]
  ],
- "end": "Equal. Your doubled c-pawns are compensated by the b-file."
+ "end": "Equal. Your doubled c-pawns are compensated by the b-file.",
+ "game": {
+  "auto": 1,
+  "t": "Duda, Jan-Krzysztof plays your side",
+  "who": [
+   "Nepomniachtchi, Ian",
+   "Duda, Jan-Krzysztof",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/superunited-rapid--blitz-croatia/round-1-rapid/46XUOIPp/Avu5A5Oq",
+  "ev": "SuperUnited Rapid & Blitz Croatia",
+  "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 h4 d6 c4 Nb6 exd6 cxd6 Be3 Be6 Qc2 Qb7 Nd2 d5 c5 Nd7 Bd3 Be7 h5 h6 O-O O-O Rfe1 a5 Nf3 Rfe8 Bh7+ Kh8 Bf5 Bxf5 Qxf5 Bxc5 Qxf7 Bxe3 Rxe3 Rxe3 fxe3 Qxb2 Rf1 Ne5 Qe6 Nxf3+ Rxf3 Qxa2 Qxc6 Rg8 Rf4 Qa1+ Kf2 Qb2+ Kf3 Qe5 g4 Qa1 Kg2 Qd1 Qc5 a4 Kg3 Kh7 Qd6 Qb3 Qe6 a3 Rf7 Qb8+ Kh3 a2 g5 hxg5 Qf6 Qb1 Ra7 Qh1+ Kg4 Qg1+",
+  "intro": "Duda, Jan-Krzysztof (2732) wins with this line. The game follows it for 4 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    27,
+    "The pawn went to c5. Your knight on b6 is attacked. What do you play?",
+    "...Nd7. Moves the knight away from the attack, to d7. It looks at e5. The engine goes on 14...Nd7 15. Bd3 Be7 16. O-O h6.",
+    []
+   ],
+   [
+    45,
+    "The queen took on f7. What do you play?",
+    "...Bxe3. Takes the bishop on e3 and pins the pawn on f2. The engine goes on 23...Bxe3 24. Rxe3 Rxe3 25. fxe3 Qxb2.",
+    []
+   ],
+   [
+    49,
+    "The pawn took on e3. What do you play?",
+    "...Qxb2. Takes the pawn on b2 and attacks the rook on a1. The engine goes on 25...Qxb2 26. Rf1 Ne5 27. Qe7 Nxf3+.",
+    []
+   ],
+   [
+    53,
+    "The queen went to e6. What do you play?",
+    "...Nxf3+. Takes the knight on f3 and gives check.",
+    []
+   ],
+   [
+    79,
+    "The king went to h3. What do you play?",
+    "...a2. Moves the pawn to a2 and takes space on the queen's side. Everything else is much weaker.",
+    []
+   ],
+   [
+    85,
+    "The rook went to a7. What do you play?",
+    "...Qh1+. Brings the queen to h1 and gives check. Everything else is much weaker. The engine goes on 43...Qh1+ 44. Kg3 Qg1+ 45. Kf3 Qf1+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nf6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

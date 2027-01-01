@@ -106,5 +106,58 @@
    "It loses time."
   ]
  ],
- "end": "A pawn down. Only with active rooks."
+ "end": "A pawn down. Only with active rooks.",
+ "game": {
+  "auto": 1,
+  "t": "Sommerbauer-Cornell, Ben plays your side",
+  "who": [
+   "Sommerbauer-Cornell, Ben",
+   "Albu, Vlad",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/exe-slovakia-open-2025/round-7/TI7Y7n2I/Dm4Kc60v",
+  "ev": "exe: Slovakia Open 2025",
+  "m": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 d6 Bc4 e6 Nf3 Nf6 O-O Be7 Qe2 O-O Rd1 Nbd7 Nb5 Ne8 Bf4 e5 Be3 a6 Nc3 Nef6 a4 b6 Bg5 Qe8 Nh4 h6 Bxf6 Nxf6 Ng6 Bb7 Nxf8 Bxf8 Nd5 Qd8 Qe3 Nd7 Ra3 Rc8 Rc3 Nc5 b3 Bc6 Qe2 a5 Rg3 Ne6 Qh5 g6 Rxg6+ fxg6 Qxg6+ Bg7 Qxe6+ Kh8 Ne7 Rc7 Ng6+ Kh7 Qf5 d5 exd5 Bd7 Qe4 Qf6 Ne7+ Kh8 d6 Rxc4 Qxc4 Bg4 Qg8#",
+  "intro": "Sommerbauer-Cornell, Ben (1977) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    20,
+    "The knight went to e8. What do you play?",
+    "Bf4. Develops the bishop to f4. It looks at e5. The engine goes on 11. Bf4 e5 12. Be3 a6 13. Nc3.",
+    []
+   ],
+   [
+    34,
+    "The knight took on f6. What do you play?",
+    "Ng6. Brings the knight to g6 and attacks the rook on f8. Everything else is much weaker. The engine goes on 18. Ng6 a5 19. Nxf8 Qxf8 20. Nd5.",
+    []
+   ],
+   [
+    60,
+    "The king went to h8. What do you play?",
+    "Ne7. Brings the knight to e7 and attacks the rook on c8. The engine goes on 31. Ne7 d5 32. Nxc8 Bb7 33. Bxd5.",
+    []
+   ],
+   [
+    64,
+    "The king went to h7. What do you play?",
+    "Qf5. Brings the queen to f5, attacks the pawn on e5 and protects the pawn on e4. The engine goes on 33. Qf5 Bxe4 34. Qxe4 Rxc4 35. bxc4.",
+    []
+   ],
+   [
+    70,
+    "The queen went to f6. What do you play?",
+    "Ne7+. Brings the knight to e7 and gives check. The engine goes on 36. Ne7+ Kh8 37. Bd3 Bf5 38. Qxf5.",
+    []
+   ],
+   [
+    76,
+    "The bishop went to g4. Your rook on d1 is attacked. What do you play?",
+    "Qg8#. Checkmate. Everything else is much weaker.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Qe2. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

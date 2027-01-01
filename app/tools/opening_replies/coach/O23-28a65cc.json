@@ -103,5 +103,58 @@
    "e5 comes with great force."
   ]
  ],
- "end": "Two pawns on b5 and c4 against one: your majority is faster than his blocked d-pawn."
+ "end": "Two pawns on b5 and c4 against one: your majority is faster than his blocked d-pawn.",
+ "game": {
+  "auto": 1,
+  "t": "Daneshvar, Bardiya plays your side",
+  "who": [
+   "Korobov, Anton",
+   "Daneshvar, Bardiya",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/2023-fide-world-rapid-championship/round-2/ztINC4c9/xzzxcnMB",
+  "ev": "2023 FIDE World Rapid Championship",
+  "m": "c4 c6 Nf3 d5 e3 Nf6 Nc3 e6 d4 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 a6 e4 c5 e5 cxd4 Nxb5 Nxe5 Nxe5 axb5 Bxb5+ Bd7 Nxd7 Qa5+ Bd2 Qxb5 Nxf8 Qxb2 O-O Kxf8 a4 Ne4 Bf4 Nc3 Qf3 Rd8 Bc7 Rd5 a5 f6 Rfe1 Kf7 Qg4 Re8 a6 h5 Qf3 d3 Bf4 d2 Bxd2 Qxd2 a7 Ra8 h4 Qd4 Ra6 Qd3 Raxe6 Qxf3 Re7+ Kg6 gxf3 Ra5 Kh2 R8xa7 Rg1+ Kh6 Rgxg7 Rxe7 Rxe7 Kg6 Kg3 Rd5 Re8 Rd2 Rg8+ Kf5",
+  "intro": "Daneshvar, Bardiya (2470) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    25,
+    "You are in check. What is the best answer?",
+    "...Bd7. Develops the bishop to d7 and attacks the bishop on b5. Everything else is much weaker. The engine goes on 13...Bd7 14. Nxd7 Qa5+ 15. Bd2 Qxb5.",
+    []
+   ],
+   [
+    29,
+    "The bishop went to d2. Your queen on a5 is attacked. What do you play?",
+    "...Qxb5. Takes the bishop on b5 and attacks the knight on d7. Everything else is much weaker.",
+    []
+   ],
+   [
+    41,
+    "The bishop went to c7. Your rook on d8 is attacked. What do you play?",
+    "...Rd5. Moves the rook away from the attack, to d5 and supports the pawn on d4. Everything else is much weaker. The engine goes on 21...Rd5 22. Rae1 Ke7 23. Be5 Rg8.",
+    []
+   ],
+   [
+    51,
+    "The queen went to f3. What do you play?",
+    "...d3. Supports the centre and opens a line for a bishop. Everything else is much weaker. The engine goes on 26...d3 27. Bf4 d2 28. Bxd2 Qxd2.",
+    []
+   ],
+   [
+    63,
+    "The rook took on e6. What do you play?",
+    "...Qxf3. Takes the queen on f3. Everything else is much weaker. The engine goes on 32...Qxf3 33. Re7+ Kg6 34. gxf3 Ra5.",
+    []
+   ],
+   [
+    67,
+    "The pawn took on f3. What do you play?",
+    "...Ra5. Brings the rook to a5, against the pawn on the a-file. Everything else is much weaker. The engine goes on 34...Ra5 35. R7e3 Nd5 36. Rd3 Kh7.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...c5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

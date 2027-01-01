@@ -103,5 +103,58 @@
    "It is forced and sharp. If you dislike it, choose 5.e3 instead of 5.e4."
   ]
  ],
- "end": "Good for you: his pawns on f6, f7 and h7 are three islands."
+ "end": "Good for you: his pawns on f6, f7 and h7 are three islands.",
+ "game": {
+  "auto": 1,
+  "t": "Kantor, Gergely plays your side",
+  "who": [
+   "Kantor, Gergely",
+   "Loiseau, Quentin",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/40th-benasque-open/round-9/S3AKQQ5n/8YwJ93LM",
+  "ev": "40th Benasque Open",
+  "m": "d4 Nf6 c4 e6 Nf3 d5 Nc3 dxc4 e4 Bb4 Bg5 c5 Bxc4 cxd4 Nxd4 Bxc3+ bxc3 Qa5 Bb5+ Nbd7 Bxf6 Qxc3+ Kf1 gxf6 h4 a6 Rh3 Qb4 Be2 Ne5 Rb1 Qd6 Rc3 Bd7 Rxb7 Rd8 Rb1 Ke7 f4 Ng6 g3 Rb8 Rd3 Rxb1 Qxb1 Rb8 Qc1 Rc8 Qa3 Qxa3 Rxa3 e5 Nf5+ Kf8 fxe5 Nxe5 Rxa6 Bc6 Kf2 Bb7 Rb6 Bc6 Ke3 Nd7 Rb4 Ra8 Bc4 Re8 Bxf7 Kxf7 Nd6+ Ke7 Nxe8 Kxe8 a4 Ke7 a5 Nc5 a6 Kd6 a7 Kc7 Rb8 Nxe4 Kf4 Nc3 a8=Q Ne2+ Kg4 f5+ Kxf5 Nxg3+ Kf4 Ne2+ Kg5",
+  "intro": "Kantor, Gergely (2527) wins with this line. The game follows it for 12 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    58,
+    "The bishop went to c6. What do you play?",
+    "Kf2. Brings the king to f2. The engine goes on 30. Kf2 Rb8 31. Ke3 Rb2 32. Nd4.",
+    []
+   ],
+   [
+    66,
+    "The rook went to a8. What do you play?",
+    "Bc4. Brings the bishop to c4 and protects the pawn on a2. The engine goes on 34. Bc4 Ne5 35. Bd5 h5 36. Kd4.",
+    []
+   ],
+   [
+    70,
+    "The king took on f7. What do you play?",
+    "Nd6+. Brings the knight to d6, gives check and attacks the rook on e8. Everything else is much weaker.",
+    []
+   ],
+   [
+    74,
+    "The king took on e8. What do you play?",
+    "a4. Moves the pawn to a4 and takes space on the queen's side. The engine goes on 38. a4 Kd8 39. a5 Kc7 40. a6.",
+    []
+   ],
+   [
+    78,
+    "The knight went to c5. What do you play?",
+    "a6. Moves the pawn to a6 and takes space on the queen's side. The engine goes on 40. a6 Kd6 41. a7 Kc7 42. Rb8.",
+    []
+   ],
+   [
+    82,
+    "The king went to c7. What do you play?",
+    "Rb8. Brings the rook to b8, on the open file. The engine goes on 42. Rb8 Nxe4 43. a8=Q Bxa8 44. Rxa8.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with h4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

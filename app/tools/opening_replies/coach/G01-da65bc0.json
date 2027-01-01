@@ -106,5 +106,49 @@
    "The check can change who attacks."
   ]
  ],
- "end": "Lost if the attack stops. Decide it with queens on."
+ "end": "Lost if the attack stops. Decide it with queens on.",
+ "game": {
+  "auto": 1,
+  "t": "alexboss1973 plays your side",
+  "who": [
+   "alexboss1973",
+   "Dazzle0007",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/qq2trHAz",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 O-O gxf3 Qxf3 Bh6 d4 Qh4 g3 Qf6 e5 Qb6 c3 Ne7 Bxf4 Bxf4 Qxf4 Qxb2 Qxf7+ Kd8 Qf8+ Rxf8 Rxf8#",
+  "intro": "alexboss1973 (2070) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    12,
+    "The bishop went to h6. What do you play?",
+    "d4. Puts a pawn in the centre on d4.",
+    [
+     "Nc3",
+     "d3"
+    ]
+   ],
+   [
+    16,
+    "The queen went to f6. What do you play?",
+    "e5. Puts a pawn in the centre on e5 and attacks the queen on f6. The engine goes on 9. e5 Qg7 10. Bxf4 Nc6 11. Nc3.",
+    []
+   ],
+   [
+    20,
+    "The knight went to e7. What do you play?",
+    "Bxf4. Takes the pawn on f4. The engine goes on 11. Bxf4 Rf8 12. Na3 a6 13. Bxh6.",
+    []
+   ],
+   [
+    24,
+    "The queen took on b2. Your rook on a1 is attacked. What do you play?",
+    "Qxf7+. Takes the pawn on f7 and gives check. Everything else is much weaker. The engine goes on 13. Qxf7+ Kd8 14. Qf8+ Rxf8 15. Rxf8#.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Qxf4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

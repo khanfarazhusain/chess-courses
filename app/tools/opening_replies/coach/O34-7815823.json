@@ -103,5 +103,58 @@
    "Just moves back."
   ]
  ],
- "end": "Slightly worse for space, but there is no weakness except d6."
+ "end": "Slightly worse for space, but there is no weakness except d6.",
+ "game": {
+  "auto": 1,
+  "t": "Markus, Robert plays your side",
+  "who": [
+   "Kelires, Andreas",
+   "Markus, Robert",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/european-team-championship-2021/round-9/AP3vMbNY/0HzVs0ha",
+  "ev": "European Team Championship 2021",
+  "m": "d4 Nf6 c4 d6 Nc3 e5 Nf3 Nbd7 e4 g6 Be2 Bg7 O-O O-O Be3 c6 Qc2 exd4 Nxd4 a5 Rad1 Qe7 f3 Nc5 Qd2 Ne8 Rfe1 a4 Bf1 Qc7 Kh1 Qa5 Bf2 Nc7 Nc2 Rd8 e5 Bf5 exd6 N7e6 Na3 g5 Bg3 Rd7 Qe3 Rad8 Rd2 Bg6 Red1 f5 Be5 f4 Qe2 Re8 Bxg7 Nxg7 Qf2 Nf5 Re1 Ne3 Nc2 Bxc2 Rxc2 Rxd6 a3 Qd8 Rcc1 Rd2 Re2 Nd3 Rxd2 Nxf2+ Rxf2 Re7 Ne4 Rd7 Be2 Rd2 c5 Rxb2 g3 Qd4 gxf4 gxf4 Rg1+ Kf8 Ng5 Ke7 Ne4 Ra2 Nd6 Qxc5",
+  "intro": "Markus, Robert (2609) wins with this line. The game follows it for 4 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    41,
+    "The knight went to a3. What do you play?",
+    "...g5. Moves the pawn to g5 and takes space on the king's side.",
+    []
+   ],
+   [
+    53,
+    "The queen went to e2. What do you play?",
+    "...Re8. Brings the rook to e8, on the open file.",
+    []
+   ],
+   [
+    57,
+    "The queen went to f2. What do you play?",
+    "...Nf5. Brings the knight to f5. It looks at d4.",
+    []
+   ],
+   [
+    65,
+    "The pawn went to a3. What do you play?",
+    "...Qd8. Brings the queen to d8 and guards g5. The engine goes on 33...Qd8 34. Rcc1 Rd2 35. Qg1 Kf7.",
+    []
+   ],
+   [
+    71,
+    "The rook took on d2. What do you play?",
+    "...Nxf2+. Takes the queen on f2 and gives check. Everything else is much weaker. The engine goes on 36...Nxf2+ 37. Rxf2 Re5 38. Kg1 Qd4.",
+    []
+   ],
+   [
+    79,
+    "The pawn went to c5. Your rook on d2 is attacked. What do you play?",
+    "...Rxb2. Takes the pawn on b2: nobody guards it. The engine goes on 40...Rxb2 41. g3 Kf8 42. Rg1 fxg3.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...exd4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

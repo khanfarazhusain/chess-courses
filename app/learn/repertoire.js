@@ -265,7 +265,7 @@
     const at = M.ply, c = new Chess(); let m = null; for (const x of mv.slice(0, at)) m = c.move(x); M.c = c;
     const stop = g.stops.find(x => x[0] === at), ask = stop && !M.done[at], told = g.stops.find(x => x[0] === at - 1 && M.done[x[0]]), next = g.stops.find(x => x[0] >= at && !M.done[x[0]]), end = at === mv.length;
     const hint = M.fix && ask ? new Chess(c.fen()).move(mv[at]) : null;
-    main.innerHTML = page(g.t, `${START}/${id}/coach`, `<p class="trtop"><span><b>${esc(g.who[0])} – ${esc(g.who[1])}</b><small>${g.who[2]} · ${g.who[3]} · you are ${sideName(d.side)}</small></span><em class="ttag">${Object.keys(M.done).length} / ${g.stops.length}</em></p>
+    main.innerHTML = page(g.t, `${START}/${id}/coach`, `<p class="trtop"><span><b>${esc(g.who[0])} – ${esc(g.who[1])}</b><small>${g.who[2] ? `${g.who[2]} · ` : ''}${g.who[3]} · you are ${sideName(d.side)}</small></span><em class="ttag">${Object.keys(M.done).length} / ${g.stops.length}</em></p>
       ${board(c, d, { last: m ? m.from + m.to : '', slide: M.slide, n: 'g' + M.n, sel: M.sel, bad: M.bad, hint })}
       <section class="card tsay" aria-live="polite">${M.say ? `<p class="tmsg ${M.say.k}">${esc(M.say.t)}</p>` : ''}${ask ? `<b>${esc(stop[1])}</b><p class="repr">Play your move on the board.</p>` : told ? `<b>${esc(no(at - 1, mv[at - 1]))}</b><p>${esc(told[2])}</p>` : at ? `<b>${esc(no(at - 1, mv[at - 1]))}</b>` : `<p>${esc(g.intro)}</p>`}${end ? `<p>${esc(g.last)}</p><p class="repr">${M.right} of ${g.stops.length} found at once.</p>` : ''}</section>
       ${ask ? `<div class="tnav"><button class="btn ghost" data-rp="gtell" ${M.fix ? 'disabled' : ''}>💡 Show me</button></div>` : end ? `<a class="btn main wide" href="#${START}/${id}">Back to the opening</a>` : `<button class="btn main wide" data-rp="gnext" data-v="${next ? next[0] : mv.length}">${next ? 'Go to the next question' : 'Play to the end'} →</button>`}
@@ -301,7 +301,7 @@
       ${next < 0 ? '' : `<a class="btn ghost wide" href="#${START}/${id}/drill">🎯 Drill all steps</a>`}
       ${d.vars && d.vars.length ? `<a class="btn ghost wide" href="#${START}/${id}/drill/all">🎲 Drill main line and variations together</a>` : ''}
       ${d.vars ? `<div class="tnav"><a class="btn ghost" href="#${START}/${id}/find">🔎 Find my answer</a><button class="btn ghost" data-rp="take" data-v="${id}">${mine().includes(id) ? '★ In my repertoire' : '☆ Add to my repertoire'}</button></div>` : ''}
-      ${PAGES.includes(id) ? `<a class="card trow" href="#${START}/${id}/coach"><span class="tpc">🧠</span><span class="tn"><b>Understand it</b><small>Plans, pawn breaks, where the pieces belong, usual mistakes, a model game</small></span><span class="tst">›</span></a>` : ''}
+      ${[id, top(id)].filter(x => PAGES.includes(x)).slice(0, 1).map(x => `<a class="card trow" href="#${START}/${x}/coach"><span class="tpc">🧠</span><span class="tn"><b>Understand it</b><small>${x === id ? 'Plans, pawn breaks, where the pieces belong, usual mistakes, a model game' : 'This is the main line going on, so its plans, pawn breaks and model game are those of the opening'}</small></span><span class="tst">›</span></a>`).join('')}
       ${d.vars ? Deep.links(id) : ''}
       <h3 class="tgh">${d.vars ? 'The steps of the main line' : 'The steps that are new here'}</h3>
       <section class="tsteps">${d.steps.map((s, i) => { const m = movesOf(s).length, kn = known(id, i);

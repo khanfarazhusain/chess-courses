@@ -106,5 +106,60 @@
    "Then you are only a pawn down."
   ]
  ],
- "end": "Fair for you with the a-file and active bishops."
+ "end": "Fair for you with the a-file and active bishops.",
+ "game": {
+  "auto": 1,
+  "t": "Tsolakidou, Stavroula plays your side",
+  "who": [
+   "Asvestopoulou, Evdokia",
+   "Tsolakidou, Stavroula",
+   "2024",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/greek-team-championship-2024--boards-1-40/round-5/TEXHbMwG/vK1m0hpa",
+  "ev": "Greek Team Championship 2024 | Boards 1-40",
+  "m": "d4 Nf6 c4 e6 Nf3 c5 d5 b5 cxb5 exd5 e3 Bb7 Be2 d6 O-O Nbd7 b3 g6 Bb2 Bg7 Nbd2 O-O a4 Qe7 Ra2 Rae8 Re1 h5 Qa1 Bh6 h4 Ng4 Nf1 f5 Bc3 Nde5 Rd1 f4 Nxe5 dxe5 e4 dxe4 Bxg4 hxg4 Rad2 e3 fxe3 Qxh4 Bxe5 f3 Bg3 Bxe3+",
+  "intro": "Tsolakidou, Stavroula (2428) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    9,
+    "The pawn took on b5. What do you play?",
+    "...exd5. Takes the pawn on d5. The engine goes on 5...exd5 6. Bg5 Bb7 7. e3 Be7.",
+    [
+     "Nxd5"
+    ]
+   ],
+   [
+    19,
+    "The bishop went to b2. What do you play?",
+    "...Bg7. Develops the bishop to g7, on the long diagonal. The engine goes on 10...Bg7 11. h3 O-O 12. a4 Rc8.",
+    [
+     "Rc8",
+     "h5",
+     "Qe7"
+    ]
+   ],
+   [
+    31,
+    "The pawn went to h4. What do you play?",
+    "...Ng4. Brings the knight to g4. It looks at e5. The engine goes on 16...Ng4 17. a5 d4 18. exd4 Bxd2.",
+    [
+     "Ne5"
+    ]
+   ],
+   [
+    37,
+    "The rook went to d1. What do you play?",
+    "...f4. Fights for the centre from the side. The engine goes on 19...f4 20. Nxe5 dxe5 21. Qb1 e4.",
+    []
+   ],
+   [
+    51,
+    "The bishop went to g3. Your queen on h4 is attacked. What do you play?",
+    "...Bxe3+. Takes the pawn on e3, gives check and attacks the rook on d2. The engine goes on 26...Bxe3+ 27. Nxe3 Qxg3 28. Rf2 fxg2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...exd5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

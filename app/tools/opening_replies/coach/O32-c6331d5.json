@@ -103,5 +103,58 @@
    "e6 and e7 suffer."
   ]
  ],
- "end": "Equal when ...e5 was played. A weak e7 or e6 pawn makes it bad."
+ "end": "Equal when ...e5 was played. A weak e7 or e6 pawn makes it bad.",
+ "game": {
+  "auto": 1,
+  "t": "Rapport, Richard plays your side",
+  "who": [
+   "Ravi, Teja S.",
+   "Rapport, Richard",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/oskemen-open-2025--masters/round-2/QL92CGX8/gTilU3jP",
+  "ev": "Oskemen Open 2025 | Masters",
+  "m": "d4 f5 Nf3 Nf6 g3 g6 Bg2 Bg7 O-O O-O c4 d6 Nc3 Qe8 Qb3 a5 Bg5 a4 Qc2 e5 Nb5 Rf7 dxe5 dxe5 Rad1 Nc6 Qc1 Be6 Be3 Ne4 Nd2 Nxd2 Rxd2 Qf8 Bd5 Re8 Bxe6 Rxe6 Rd5 f4 Bc5 Qc8 Qd1 Re8 Kg2 e4 f3 Bxb2 Qxa4 b6 Bf2 fxg3 hxg3 Ne5 Qc2 exf3+ exf3 Nxf3 Qxb2 Qg4 Nd4 c6 Rd6 Ng5 Qc2 Ref8 Qe2 Qxe2 Nxe2 Ne4",
+  "intro": "Rapport, Richard (2715) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    29,
+    "The bishop went to e3. What do you play?",
+    "...Ne4. Brings the knight to e4, closer to the king. The engine goes on 15...Ne4 16. Nd2 Nxd2 17. Bxd2 Qf8.",
+    []
+   ],
+   [
+    43,
+    "The queen went to d1. What do you play?",
+    "...Re8. Brings the rook to e8 and supports the pawn on e5.",
+    []
+   ],
+   [
+    55,
+    "The queen went to c2. Your bishop on b2 is attacked. What do you play?",
+    "...exf3+. Takes the pawn on f3 and gives check. The engine goes on 28...exf3+ 29. exf3 Nxf3 30. Qxb2 Qg4.",
+    []
+   ],
+   [
+    61,
+    "The knight went to d4. What do you play?",
+    "...c6. Supports the centre square d5 and attacks the rook on d5. The engine goes on 31...c6 32. Rd6 Nh4+ 33. Kh2 c5.",
+    []
+   ],
+   [
+    65,
+    "The queen went to c2. What do you play?",
+    "...Ref8. Brings the rook to f8, on the open file.",
+    []
+   ],
+   [
+    69,
+    "The knight took on e2. What do you play?",
+    "...Ne4. Brings the knight to e4 and attacks the rook on d6. Everything else is much weaker. The engine goes on 35...Ne4 36. c5 bxc5 37. Nf4 Nxd6.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...c6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

@@ -106,5 +106,58 @@
    "Each one gives him a square."
   ]
  ],
- "end": "Lost normally. Play for the middlegame."
+ "end": "Lost normally. Play for the middlegame.",
+ "game": {
+  "auto": 1,
+  "t": "Negdanchik777 plays your side",
+  "who": [
+   "Negdanchik777",
+   "Danbica",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/1FbSP5N6",
+  "ev": "Lichess, Rated Rapid game",
+  "m": "e4 e5 Nf3 Nc6 Nxe5 Nxe5 d4 Nc6 d5 Nce7 c4 Ng6 f3 Bb4+ Bd2 Bc5 Nc3 Qh4+ g3 Qf6 Bg2 d6 Qa4+ Bd7 Qb3 Rb8 O-O-O N8e7 h4 Ne5 Bg5 Qg6 f4 Ng4 h5 Qxg5 fxg5 Nf2 Rdf1 Nxh1 Rxh1 Be3+ Kb1 Bxg5 Nb5 Bxb5 Qxb5+ c6 Qa5 a6 Qc7 O-O Qxd6 Rfd8 Qe5 Bf6 Qf4 b5 d6 Nc8 c5 Bd4 b4 a5 e5 axb4 Qxd4",
+  "intro": "Negdanchik777 (1952) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    30,
+    "The knight went to e5. What do you play?",
+    "Bg5. Brings the bishop to g5 and attacks the queen on f6. Everything else is much weaker.",
+    []
+   ],
+   [
+    34,
+    "The knight went to g4. What do you play?",
+    "h5. Moves the pawn to h5 and attacks the queen on g6. Everything else is much weaker. The engine goes on 18. h5 Qxg5 19. fxg5 O-O 20. Bh3.",
+    []
+   ],
+   [
+    42,
+    "You are in check. What is the best answer?",
+    "Kb1. Moves the king away from the attack, to b1, out of the check. The engine goes on 22. Kb1 O-O 23. Nb5 Bxg5 24. Nxc7.",
+    []
+   ],
+   [
+    56,
+    "The bishop went to f6. Your queen on e5 is attacked. What do you play?",
+    "Qf4. Moves the queen away from the attack, to f4. The engine goes on 29. Qf4 Nxd5 30. cxd5 Re8 31. Qd2.",
+    []
+   ],
+   [
+    60,
+    "The knight went to c8. What do you play?",
+    "c5. Fights for the centre from the side. The engine goes on 31. c5 Nxd6 32. cxd6 Re8 33. d7.",
+    []
+   ],
+   [
+    64,
+    "The pawn went to a5. What do you play?",
+    "e5. Puts a pawn in the centre on e5. The engine goes on 33. e5 Bc3 34. Rf1 Nxd6 35. exd6.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Nc3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

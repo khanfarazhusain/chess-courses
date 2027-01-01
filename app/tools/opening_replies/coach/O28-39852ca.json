@@ -103,5 +103,60 @@
    "It closes your bishop and he plays f5."
   ]
  ],
- "end": "His centre pawns become weak when pieces leave. Good for you if nothing has reached e6."
+ "end": "His centre pawns become weak when pieces leave. Good for you if nothing has reached e6.",
+ "game": {
+  "auto": 1,
+  "t": "Aryan Chopra plays your side",
+  "who": [
+   "Asllani Dorian",
+   "Aryan Chopra",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/master-tournament-biel-international-chess-festival-2022/round-1/k1P7lISU/Ej5xLgo1",
+  "ev": "Master Tournament Biel International Chess Festival 2022",
+  "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 c5 d5 O-O Nf3 e6 Be2 exd5 cxd5 Nbd7 O-O Re8 Qc2 a6 a4 Qc7 Nd2 Rb8 a5 b5 axb6 Nxb6 Nc4 Nxc4 Bxc4 Rb4 Bd3 Qe7 Bd2 c4 Be2 Nxe4 Nxe4 Rxb2 Qxc4 Qxe4 Qxe4 Rxe4 Bf3 Rxd2 Bxe4 Bd4+ Kh1 Bxa1 Rxa1 Rd4 Bf3",
+  "intro": "Aryan Chopra (2610) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    15,
+    "The bishop went to e2. What do you play?",
+    "...exd5. Takes the pawn on d5 and attacks the pawn on e4. The engine goes on 8...exd5 9. cxd5 Nbd7 10. O-O Re8.",
+    []
+   ],
+   [
+    19,
+    "The other king castled. What do you play?",
+    "...Re8. Brings the rook to e8 and attacks the pawn on e4. The engine goes on 10...Re8 11. Qc2 a6 12. a4 c4.",
+    []
+   ],
+   [
+    33,
+    "The bishop took on c4. What do you play?",
+    "...Rb4. Brings the rook to b4 and attacks the bishop on c4. The engine goes on 17...Rb4 18. Qd3 Nxe4 19. Nxe4 Bf5.",
+    [
+     "Qe7"
+    ]
+   ],
+   [
+    39,
+    "The bishop went to e2. What do you play?",
+    "...Nxe4. Takes the pawn on e4. Everything else is much weaker. The engine goes on 20...Nxe4 21. Nxe4 Rxb2 22. Qxc4 Qxe4.",
+    []
+   ],
+   [
+    43,
+    "The queen took on c4. What do you play?",
+    "...Qxe4. Takes the knight on e4 and attacks the pawn on d5. The engine goes on 22...Qxe4 23. Qxe4 Rxe4 24. Bf3 Rxd2.",
+    []
+   ],
+   [
+    51,
+    "The king went to h1. What do you play?",
+    "...Bxa1. Takes the rook on a1. Everything else is much weaker. The engine goes on 26...Bxa1 27. Rxa1 Rd4 28. Re1 a5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...e6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

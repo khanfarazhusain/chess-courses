@@ -103,5 +103,58 @@
    "He mates first."
   ]
  ],
- "end": "A pawn on e5 and a bad bishop: not your dream. Trade the bishop on time."
+ "end": "A pawn on e5 and a bad bishop: not your dream. Trade the bishop on time.",
+ "game": {
+  "auto": 1,
+  "t": "Lopez, Henry plays your side",
+  "who": [
+   "Yousry Mohamed, Mohamed",
+   "Lopez, Henry",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/3rd-fide-chess-olympiad-for-people-with-disabilities-2026/round-4/XHDNaiEn/6qdEMYG3",
+  "ev": "3rd FIDE Chess Olympiad for People with Disabilities 2026",
+  "m": "d4 Nf6 c4 g6 f3 Bg7 e4 d6 Nc3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 a6 g4 Nbd7 h4 h5 gxh5 Nxh5 Nge2 b5 O-O-O Nb6 Bg5 Qc7 Qc2 Bd7 Nb1 Qb7 Rd3 Rfc8 Rc3 b4 Rxc8+ Rxc8 Nbc3 bxc3 Nxc3 Ng3 Rg1 Nxf1 Rxf1 Na4 Bd2 Bb5 Rh1 Nc5 Be3 Nd3+ Kb1 Nb4 Qb3 Bd3+ Kc1 Bc4 Qa3 Nxa2+ Kc2 Nxc3 bxc3 Be2 Rh3 Qb5 Kc1 Qd3 Bd2",
+  "intro": "Lopez, Henry (2024) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    21,
+    "The pawn went to h4. What do you play?",
+    "...h5. Moves the pawn to h5 and takes space on the king's side. The engine goes on 11...h5 12. g5 Nh7 13. O-O-O Qa5.",
+    []
+   ],
+   [
+    27,
+    "The other king castled. What do you play?",
+    "...Nb6. Brings the knight to b6 and attacks the pawn on d5. The engine goes on 14...Nb6 15. b3 Bd7 16. Kb2 a5.",
+    []
+   ],
+   [
+    31,
+    "The queen went to c2. What do you play?",
+    "...Bd7. Develops the bishop to d7 and guards b5. The engine goes on 16...Bd7 17. a3 Rfc8 18. Kb1 a5.",
+    []
+   ],
+   [
+    37,
+    "The rook went to c3. What do you play?",
+    "...b4. Moves the pawn to b4 and attacks the rook on c3. The engine goes on 19...b4 20. Rxc8+ Rxc8 21. Nbc3 Na4.",
+    []
+   ],
+   [
+    63,
+    "The king went to c2. What do you play?",
+    "...Nxc3. Takes the knight on c3 and attacks the pawn on d5. The engine goes on 32...Nxc3 33. bxc3 Be2 34. Bg5 Qb5.",
+    []
+   ],
+   [
+    69,
+    "The king went to c1. What do you play?",
+    "...Qd3. Brings the queen to d3 and attacks the bishop on e3. Everything else is much weaker. The engine goes on 35...Qd3 36. Bg5 Rb8 37. Qb4 Rxb4.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...h5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

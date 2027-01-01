@@ -104,5 +104,60 @@
    "There he has more pawns. Play only a4 there."
   ]
  ],
- "end": "This whole line is the endgame. Learn one thing: king, f4, e5, and the passed e-pawn."
+ "end": "This whole line is the endgame. Learn one thing: king, f4, e5, and the passed e-pawn.",
+ "game": {
+  "auto": 1,
+  "t": "Matyakubov, Miraziz plays your side",
+  "who": [
+   "Matyakubov, Miraziz",
+   "Tin, Jingyao",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/asian-individual-chess-championships-2025--open/round-2/9Jde8gYl/F5wiLLiA",
+  "ev": "Asian Individual Chess Championships 2025 | Open",
+  "m": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1 Bd6 Na5 b5 c4 Be6 Be3 Nh6 f3 Nf7 Nc3 bxc4 f4 O-O-O Na4 g5 fxg5 Nxg5 e5 Bxe5 Rxd8+ Rxd8 Nc6 Bd7 Ne7+ Kb8 Nxc5 Be8 h4 Nf7 Rc1 Bd4 Bxd4 Rxd4 Nxa6+ Kb7 Nc5+ Kb6 Ne6 Rd6 Nc8+",
+  "intro": "Matyakubov, Miraziz (2272) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    14,
+    "The pawn went to c5. Your knight on d4 is attacked. What do you play?",
+    "Nb3. Moves the knight away from the attack, to b3. It looks at d4.",
+    [
+     "Ne2"
+    ]
+   ],
+   [
+    18,
+    "The bishop went to d6. What do you play?",
+    "Na5. Brings the knight to a5. The engine goes on 10. Na5 b5 11. a4 Ne7 12. Nc3.",
+    []
+   ],
+   [
+    38,
+    "The rook took on d8. What do you play?",
+    "Nc6. Brings the knight to c6 and attacks the rook on d8. The engine goes on 20. Nc6 Bd7 21. Ne7+ Kb7 22. Nxc5+.",
+    []
+   ],
+   [
+    42,
+    "The king went to b8. Your knight on a4 is attacked. What do you play?",
+    "Nxc5. Takes the pawn on c5 and attacks the pawn on a6. Everything else is much weaker.",
+    []
+   ],
+   [
+    52,
+    "The king went to b7. Your knight on a6 is attacked. What do you play?",
+    "Nc5+. Moves the knight away from the attack, to c5 and gives check. The engine goes on 27. Nc5+ Ka7 28. b3 Rxh4 29. bxc4.",
+    []
+   ],
+   [
+    56,
+    "The rook went to d6. Your knight on e6 is attacked. What do you play?",
+    "Nc8+. Brings the knight to c8, gives check and attacks the rook on d6. Everything else is much weaker. The engine goes on 29. Nc8+ Kc6 30. Nxd6 Kxd6 31. Nf4.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Nxd4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

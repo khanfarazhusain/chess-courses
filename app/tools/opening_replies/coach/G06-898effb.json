@@ -110,5 +110,58 @@
    "Bh3+ only makes ...e6."
   ]
  ],
- "end": "Good for you: two bishops and a far passed pawn."
+ "end": "Good for you: two bishops and a far passed pawn.",
+ "game": {
+  "auto": 1,
+  "t": "Genocchio, Daniele plays your side",
+  "who": [
+   "Genocchio, Daniele",
+   "Formento, Paolo",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/italian-championship-2021/round-9/TY5BiRJZ/UujmojDa",
+  "ev": "Italian Championship 2021",
+  "m": "e4 c5 Nf3 Nc6 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Bg4 Nc3 Bxf3 gxf3 Qxd4 Qxd4 Nxd4 Nb5 Nc2+ Kd1 Nxa1 Nc7+ Kd7 Nxa8 Kc8 Bf4 Nf6 Nc7 e6 Nb5 Bc5 Bd3 Nd5 Be3 Nxe3+ fxe3 Bxe3 Ke2 Bf4 h3 a6 Nc3 Kb8 Rxa1 Rc8 Rg1 g6 Rg4 g5 Kd1 h5 Rg2 f6 Kc2 b5 a3 Kc7 Kb3 Rd8 Bg6 h4 Re2 Be5 Kc2 Rb8 Bd3 b4 axb4 Rxb4 Bxa6 Rf4 Re3 Kd6 Ne4+ Ke7 Be2 Bd4 Rb3 Kf7 Rb7+ Kg6 Re7",
+  "intro": "Genocchio, Daniele (2363) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    18,
+    "The knight took on d4. What do you play?",
+    "Nb5. Brings the knight to b5 and attacks the knight on d4.",
+    []
+   ],
+   [
+    22,
+    "The knight took on a1. What do you play?",
+    "Nc7+. Brings the knight to c7, gives check and attacks the rook on a8. Everything else is much weaker. The engine goes on 12. Nc7+ Kd7 13. Nxa8 Kc6 14. Bd3.",
+    []
+   ],
+   [
+    26,
+    "The king went to c8. What do you play?",
+    "Bf4. Develops the bishop to f4. It looks at e5. The engine goes on 14. Bf4 Nf6 15. Bh3+ e6 16. Nc7.",
+    []
+   ],
+   [
+    38,
+    "The bishop took on e3. What do you play?",
+    "Ke2. Brings the king to e2 and attacks the bishop on e3. The engine goes on 20. Ke2 Bf4 21. Nxa7+ Kd7 22. Nb5.",
+    []
+   ],
+   [
+    42,
+    "The pawn went to a6. Your knight on b5 is attacked. What do you play?",
+    "Nc3. Moves the knight away from the attack, to c3. It looks at e4 and d5. The engine goes on 22. Nc3 Nb3 23. axb3 Rd8 24. Ra1.",
+    []
+   ],
+   [
+    70,
+    "The rook took on b4. What do you play?",
+    "Bxa6. Takes the pawn on a6. The engine goes on 36. Bxa6 Kd7 37. b3 Rf4 38. Re3.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Nxd4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

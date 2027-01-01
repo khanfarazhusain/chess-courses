@@ -103,5 +103,60 @@
    "He wants the c-file, you want the centre."
   ]
  ],
- "end": "A passed d-pawn wins endgames. Without it his a- and b-pawn against your a-pawn are good for him."
+ "end": "A passed d-pawn wins endgames. Without it his a- and b-pawn against your a-pawn are good for him.",
+ "game": {
+  "auto": 1,
+  "t": "Stephanblome, Felix plays your side",
+  "who": [
+   "Stephanblome, Felix",
+   "Zhang, Onno",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/deutsche-landermeisterschaft-2026/round-6/zogxLZRM/fxgskx4I",
+  "ev": "Deutsche Ländermeisterschaft 2026",
+  "m": "d4 Nf6 c4 e6 Nf3 d5 Nc3 c5 cxd5 Nxd5 e4 Nxc3 bxc3 cxd4 cxd4 Bb4+ Bd2 Bxd2+ Qxd2 O-O Bc4 Nc6 O-O b6 Rad1 Bb7 Rfe1 Na5 Bd3 Rc8 d5 exd5 e5 Nc4 Qf4 Nb2 Bxh7+ Kxh7 Ng5+ Kg6 h4 Nxd1 h5+ Kxh5 g4+ Kh6 Qh2+ Kxg5 Qh5+ Kf4 Qf5#",
+  "intro": "Stephanblome, Felix (2171) wins with this line. The game follows it for 12 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    30,
+    "The rook went to c8. What do you play?",
+    "d5. Puts a pawn in the centre on d5. The engine goes on 16. d5 Rc5 17. Qf4 h6 18. dxe6.",
+    [
+     "h4"
+    ]
+   ],
+   [
+    34,
+    "The knight went to c4. Your queen on d2 is attacked. What do you play?",
+    "Qf4. Moves the queen away from the attack, to f4 and guards e5. The engine goes on 18. Qf4 Rc6 19. Nd4 Rc7 20. Re2.",
+    []
+   ],
+   [
+    38,
+    "The king took on h7. Your rook on d1 is attacked. What do you play?",
+    "Ng5+. Brings the knight to g5 and gives check. Everything else is much weaker. The engine goes on 20. Ng5+ Kg6 21. h4 Qe7 22. Re3.",
+    []
+   ],
+   [
+    42,
+    "The knight took on d1. What do you play?",
+    "h5+. Moves the pawn to h5 and gives check. Everything else is much weaker. The engine goes on 22. h5+ Kh6 23. Ne6+ Kh7 24. Nxd8.",
+    []
+   ],
+   [
+    46,
+    "The king went to h6. What do you play?",
+    "Qh2+. Brings the queen to h2 and gives check. Everything else is much weaker. The engine goes on 24. Qh2+ Kxg5 25. Qh5+ Kf4 26. Qf5#.",
+    []
+   ],
+   [
+    50,
+    "The king went to f4. What do you play?",
+    "Qf5#. Checkmate. Everything else is much weaker.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Rad1 and Rfe1. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

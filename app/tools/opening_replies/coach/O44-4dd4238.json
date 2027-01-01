@@ -106,5 +106,63 @@
    "The king gets safe and your queen gets chased."
   ]
  ],
- "end": "Not yours: you are a pawn down. Play in the middlegame."
+ "end": "Not yours: you are a pawn down. Play in the middlegame.",
+ "game": {
+  "auto": 1,
+  "t": "Asadli, Vugar plays your side",
+  "who": [
+   "Aleksandrov, Aleksej",
+   "Asadli, Vugar",
+   "2024",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/baku-open-2024--group-a/round-5/CgVfIvGK/1RqsPSVF",
+  "ev": "Baku Open 2024 | Group A",
+  "m": "d4 e6 c4 b6 e4 Bb4+ Nc3 Bb7 f3 f5 exf5 Nh6 fxe6 Nf5 Nh3 Qh4+ Nf2 Nxd4 exd7+ Nxd7 Be3 Nf5 Qd2 O-O-O Bg5 Rde8+ Kd1 Qh5 Kc1 h6 Bd3 Qf7 Bf4 Nc5 Bxf5+ Qxf5 Bg3 Re7 Qc2 Qg5+ Kb1 Rhe8 Nfd1 Rd7 Nd5 Rxd5 cxd5 Ba6 Nf2 Re2 Ne4 Bd3",
+  "intro": "Asadli, Vugar (2560) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    11,
+    "The pawn took on f5. What do you play?",
+    "...Nh6. Develops the knight to h6 and attacks the pawn on f5. The engine goes on 6...Nh6 7. fxe6 Nf5 8. Bd3 Nxd4.",
+    [
+     "Qh4+",
+     "Nc6"
+    ]
+   ],
+   [
+    15,
+    "The knight went to h3. What do you play?",
+    "...Qh4+. Brings the queen to h4, gives check and attacks the pawn on d4.",
+    []
+   ],
+   [
+    23,
+    "The queen went to d2. What do you play?",
+    "...O-O-O. Castles: the king is safer and the rook joins the game.",
+    []
+   ],
+   [
+    27,
+    "The king went to d1. Your queen on h4 is attacked. What do you play?",
+    "...Qh5. Moves the queen away from the attack, to h5 and pins the pawn on f3. The engine goes on 14...Qh5 15. Kc2 Qg6 16. Nd3 Bxc3.",
+    [
+     "Bxc3"
+    ]
+   ],
+   [
+    39,
+    "The queen went to c2. Your queen on f5 is attacked. What do you play?",
+    "...Qg5+. Moves the queen away from the attack, to g5 and gives check. The engine goes on 20...Qg5+ 21. Qd2 Qf6 22. Rd1 h5.",
+    []
+   ],
+   [
+    49,
+    "The knight went to f2. What do you play?",
+    "...Re2. Brings the rook to e2 and attacks the queen on c2. Everything else is much weaker. The engine goes on 25...Re2 26. Rd1 Rxc2 27. Kxc2 Qf5+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nf5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

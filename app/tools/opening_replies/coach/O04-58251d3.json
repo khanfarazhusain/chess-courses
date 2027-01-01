@@ -108,5 +108,58 @@
    "Nxc6 helps him: his bad bishop on d7 gets open lines."
   ]
  ],
- "end": "Good for you: a healthy pawn group against doubled c-pawns on an open file."
+ "end": "Good for you: a healthy pawn group against doubled c-pawns on an open file.",
+ "game": {
+  "auto": 1,
+  "t": "Valcu, Lavinia plays your side",
+  "who": [
+   "Valcu, Lavinia",
+   "Carlsson, Nils",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/sallskapets-km-2025/rond-9/8FXYNDNT/zlPniHzU",
+  "ev": "Sällskapets KM 2025",
+  "m": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O d6 d4 Bd7 Re1 Be7 Nc3 exd4 Nxd4 O-O Bxc6 bxc6 f4 Qb8 e5 Nd5 Nxd5 cxd5 e6 Bc8 Nf5 Bf6 exf7+ Kh8 Re8 Bxf5 Rxb8 Raxb8 Qxd5 Bxc2 f5 c6 Qe6 Be5 Bg5 Be4 Be7 Rfc8 Bxd6 Bxd6 Qxd6 Bd5 f6 Bxf7 Rf1 Rb7 fxg7+ Kxg7 Qd4+ Kh6 Qh4+ Bh5 g4",
+  "intro": "Valcu, Lavinia (2176) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    24,
+    "The pawn took on d5. What do you play?",
+    "e6. Supports the centre and opens a line for a bishop and attacks the bishop on d7. The engine goes on 13. e6 fxe6 14. Nxe6 Re8 15. Qxd5.",
+    []
+   ],
+   [
+    28,
+    "The bishop went to f6. What do you play?",
+    "exf7+. Takes the pawn on f7 and gives check. Everything else is much weaker. The engine goes on 15. exf7+ Kh8 16. Re8 Bxf5 17. Rxb8.",
+    []
+   ],
+   [
+    32,
+    "The bishop took on f5. What do you play?",
+    "Rxb8. Takes the queen on b8 and attacks the rook on f8. Everything else is much weaker. The engine goes on 17. Rxb8 Raxb8 18. Qxd5 Bg6 19. g4.",
+    []
+   ],
+   [
+    40,
+    "The bishop went to e5. What do you play?",
+    "Bg5. Develops the bishop to g5. The engine goes on 21. Bg5 Be4 22. Be7 Rxb2 23. Rd1.",
+    []
+   ],
+   [
+    44,
+    "The rook went to c8. What do you play?",
+    "Bxd6. Takes the pawn on d6 and attacks the rook on b8. The engine goes on 23. Bxd6 Bxd6 24. Qxd6 Bd5 25. Re1.",
+    []
+   ],
+   [
+    54,
+    "The king took on g7. What do you play?",
+    "Qd4+. Brings the queen to d4, gives check and protects the pawn on b2. Everything else is much weaker. The engine goes on 28. Qd4+ Kh6 29. Qf4+ Kg7 30. Qg4+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Bh4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

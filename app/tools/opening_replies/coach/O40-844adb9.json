@@ -106,5 +106,63 @@
    "...exf3 wins material."
   ]
  ],
- "end": "Worse, but with equal pawns it can be held."
+ "end": "Worse, but with equal pawns it can be held.",
+ "game": {
+  "auto": 1,
+  "t": "Slava1527 plays your side",
+  "who": [
+   "Slava1527",
+   "bebbellinas75",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/MgYURI6q",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "g4 e5 Bg2 d5 c4 dxc4 Nc3 Nc6 Qa4 Bd7 Qxc4 Nf6 g5 Ng8 d3 Bb4 Bd2 Nge7 h4 O-O h5 Bxc3 Bxc3 Nf5 g6 hxg6 hxg6 Be6 gxf7+ Bxf7 Qg4 Qf6 Nf3 Rae8 Ng5 Nh6 Qg3 Nd4 Bxd4 exd4 Nxf7 Rxf7 Bd5 Re7 Bxf7+ Rxf7 O-O-O c6 Rdg1 Kf8 Qb8+ Ke7 Qxb7+ Kf8 Qc8+ Ke7 Qb7+ Kf8 Qa8+",
+  "intro": "Slava1527 (1640) wins with this line. The game follows it for 4 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    6,
+    "The pawn took on c4. What do you play?",
+    "Nc3. Develops the knight to c3. It looks at e4 and d5. The engine goes on 4. Nc3 Ne7 5. Qa4+ Nbc6 6. Qxc4.",
+    [
+     "Qa4+",
+     "Qc2"
+    ]
+   ],
+   [
+    12,
+    "The knight went to f6. What do you play?",
+    "g5. Moves the pawn to g5 and attacks the knight on f6.",
+    []
+   ],
+   [
+    30,
+    "The bishop took on f7. Your queen on c4 is attacked. What do you play?",
+    "Qg4. Moves the queen away from the attack, to g4, pins the pawn on g7 and attacks the knight on f5. The engine goes on 16. Qg4 Nfd4 17. Be4 Bd5 18. Bh7+.",
+    []
+   ],
+   [
+    34,
+    "The rook went to e8. What do you play?",
+    "Ng5. Brings the knight to g5. It looks at e4. The engine goes on 18. Ng5 Nh6 19. Qg3 Nd4 20. Be4.",
+    [
+     "Kd2"
+    ]
+   ],
+   [
+    42,
+    "The rook took on f7. What do you play?",
+    "Bd5. Brings the bishop to d5, pins the rook on f7 and attacks the rook on f7. The engine goes on 22. Bd5 Qe7 23. Qf3 Qb4+ 24. Kf1.",
+    []
+   ],
+   [
+    50,
+    "The king went to f8. What do you play?",
+    "Qb8+. Brings the queen to b8, gives check and attacks the pawn on a7. The engine goes on 26. Qb8+ Ke7 27. Qxb7+ Kd6 28. Qb8+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Ng5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

@@ -106,5 +106,65 @@
    "Plan f3."
   ]
  ],
- "end": "Good for you: a good knight against a bad bishop."
+ "end": "Good for you: a good knight against a bad bishop.",
+ "game": {
+  "auto": 1,
+  "t": "ferrari80 plays your side",
+  "who": [
+   "ferrari80",
+   "Eudesvera7366",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/LNP0BB22",
+  "ev": "Lichess, Rated Blitz tournament",
+  "m": "e4 e6 Nc3 c6 Nf3 d5 d4 f5 exf5 exf5 Bd3 Nf6 O-O Be7 Re1 O-O Ne5 Nbd7 Bg5 Nxe5 dxe5 Ne4 Bxe7 Qxe7 Bxe4 fxe4 Qd4 Qg5 Qe3 Qg6 Qg3 Qh5 Ne2 Be6 Nd4 Bf5 c4 Rae8 cxd5 cxd5 Rad1 Bg4 Rd2 Rf7 h3 Bd7 b3 Ref8 a4 Bc6 e6 Re7 Nxc6 bxc6 Qd6 Rfe8 Qxc6 Rxe6 Qxd5 Qg6 b4 h5 a5 Kh8 Re3 h4 Rd4 Rf8 b5 Qf6 Qh5+ Kg8 Rd2 Qa1+ Kh2 Qc1 Qd5 Re8 Rxe4 Qc7+ g3 hxg3+ fxg3 Kh8 Rxe6 Rf8 Rde2 Rf6 Rxf6 gxf6 Qh5+ Kg7 Qe8 Qc4 h4 Qg4 Re7+ Kh6 Qh8+ Kg6 Rg7+ Kf5 Rxg4 Kxg4 Qxf6",
+  "intro": "ferrari80 (2046) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    22,
+    "The knight went to e4. Your bishop on g5 is attacked. What do you play?",
+    "Bxe7. Takes the bishop on e7 and attacks the queen on d8. The engine goes on 12. Bxe7 Qxe7 13. Bf1 Qc5 14. Qe2.",
+    [
+     "Be3",
+     "Bxe4"
+    ]
+   ],
+   [
+    38,
+    "The rook went to e8. What do you play?",
+    "cxd5. Takes the pawn on d5: the pawn comes closer to the centre. The engine goes on 20. cxd5 cxd5 21. Rac1 Bc8 22. Rc7.",
+    []
+   ],
+   [
+    44,
+    "The rook went to f7. What do you play?",
+    "h3. Moves the pawn to h3 and attacks the bishop on g4. The engine goes on 23. h3 Qh6 24. Qe3 Qxe3 25. fxe3.",
+    [
+     "f4"
+    ]
+   ],
+   [
+    56,
+    "The rook went to e8. What do you play?",
+    "Qxc6. Takes the pawn on c6 and attacks the pawn on d5. Everything else is much weaker. The engine goes on 29. Qxc6 Rxe6 30. Qxd5 Qxd5 31. Rxd5.",
+    []
+   ],
+   [
+    84,
+    "The king went to h8. What do you play?",
+    "Rxe6. Takes the rook on e6 and attacks the rook on e8. The engine goes on 43. Rxe6 Rxe6 44. Qxe6 Qxa5 45. Qe8+.",
+    []
+   ],
+   [
+    92,
+    "The king went to g7. What do you play?",
+    "Qe8. Brings the queen to e8, closer to the king. The engine goes on 47. Qe8 Kh6 48. Qe3+ Kg6 49. Qe4+.",
+    [
+     "Qg4+"
+    ]
+   ]
+  ],
+  "last": "Your plan on this page starts with Nf3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

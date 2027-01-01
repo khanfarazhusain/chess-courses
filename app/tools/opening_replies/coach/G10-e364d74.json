@@ -106,5 +106,68 @@
    "The e-file works both ways."
   ]
  ],
- "end": "Good for you: one pawn more."
+ "end": "Good for you: one pawn more.",
+ "game": {
+  "auto": 1,
+  "t": "EricPenkovsky plays your side",
+  "who": [
+   "EricPenkovsky",
+   "Vicente_Gar",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/RSahbd9J",
+  "ev": "Lichess, Rated Rapid game",
+  "m": "e4 e5 f4 exf4 Bc4 d6 Nf3 Nf6 Nc3 Be7 O-O O-O d4 Bg4 Bxf4 c6 Qe1 d5 Bd3 dxe4 Nxe4 Bxf3 Rxf3 Qxd4+ Kh1 Nxe4 Bxe4 Bf6 Rh3 g6 c3 Qc4 Bc2 Qxf4 Rf3 Qe5 Qf2 Bg7 Re1 Qc7 Bb3 Na6 Rf1 Nc5 Rxf7 Rxf7 Bxf7+ Kh8 Qxc5 b6 Qc4 Rf8 Be6 b5 Rxf8+ Bxf8 Qd4+ Bg7 Qf2 c5 Qf3",
+  "intro": "EricPenkovsky (1816) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    8,
+    "The knight went to f6. What do you play?",
+    "Nc3. Develops the knight to c3 and protects the pawn on e4. The engine goes on 5. Nc3 Be7 6. d3 Nh5 7. O-O.",
+    []
+   ],
+   [
+    14,
+    "The bishop went to g4. What do you play?",
+    "Bxf4. Takes the pawn on f4: nobody guards it. The engine goes on 8. Bxf4 c6 9. Be2 d5 10. e5.",
+    [
+     "h3"
+    ]
+   ],
+   [
+    24,
+    "You are in check. What is the best answer?",
+    "Kh1. Moves the king away from the attack, to h1, out of the check.",
+    [
+     "Be3"
+    ]
+   ],
+   [
+    48,
+    "The king went to h8. What do you play?",
+    "Qxc5. Takes the knight on c5: nobody guards it. Everything else is much weaker. The engine goes on 25. Qxc5 Qd7 26. Bc4 b6 27. Qg5.",
+    []
+   ],
+   [
+    54,
+    "The pawn went to b5. Your queen on c4 is attacked. What do you play?",
+    "Rxf8+. Takes the rook on f8 and gives check. The engine goes on 28. Rxf8+ Bxf8 29. Qd4+ Bg7 30. Qe4.",
+    [
+     "Qd3"
+    ]
+   ],
+   [
+    60,
+    "The pawn went to c5. What do you play?",
+    "Qf3. Brings the queen to f3 and guards c3.",
+    [
+     "Bd5",
+     "Qe3",
+     "Qe2"
+    ]
+   ]
+  ],
+  "last": "Your plan on this page starts with Nxd5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

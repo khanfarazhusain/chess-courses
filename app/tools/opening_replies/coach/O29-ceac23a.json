@@ -103,5 +103,58 @@
    "The knight on d5 is hit by e4."
   ]
  ],
- "end": "Equal. The c-file will be open: be there first."
+ "end": "Equal. The c-file will be open: be there first.",
+ "game": {
+  "auto": 1,
+  "t": "Martirosyan, Haik M. plays your side",
+  "who": [
+   "Garriga Cazorla, Pere",
+   "Martirosyan, Haik M.",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/menorca-open-2022/round-6/nYDKVpFY/s60yKRxj",
+  "ev": "Menorca Open 2022",
+  "m": "d4 Nf6 c4 e6 Nf3 b6 a3 Bb7 Nc3 d5 cxd5 Nxd5 Qc2 Be7 e4 Nxc3 bxc3 O-O Bd3 c5 O-O Qc7 Qe2 Nd7 Bb2 Rac8 a4 Rfd8 Rfd1 h6 h3 e5 Bb5 cxd4 cxd4 Qc2 d5 Qxe2 Bxe2 Nc5 Nxe5 Nxe4 Nc6 Bxc6 dxc6 Rxc6 Rxd8+ Bxd8 Bd3 Nc5 Bb5 Re6 Rd1 Bf6 Ba3 a6 Bf1 Nxa4 Bxa6 Nc3 Rd2 Re1+ Bf1 Nb1 Rd3 Bc3 g3 Nd2 Rxc3 Rxf1+ Kg2 Rxf2+ Kxf2 Ne4+ Ke3 Nxc3 Kd3 Nd5 Kc4 Nf6 Bd6 Kh7 Bc7 Ne4 Kd4 Ng5",
+  "intro": "Martirosyan, Haik M. (2633) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    15,
+    "The pawn went to e4. Your knight on d5 is attacked. What do you play?",
+    "...Nxc3. Takes the knight on c3 and attacks the pawn on e4. The engine goes on 8...Nxc3 9. bxc3 O-O 10. Bd3 c5.",
+    []
+   ],
+   [
+    37,
+    "The pawn went to d5. What do you play?",
+    "...Qxe2. Takes the queen on e2 and attacks the bishop on b2.",
+    []
+   ],
+   [
+    41,
+    "The knight took on e5. What do you play?",
+    "...Nxe4. Takes the pawn on e4. The engine goes on 21...Nxe4 22. Nc6 Bxc6 23. dxc6 Rxc6.",
+    []
+   ],
+   [
+    57,
+    "The bishop went to f1. What do you play?",
+    "...Nxa4. Takes the pawn on a4. The engine goes on 29...Nxa4 30. Bxa6 Nc3 31. Rd2 b5.",
+    []
+   ],
+   [
+    69,
+    "The rook took on c3. What do you play?",
+    "...Rxf1+. Takes the bishop on f1 and gives check. Everything else is much weaker. The engine goes on 35...Rxf1+ 36. Kg2 Rxf2+ 37. Kxf2 Ne4+.",
+    []
+   ],
+   [
+    73,
+    "The king took on f2. What do you play?",
+    "...Ne4+. Brings the knight to e4, gives check and attacks the rook on c3. Everything else is much weaker. The engine goes on 37...Ne4+ 38. Ke2 Nxc3+ 39. Kd3 Na4.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Qxd5 after Nxd5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

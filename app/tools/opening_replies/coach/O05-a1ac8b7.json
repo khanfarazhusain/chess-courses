@@ -99,5 +99,40 @@
    "Use 3...d6 then. It gives you an equal game without risk."
   ]
  ],
- "end": "Lost in the long run. Keep queens on and make threats until the end."
+ "end": "Lost in the long run. Keep queens on and make threats until the end.",
+ "game": {
+  "auto": 1,
+  "t": "Strokesiders plays your side",
+  "who": [
+   "Cincinnato2020",
+   "Strokesiders",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/EM5KsnS0",
+  "ev": "Lichess, Rated Rapid game",
+  "m": "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5 c3 Ng4 d4 Qh4 Bxg4 Bxg4 Qd3 Bd6 e5 Bxe5 Qe4 O-O-O Nd2 Bxd4 Qf4 Rhe8+ Kf1 Be2+ Kg1 Qxf4",
+  "intro": "Strokesiders (2227) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    23,
+    "The queen went to e4. Your bishop on e5 is attacked. What do you play?",
+    "...O-O-O. Castles: the king is safer and the rook joins the game. Everything else is much weaker. The engine goes on 12...O-O-O 13. Be3 Rhe8 14. Qd3 f5.",
+    []
+   ],
+   [
+    27,
+    "The queen went to f4. Your bishop on d4 is attacked. What do you play?",
+    "...Rhe8+. Brings the rook to e8 and gives check. The engine goes on 14...Rhe8+ 15. Kf1 Be2+ 16. Kg1 Qxf4.",
+    []
+   ],
+   [
+    31,
+    "The king went to g1. Your queen on h4 is attacked. What do you play?",
+    "...Qxf4. Takes the queen on f4 and protects the pawn on f7. Everything else is much weaker. The engine goes on 16...Qxf4 17. cxd4 Qxd4 18. h4 Bg4.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Bd6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

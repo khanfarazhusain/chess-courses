@@ -1,0 +1,163 @@
+{
+ "pos": {
+  "t": "Najdorf, English Attack: both sides run",
+  "line": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O",
+  "marks": [
+   "b5",
+   "d5",
+   "g4",
+   "e5",
+   "c8"
+  ],
+  "p": [
+   "He castled long, you castled short. He runs with g4-g5, you run with ...b5-b4.",
+   "The square d5 is the strategic fight, the kings are the real one.",
+   "He has a small plus. Speed decides."
+  ]
+ },
+ "you": [
+  [
+   "...Nbd7",
+   "Covers c5, b6 and f6."
+  ],
+  [
+   "...b5",
+   "The storm."
+  ],
+  [
+   "...b4",
+   "Chases c3, the guard of d5 and e4."
+  ],
+  [
+   "...a5-a4",
+   "At the knight on b3 and the king."
+  ],
+  [
+   "...Nb6 and ...Nc4",
+   "Takes the e3 bishop or opens the b-file."
+  ],
+  [
+   "...d5",
+   "If he spends time, this break wins the centre."
+  ]
+ ],
+ "them": [
+  [
+   "g4 and g5",
+   "The knight goes to h5 or d7-b6. Do not move pawns near your king."
+  ],
+  [
+   "Nd5",
+   "Trade with ...Bxd5. After exd5 play ...Nb6 or ...f5."
+  ],
+  [
+   "Kb1 and h4",
+   "One slow move of his is one free move for you."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "When e4xd5 opens lines for your pieces.",
+   "Not when d5 is controlled three times."
+  ],
+  [
+   "...b4",
+   "As soon as c3 must go to a bad place."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d7-b6",
+   "At c4 and d5."
+  ],
+  [
+   "Bishop on e6",
+   "At d5 and a2."
+  ],
+  [
+   "Rook on c8",
+   "At c2."
+  ]
+ ],
+ "bad": [
+  "The bishop on e7",
+  "Quiet, but it guards d6. After g5 it can come alive on g5 or d8-b6."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on b3 or c3",
+   "The guards of king and d5."
+  ],
+  [
+   "bad",
+   "Your bishop on e6 without exd5",
+   "d5 is then his."
+  ]
+ ],
+ "slips": [
+  [
+   "Answering his pawns with ...h6",
+   "It gives him an open file."
+  ],
+  [
+   "Slow moves",
+   "One move is often the game."
+  ]
+ ],
+ "end": "Good for you: his pawns are far up, c-file yours. Keep d6 guarded.",
+ "game": {
+  "auto": 1,
+  "t": "Nepomniachtchi, Ian plays your side",
+  "who": [
+   "Saric, Ivan",
+   "Nepomniachtchi, Ian",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/superunited-rapid--blitz-croatia/round-7-rapid/RgSmqyCd/d1pFafmd",
+  "ev": "SuperUnited Rapid & Blitz Croatia",
+  "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be7 f3 Be6 Qd2 O-O O-O-O Nbd7 g4 b5 g5 b4 gxf6 bxc3 Qxc3 Nxf6 Na5 Qe8 Nc6 Rc8 Nxe7+ Qxe7 Qa5 Rc6 h4 Rfc8 Rh2 h6 b3 d5 Kb1 dxe4 Qxe5 exf3 Bd4 Qd6 Rhd2 Qxe5 Bxe5 Bf5 Bc4 Ne4 Rd8+ Rxd8 Rxd8+ Kh7 Bf1 f6 Bb8 g5 Kb2 gxh4 Bd3 f2 Re8 Nd6 Re7+ Kg6",
+  "intro": "Nepomniachtchi, Ian (2779) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    25,
+    "The pawn took on f6. Your bishop on e7 is attacked. What do you play?",
+    "...bxc3. Takes the knight on c3 and attacks the queen on d2. The engine goes on 13...bxc3 14. Qxc3 Nxf6 15. Na5 d5.",
+    []
+   ],
+   [
+    31,
+    "The knight went to c6. What do you play?",
+    "...Rc8. Brings the rook to c8, on the file of his king. The engine goes on 16...Rc8 17. Nxe7+ Qxe7 18. Qa5 Rc6.",
+    []
+   ],
+   [
+    35,
+    "The queen went to a5. What do you play?",
+    "...Rc6. Brings the rook to c6 and protects the pawn on a6. The engine goes on 18...Rc6 19. b3 Nh5 20. Rg1 Qf6.",
+    []
+   ],
+   [
+    43,
+    "The king went to b1. What do you play?",
+    "...dxe4. Takes the pawn on e4 and attacks the pawn on f3. The engine goes on 22...dxe4 23. Qxe5 exf3 24. Bd4 Qd6.",
+    []
+   ],
+   [
+    49,
+    "The rook went to d2. What do you play?",
+    "...Qxe5. Takes the queen on e5. The engine goes on 25...Qxe5 26. Bxe5 Bf5 27. Bd3 Ne4.",
+    []
+   ],
+   [
+    69,
+    "You are in check. What is the best answer?",
+    "...Kg6. Moves the king away from the attack, to g6 and guards f5. Everything else is much weaker. The engine goes on 35...Kg6 36. Bf1 Rxc2+ 37. Ka3 Nb5+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nbd7. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

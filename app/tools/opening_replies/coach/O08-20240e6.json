@@ -103,5 +103,58 @@
    "There is nothing to attack with. Solid moves are the best moves."
   ]
  ],
- "end": "This is an endgame already. Active king, trade rooks, and keep pawns on both colours."
+ "end": "This is an endgame already. Active king, trade rooks, and keep pawns on both colours.",
+ "game": {
+  "auto": 1,
+  "t": "Lagno, Kateryna plays your side",
+  "who": [
+   "Lagno, Kateryna",
+   "Tokhirjonova, Gulrukhbegim",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/fide-world-team-rapid-blitz-chess-championships-2026-rapid-matches-1-10/round-4/d7FKJXyH/YaFwUAbm",
+  "ev": "FIDE World Team Rapid & Blitz Chess Championships 2026 | Rapid | Matches 1-10",
+  "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxe5 Qe7 f4 Nxb5 Nxb5 d6 Nf3 a6 Nc3 Nxe4 Nd5 Qd8 Qe2 f5 d3 c6 Nc3 d5 dxe4 fxe4 Ne5 Qh4+ g3 Qf6 Be3 Bd6 Bd4 Qh6 Be3 Be6 O-O-O Qh3 Nxe4 Bxe5 Nf2 Bxb2+ Kxb2 Qf5 Rhe1 O-O Bc5 Rfe8 Qe5 Qf7 Qd4 b6 Bxb6 Rab8 Ka1 Bf5 Nd3 Qh5 Bc7 Rb7 Rxe8+ Qxe8 Be5 Qh5 Re1 Qxh2 Qc3 Bxd3 Qxc6 Rf7 Qa8+ Rf8 Qxd5+ Kh8 Bxg7+ Kxg7 Re7+",
+  "intro": "Lagno, Kateryna (2435) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    14,
+    "The pawn went to d6. Your knight on e5 is attacked. What do you play?",
+    "Nf3. Moves the knight away from the attack, to f3. It looks at d4 and e5. Everything else is much weaker. The engine goes on 8. Nf3 Qxe4+ 9. Kf2 Ng4+ 10. Kg1.",
+    []
+   ],
+   [
+    18,
+    "The knight took on e4. What do you play?",
+    "Nd5. Brings the knight to d5 and attacks the queen on e7. Everything else is much weaker. The engine goes on 10. Nd5 Qd8 11. Qe2 f5 12. d3.",
+    []
+   ],
+   [
+    22,
+    "The pawn went to f5. What do you play?",
+    "d3. Supports the centre and opens a line for a bishop and attacks the knight on e4. Everything else is much weaker. The engine goes on 12. d3 c6 13. Nc3 d5 14. dxe4.",
+    []
+   ],
+   [
+    42,
+    "The bishop took on e5. Your knight on e4 is attacked. What do you play?",
+    "Nf2. Moves the knight away from the attack, to f2 and attacks the queen on h3. The engine goes on 22. Nf2 Qf5 23. fxe5 O-O 24. Bc5.",
+    []
+   ],
+   [
+    72,
+    "The rook went to f7. What do you play?",
+    "Qa8+. Brings the queen to a8, gives check and attacks the pawn on d5. Everything else is much weaker.",
+    []
+   ],
+   [
+    76,
+    "The king went to h8. What do you play?",
+    "Bxg7+. Takes the pawn on g7, gives check and attacks the rook on f8. Everything else is much weaker. The engine goes on 39. Bxg7+ Kxg7 40. Re7+ Rf7 41. Qxf7+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Re1+. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

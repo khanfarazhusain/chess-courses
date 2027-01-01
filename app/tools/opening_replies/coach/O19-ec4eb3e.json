@@ -103,5 +103,61 @@
    "Rd1 pins it and wins."
   ]
  ],
- "end": "It is one already. Equal when your knights stand on c6 and e6."
+ "end": "It is one already. Equal when your knights stand on c6 and e6.",
+ "game": {
+  "auto": 1,
+  "t": "Escalante, Brian plays your side",
+  "who": [
+   "Lu, Jason",
+   "Escalante, Brian",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/8th-cherry-blossom-classic/round-8--6/6eAvvRPV/2BKmqZvV",
+  "ev": "8th Cherry Blossom Classic",
+  "m": "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6 Nc3 g6 Be3 Bg7 Rc1 O-O b3 e5 dxe5 dxe5 Qxd8 Rxd8 c5 N6d7 Bc4 Nc6 Nf3 h6 h4 Nf8 Nb5 Na5 Nd6 Nxc4 Rxc4 Be6 Rc2 Rd7 O-O f5 Rd1 a5 g3 f4 Bd2 Bg4 Kg2 e4 Nxe4 Rd3",
+  "intro": "Escalante, Brian (2458) wins with this line. The game follows it for 11 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    23,
+    "The pawn went to c5. Your knight on b6 is attacked. What do you play?",
+    "...N6d7. Moves the knight away from the attack, to d7. It looks at e5. Everything else is much weaker.",
+    []
+   ],
+   [
+    27,
+    "The knight went to f3. What do you play?",
+    "...h6. Moves the pawn to h6, so that his bishop cannot go to g5. The engine goes on 14...h6 15. Ne4 Na5 16. Be2 Nc6.",
+    []
+   ],
+   [
+    33,
+    "The knight went to d6. What do you play?",
+    "...Nxc4. Takes the bishop on c4. The engine goes on 17...Nxc4 18. Nxc4 e4 19. Nfd2 Ne6.",
+    []
+   ],
+   [
+    37,
+    "The rook went to c2. What do you play?",
+    "...Rd7. Brings the rook to d7 and protects the pawn on b7.",
+    [
+     "b6",
+     "Rab8"
+    ]
+   ],
+   [
+    43,
+    "The pawn went to g3. What do you play?",
+    "...f4. Fights for the centre from the side and attacks the bishop on e3. Everything else is much weaker. The engine goes on 22...f4 23. gxf4 Bg4 24. c6 bxc6.",
+    []
+   ],
+   [
+    47,
+    "The king went to g2. What do you play?",
+    "...e4. Puts a pawn in the centre on e4 and attacks the knight on f3. Everything else is much weaker. The engine goes on 24...e4 25. Nxe4 Rd3 26. Re1 Bxf3+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...N6d7 after c5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

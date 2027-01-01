@@ -103,5 +103,58 @@
    "It works by memory and speed. If you like calm games, choose 5...Na5."
   ]
  ],
- "end": "You do not want an endgame here. If queens leave the board, you need at least two pawns for the piece."
+ "end": "You do not want an endgame here. If queens leave the board, you need at least two pawns for the piece.",
+ "game": {
+  "auto": 1,
+  "t": "Priasmoro, Novendra plays your side",
+  "who": [
+   "Chakrabarty, Reyaansh",
+   "Priasmoro, Novendra",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/1st-berjaya-global-chess-open-2026-masters/round-4/fw0ddiV9/K2xaBNAw",
+  "ev": "1st Berjaya Global Chess Open 2026 - Masters",
+  "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nd4 c3 Nxd5 cxd4 Qxg5 Bxb5+ Kd8 O-O exd4 Qf3 Rb8 d3 Qf5 Qxf5 Bxf5 Bc4 Nb4 a3 Nxd3 Bxd3 Bxd3 Rd1 Bxb1 Rxb1 c5 b4 Bd6 Bb2 Re8 Kf1 Re5 Ba1 Rd5 Rbc1 Ke7 Rc4 cxb4 axb4 Rxb4 Rxb4 Bxb4 Rxd4 Rxd4 Bxd4 a5 Bxg7 Ke6 Ke2 Bd6 Kd3 Be5 Bf8 Kd5 h4 a4 h5 Bb2 h6 Bd4 f4 f5 Bg7 Bc5 Be5 Bf8 Bg7 Bd6 g3 Bc5 Kc3 Ke4 Bf6 Bf2 Kb4 Bxg3 Kxa4 Bxf4 Bg7 Be3 Kb4 Kd3",
+  "intro": "Priasmoro, Novendra (2422) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    15,
+    "The pawn took on d4. What do you play?",
+    "...Qxg5. Takes the knight on g5 and protects the pawn on e5. Everything else is much weaker.",
+    []
+   ],
+   [
+    21,
+    "The queen went to f3. What do you play?",
+    "...Rb8. Brings the rook to b8 and attacks the bishop on b5.",
+    []
+   ],
+   [
+    27,
+    "The bishop went to c4. Your knight on d5 is attacked. What do you play?",
+    "...Nb4. Moves the knight away from the attack, to b4. It looks at d5.",
+    []
+   ],
+   [
+    35,
+    "The rook took on b1. What do you play?",
+    "...c5. Fights for the centre from the side and protects the pawn on d4.",
+    []
+   ],
+   [
+    47,
+    "The rook went to c4. What do you play?",
+    "...cxb4. Takes the pawn on b4 and attacks the pawn on a3. The engine goes on 24...cxb4 25. axb4 Rxb4 26. Rxb4 Bxb4.",
+    []
+   ],
+   [
+    69,
+    "The pawn went to h6. What do you play?",
+    "...Bd4. Brings the bishop to d4 and attacks the pawn on f2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...e4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

@@ -103,5 +103,61 @@
    "cxd5 is not possible while ...Bxe2 takes your queen. The bishop on a6 pins the pawn."
   ]
  ],
- "end": "Good for you: your pawns are healthy, his c-pawns are not. Keep the pawn on e5 and bring your king to the centre."
+ "end": "Good for you: your pawns are healthy, his c-pawns are not. Keep the pawn on e5 and bring your king to the centre.",
+ "game": {
+  "auto": 1,
+  "t": "Yakubboev, Nodirbek plays your side",
+  "who": [
+   "Yakubboev, Nodirbek",
+   "Pranav, V",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/fide-world-cup-2025--round-4/game-2/XOuEW2Zp/ID1Vx5z1",
+  "ev": "FIDE World Cup 2025 | Round 4",
+  "m": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 Nd2 f6 g3 fxe5 Bg2 Nf6 O-O Qe6 a3 Bc5 b4 Bd4 Rb1 Rb8 Bb2 Bxb2 Rxb2 O-O Rc1 c5 Nb3 cxb4 Nc5 Qd6 axb4 Bc8 Ra1 a6 h3 Qe7 Qe1 Rb6 Na4 Rd6 Re2 Qf7 Rxe5 Qxc4 Rc5 Qd4 Rxc7 Re6 Qd1 Qxb4 Qc2 Rc6 Bxc6 dxc6 Qxc6 Bxh3 Nc3 h6 Qxa6 Ng4 Qe6+ Kh8 Qd7 Rg8 Ra8",
+  "intro": "Yakubboev, Nodirbek (2689) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    28,
+    "The bishop went to d4. Your rook on a1 is attacked. What do you play?",
+    "Rb1. Moves the rook away from the attack, to b1 and supports the pawn on b4. The engine goes on 15. Rb1 Rb8 16. Bb2 Bxb2 17. Rxb2.",
+    []
+   ],
+   [
+    38,
+    "The pawn took on b4. What do you play?",
+    "Nc5. Brings the knight to c5 and attacks the queen on e6. The engine goes on 20. Nc5 Qd6 21. axb4 Bc8 22. Re1.",
+    []
+   ],
+   [
+    52,
+    "The queen went to f7. What do you play?",
+    "Rxe5. Takes the pawn on e5. The engine goes on 27. Rxe5 Qxc4 28. Rc5 Qd4 29. Rxc7.",
+    []
+   ],
+   [
+    56,
+    "The queen went to d4. What do you play?",
+    "Rxc7. Takes the pawn on c7.",
+    []
+   ],
+   [
+    68,
+    "The pawn went to h6. What do you play?",
+    "Qxa6. Takes the pawn on a6. The engine goes on 35. Qxa6 Kh8 36. Qa3 Qb8 37. Ne2.",
+    [
+     "Ne2",
+     "Rxa6"
+    ]
+   ],
+   [
+    72,
+    "The king went to h8. What do you play?",
+    "Qd7. Brings the queen to d7, closer to the king. Everything else is much weaker. The engine goes on 37. Qd7 Qxc3 38. Rxc3 Nxf2 39. Qd5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with b3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

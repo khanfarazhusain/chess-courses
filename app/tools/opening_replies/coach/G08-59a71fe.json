@@ -106,5 +106,58 @@
    "Always look where that knight can go."
   ]
  ],
- "end": "Even. Two bishops and the c-file are fair for your doubled pawns."
+ "end": "Even. Two bishops and the c-file are fair for your doubled pawns.",
+ "game": {
+  "auto": 1,
+  "t": "Tologon Tegin, Semetei plays your side",
+  "who": [
+   "Tologon Tegin, Semetei",
+   "Christiansen, Johan-Sebastian",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/2022-fide-world-rapid-championship/round-2/SBR6tYqh/2I7tbXbO",
+  "ev": "2022 FIDE World Rapid Championship",
+  "m": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bc5 d4 Bb4 Bd2 Bxc3 bxc3 Bg4 Bd3 Nxd2 Qxd2 Bxf3 gxf3 Qh4+ Qf2 Qxf2+ Kxf2 Nd7 Rhg1 g6 f4 f5 h4 Ke7 Rab1 Rab8 h5 Rhg8 Rg5 c5 Rbg1 cxd4 cxd4 Nf8 Bxf5 Rg7 hxg6 hxg6 Bxg6 Ne6 f5 Nxg5 Rxg5 Rf8 Ke3 Rxf5 Rxf5 Rxg6 Rh5 Rg3+ Kf4 Ra3 Rh7+ Ke6 Rxb7 Rxa2 Rc7 Ra6 c4 Ra4 cxd5+ Kxd5 Rd7+ Ke6 Rd6+ Ke7 Ke4 Ra1 Rh6 Ra4 Rh7+ Ke6 Rb7 Ra5 Rg7 Ra4 Rc7 a6 Rh7 a5 Ra7 Rb4 Rxa5 Rc4 Ra6+ Ke7 Kd5 Rc7 Re6+ Kf7 Rh6 Rd7+ Ke4 Kg7 Ra6 Rb7 d5 Rb1 Kf5",
+  "intro": "Tologon Tegin, Semetei (2319) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    16,
+    "The bishop went to g4. What do you play?",
+    "Bd3. Develops the bishop to d3. It looks at e4.",
+    []
+   ],
+   [
+    34,
+    "The rook went to b8. What do you play?",
+    "h5. Moves the pawn to h5 and takes space on the king's side. The engine goes on 18. h5 Nf8 19. c4 Ne6 20. Ke3.",
+    []
+   ],
+   [
+    42,
+    "The knight went to f8. What do you play?",
+    "Bxf5. Takes the pawn on f5. The engine goes on 22. Bxf5 b5 23. Ke3 a5 24. Bh3.",
+    []
+   ],
+   [
+    60,
+    "The rook went to a3. What do you play?",
+    "Rh7+. Brings the rook to h7 and gives check. The engine goes on 31. Rh7+ Ke6 32. Rxb7 Ra4 33. c3.",
+    []
+   ],
+   [
+    64,
+    "The rook took on a2. What do you play?",
+    "Rc7. Brings the rook to c7 and protects the pawn on c2. The engine goes on 33. Rc7 Ra1 34. Rc6+ Kd7 35. Rd6+.",
+    []
+   ],
+   [
+    70,
+    "The king took on d5. What do you play?",
+    "Rd7+. Brings the rook to d7 and gives check. The engine goes on 36. Rd7+ Ke6 37. Rd6+ Ke7 38. Ke4.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Bd2. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

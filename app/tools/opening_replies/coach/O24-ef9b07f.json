@@ -103,5 +103,60 @@
    "Ng5 wins the bishop."
   ]
  ],
- "end": "Three pawns against two on the queen's side: good for you if d5 stands."
+ "end": "Three pawns against two on the queen's side: good for you if d5 stands.",
+ "game": {
+  "auto": 1,
+  "t": "Juarez Flores, Carlos A. plays your side",
+  "who": [
+   "Ramirez, Carlos",
+   "Juarez Flores, Carlos A.",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/irt-cerrado-puerto-boyaca-2025--irt-cerrado-masculino/round-3/FqY0w6Op/dwxHVxP2",
+  "ev": "IRT Cerrado Puerto Boyacá 2025 | IRT Cerrado Masculino",
+  "m": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 c4 Bg2 Bb4 O-O Nge7 Ne5 O-O Nxc6 bxc6 e4 Be6 Qa4 Rb8 Be3 Ba5 Qc2 Bxc3 bxc3 dxe4 Bxe4 f5 Bg2 Nd5 Bd2 f4 Rfe1 Qd7 Rab1 Bf5 Be4 Bxe4 Qxe4 Rxb1 Rxb1 f3 Qh4 Qf5 Rc1 Qd3 Be1 Qe2 Qg4 Re8 h3 Ne3",
+  "intro": "Juarez Flores, Carlos A. (2292) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    15,
+    "The other king castled. What do you play?",
+    "...Nge7. Develops the knight to e7. It looks at d5. The engine goes on 8...Nge7 9. e4 O-O 10. Nxd5 Nxd5.",
+    []
+   ],
+   [
+    35,
+    "The bishop went to d2. What do you play?",
+    "...f4. Fights for the centre from the side.",
+    [
+     "Qd7"
+    ]
+   ],
+   [
+    39,
+    "The rook went to b1. What do you play?",
+    "...Bf5. Brings the bishop to f5 and attacks the queen on c2. The engine goes on 20...Bf5 21. Be4 Bxe4 22. Qxe4 Rxb1.",
+    []
+   ],
+   [
+    43,
+    "The queen took on e4. What do you play?",
+    "...Rxb1. Takes the rook on b1 and pins the rook on e1. The engine goes on 22...Rxb1 23. Qxb1 f3 24. Qe4 Qh3.",
+    []
+   ],
+   [
+    49,
+    "The rook went to c1. What do you play?",
+    "...Qd3. Brings the queen to d3 and attacks the bishop on d2.",
+    []
+   ],
+   [
+    55,
+    "The pawn went to h3. What do you play?",
+    "...Ne3. Brings the knight to e3 and attacks the queen on g4. Everything else is much weaker. The engine goes on 28...Ne3 29. Qxf3 Qxf3 30. fxe3 Qxe3+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...O-O. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

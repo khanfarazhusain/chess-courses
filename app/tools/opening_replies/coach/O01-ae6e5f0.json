@@ -102,5 +102,58 @@
    "Every piece that stays on its first square is his compensation."
   ]
  ],
- "end": "Winning for you. Each trade brings it nearer."
+ "end": "Winning for you. Each trade brings it nearer.",
+ "game": {
+  "auto": 1,
+  "t": "Fedoseev, Vladimir plays your side",
+  "who": [
+   "Fedoseev, Vladimir",
+   "Predke, Alexandr",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/collegiate-champions-russia-vs-usa/-/ETPldV0t/rjpTentJ",
+  "ev": "Collegiate Champions: Russia vs USA",
+  "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Qf3 Be7 Bd3 O-O Nc3 h6 Nge4 Nd5 Ng3 Nb4 Nf5 Nxd3+ Qxd3 Bc5 Qxd8 Rxd8 g4 h5 h3 g6 Ne4 gxf5 Nxc5 e4 gxf5 Bxf5 b3 Rd5 Ba3 Rb8 Rg1+ Kh7 c4 Rdd8 Rg5 Bg6 Na6 Nxb3 axb3 Rxb3 Rg1 Rd4 Bc5 Rxc4 Be3 Rb5 Nc7 Rb7 Ne8 Rcb4 Ke2 h4 Rg4 f5 Rxh4+ Kg8 Rg1",
+  "intro": "Fedoseev, Vladimir (2687) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    22,
+    "The knight went to d5. What do you play?",
+    "Ng3. Brings the knight to g3. It looks at e4.",
+    []
+   ],
+   [
+    36,
+    "The pawn took on f5. Your knight on e4 is attacked. What do you play?",
+    "Nxc5. Takes the bishop on c5. Everything else is much weaker. The engine goes on 19. Nxc5 Nb7 20. Nxb7 Bxb7 21. gxf5.",
+    []
+   ],
+   [
+    48,
+    "The rook went to d8. What do you play?",
+    "Rg5. Brings the rook to g5 and attacks the bishop on f5. The engine goes on 25. Rg5 Bg6 26. Re5 Nb7 27. Nxe4.",
+    []
+   ],
+   [
+    56,
+    "The rook went to d4. What do you play?",
+    "Bc5. Brings the bishop to c5 and attacks the rook on d4. The engine goes on 29. Bc5 Rdd3 30. h4 Bf5 31. Nb4.",
+    []
+   ],
+   [
+    62,
+    "The rook went to b7. Your knight on c7 is attacked. What do you play?",
+    "Ne8. Moves the knight away from the attack, to e8, closer to the king. The engine goes on 32. Ne8 Rcb4 33. Nf6+ Kh8 34. Kf1.",
+    []
+   ],
+   [
+    70,
+    "The king went to g8. Your knight on e8 is attacked. What do you play?",
+    "Rg1. Brings the rook to g1, pins the bishop on g6 and attacks the bishop on g6. Everything else is much weaker. The engine goes on 36. Rg1 Re7 37. Rxg6+ Kf7 38. Rg7+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with d3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

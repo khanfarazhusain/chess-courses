@@ -103,5 +103,65 @@
    "Your c-pawns are doubled. Do not let a knight sit on c4."
   ]
  ],
- "end": "Equal. Your c-pawns are a little weak, his b7 is too. Active rooks decide."
+ "end": "Equal. Your c-pawns are a little weak, his b7 is too. Active rooks decide.",
+ "game": {
+  "auto": 1,
+  "t": "Mamedov, Rauf plays your side",
+  "who": [
+   "Mamedov, Rauf",
+   "Maurizzi, MarcAndria",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/fide-world-team-rapid-blitz-chess-championships-2026-blitz-pool-d/round-1/Mass54Y9/C3jH0NNS",
+  "ev": "FIDE World Team Rapid & Blitz Chess Championships 2026 | Blitz | Pool D",
+  "m": "e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Nxc3 bxc3 Nc6 Nf3 Bd6 O-O O-O Re1 Re8 d3 h6 Rb1 Rb8 Nd2 Be6 a4 Qd7 Nc4 Bg4 Bf3 Bxf3 Qxf3 Bf8 Ne3 Re6 Qe4 b6 Rb5 Rbe8 Rd5 Rd6 Rxd6 cxd6 Nf5 Ne7 Ne3 Nc6 Bb2 Rc8 c4 Ne7 Ra1 f5 Qf3 g6 a5 b5 a6 Bg7 Qb7 Rc7 Qxb5 Qxb5 cxb5 f4 b6 Rc8 b7 Rb8 Nc4 Nc6 Nxd6 Bf8 Ne4 Be7 Ra4 Kf7 Rc4",
+  "intro": "Mamedov, Rauf (2646) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    12,
+    "The knight went to c6. What do you play?",
+    "Nf3. Develops the knight to f3 and attacks the pawn on e5. The engine goes on 7. Nf3 Be6 8. d3 f6 9. Rb1.",
+    [
+     "d3"
+    ]
+   ],
+   [
+    50,
+    "The knight went to e7. What do you play?",
+    "Ra1. Brings the rook to a1 and protects the pawn on a4. The engine goes on 26. Ra1 Rc5 27. Qg4 f5 28. Qf3.",
+    [
+     "Qg4",
+     "Ba3"
+    ]
+   ],
+   [
+    54,
+    "The pawn went to g6. What do you play?",
+    "a5. Moves the pawn to a5 and takes space on the queen's side.",
+    [
+     "Nd5"
+    ]
+   ],
+   [
+    58,
+    "The bishop went to g7. What do you play?",
+    "Qb7. Brings the queen to b7 and attacks the queen on d7. The engine goes on 30. Qb7 Rc7 31. Qxb5 f4 32. Nd5.",
+    []
+   ],
+   [
+    64,
+    "The pawn went to f4. Your knight on e3 is attacked. What do you play?",
+    "b6. Moves the pawn to b6 and attacks the rook on c7. Everything else is much weaker. The engine goes on 33. b6 axb6 34. a7 Rxa7 35. Rxa7.",
+    []
+   ],
+   [
+    74,
+    "The bishop went to e7. What do you play?",
+    "Ra4. Brings the rook to a4 and supports the pawn on a6. The engine goes on 38. Ra4 Bb4 39. Bxe5 Nxe5 40. Rxb4.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with O-O. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

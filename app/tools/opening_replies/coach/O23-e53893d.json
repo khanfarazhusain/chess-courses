@@ -103,5 +103,58 @@
    "The c6 pawn is weak on the c-file until ...c5."
   ]
  ],
- "end": "Equal after the centre is traded. A pawn stuck on c6 is your only worry."
+ "end": "Equal after the centre is traded. A pawn stuck on c6 is your only worry.",
+ "game": {
+  "auto": 1,
+  "t": "Keymer Vincent plays your side",
+  "who": [
+   "Laurusas Tomas",
+   "Keymer Vincent",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/44th-chess-olympiad-2022--open--boards-1-40/round-9/t8Iai2uy/uhBXbJbL",
+  "ev": "44th Chess Olympiad 2022 | Open | Boards 1-40",
+  "m": "d4 Nf6 c4 e6 Nf3 d5 Nc3 c6 e3 Nbd7 Qc2 Bd6 Bd3 O-O O-O dxc4 Bxc4 e5 h3 Qe7 Bb3 a5 a3 Bb8 Rd1 h6 Nh4 Rd8 Nf5 Qe8 dxe5 Nxe5 f4 Rxd1+ Nxd1 a4 Ba2 Bxf5 Qxf5 Ned7 Nf2 Ba7 Bd2 Nc5 Re1 Rd8 Bc3 Nce4 Nxe4 Qxe4 Qa5 Bxe3+ Kh1 b6 Qa7 Nd5 Be5 Qc2 Bxd5 cxd5 Qe7 Rc8 Bxg7 Bf2 Be5 Bxe1 Qf6 Qh7 f5 Bd2 g4 Bg5 Qxb6 h5",
+  "intro": "Keymer Vincent (2686) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    37,
+    "The bishop went to a2. Your knight on e5 is attacked. What do you play?",
+    "...Bxf5. Takes the knight on f5 and attacks the queen on c2. The engine goes on 19...Bxf5 20. Qxf5 Ned7 21. Nf2 Ba7.",
+    []
+   ],
+   [
+    41,
+    "The knight went to f2. What do you play?",
+    "...Ba7. Develops the bishop to a7. It looks at d4. The engine goes on 21...Ba7 22. Bd2 Nc5 23. Re1 Nb3.",
+    []
+   ],
+   [
+    47,
+    "The bishop went to c3. What do you play?",
+    "...Nce4. Brings the knight to e4 and guards f6. The engine goes on 24...Nce4 25. Bxf6 Nxf6 26. Qa5 Ra8.",
+    []
+   ],
+   [
+    51,
+    "The queen went to a5. Your rook on d8 is attacked. What do you play?",
+    "...Bxe3+. Takes the pawn on e3, gives check and attacks the pawn on f4. Everything else is much weaker. The engine goes on 26...Bxe3+ 27. Kh1 b6 28. Qa7 Nd5.",
+    []
+   ],
+   [
+    55,
+    "The queen went to a7. What do you play?",
+    "...Nd5. Brings the knight to d5 and attacks the pawn on f4.",
+    []
+   ],
+   [
+    65,
+    "The bishop went to e5. What do you play?",
+    "...Bxe1. Takes the rook on e1. Everything else is much weaker. The engine goes on 33...Bxe1 34. Qf6 Qh7 35. f5 Bh4.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...dxc4 and ...b5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

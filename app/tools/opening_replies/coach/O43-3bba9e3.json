@@ -102,5 +102,58 @@
    "The bishop gets chased by c4 and his centre rolls."
   ]
  ],
- "end": "Good for you if his pawns are on c2 and c3."
+ "end": "Good for you if his pawns are on c2 and c3.",
+ "game": {
+  "auto": 1,
+  "t": "Loiacono, Leonardo plays your side",
+  "who": [
+   "Dobai, Szabolcs",
+   "Loiacono, Leonardo",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/zalakaros-chess-festival-2023/round-4/UhW5yO1d/PfNCFmMF",
+  "ev": "Zalakaros Chess Festival 2023",
+  "m": "Nf3 b6 e4 Bb7 Nc3 e6 d4 Bb4 Bd3 Nf6 Qe2 d5 exd5 Qxd5 Bd2 Qh5 Ne4 Bxd2+ Nfxd2 Qxe2+ Kxe2 Nd5 Bb5+ Nd7 f3 Ke7 g3 Rhd8 a3 Rac8 Rhd1 c6 Bd3 N5f6 Nxf6 gxf6 Nb3 h5 c4 c5 dxc5 Ne5 Be4 Ba6 Rxd8 Rxd8 Nd2 f5 f4 Rxd2+ Kxd2 Nxc4+ Kc3 fxe4 b3 Ne3 cxb6 axb6 Re1 Nd5+ Kd4 Bd3 f5 Kd6 fxe6 fxe6 Rxe4 Bxe4 Kxe4 Nf6+",
+  "intro": "Loiacono, Leonardo (2291) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    19,
+    "The knight took on d2. What do you play?",
+    "...Qxe2+. Takes the queen on e2 and gives check. The engine goes on 10...Qxe2+ 11. Kxe2 Nd5 12. Bb5+ Nc6.",
+    []
+   ],
+   [
+    41,
+    "The pawn took on c5. What do you play?",
+    "...Ne5. Brings the knight to e5, closer to the king. The engine goes on 21...Ne5 22. Be4 Ba6 23. Rxd8 Rxd8.",
+    []
+   ],
+   [
+    51,
+    "The king took on d2. Your knight on e5 is attacked. What do you play?",
+    "...Nxc4+. Takes the pawn on c4, gives check and attacks the pawn on b2. Everything else is much weaker. The engine goes on 26...Nxc4+ 27. Kd3 fxe4+ 28. Kxe4 bxc5.",
+    []
+   ],
+   [
+    55,
+    "The pawn went to b3. Your knight on c4 is attacked. What do you play?",
+    "...Ne3. Moves the knight away from the attack, to e3. It looks at d5. The engine goes on 28...Ne3 29. Re1 Nd5+ 30. Kd4 f5.",
+    []
+   ],
+   [
+    59,
+    "The rook went to e1. Your knight on e3 is attacked. What do you play?",
+    "...Nd5+. Moves the knight away from the attack, to d5 and gives check. Everything else is much weaker. The engine goes on 30...Nd5+ 31. Kd4 e3 32. Rc1 e2.",
+    []
+   ],
+   [
+    63,
+    "The pawn went to f5. What do you play?",
+    "...Kd6. Brings the king to d6 and guards d5. The engine goes on 32...Kd6 33. fxe6 fxe6 34. Rxe4 Bxe4.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nxd5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

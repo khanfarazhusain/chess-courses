@@ -102,5 +102,58 @@
    "A discovered attack will come."
   ]
  ],
- "end": "A little better for you: more space and d6 as a target."
+ "end": "A little better for you: more space and d6 as a target.",
+ "game": {
+  "auto": 1,
+  "t": "Keerthi Kumar, Advait plays your side",
+  "who": [
+   "Keerthi Kumar, Advait",
+   "Nguyen, Lam Vy Le",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/2025-british-chess-championships--under-12-rapid/round-3/mpRy62hJ/dMUQaxAc",
+  "ev": "2025 British Chess Championships | Under 12 Rapid",
+  "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O d6 Nxd4 Nxd4 Qxd4 Be7 Nc3 O-O h3 c6 Bf4 Nh5 Bh2 Be6 Be2 Nf6 Bf3 d5 exd5 Nxd5 Nxd5 Bxd5 Bxd5 Qxd5 Qxd5 cxd5 Rad1 Rfd8 Rd3 Bf6 c3 Rac8 Rc1 d4 c4 b5 c5 Re8 Kf1 Rc6 Bd6 Rec8 Rcd1 a5 Rb3 b4 a3 bxa3 Rxa3 Ra6 b4 Ra7 b5 a4 b6 Rb7 Rxa4 g6 Ra6 Kg7 Ra7 Rxa7 bxa7 Ra8 Bb8 Be7 c6 Bd8 Rxd4 Bb6 Rd7 h5 c7 Bxc7 Bxc7 Kf6 Bb6 Ke6 Rd8 Rxd8 Bxd8 Kf5 a8=Q g5 Qd5+ Kg6 Qxg5+ Kh7 Bf6 h4 Qg7#",
+  "intro": "Keerthi Kumar, Advait (1919) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    44,
+    "The pawn went to b5. What do you play?",
+    "c5. Fights for the centre from the side.",
+    []
+   ],
+   [
+    52,
+    "The pawn went to a5. What do you play?",
+    "Rb3. Brings the rook to b3 and attacks the pawn on b5. The engine goes on 27. Rb3 b4 28. a3 bxa3 29. Rxa3.",
+    []
+   ],
+   [
+    62,
+    "The pawn went to a4. What do you play?",
+    "b6. Moves the pawn to b6 and attacks the rook on a7. The engine goes on 32. b6 Rd7 33. Rxa4 g5 34. Raa1.",
+    []
+   ],
+   [
+    68,
+    "The king went to g7. What do you play?",
+    "Ra7. Brings the rook to a7 and attacks the rook on b7. The engine goes on 35. Ra7 Rxa7 36. bxa7 h5 37. Bb8.",
+    []
+   ],
+   [
+    72,
+    "The rook went to a8. What do you play?",
+    "Bb8. Brings the bishop to b8 and protects the pawn on a7. The engine goes on 37. Bb8 Kf8 38. Ke2 Ke7 39. c6.",
+    []
+   ],
+   [
+    86,
+    "The king went to e6. Your rook on d7 is attacked. What do you play?",
+    "Rd8. Moves the rook away from the attack, to d8 and attacks the rook on a8. The engine goes on 44. Rd8 Rxa7 45. Bxa7 g5 46. Bb8.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Be3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

@@ -102,5 +102,51 @@
    "You have no light bishop: keep c6 and b7 covered."
   ]
  ],
- "end": "Even. Your knight is fine if the pawns are on one side."
+ "end": "Even. Your knight is fine if the pawns are on one side.",
+ "game": {
+  "auto": 1,
+  "t": "washeduppatzer plays your side",
+  "who": [
+   "Takkomatt",
+   "washeduppatzer",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/cVN9hJ94",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "d4 d5 c4 Bf5 cxd5 Bxb1 Qa4+ c6 Rxb1 Qxd5 Nf3 Nd7 e3 e5 Bc4 Qe4 Nd2 Qxg2 Rf1 exd4 Qb3 O-O-O Bxf7 dxe3 fxe3 Nh6 Be6 Bc5 Nf3 Ng4 Bd2 Rhf8 Bxg4 Qxg4 Nd4 Bxd4 exd4 Qe4+ Be3 Qxb1+",
+  "intro": "washeduppatzer (2194) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    11,
+    "The knight went to f3. What do you play?",
+    "...Nd7. Develops the knight to d7. It looks at e5. The engine goes on 6...Nd7 7. b4 e6 8. Qc2 Ngf6.",
+    [
+     "Nf6",
+     "e6"
+    ]
+   ],
+   [
+    17,
+    "The knight went to d2. Your queen on e4 is attacked. What do you play?",
+    "...Qxg2. Takes the pawn on g2 and attacks the rook on h1. Everything else is much weaker. The engine goes on 9...Qxg2 10. Qb3 Qxh1+ 11. Ke2 O-O-O.",
+    []
+   ],
+   [
+    21,
+    "The queen went to b3. What do you play?",
+    "...O-O-O. Castles: the king is safer and the rook joins the game. The engine goes on 11...O-O-O 12. exd4 Qg4 13. Qe3 Bb4.",
+    [
+     "Ne5"
+    ]
+   ],
+   [
+    39,
+    "The bishop went to e3. What do you play?",
+    "...Qxb1+. Takes the rook on b1 and gives check. Everything else is much weaker. The engine goes on 20...Qxb1+ 21. Kd2 Rxf1 22. h3 Qc1+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nbd7. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

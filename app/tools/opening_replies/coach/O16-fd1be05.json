@@ -103,5 +103,58 @@
    "You are already behind in development."
   ]
  ],
- "end": "The pawns c6 and e6 hold everything. It is a small minus for space, no more."
+ "end": "The pawns c6 and e6 hold everything. It is a small minus for space, no more.",
+ "game": {
+  "auto": 1,
+  "t": "Cruz, Cristhian plays your side",
+  "who": [
+   "Jiang, Andrew",
+   "Cruz, Cristhian",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/2026-charlotte-fall-norm-invitational-gm-c/round-5/Fmnvo1qt/XZrCGYhz",
+  "ev": "2026 Charlotte Fall Norm Invitational | GM C",
+  "m": "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 a6 g3 g6 Bg2 Bg7 O-O O-O Ne5 c6 Re1 Be6 Na4 Nbd7 Nxd7 Nxd7 Bf4 Qb4 c3 Qb5 b3 Qa5 b4 Qd8 Nc5 Nxc5 bxc5 Qd7 a4 a5 Qe2 Rfe8 Rab1 Bf5 Rb6 e5 dxe5 Rad8 h4 h6 Qb2 Qe7 Rxb7 Qxc5 Rc7 Rc8 Rxc8 Rxc8 Qd2 h5 Qd4 Qa3 Rc1 Bf8 Be3 Be6 c4 Qxa4 Ra1 c5 Rxa4 cxd4 Bxd4 Rxc4 Rxc4 Bxc4 Be4 a4 Bc2 a3 Kg2 a2 f3 Bc5 Bc3 Bd5 Bd1 Kf8 Kh3 Be3 f4 Ke7 f5 gxf5 Bxh5 Ke6 g4 Bf4 Bxf7+ Kxf7 gxf5 Bf3 Bb2 Ke7 Bc3 Kd7 Bb2 Bh5",
+  "intro": "Cruz, Cristhian (2440) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    25,
+    "The bishop went to f4. Your queen on d6 is attacked. What do you play?",
+    "...Qb4. Moves the queen away from the attack, to b4 and attacks the knight on a4. The engine goes on 13...Qb4 14. c3 Qb5 15. h4 Qf5.",
+    []
+   ],
+   [
+    53,
+    "The rook went to c7. What do you play?",
+    "...Rc8. Brings the rook to c8 and attacks the rook on c7. The engine goes on 27...Rc8 28. Rxc8 Rxc8 29. Qd2 h5.",
+    []
+   ],
+   [
+    59,
+    "The queen went to d4. Your queen on c5 is attacked. What do you play?",
+    "...Qa3. Moves the queen away from the attack, to a3.",
+    []
+   ],
+   [
+    65,
+    "The pawn went to c4. What do you play?",
+    "...Qxa4. Takes the pawn on a4. The engine goes on 33...Qxa4 34. Be4 Qa3 35. Kh2 Qb3.",
+    []
+   ],
+   [
+    69,
+    "The rook took on a4. What do you play?",
+    "...cxd4. Takes the queen on d4 and attacks the bishop on e3. Everything else is much weaker.",
+    []
+   ],
+   [
+    105,
+    "The bishop went to b2. What do you play?",
+    "...Bh5. Brings the bishop to h5. The engine goes on 53...Bh5 54. e6+ Kd6 55. e7 Kxe7.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Bg4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

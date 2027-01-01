@@ -103,5 +103,58 @@
    "Your king has no pawn cover left, the f-pawn is already gone."
   ]
  ],
- "end": "A pawn on e5 takes f6 and d6 from him. With equal material that gives you a small plus."
+ "end": "A pawn on e5 takes f6 and d6 from him. With equal material that gives you a small plus.",
+ "game": {
+  "auto": 1,
+  "t": "Dolzhykova, Kateryna plays your side",
+  "who": [
+   "Dolzhykova, Kateryna",
+   "Batsiashvili, Nino",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/german-bundesliga-202425--womens-bundesliga/round-4/4db51qeZ/bpSIGSYO",
+  "ev": "German Bundesliga 2024/25 | Women's Bundesliga",
+  "m": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O Bd3 f5 exf6 Bxf6 O-O Nc6 Nxe4 dxe4 Bxe4 Nxd4 Ng5 Bf5 Bxf5 Nxf5 Qxd8 Raxd8 Ne6 Bd4+ Nxd4 Nxd4 Bg5 Rd5 Rxf8+ Kxf8 Rf1+ Ke8 Re1+ Kd7 Re7+ Kd6 Rxg7 Rf5 h4 h5 Rh7 Nxc2 Rxh5 Nd4 Rh8 c5 Be3 Kd5 h5 Ne2+ Kh2 Re5 Bf2 Ke4 Bg3 Rg5 Bh4 Re5 h6 Rh5 g3 Kf5 h7 Kg6 Re8 Rxh7 Rxe2 Rd7 Kh3 b5 g4 Rd3+ Bg3 a5 Re6+ Kf7 Rb6 b4 g5 c4 Kg4 c3 bxc3 bxc3 g6+ Ke7 g7 Rd4+ Kf5 Kf7 Rb7+ Kg8 Rb8+ Kxg7 Be5+",
+  "intro": "Dolzhykova, Kateryna (2308) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    28,
+    "The rook took on d8. What do you play?",
+    "Ne6. Brings the knight to e6 and attacks the rook on f8.",
+    []
+   ],
+   [
+    42,
+    "The king went to d6. Your bishop on g5 is attacked. What do you play?",
+    "Rxg7. Takes the pawn on g7, attacks the pawn on h7 and protects the bishop on g5. Everything else is much weaker. The engine goes on 22. Rxg7 h5 23. h4 Rb5 24. b3.",
+    []
+   ],
+   [
+    62,
+    "The rook went to g5. What do you play?",
+    "Bh4. Brings the bishop to h4 and attacks the rook on g5. The engine goes on 32. Bh4 Re5 33. h6 Rh5 34. g3.",
+    []
+   ],
+   [
+    66,
+    "The rook went to h5. Your bishop on h4 is attacked. What do you play?",
+    "g3. Moves the pawn to g3 and protects the bishop on h4. Everything else is much weaker. The engine goes on 34. g3 Nd4 35. Kh3 Nf3 36. Kg4.",
+    []
+   ],
+   [
+    70,
+    "The king went to g6. What do you play?",
+    "Re8. Brings the rook to e8 and attacks the knight on e2. Everything else is much weaker. The engine goes on 36. Re8 Rxh7 37. Re6+ Kf5 38. Rxe2.",
+    []
+   ],
+   [
+    100,
+    "The king took on g7. What do you play?",
+    "Be5+. Brings the bishop to e5, gives check and attacks the rook on d4. Everything else is much weaker. The engine goes on 51. Be5+ Kf7 52. Rb7+ Kf8 53. Bg7+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Be3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

@@ -103,5 +103,64 @@
    "Nothing is open. Regroup first."
   ]
  ],
- "end": "If the dark bishops are gone it is holdable, even good with a knight on f4."
+ "end": "If the dark bishops are gone it is holdable, even good with a knight on f4.",
+ "game": {
+  "auto": 1,
+  "t": "Lopes, Samuel plays your side",
+  "who": [
+   "Wainwright, Charlie",
+   "Lopes, Samuel",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/12th-chessmates-international-tournament/round-1/53fIPSsP/stngFjc4",
+  "ev": "12th ChessMates International Tournament",
+  "m": "d4 Nf6 c4 c5 d5 e5 Nc3 d6 e4 Be7 h3 O-O Nf3 Na6 Be3 Nc7 Bd3 Kh8 O-O Ng8 Kh2 g6 Qd2 f5 Bg5 f4 Bxe7 Qxe7 g3 g5 Kg2 Bxh3+ Kxh3 g4+ Kxg4 Qd7+ Kh4 Rf6 Nxe5 Rh6+ Kg5 dxe5 Rh1 Qg7+",
+  "intro": "Lopes, Samuel (2026) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    15,
+    "The bishop went to e3. What do you play?",
+    "...Nc7. Brings the knight to c7 and attacks the pawn on d5. The engine goes on 8...Nc7 9. Bd3 Nce8 10. g4 a6.",
+    [
+     "Rb8",
+     "Bd7",
+     "h6"
+    ]
+   ],
+   [
+    21,
+    "The king went to h2. What do you play?",
+    "...g6. Moves the pawn to g6. The engine goes on 11...g6 12. g4 b5 13. cxb5 f5.",
+    [
+     "Ne8"
+    ]
+   ],
+   [
+    25,
+    "The bishop went to g5. What do you play?",
+    "...f4. Fights for the centre from the side. The engine goes on 13...f4 14. Bxe7 Qxe7 15. Rab1 Nh6.",
+    []
+   ],
+   [
+    33,
+    "The king took on h3. What do you play?",
+    "...g4+. Moves the pawn to g4, gives check and attacks the knight on f3. Everything else is much weaker. The engine goes on 17...g4+ 18. Kg2 gxf3+ 19. Kxf3 fxg3+.",
+    []
+   ],
+   [
+    37,
+    "The king went to h4. What do you play?",
+    "...Rf6. Brings the rook to f6 and supports the pawn on f4. Everything else is much weaker. The engine goes on 19...Rf6 20. Qxf4 exf4 21. e5 Rh6+.",
+    []
+   ],
+   [
+    41,
+    "The king went to g5. Your queen on d7 is attacked. What do you play?",
+    "...dxe5. Takes the knight on e5 and protects the pawn on f4. Everything else is much weaker. The engine goes on 21...dxe5 22. gxf4 Rg6+ 23. Kh4 Qg4#.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Ng7 after Bh6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

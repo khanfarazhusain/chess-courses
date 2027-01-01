@@ -103,5 +103,58 @@
    "axb5 comes first and you lose the b-pawn."
   ]
  ],
- "end": "A pawn on b4 against a2 and b2 gives you space there. Equal."
+ "end": "A pawn on b4 against a2 and b2 gives you space there. Equal.",
+ "game": {
+  "auto": 1,
+  "t": "Boix Redorta, Roc plays your side",
+  "who": [
+   "Garcia Caro, Juan Alber",
+   "Boix Redorta, Roc",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/catalonia-championship-individual-for-ages--sub-20/round-4/wbj6ClES/lOwBmoak",
+  "ev": "Catalonia Championship Individual for Ages | Sub 20",
+  "m": "d4 Nf6 Nc3 d6 e4 g6 Nf3 Bg7 Be3 c6 Qd2 b5 Bd3 O-O Bh6 Re8 Bxg7 Kxg7 e5 dxe5 dxe5 Nd5 h4 h5 O-O-O b4 Nxd5 Qxd5 Qxb4 Qxa2 Bc4 Na6 Qc3 Qa4 e6+ f6 Bb3 Qb5 Nd4 Qc5 Qxc5 Nxc5 Bc4 a5 f3 f5 Nxc6 Bxe6 Bxe6 Nxe6 Rhe1 Kf6 Rd5 Nf4 Rxa5 Rxa5 Nxa5 Nxg2 Rh1 e5 Rh2 Ne3 Re2 f4 Nb3 Nf5 Rh2 e4 fxe4 Rxe4 Nc5 Rc4 Nd7+ Kg7 Ne5 Re4 Nf3 Re3 Ng5 Kf6 Kd2 Re7 Nf3 Ng3 Kd1 Kf5 b4 Kg4 Rf2 Re4 c4 Nf5 b5 Ne3+ Kd2 Kg3 Kd3 Rxc4 Ne5 Rc5 Rf3+ Kg2 Rxf4 Rxe5 b6",
+  "intro": "Boix Redorta, Roc (2118) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    31,
+    "The bishop went to c4. Your queen on a2 is attacked. What do you play?",
+    "...Na6. Develops the knight to a6 and attacks the queen on b4. The engine goes on 16...Na6 17. Qc3 Qa4 18. Ng5 Rb8.",
+    []
+   ],
+   [
+    35,
+    "You are in check. What is the best answer?",
+    "...f6. Moves the pawn to f6, so that his knight cannot go to e5. Everything else is much weaker.",
+    []
+   ],
+   [
+    63,
+    "The rook went to e2. Your knight on e3 is attacked. What do you play?",
+    "...f4. Fights for the centre from the side and protects the knight on e3. The engine goes on 32...f4 33. Nb3 e4 34. fxe4 Rxe4.",
+    []
+   ],
+   [
+    87,
+    "The pawn went to b4. What do you play?",
+    "...Kg4. Brings the king to g4 and attacks the knight on f3.",
+    []
+   ],
+   [
+    93,
+    "The pawn went to b5. What do you play?",
+    "...Ne3+. Brings the knight to e3, gives check and attacks the pawn on c4. The engine goes on 47...Ne3+ 48. Ke2 Nxc4+ 49. Kd3 Nd6.",
+    []
+   ],
+   [
+    103,
+    "The rook took on f4. Your knight on e3 is attacked. What do you play?",
+    "...Rxe5. Takes the knight on e5, attacks the pawn on b5 and protects the knight on e3. Everything else is much weaker. The engine goes on 52...Rxe5 53. Rb4 Nd5 54. Kd4 Rf5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...b4 after a4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

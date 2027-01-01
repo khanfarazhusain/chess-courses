@@ -1,0 +1,176 @@
+{
+ "pos": {
+  "t": "Danish: one pawn back, then play",
+  "line": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 exd5 Nf6 Nc3 Bd6 Nf3 O-O O-O Bg4",
+  "marks": [
+   "h3",
+   "b5",
+   "d6",
+   "b2",
+   "e1"
+  ],
+  "p": [
+   "He returned a pawn with ...d5 and castled. You have two open bishops and a pawn on d5 that takes c6 from his knight.",
+   "You are a pawn down, and he has no weakness. Win the bishop on d6 or go for the open files.",
+   "Honest word: he is better."
+  ]
+ },
+ "you": [
+  [
+   "h3",
+   "Ask the bishop on g4 at once."
+  ],
+  [
+   "Nb5",
+   "Takes the bishop on d6, his best piece."
+  ],
+  [
+   "Re1",
+   "The open file."
+  ],
+  [
+   "Qd4",
+   "At g7 with the bishop on b2, when f3 is not pinned."
+  ],
+  [
+   "Rc1",
+   "At c7."
+  ],
+  [
+   "Be2",
+   "Breaks the pin when needed."
+  ]
+ ],
+ "them": [
+  [
+   "...Nbd7 and ...Ne5",
+   "He attacks f3 and c4. Trade on e5."
+  ],
+  [
+   "...a6",
+   "He stops Nb5. Then Ne4 trades a guard."
+  ],
+  [
+   "...Bxf3",
+   "Qxf3 and your two bishops are worth half a pawn."
+  ]
+ ],
+ "breaks": [
+  [
+   "d6",
+   "When it opens c4-f7.",
+   "Not when it just falls."
+  ],
+  [
+   "g4",
+   "Against the bishop on h5, only when your king can stand it."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b2",
+   "At g7, the main piece."
+  ],
+  [
+   "Rook on e1",
+   "The file."
+  ],
+  [
+   "Knight on b5 or e4",
+   "At d6."
+  ]
+ ],
+ "bad": [
+  "The bishop on c4",
+  "The pawn on d5 is in its way. b3 or d3."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on d6",
+   "Dark squares get free for your b2 bishop."
+  ],
+  [
+   "bad",
+   "Queens",
+   "The pawn counts then."
+  ]
+ ],
+ "slips": [
+  [
+   "Quiet moves",
+   "He finishes and is a pawn up."
+  ],
+  [
+   "Forgetting the pin on f3",
+   "The queen on d1 stands behind it."
+  ]
+ ],
+ "end": "A pawn down: avoid it unless your bishops are strong.",
+ "game": {
+  "auto": 1,
+  "t": "DaveAstator_Marine1 plays your side",
+  "who": [
+   "DaveAstator_Marine1",
+   "franzmitzka",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/BF0YKy7F",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 exd5 Nf6 Nf3 Bd6 O-O O-O Nc3 Nbd7 Qd4 Bc5 Qh4 Nb6 Bb3 Nfxd5 Nxd5 Qxh4 Nxh4 Nxd5 Bxd5 c6 Bb3 Bg4 h3 Bh5 Nf5 Bg6 g4 Rfe8 Rfe1 Bxf5 gxf5 Kf8 Rac1 Bb6 Ba3+ Kg8 Kf1 Red8 Rcd1 a5 Re7 Rxd1+ Bxd1 Rd8 Bb3 h6 Rxf7 Kh7 Bc2 Kg8 Rxb7 Rd2 Bb3+ Kh7",
+  "intro": "DaveAstator_Marine1 (2009) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    16,
+    "The other king castled. What do you play?",
+    "Nc3. Develops the knight to c3. It looks at e4 and d5. The engine goes on 9. Nc3 a6 10. Re1 Nbd7 11. Qc2.",
+    [
+     "Na3",
+     "Re1",
+     "h3"
+    ]
+   ],
+   [
+    20,
+    "The bishop went to c5. Your queen on d4 is attacked. What do you play?",
+    "Qh4. Moves the queen away from the attack, to h4, closer to the king.",
+    [
+     "Qd3",
+     "Qd2"
+    ]
+   ],
+   [
+    32,
+    "The bishop went to g4. What do you play?",
+    "h3. Moves the pawn to h3 and attacks the bishop on g4. The engine goes on 17. h3 Bd7 18. Nf3 a5 19. Ne5.",
+    [
+     "Rac1",
+     "Rfc1"
+    ]
+   ],
+   [
+    44,
+    "The bishop went to b6. What do you play?",
+    "Ba3+. Brings the bishop to a3 and gives check. The engine goes on 23. Ba3+ c5 24. Bxc5+ Bxc5 25. Rxe8+.",
+    []
+   ],
+   [
+    54,
+    "The rook went to d8. Your bishop on d1 is attacked. What do you play?",
+    "Bb3. Develops the bishop to b3 and pins the pawn on f7. The engine goes on 28. Bb3 Bd4 29. Bxf7+ Kh8 30. Rxb7.",
+    [
+     "Ba4",
+     "Be2"
+    ]
+   ],
+   [
+    62,
+    "The rook went to d2. Your bishop on c2 is attacked. What do you play?",
+    "Bb3+. Moves the bishop away from the attack, to b3 and gives check. Everything else is much weaker. The engine goes on 32. Bb3+ Kh7 33. Rxb6 a4 34. Bf7.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with h3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

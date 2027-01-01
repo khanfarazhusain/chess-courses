@@ -106,5 +106,48 @@
    "Once he has a knight there, he has the better Stonewall."
   ]
  ],
- "end": "Even. The pawns on dark squares make the bishop on c1 bad: keep a knight."
+ "end": "Even. The pawns on dark squares make the bishop on c1 bad: keep a knight.",
+ "game": {
+  "auto": 1,
+  "t": "netkiller plays your side",
+  "who": [
+   "netkiller",
+   "altais1983",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/Pvysh7DX",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "d4 d5 e3 Nf6 Bd3 e6 f4 c5 c3 Nc6 Nf3 Bd6 O-O Qc7 Ne5 O-O Nd2 Ne7 Rf3 b6 Rh3 Nf5 g4 Ne7 g5 Ne4 Nxe4 dxe4 Bxe4 g6 Bxa8",
+  "intro": "netkiller (2144) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    16,
+    "The other king castled. What do you play?",
+    "Nd2. Develops the knight to d2. It looks at e4. The engine goes on 9. Nd2 b6 10. Rf3 a5 11. Rh3.",
+    [
+     "b3"
+    ]
+   ],
+   [
+    20,
+    "The pawn went to b6. What do you play?",
+    "Rh3. Brings the rook to h3, and a line opens for the queen on d1. The engine goes on 11. Rh3 h6 12. g4 Bb7 13. g5.",
+    []
+   ],
+   [
+    24,
+    "The knight went to e7. What do you play?",
+    "g5. Moves the pawn to g5 and attacks the knight on f6. Everything else is much weaker. The engine goes on 13. g5 Ne4 14. Nxe4 dxe4 15. Bxe4.",
+    []
+   ],
+   [
+    30,
+    "The pawn went to g6. What do you play?",
+    "Bxa8. Takes the rook on a8: nobody guards it. The engine goes on 16. Bxa8 Rd8 17. Bd2 Nf5 18. Bg2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Ne5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

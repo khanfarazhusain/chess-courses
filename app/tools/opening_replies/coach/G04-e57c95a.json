@@ -106,5 +106,58 @@
    "You are a pawn down till then."
   ]
  ],
- "end": "Good for you: his doubled c-pawns."
+ "end": "Good for you: his doubled c-pawns.",
+ "game": {
+  "auto": 1,
+  "t": "So, Wesley plays your side",
+  "who": [
+   "So, Wesley",
+   "Abdusattorov, Nodirbek",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/gct-sinquefield-cup-2025--sinquefield-cup/round-9/BJihBKx2/APuOBPE5",
+  "ev": "GCT: Sinquefield Cup 2025 | Sinquefield Cup",
+  "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 d5 Bb5 Nd7 O-O Be7 Bxc6 bxc6 Nxd4 Nb8 Nc3 O-O Qf3 Be6 Nce2 Qd7 Qg3 Kh8 Nf4 c5 Ndxe6 fxe6 c4 d4 Qh3 Rf5 g4 Rf7 Nd3 Nc6 Bd2 Nb4 Bxb4 cxb4 f4 Raf8 Rf2 a5 Raf1 g6 Qg2 c5 Qe4 Qc8 b3 a4 bxa4 Qa6 Nb2 Bd8 Rf3 Be7 Kg2 Bd8 Kf2 Qa7 Ke2 Qd7 Kd1 Qe8 Kc2 Re7 Kb3 Rff7 h4 Rf8 Rh1 Rg8 Rfh3 Rf8 h5 g5 Rf1 Rxf4 Rxf4 gxf4 Rf3 Rf7 Rxf4 Kg8 Rxf7 Qxf7 Qc6 Kg7 Nd3 Be7 Qg2 Qf8 Qb7 Kg8 Qc6 Qh6 Qe8+ Bf8 g5",
+  "intro": "So, Wesley (2745) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    10,
+    "The pawn went to d5. Your bishop on c4 is attacked. What do you play?",
+    "Bb5. Moves the bishop away from the attack, to b5 and pins the knight on c6. The engine goes on 6. Bb5 Ne4 7. Nxd4 Bc5 8. Be3.",
+    []
+   ],
+   [
+    16,
+    "The pawn took on c6. What do you play?",
+    "Nxd4. Takes the pawn on d4 and attacks the pawn on c6.",
+    []
+   ],
+   [
+    56,
+    "The queen went to a6. What do you play?",
+    "Nb2. Brings the knight to b2 and protects the pawn on a4. The engine goes on 29. Nb2 Rg8 30. Rf3 h5 31. Rh3.",
+    []
+   ],
+   [
+    88,
+    "The king went to g8. What do you play?",
+    "Rxf7. Takes the rook on f7. The engine goes on 45. Rxf7 Qxf7 46. Qc6 Kf8 47. Qxc5+.",
+    []
+   ],
+   [
+    92,
+    "The king went to g7. What do you play?",
+    "Nd3. Brings the knight to d3 and attacks the pawn on c5. The engine goes on 47. Nd3 Be7 48. Qd7 Kf8 49. Qc8+.",
+    []
+   ],
+   [
+    100,
+    "The queen went to h6. What do you play?",
+    "Qe8+. Brings the queen to e8, gives check and attacks the bishop on e7. The engine goes on 51. Qe8+ Bf8 52. g5 Qxg5 53. Qxe6+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Bb5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

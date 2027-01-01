@@ -106,5 +106,52 @@
    "Count it after each of his moves."
   ]
  ],
- "end": "Good for you: his pawn on e4 is weak."
+ "end": "Good for you: his pawn on e4 is weak.",
+ "game": {
+  "auto": 1,
+  "t": "AlexFarr plays your side",
+  "who": [
+   "AlexFarr",
+   "Sbx2820",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/OK3MC0xc",
+  "ev": "Lichess, Rated Rapid game",
+  "m": "d4 f5 e4 fxe4 Nc3 d5 Qh5+ g6 Qxd5 Qxd5 Nxd5 Kd8 Bf4 c6 Nc7 b5 Nxa8 Na6 a4 Bb7 axb5 cxb5 Bxb5 g5 Be5 Nf6 Bxa6 Bxa8 Bb5 Ng4 Bxh8 e3 f3 Nf2 Rxa7 Bd5 c4 Be6 Be5 Nxh1 Ra8+ Bc8 Ba6 Bh6 Bxc8 Nf2 Be6#",
+  "intro": "AlexFarr (2211) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    8,
+    "The pawn went to g6. Your queen on h5 is attacked. What do you play?",
+    "Qxd5. Takes the pawn on d5 and attacks the pawn on e4. Everything else is much weaker. The engine goes on 5. Qxd5 Nf6 6. Qb3 c6 7. Bc4.",
+    []
+   ],
+   [
+    14,
+    "The pawn went to c6. Your knight on d5 is attacked. What do you play?",
+    "Nc7. Moves the knight away from the attack, to c7 and attacks the rook on a8. Everything else is much weaker. The engine goes on 8. Nc7 Bf5 9. Nxa8 Kc8 10. Nc7.",
+    []
+   ],
+   [
+    26,
+    "The knight went to f6. Your knight on a8 is attacked. What do you play?",
+    "Bxa6. Takes the knight on a6 and attacks the bishop on b7. The engine goes on 14. Bxa6 Bxa8 15. Bb5 e3 16. f3.",
+    []
+   ],
+   [
+    32,
+    "The pawn went to e3. What do you play?",
+    "f3. Moves the pawn to f3 and attacks the knight on g4. The engine goes on 17. f3 e5 18. fxg4 Bxg2 19. Ke2.",
+    []
+   ],
+   [
+    44,
+    "The bishop went to h6. What do you play?",
+    "Bxc8. Takes the bishop on c8. Everything else is much weaker. The engine goes on 23. Bxc8 e6 24. Bd6 Nf2 25. Bxe6#.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Qb3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

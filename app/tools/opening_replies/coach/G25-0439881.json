@@ -106,5 +106,58 @@
    "Castle first."
   ]
  ],
- "end": "Good for you: two bishops and the c-pawn."
+ "end": "Good for you: two bishops and the c-pawn.",
+ "game": {
+  "auto": 1,
+  "t": "Mayank Chakraborty plays your side",
+  "who": [
+   "Laylo, Darwin",
+   "Mayank Chakraborty",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/aq-prime-international-open-chess-championship/round-6/rkKYcuf9/M4XlN6Tx",
+  "ev": "AQ Prime International Open Chess Championship",
+  "m": "d4 Nf6 c4 e6 Nf3 c5 d5 b5 Bg5 exd5 cxd5 h6 Bxf6 Qxf6 Qc2 c4 Nc3 Bb4 e4 O-O Be2 d6 O-O Bd7 a4 bxa4 Nxa4 Bxa4 Rxa4 a5 Bxc4 Nd7 Bb5 Nc5 Raa1 Qf4 Rad1 Qxe4 Qxe4 Nxe4 Bd3 Rfe8 Ra1 Rab8 Rfd1 Nf6 Bc4 Bc5 b3 Ne4 Rf1 g5 Rxa5 g4 Nh4 Nd2 Rd1 Nxc4 bxc4 Rb2 Nf5 Ree2 Nxh6+ Kh7 Nxg4 f5 Ne3 Rxf2 Rxc5 dxc5 d6 f4 Nf1 Rxg2+ Kh1 Rg8 Nd2 Rd8 Ne4 Kg6 Nxc5 Rh8 Kg1 f3 Nd3 Rbxh2 Nf2 Rg2+ Kf1 Rhh2 Rd2 Rxf2+",
+  "intro": "Mayank Chakraborty (2521) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    29,
+    "The rook took on a4. Your bishop on b4 is attacked. What do you play?",
+    "...a5. Moves the pawn to a5 and protects the bishop on b4. The engine goes on 15...a5 16. Bxc4 Nd7 17. Raa1 Nc5.",
+    []
+   ],
+   [
+    55,
+    "The knight went to h4. What do you play?",
+    "...Nd2. Brings the knight to d2 and attacks the rook on f1. The engine goes on 28...Nd2 29. Rd1 Nxc4 30. bxc4 Rb2.",
+    []
+   ],
+   [
+    71,
+    "The pawn went to d6. What do you play?",
+    "...f4. Fights for the centre from the side and attacks the knight on e3. Everything else is much weaker. The engine goes on 36...f4 37. Ng4 Rxg2+ 38. Kf1 Rxg4.",
+    []
+   ],
+   [
+    81,
+    "The knight took on c5. What do you play?",
+    "...Rh8. Brings the rook to h8 and pins the pawn on h2.",
+    []
+   ],
+   [
+    85,
+    "The knight went to d3. Your rook on b2 is attacked. What do you play?",
+    "...Rbxh2. Takes the pawn on h2. Everything else is much weaker. The engine goes on 43...Rbxh2 44. Kf1 Rh1+ 45. Kf2 Rxd1.",
+    []
+   ],
+   [
+    89,
+    "The king went to f1. What do you play?",
+    "...Rhh2. Brings the rook to h2, on the open file. Everything else is much weaker. The engine goes on 45...Rhh2 46. Ke1 Rxf2 47. Rd2 Rxd2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Bf6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

@@ -106,5 +106,52 @@
    "...Ne4 or ...Qf6 tricks."
   ]
  ],
- "end": "Even."
+ "end": "Even.",
+ "game": {
+  "auto": 1,
+  "t": "Stefansson, Vignir Vatnar plays your side",
+  "who": [
+   "Stefansson, Vignir Vatnar",
+   "Hauksdottir, Hrund",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/sel-hotel-myvatn-myvatn-ol-open-2026/round-1/OigAIg3F/OJnWKSAN",
+  "ev": "Sel Hotel Myvatn / Myvatn Ol Open 2026",
+  "m": "d4 d5 Nc3 Nf6 Bf4 c6 e3 Bf5 Nf3 e6 Ne5 Nbd7 g4 Nxe5 gxf5 Nc4 Bxc4 dxc4 fxe6 fxe6 Rg1 Rg8 Qe2 b5 Qf3 Rc8 Be5 Be7 Bxf6 Bxf6 Ne4 Ke7 Qh5 Qf8 a4 Qe8 Qc5+ Kf7 Nd6+",
+  "intro": "Stefansson, Vignir Vatnar (2510) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    14,
+    "The knight took on e5. What do you play?",
+    "gxf5. Takes the bishop on f5. Everything else is much weaker. The engine goes on 8. gxf5 Ned7 9. fxe6 fxe6 10. a3.",
+    []
+   ],
+   [
+    18,
+    "The pawn took on c4. What do you play?",
+    "fxe6. Takes the pawn on e6. The engine goes on 10. fxe6 fxe6 11. Rg1 Qb6 12. Rb1.",
+    []
+   ],
+   [
+    22,
+    "The rook went to g8. What do you play?",
+    "Qe2. Brings the queen to e2 and attacks the pawn on c4. The engine goes on 12. Qe2 Bb4 13. Qxc4 Nd5 14. Be5.",
+    []
+   ],
+   [
+    26,
+    "The rook went to c8. What do you play?",
+    "Be5. Brings the bishop to e5. It looks at d4. The engine goes on 14. Be5 Be7 15. Qh3 Kf7 16. Bxf6.",
+    []
+   ],
+   [
+    36,
+    "The queen went to e8. Your queen on h5 is attacked. What do you play?",
+    "Qc5+. Moves the queen away from the attack, to c5, gives check and attacks the pawn on a7. Everything else is much weaker. The engine goes on 19. Qc5+ Kf7 20. Nd6+ Kf8 21. Nxe8+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with g4 and h4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

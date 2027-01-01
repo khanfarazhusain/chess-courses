@@ -106,5 +106,58 @@
    "It is a slow, long pressure."
   ]
  ],
- "end": "Good for you in practice."
+ "end": "Good for you in practice.",
+ "game": {
+  "auto": 1,
+  "t": "Smirin, Ilia plays your side",
+  "who": [
+   "Ribshtein, Nati",
+   "Smirin, Ilia",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/2021-israeli-open-championship/round-2/Xq8zLC8P/IFYy96pd",
+  "ev": "2021 Israeli Open Championship",
+  "m": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 e4 Bxf1 Kxf1 d6 Nf3 Nbd7 g3 Bg7 Kg2 O-O a4 Qb6 Qe2 Qb4 Bd2 Qb3 a5 Ng4 Ra3 Qxb2 Ra2 Qb8 Rb1 Qc8 a6 Ra7 Nb5 Rxa6 Na7 Rxa2 Nxc8 Rxc8 Qc4 Rca8 Rb7 Nde5 Rb8+ Rxb8 Qxa2 Nxf3 Kxf3 Nxh2+ Kg2 Ng4 Qa7 Rb2 Qa8+ Bf8 Be1 Re2 Kf3 Rxe1 Kxg4 Rxe4+ f4 h5+ Kf3 f5 Qe8 Kg7 Kf2 Rd4 Qa8 Kf7 Kg2 Re4 Qb7 Bg7 Qd7 c4 Qc8 c3 Kh3 Re2 Qc4 c2",
+  "intro": "Smirin, Ilia (2626) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    39,
+    "The knight went to b5. Your rook on a7 is attacked. What do you play?",
+    "...Rxa6. Takes the pawn on a6 and attacks the rook on a2. Everything else is much weaker.",
+    []
+   ],
+   [
+    47,
+    "The rook went to b7. Your knight on d7 is attacked. What do you play?",
+    "...Nde5. Moves the knight away from the attack, to e5 and attacks the queen on c4. The engine goes on 24...Nde5 25. Rb8+ Rxb8 26. Qxa2 Nxf3.",
+    []
+   ],
+   [
+    51,
+    "The queen took on a2. What do you play?",
+    "...Nxf3. Takes the knight on f3. The engine goes on 26...Nxf3 27. Kxf3 Nxh2+ 28. Kg2 Ng4.",
+    []
+   ],
+   [
+    55,
+    "The king went to g2. Your knight on h2 is attacked. What do you play?",
+    "...Ng4. Moves the knight away from the attack, to g4. It looks at e5. Everything else is much weaker.",
+    []
+   ],
+   [
+    63,
+    "The king went to f3. Your rook on e2 is attacked. What do you play?",
+    "...Rxe1. Takes the bishop on e1 and attacks the pawn on e4. Everything else is much weaker. The engine goes on 32...Rxe1 33. Kxg4 Rxe4+ 34. f4 Re3.",
+    []
+   ],
+   [
+    71,
+    "The queen went to e8. What do you play?",
+    "...Kg7. Brings the king to g7 and protects the pawn on g6. Everything else is much weaker.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Rxa7. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

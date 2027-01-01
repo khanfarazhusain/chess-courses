@@ -106,5 +106,61 @@
    "Here it costs a pawn and the attack is smaller."
   ]
  ],
- "end": "Even."
+ "end": "Even.",
+ "game": {
+  "auto": 1,
+  "t": "Sanal, Vahap plays your side",
+  "who": [
+   "Kobalia, Mikhail",
+   "Sanal, Vahap",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/2022-fide-world-blitz-championship--boards-41/round-2/3Ch25NnX/eiKfPwTy",
+  "ev": "2022 FIDE World Blitz Championship | Boards 41+",
+  "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Bb7 d3 d6 Bd2 Qd7 Nc3 Nd8 axb5 axb5 Rxa8 Bxa8 Ne2 Ne6 Ng3 g6 h3 Re8 Ng5 Nxg5 Bxg5 Kg7 Qd2 Ng8 Ra1 h6 Be3 c5 Ne2 b4 Ba4 Bc6 Bxc6 Qxc6 c3 d5 exd5 Qxd5 Ra7 Rd8 Bxh6+ Nxh6 Rxe7 Nf5 c4 Qd6 Qg5 Qxe7",
+  "intro": "Sanal, Vahap (2576) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    17,
+    "The pawn went to d3. What do you play?",
+    "...d6. Supports the centre and opens a line for a bishop.",
+    [
+     "Na5",
+     "Re8"
+    ]
+   ],
+   [
+    37,
+    "The queen went to d2. What do you play?",
+    "...Ng8. Brings the knight to g8 and guards e7. The engine goes on 19...Ng8 20. Bxe7 Qxe7 21. f4 exf4.",
+    []
+   ],
+   [
+    45,
+    "The bishop went to a4. Your queen on d7 is attacked. What do you play?",
+    "...Bc6. Develops the bishop to c6, attacks the pawn on e4 and protects the queen on d7. Everything else is much weaker. The engine goes on 23...Bc6 24. Bxc6 Qxc6 25. c3 Rb8.",
+    []
+   ],
+   [
+    53,
+    "The rook went to a7. What do you play?",
+    "...Rd8. Brings the rook to d8, on the file of his queen. The engine goes on 27...Rd8 28. cxb4 cxb4 29. d4 Bd6.",
+    []
+   ],
+   [
+    57,
+    "The rook took on e7. What do you play?",
+    "...Nf5. Brings the knight to f5 and attacks the rook on e7. The engine goes on 29...Nf5 30. Ra7 Qxd3 31. Qxd3 Rxd3.",
+    []
+   ],
+   [
+    61,
+    "The queen went to g5. What do you play?",
+    "...Qxe7. Takes the rook on e7 and attacks the queen on g5. The engine goes on 31...Qxe7 32. Qd2 Ra8 33. Qd1 Nh6.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...d6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

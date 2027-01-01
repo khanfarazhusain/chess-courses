@@ -103,5 +103,58 @@
    "After ...a5 the square b5 cannot be guarded by the a-pawn."
   ]
  ],
- "end": "Equal and safe. The a5-pawn can be a small target."
+ "end": "Equal and safe. The a5-pawn can be a small target.",
+ "game": {
+  "auto": 1,
+  "t": "Karjakin Sergey (RUS) plays your side",
+  "who": [
+   "Oparin Grigoriy (RUS)",
+   "Karjakin Sergey (RUS)",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/fide-world-cup/round-3-day-1/YSeAkcJD/EIGyJiKn",
+  "ev": "FIDE World Cup",
+  "m": "d4 Nf6 c4 e6 Nf3 d5 g3 Bb4+ Bd2 a5 Bg2 O-O O-O dxc4 Qc2 Bxd2 Nbxd2 b5 a4 c6 b3 cxb3 Nxb3 Ba6 axb5 Bxb5 Rfd1 Nbd7 e4 a4 Nc5 a3 Ne5 Qc7 Qc3 Nxc5 Qxc5 Rfd8 Rdc1 Qd6 Nxc6 Qxc5 Rxc5 Bxc6 Rxc6 Rxd4 Rxa3 Rd1+ Bf1 Rad8 Rc4 h5 Kg2 R8d2 h3 g5 Rf3 Kg7 Re3 Ra1 Rd3 Rb2 e5 Nd5 Re4 h4 Be2 hxg3 fxg3 Rc1 Kf3 Rcc2 Rdd4 Nc3 Bd3 Rf2+ Kg4 Nxe4 Bxe4 Rb5",
+  "intro": "Karjakin Sergey (RUS) (2757) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    19,
+    "The pawn went to a4. What do you play?",
+    "...c6. Supports the centre square d5 and protects the pawn on b5.",
+    []
+   ],
+   [
+    33,
+    "The knight went to e5. What do you play?",
+    "...Qc7. Brings the queen to c7 and guards c6. The engine goes on 17...Qc7 18. Qc1 Nxc5 19. Qxc5 Qa7.",
+    []
+   ],
+   [
+    39,
+    "The rook went to c1. What do you play?",
+    "...Qd6. Brings the queen to d6 and attacks the pawn on d4. The engine goes on 20...Qd6 21. Nxc6 Bxc6 22. Qxc6 Qxd4.",
+    []
+   ],
+   [
+    43,
+    "The rook took on c5. Your rook on d8 is attacked. What do you play?",
+    "...Bxc6. Takes the knight on c6 and attacks the pawn on e4. Everything else is much weaker.",
+    []
+   ],
+   [
+    71,
+    "The king went to f3. What do you play?",
+    "...Rcc2. Brings the rook to c2, on the open file. Everything else is much weaker. The engine goes on 36...Rcc2 37. h4 Nc3 38. Rg4 Nxe2.",
+    []
+   ],
+   [
+    75,
+    "The bishop went to d3. Your rook on c2 is attacked. What do you play?",
+    "...Rf2+. Moves the rook away from the attack, to f2 and gives check. Everything else is much weaker. The engine goes on 38...Rf2+ 39. Kg4 Nxe4 40. Rxe4 Rb3.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...O-O. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

@@ -103,5 +103,66 @@
    "e4 falls."
   ]
  ],
- "end": "Equal after ...c6. The knights need c4 and d5."
+ "end": "Equal after ...c6. The knights need c4 and d5.",
+ "game": {
+  "auto": 1,
+  "t": "Plat, Vojtech plays your side",
+  "who": [
+   "Marin Ferragut, Pau",
+   "Plat, Vojtech",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/sixdays-budapest-may-2025--gm/round-5/G3ZsswLd/uiY0luRy",
+  "ev": "SixDays Budapest May 2025 | GM",
+  "m": "Nf3 g6 d4 Nf6 c4 Bg7 g3 O-O Bg2 d5 cxd5 Nxd5 O-O Nb6 Nc3 Nc6 e3 e5 d5 Na5 e4 c6 Bg5 f6 Be3 cxd5 Bxb6 Qxb6 Nxd5 Qd8 Rc1 Nc6 Qb3 Kh8 Rfd1 f5 exf5 e4 Nc3 Qe7 f6 Bxf6 Nd2 e3 Nde4 exf2+ Kh1 Bg7 Rf1 Be6 Qa4 Bd4 Rcd1 Rad8 Rd2 Bb6 Rdd1 Ne5 Ne2 Bc4 Qc2 Bd3 Rxd3 Nxd3",
+  "intro": "Plat, Vojtech (2482) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    23,
+    "The bishop went to g5. Your queen on d8 is attacked. What do you play?",
+    "...f6. Moves the pawn to f6 and attacks the bishop on g5. The engine goes on 12...f6 13. Be3 cxd5 14. Nxd5 Nxd5.",
+    []
+   ],
+   [
+    31,
+    "The rook went to c1. What do you play?",
+    "...Nc6. Brings the knight to c6. It looks at d4 and e5. The engine goes on 16...Nc6 17. b4 a6 18. a4 f5.",
+    [
+     "Bg4",
+     "Bh6"
+    ]
+   ],
+   [
+    45,
+    "The knight went to e4. What do you play?",
+    "...exf2+. Takes the pawn on f2 and gives check. The engine goes on 23...exf2+ 24. Kh1 Bd4 25. Nd5 Qe5.",
+    [
+     "Nd4",
+     "Bd4"
+    ]
+   ],
+   [
+    49,
+    "The rook went to f1. What do you play?",
+    "...Be6. Develops the bishop to e6 and attacks the queen on b3. The engine goes on 25...Be6 26. Nd5 Qd8 27. Nc5 Bg8.",
+    []
+   ],
+   [
+    55,
+    "The rook went to d2. What do you play?",
+    "...Bb6. Brings the bishop to b6. It looks at d4. The engine goes on 28...Bb6 29. Rxd8 Qxd8 30. b3 Ne5.",
+    []
+   ],
+   [
+    59,
+    "The knight went to e2. What do you play?",
+    "...Bc4. Brings the bishop to c4 and attacks the knight on e2. The engine goes on 30...Bc4 31. N4c3 Rfe8 32. Rxd8 Rxd8.",
+    [
+     "Ng4"
+    ]
+   ]
+  ],
+  "last": "Your plan on this page starts with ...c6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

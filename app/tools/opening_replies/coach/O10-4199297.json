@@ -1,0 +1,168 @@
+{
+ "pos": {
+  "t": "The Urusov: a big development lead",
+  "line": "e4 e5 Bc4 Nf6 d4 exd4 Nf3 Nxe4 Qxd4 Nf6 Bg5 Be7 Nc3 c6 O-O-O d5 Qh4 Be6 Nd4 Nbd7",
+  "marks": [
+   "d3",
+   "e1",
+   "e6",
+   "h7",
+   "d4"
+  ],
+  "p": [
+   "You have a pawn less, and every piece of yours is out. His king still stands on e8.",
+   "His wall on d5 and e6 is the target. The rooks look at it from d1 and e1.",
+   "About level with exact play. In practice he has the harder job."
+  ]
+ },
+ "you": [
+  [
+   "Bd3",
+   "Save the bishop and look at h7."
+  ],
+  [
+   "Rhe1",
+   "Everything on the e-file. Then Rxe6 is a real threat."
+  ],
+  [
+   "Rxe6",
+   "A sacrifice when ...fxe6 and Nxe6 hits queen and g7."
+  ],
+  [
+   "f4 and f5",
+   "Attack e6 with a pawn."
+  ],
+  [
+   "Nf3-e5",
+   "When the trade on e6 gives nothing."
+  ]
+ ],
+ "them": [
+  [
+   "...dxc4",
+   "He takes the bishop. Look at Rxe6 or Nxe6 at once, or move it in time."
+  ],
+  [
+   "...Nc5",
+   "At d3 and e4. Trade it or step back to f1."
+  ],
+  [
+   "...O-O",
+   "Now h7 and the h-file are your game."
+  ],
+  [
+   "...Ne4 or ...Nh5",
+   "He trades to free himself. Trade only what keeps his king weak."
+  ]
+ ],
+ "breaks": [
+  [
+   "f4",
+   "With the rook on e1.",
+   "Not when your bishop on g5 then hangs."
+  ],
+  [
+   "c4",
+   "Against d5 when the bishop has left c4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e1",
+   "At e6 and the king."
+  ],
+  [
+   "Queen on h4",
+   "The pin on f6 and h7."
+  ],
+  [
+   "Bishop on d3",
+   "The safe and active square."
+  ]
+ ],
+ "bad": [
+  "The bishop on c4",
+  "It bites on a guarded pawn. Bd3 cures it."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on e6",
+   "Then the file is open."
+  ],
+  [
+   "bad",
+   "Queens before you have the pawn back",
+   "Your attack is the payment."
+  ]
+ ],
+ "slips": [
+  [
+   "Nxe6 too soon",
+   "...fxe6 gives him a firm centre."
+  ],
+  [
+   "Leaving the bishop on c4 attacked",
+   "It costs a piece."
+  ]
+ ],
+ "end": "A pawn down, so hold the better rooks.",
+ "game": {
+  "auto": 1,
+  "t": "NotDavid1 plays your side",
+  "who": [
+   "NotDavid1",
+   "fajalille",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/rW8xgouV",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "e4 e5 Bc4 Nf6 d4 exd4 Nf3 Nxe4 Qxd4 Nf6 Nc3 Be7 Bg5 c6 O-O-O d5 Qh4 Qa5 Bd3 Be6 Nd4 Nbd7 Rhe1 O-O-O Nxe6 fxe6 Rxe6 Bb4 Qg3 Bxc3 bxc3 Qxa2 Bf5 Rde8 Bxf6 gxf6 Qg7 Rd8 Re7 Qa3+ Kd2 Qd6 Bxd7+ Kb8 Rde1 Rhg8 Qxh7 Qf4+ Kd1",
+  "intro": "NotDavid1 (2005) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    16,
+    "The pawn went to d5. Your bishop on c4 is attacked. What do you play?",
+    "Qh4. Brings the queen to h4, and the rook on d1 gets more room. The engine goes on 9. Qh4 h6 10. Rhe1 Be6 11. Nd4.",
+    [
+     "Rhe1"
+    ]
+   ],
+   [
+    20,
+    "The bishop went to e6. What do you play?",
+    "Nd4. Brings the knight to d4. It looks at the bishop on e6.",
+    []
+   ],
+   [
+    24,
+    "The other king castled. What do you play?",
+    "Nxe6. Takes the bishop on e6 and attacks the rook on d8. The engine goes on 13. Nxe6 fxe6 14. Rxe6 Bb4 15. Ne2.",
+    [
+     "Bf5",
+     "Rxe6"
+    ]
+   ],
+   [
+    34,
+    "The rook went to e8. What do you play?",
+    "Bxf6. Takes the knight on f6 and attacks the pawn on g7. The engine goes on 18. Bxf6 gxf6 19. Rxe8+ Rxe8 20. Qd6.",
+    []
+   ],
+   [
+    38,
+    "The rook went to d8. What do you play?",
+    "Re7. Brings the rook to e7 and pins the knight on d7. Everything else is much weaker. The engine goes on 20. Re7 Rhg8 21. Bxd7+ Kb8 22. Qxf6.",
+    []
+   ],
+   [
+    48,
+    "You are in check. What is the best answer?",
+    "Kd1. Moves the king away from the attack, to d1, out of the check. The engine goes on 25. Kd1 d4 26. Qf5 Qd6 27. R1e6.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Bd3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

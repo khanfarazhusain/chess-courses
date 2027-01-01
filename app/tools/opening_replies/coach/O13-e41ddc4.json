@@ -1,0 +1,163 @@
+{
+ "pos": {
+  "t": "Taimanov: castling long against ...b5",
+  "line": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O Bb4 f3 Ne5 Nb3 b5",
+  "marks": [
+   "c4",
+   "b8",
+   "b4",
+   "d5",
+   "b7"
+  ],
+  "p": [
+   "He castled long and you have pieces in front of his king: queen c7, knight e5, bishop b4.",
+   "The next step is ...Nc4 or the break ...d5.",
+   "He has a tiny plus in theory. Your attack is easy to play."
+  ]
+ },
+ "you": [
+  [
+   "...Nc4",
+   "Takes the e3 bishop or opens the b-file."
+  ],
+  [
+   "...Rb8",
+   "Behind the b-pawn."
+  ],
+  [
+   "...Bb7",
+   "At e4."
+  ],
+  [
+   "...Be7",
+   "When the bishop is asked or to guard d6."
+  ],
+  [
+   "...d5",
+   "The break in the centre."
+  ],
+  [
+   "...Bxc3",
+   "Only to break his king's pawns or win e4."
+  ]
+ ],
+ "them": [
+  [
+   "Kb1",
+   "A free move for you: ...Nc4."
+  ],
+  [
+   "Bd4 or Qf2",
+   "At e5 and the dark squares. ...Be7 or ...Nc4."
+  ],
+  [
+   "g4 and g5",
+   "The storm. Your knight goes to d7 or h5."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "When e4xd5 opens the line to his king.",
+   "Not when your king stands on an open e-file."
+  ],
+  [
+   "...b4",
+   "When your bishop has left that square."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c4",
+   "At b2, e3 and d2."
+  ],
+  [
+   "Rook on b8 or c8",
+   "At his king."
+  ],
+  [
+   "Queen on c7",
+   "The c-file and e5."
+  ]
+ ],
+ "bad": [
+  "The king on e8",
+  "Castle short only when his storm is late. The centre is fine when it is closed."
+ ],
+ "trades": [
+  [
+   "good",
+   "His dark bishop",
+   "b6 and c5 are then yours."
+  ],
+  [
+   "bad",
+   "Your dark bishop for the c3 knight without damage",
+   "d6 needs it."
+  ]
+ ],
+ "slips": [
+  [
+   "Forgetting Bb6",
+   "Your queen can be hit there."
+  ],
+  [
+   "Castling into the storm",
+   "Look at g4-g5 first."
+  ]
+ ],
+ "end": "Good for you: the c-file and active pieces.",
+ "game": {
+  "auto": 1,
+  "t": "Munguntuul, Batkhuyag plays your side",
+  "who": [
+   "Kholyavko, Mariya",
+   "Munguntuul, Batkhuyag",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/asian-individual-chess-championship-2026-women/round-4/6nSroR6O/MKOMC4ky",
+  "ev": "Asian Individual Chess Championship 2026 | Women",
+  "m": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O Bb4 f3 Ne5 Nb3 b5 Qe1 Be7 Kb1 Bb7 Qf2 O-O Bb6 Qb8 Bd4 Rc8 Qg3 d6 Na5 b4 Bxe5 dxe5 Na4 Qc7 Nc4 Bc6 b3 Bxa4 bxa4 Nd7 Bd3 Bc5 Rdf1 Bd4 f4 exf4 Qxf4 Ne5 Nxe5 Bxe5 Qd2 Qc6 Kc1 Qxa4 Kd1 Qxa2 Qxb4 Rab8 Qd2 Rb2 h4 a5 Rh3 a4 Rhf3 f6 g4 a3 g5 Qb1+ Ke2 a2",
+  "intro": "Munguntuul, Batkhuyag (2329) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    23,
+    "The king went to b1. What do you play?",
+    "...Bb7. Develops the bishop to b7 and attacks the pawn on e4. The engine goes on 12...Bb7 13. f4 Nc4 14. Bxc4 bxc4.",
+    []
+   ],
+   [
+    31,
+    "The queen went to g3. What do you play?",
+    "...d6. Supports the centre and opens a line for a bishop.",
+    []
+   ],
+   [
+    37,
+    "The knight went to a4. What do you play?",
+    "...Qc7. Brings the queen to c7 and attacks the knight on a5. The engine goes on 19...Qc7 20. Nc4 Bc6 21. Nab6 Rd8.",
+    []
+   ],
+   [
+    41,
+    "The pawn went to b3. What do you play?",
+    "...Bxa4. Takes the knight on a4. The engine goes on 21...Bxa4 22. bxa4 Nd7 23. Rd2 Nc5.",
+    []
+   ],
+   [
+    51,
+    "The queen took on f4. What do you play?",
+    "...Ne5. Brings the knight to e5 and guards f7. Everything else is much weaker. The engine goes on 26...Ne5 27. Nxe5 Bxe5 28. Qd2 Qd7.",
+    []
+   ],
+   [
+    75,
+    "The king went to e2. Your queen on b1 is attacked. What do you play?",
+    "...a2. Moves the pawn to a2 and takes space on the queen's side. Everything else is much weaker. The engine goes on 38...a2 39. Rxb1 axb1=Q 40. Rf1 Qa2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nc4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
+}

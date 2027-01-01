@@ -106,5 +106,62 @@
    "Count pieces first."
   ]
  ],
- "end": "A pawn down. Active pieces needed."
+ "end": "A pawn down. Active pieces needed.",
+ "game": {
+  "auto": 1,
+  "t": "Kresz, Adam plays your side",
+  "who": [
+   "Kresz, Adam",
+   "Gonda, Laszlo",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/hungarian-individual-rapid-championship-2025/round-2/gdf35D2d/pVyxQ8xR",
+  "ev": "Hungarian Individual Rapid Championship 2025",
+  "m": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 a6 O-O b5 Bb3 Na5 Re1 Nxb3 Qxb3 Bb7 a4 b4 Nd5 Bc5 Bg5 Qa5 Ne5 f6 Nc4 Qd8 Be3 Bxe3 Nd6+ Kf8 Nxb7 Qb8 Qxb4+ d6 Nxe3 Ne7 Nc4 a5 Qb5 Qc7 Ncxd6 Rb8 Rac1",
+  "intro": "Kresz, Adam (2109) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    12,
+    "The pawn went to a6. What do you play?",
+    "O-O. Castles: the king is safer and the rook joins the game.",
+    [
+     "Be2",
+     "Bf4",
+     "Be3"
+    ]
+   ],
+   [
+    24,
+    "The bishop went to c5. Your knight on d5 is attacked. What do you play?",
+    "Bg5. Develops the bishop to g5 and attacks the queen on d8. The engine goes on 13. Bg5 Ne7 14. Rac1 Rc8 15. Bxe7.",
+    []
+   ],
+   [
+    28,
+    "The pawn went to f6. Your knight on d5 is attacked. What do you play?",
+    "Nc4. Moves the knight away from the attack, to c4 and attacks the queen on a5. Everything else is much weaker. The engine goes on 15. Nc4 Bxd5 16. exd5 Qc7 17. Be3.",
+    []
+   ],
+   [
+    34,
+    "The king went to f8. Your knight on d5 is attacked. What do you play?",
+    "Nxb7. Takes the bishop on b7 and attacks the queen on d8. Everything else is much weaker. The engine goes on 18. Nxb7 Bxf2+ 19. Kxf2 Qb8 20. Qxb4+.",
+    []
+   ],
+   [
+    38,
+    "The pawn went to d6. Your knight on d5 is attacked. What do you play?",
+    "Nxe3. Takes the bishop on e3. Everything else is much weaker. The engine goes on 20. Nxe3 Ne7 21. Nc4 Nc6 22. Qb6.",
+    []
+   ],
+   [
+    46,
+    "The rook went to b8. What do you play?",
+    "Rac1. Brings the rook to c1 and attacks the queen on c7. The engine goes on 24. Rac1 Qxd6 25. Nxd6 Rxb5 26. axb5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Bb3 or Bd3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

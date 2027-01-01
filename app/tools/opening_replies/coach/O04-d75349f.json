@@ -108,5 +108,65 @@
    "...g5 and ...h5 come with speed."
   ]
  ],
- "end": "With broken pawns on f6, f7 and h6 his endgame is bad. Put a knight on f5 or h4."
+ "end": "With broken pawns on f6, f7 and h6 his endgame is bad. Put a knight on f5 or h4.",
+ "game": {
+  "auto": 1,
+  "t": "Kolodziejczyk, Boris plays your side",
+  "who": [
+   "Kolodziejczyk, Boris",
+   "Koyunoglu, Omer Alp",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/european-youth-chess-championship-2024--u10/round-8/N48P3eJK/ridfzrNe",
+  "ev": "European Youth Chess Championship 2024 | U10",
+  "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 Re1 Bc5 c3 d6 d4 Bb6 Bg5 h6 Bh4 g5 Bg3 Qe7 a4 O-O-O axb5 axb5 Na3 Na7 Qe2 exd4 Nxd4 b4 Nc4 Bc5 Na5 Bxd4 Nxb7 bxc3 bxc3 Bxc3 Rxa7 Bxe1 Qb5 Kb8 Na5+ Kxa7 Nc6+ Ka8 Qa6#",
+  "intro": "Kolodziejczyk, Boris (1983) wins with this line. The game follows it for 11 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    22,
+    "The pawn went to g5. Your bishop on h4 is attacked. What do you play?",
+    "Bg3. Moves the bishop away from the attack, to g3 and attacks the pawn on e5. The engine goes on 12. Bg3 O-O 13. a4 Re8 14. h4.",
+    []
+   ],
+   [
+    26,
+    "The other king castled. What do you play?",
+    "axb5. Takes the pawn on b5 and attacks the knight on c6. The engine goes on 14. axb5 axb5 15. Qd3 h5 16. h4.",
+    [
+     "Na3",
+     "Qd3"
+    ]
+   ],
+   [
+    34,
+    "The pawn went to b4. Your knight on a3 is attacked. What do you play?",
+    "Nc4. Moves the knight away from the attack, to c4. It looks at e5. The engine goes on 18. Nc4 Bxd4 19. cxd4 Kb8 20. f3.",
+    []
+   ],
+   [
+    38,
+    "The bishop took on d4. What do you play?",
+    "Nxb7. Takes the bishop on b7 and attacks the rook on d8. The engine goes on 20. Nxb7 Qxe4 21. Nxd8 Qxe2 22. Rxe2.",
+    []
+   ],
+   [
+    42,
+    "The bishop took on c3. Your rook on a1 is attacked. What do you play?",
+    "Rxa7. Takes the knight on a7 and protects the knight on b7. The engine goes on 22. Rxa7 Nd5 23. Qa6 Kd7 24. Qb5+.",
+    []
+   ],
+   [
+    50,
+    "The king went to a8. What do you play?",
+    "Qa6#. Checkmate.",
+    [
+     "e5",
+     "Kf1",
+     "Kh1"
+    ]
+   ]
+  ],
+  "last": "Your plan on this page starts with Bxf6 gxf6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

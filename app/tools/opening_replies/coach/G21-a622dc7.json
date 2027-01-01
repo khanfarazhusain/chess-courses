@@ -106,5 +106,64 @@
    "Your time plus is short."
   ]
  ],
- "end": "Even. The king goes to the centre."
+ "end": "Even. The king goes to the centre.",
+ "game": {
+  "auto": 1,
+  "t": "aureus123 plays your side",
+  "who": [
+   "hermine_mil",
+   "aureus123",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/lbo6YvRb",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "e4 e5 Nf3 f5 Nxe5 Nf6 exf5 Qe7 Qe2 d6 Nf3 Bxf5 Qxe7+ Bxe7 Nd4 Bd7 Bc4 d5 Bb3 c5 Bxd5 Nxd5 Nf3 O-O d4 cxd4 Nxd4 Bc5 c3 Nc6 Be3 Nxe3 fxe3 Rae8 Kd2 Ne5 b4 Bb6 Na3 Ng4 Rae1 Rf2+ Re2 Rxe2+ Kxe2 Nxe3 Kd2 Bxd4 cxd4 Nf5 Kd3 Re3+ Kd2 Rxa3",
+  "intro": "aureus123 (1970) wins with this line. The game follows it for 8 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    19,
+    "The bishop went to b3. What do you play?",
+    "...c5. Fights for the centre from the side and attacks the knight on d4. Everything else is much weaker. The engine goes on 10...c5 11. Ne2 c4 12. d3 cxb3.",
+    []
+   ],
+   [
+    23,
+    "The knight went to f3. What do you play?",
+    "...O-O. Castles: the king is safer and the rook joins the game. The engine goes on 12...O-O 13. Nc3 Nb4 14. Kd1 Bg4.",
+    [
+     "Nb4",
+     "Nc6"
+    ]
+   ],
+   [
+    27,
+    "The knight took on d4. What do you play?",
+    "...Bc5. Brings the bishop to c5 and attacks the knight on d4. The engine goes on 14...Bc5 15. Nf3 Re8+ 16. Kd1 Bxf2.",
+    [
+     "Bf6",
+     "Nc6"
+    ]
+   ],
+   [
+    33,
+    "The pawn took on e3. What do you play?",
+    "...Rae8. Brings the rook to e8, pins the pawn on e3 and attacks the pawn on e3. The engine goes on 17...Rae8 18. Nc2 Ne5 19. Nba3 Nd3+.",
+    []
+   ],
+   [
+    41,
+    "The rook went to e1. What do you play?",
+    "...Rf2+. Brings the rook to f2, gives check and attacks the pawn on g2. The engine goes on 21...Rf2+ 22. Kc1 Ne5 23. Kb1 Rxg2.",
+    []
+   ],
+   [
+    53,
+    "The king went to d2. What do you play?",
+    "...Rxa3. Takes the knight on a3 and attacks the pawn on a2. Everything else is much weaker. The engine goes on 27...Rxa3 28. Ra1 Bc6 29. d5 Bxd5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...c5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

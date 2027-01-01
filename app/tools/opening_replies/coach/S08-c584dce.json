@@ -107,5 +107,58 @@
    "The bishop on f5 looks there."
   ]
  ],
- "end": "A little better for you: space and e5."
+ "end": "A little better for you: space and e5.",
+ "game": {
+  "auto": 1,
+  "t": "Avdic, Faris plays your side",
+  "who": [
+   "Avdic, Faris",
+   "Budzyn, Matthias",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/8-sparkassen-schach-open-leer--a-open/runde-2/fGJwGuhw/9PzQQz9c",
+  "ev": "8. Sparkassen Schach Open Leer | A-Open",
+  "m": "d4 Nf6 Nf3 g6 Nc3 d5 Bf4 Bg7 e3 O-O Be2 Bf5 Ne5 c6 Qd2 b5 g4 Be6 f3 Nfd7 Nxd7 Nxd7 h4 Nb6 h5 b4 Nd1 a5 hxg6 fxg6 Bd3 Nd7 Qh2 Nf6 Be5 Rf7 Nf2 c5 Nh3 c4 Be2 Bh6 g5 Bxh3 Qxh3 Bxg5 f4 Ne4 Bg4 Bf6 Be6 Bxe5 Qxh7+",
+  "intro": "Avdic, Faris (2287) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    22,
+    "The knight took on d7. What do you play?",
+    "h4. Moves the pawn to h4 and prepares the pawn move to g5. The engine goes on 12. h4 h6 13. e4 b4 14. Na4.",
+    []
+   ],
+   [
+    26,
+    "The pawn went to b4. Your knight on c3 is attacked. What do you play?",
+    "Nd1. Moves the knight away from the attack, to d1.",
+    []
+   ],
+   [
+    32,
+    "The knight went to d7. What do you play?",
+    "Qh2. Brings the queen to h2 and guards f4. The engine goes on 17. Qh2 Nf6 18. Be5 c5 19. dxc5.",
+    []
+   ],
+   [
+    36,
+    "The rook went to f7. What do you play?",
+    "Nf2. Develops the knight to f2. It looks at e4. The engine goes on 19. Nf2 Qb6 20. Nh3 c5 21. Ng5.",
+    []
+   ],
+   [
+    46,
+    "The bishop took on g5. What do you play?",
+    "f4. Fights for the centre from the side and attacks the bishop on g5. The engine goes on 24. f4 a4 25. fxg5 Ne4 26. Bg4.",
+    []
+   ],
+   [
+    52,
+    "The bishop took on e5. What do you play?",
+    "Qxh7+. Takes the pawn on h7, gives check and attacks the pawn on g6. Everything else is much weaker. The engine goes on 27. Qxh7+ Kf8 28. Qxf7#.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with h3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

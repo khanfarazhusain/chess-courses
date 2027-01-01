@@ -106,5 +106,58 @@
    "Choose: h-file or safe king."
   ]
  ],
- "end": "A pawn down. Only with the better pieces."
+ "end": "A pawn down. Only with the better pieces.",
+ "game": {
+  "auto": 1,
+  "t": "Mr_StarrySky plays your side",
+  "who": [
+   "Nutellus",
+   "Mr_StarrySky",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/1swgxqOB",
+  "ev": "Lichess, Rated Rapid game",
+  "m": "f4 e5 fxe5 d6 exd6 Bxd6 Nf3 Nf6 g3 O-O Bg2 c5 O-O Nc6 d3 Bg4 c3 Re8 e4 c4 d4 Nxe4 Nbd2 Nxd2 Qxd2 h6 b3 Qd7 bxc4 b6 Bb2 Na5 Ne5 Bxe5 Bxa8 Rxa8 Qg2 Re8 dxe5 Nxc4 Rf4 Nxe5 c4 Nd3 Rd4 Qf5 Rf1 Qg6 Qc2 Be2 Ra1 Qf5 Rf4 Qe6 Qd2 Nxf4 Qxf4 Bxc4 Bc3 Bxa2 Re1 Qd7 Rf1 Qc8 Qf3 Qc5+ Rf2 Bd5 Qd3 Re3 Qf1 Rxc3",
+  "intro": "Mr_StarrySky (2588) wins with this line. The game follows it for 4 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    21,
+    "The pawn went to d4. What do you play?",
+    "...Nxe4. Takes the pawn on e4: nobody guards it. The engine goes on 11...Nxe4 12. Nbd2 Nxd2 13. Qxd2 Qd7.",
+    []
+   ],
+   [
+    39,
+    "The pawn took on e5. What do you play?",
+    "...Nxc4. Takes the pawn on c4 and attacks the pawn on e5.",
+    []
+   ],
+   [
+    45,
+    "The rook went to d4. Your queen on d7 is attacked. What do you play?",
+    "...Qf5. Moves the queen away from the attack, to f5 and protects the knight on d3. Everything else is much weaker. The engine goes on 23...Qf5 24. Rf1 Qg6 25. Rxg4 Qxg4.",
+    []
+   ],
+   [
+    49,
+    "The queen went to c2. What do you play?",
+    "...Be2. Brings the bishop to e2, pins the pawn on g3 and attacks the rook on f1. Everything else is much weaker.",
+    []
+   ],
+   [
+    57,
+    "The queen took on f4. What do you play?",
+    "...Bxc4. Takes the pawn on c4. The bishop now looks at d5. The engine goes on 29...Bxc4 30. a4 f6 31. Qd4 Kh8.",
+    []
+   ],
+   [
+    69,
+    "The queen went to d3. What do you play?",
+    "...Re3. Brings the rook to e3 and attacks the queen on d3. Everything else is much weaker. The engine goes on 35...Re3 36. Qd4 Rxc3 37. Qxc5 Rxc5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Ng4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

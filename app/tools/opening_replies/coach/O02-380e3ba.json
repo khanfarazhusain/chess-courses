@@ -94,5 +94,50 @@
    "There is no time to take more. Develop and trade."
   ]
  ],
- "end": "A piece against one or two pawns is winning for you, if the queens leave the board."
+ "end": "A piece against one or two pawns is winning for you, if the queens leave the board.",
+ "game": {
+  "auto": 1,
+  "t": "ibrahem77777 plays your side",
+  "who": [
+   "PuriaRakhshandeh",
+   "ibrahem77777",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/I7GbG45Y",
+  "ev": "Lichess, Rated Rapid game",
+  "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nb4 O-O c6 d4 Qf6 Qe2 Bd6 Ne4 Qf5 dxe5 Be7 Ng3 Qxc2 Qg4+ Kf7 Qf3+ Ke8 Bb3 Qg6 Ne4 Bg4 Qg3 Qxe4 f3 Qd4+ Kh1 Be6",
+  "intro": "ibrahem77777 (1920) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    19,
+    "The pawn went to d4. What do you play?",
+    "...Qf6. Brings the queen to f6 and guards e5. The engine goes on 10...Qf6 11. Qd1 exd4 12. Ne4 Qg6.",
+    [
+     "Kd7",
+     "Kd6",
+     "b5"
+    ]
+   ],
+   [
+    29,
+    "You are in check. What is the best answer?",
+    "...Kf7. Moves the king away from the attack, to f7 and protects the pawn on g7. Everything else is much weaker.",
+    []
+   ],
+   [
+    35,
+    "The knight went to e4. What do you play?",
+    "...Bg4. Develops the bishop to g4 and attacks the queen on f3. The engine goes on 18...Bg4 19. Qg3 Qxe4 20. f3 Bc5+.",
+    []
+   ],
+   [
+    39,
+    "The pawn went to f3. Your queen on e4 is attacked. What do you play?",
+    "...Qd4+. Moves the queen away from the attack, to d4, gives check and attacks the pawn on e5. The engine goes on 20...Qd4+ 21. Kh1 Be6 22. Bg5 Bxg5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Qf6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

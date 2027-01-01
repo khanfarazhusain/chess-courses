@@ -103,5 +103,58 @@
    "He needs three moves to be safe. Use them."
   ]
  ],
- "end": "Dangerous for you because of the h-pawn. Win something back before you trade pieces."
+ "end": "Dangerous for you because of the h-pawn. Win something back before you trade pieces.",
+ "game": {
+  "auto": 1,
+  "t": "Froewis, Georg plays your side",
+  "who": [
+   "Leonov, Leonid",
+   "Froewis, Georg",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/austrian-rapid--blitz-championships-2025--rapid/round-1/ofiMrNxp/pN1dkgD8",
+  "ev": "Austrian Rapid & Blitz Championships 2025 | Rapid",
+  "m": "e4 e6 d4 d5 Nc3 Bb4 e5 Ne7 a3 Bxc3+ bxc3 c5 Qg4 cxd4 Qxg7 Rg8 Qxh7 Qc7 Ne2 Nbc6 f4 dxc3 h4 b6 Qd3 d4 h5 Bb7 Nxd4 O-O-O Nb5 Rxd3 Nxc7 Rdg3 Nb5 Nf5 Bd3 Ncd4 Nxd4 Nxd4 h6 Rxg2 h7 Rh8 Rh3 Nxc2+ Bxc2 Rxc2 f5 Be4 fxe6 fxe6 Rh6 Rxh7 Rxh7 Bxh7 Bf4 Rg2 Kf1 Rg4 Bh2 Kb7 Kf2 Be4 Bg3 Bf5 Rc1 c2 Kf3 Ra4 Ra1 Rxa3+",
+  "intro": "Froewis, Georg (2463) wins with this line. The game follows it for 11 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    27,
+    "The pawn went to h5. What do you play?",
+    "...Bb7. Develops the bishop to b7, on the long diagonal. The engine goes on 14...Bb7 15. h6 O-O-O 16. h7 Rh8.",
+    []
+   ],
+   [
+    31,
+    "The knight went to b5. Your queen on c7 is attacked. What do you play?",
+    "...Rxd3. Takes the queen on d3 and protects the pawn on c3. Everything else is much weaker.",
+    []
+   ],
+   [
+    35,
+    "The knight went to b5. What do you play?",
+    "...Nf5. Brings the knight to f5. It looks at d4. The engine goes on 18...Nf5 19. Rh2 Ncd4 20. Nxd4 Nxd4.",
+    []
+   ],
+   [
+    43,
+    "The pawn went to h7. Your rook on g8 is attacked. What do you play?",
+    "...Rh8. Moves the rook away from the attack, to h8, against the pawn on the h-file. Everything else is much weaker. The engine goes on 22...Rh8 23. Kf1 Nxc2 24. Ra2 Ne3+.",
+    []
+   ],
+   [
+    49,
+    "The pawn went to f5. What do you play?",
+    "...Be4. Brings the bishop to e4 and attacks the pawn on f5. The engine goes on 25...Be4 26. fxe6 fxe6 27. Bg5 Rg2.",
+    []
+   ],
+   [
+    71,
+    "The rook went to a1. What do you play?",
+    "...Rxa3+. Takes the pawn on a3, gives check and attacks the rook on a1. The engine goes on 36...Rxa3+ 37. Rxa3 c1=Q 38. Re3 Qd1+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...dxc3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

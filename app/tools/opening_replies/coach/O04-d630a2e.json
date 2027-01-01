@@ -108,5 +108,58 @@
    "Each time your knight leaves f3, count who guards e5."
   ]
  ],
- "end": "Good for you with a knight on d4 against his light bishop behind d5. Bad if his d-pawn is passed and moving."
+ "end": "Good for you with a knight on d4 against his light bishop behind d5. Bad if his d-pawn is passed and moving.",
+ "game": {
+  "auto": 1,
+  "t": "Trost, Edvin plays your side",
+  "who": [
+   "Trost, Edvin",
+   "Ernst, Thomas",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/elite-hotels-open-2025--elite/rond-8/YLknq0NH/gnR4Pid8",
+  "ev": "Elite Hotels Open 2025 | Elite",
+  "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O Bc2 Bf5 Nb3 Bg6 Nfd4 Bxd4 Nxd4 Qd7 Nxc6 Qxc6 Be3 Rfe8 Bb3 Rad8 Qd4 Qe6 f3 c5 Qd1 c4 Bc2 Nf6 Bd4 Nd7 f4 Bxc2 Qxc2 f5 Rad1 Rc8 Qf2 Rc6 Rd2 Rec8 Rfd1 Nc5 Bxc5 Rxc5 h3 g6 Kh2 Kg7 b4 cxb3 axb3 Rxc3 Rxd5 g5 Rd7+ Kh8 Rd8+ Rxd8 Rxd8+ Kg7 Qa7+",
+  "intro": "Trost, Edvin (2462) wins with this line. The game follows it for 12 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    24,
+    "The bishop went to g6. What do you play?",
+    "Nfd4. Brings the knight to d4 and attacks the knight on c6.",
+    []
+   ],
+   [
+    30,
+    "The queen took on c6. What do you play?",
+    "Be3. Develops the bishop to e3. It looks at d4. The engine goes on 16. Be3 Nc5 17. Rc1 Rae8 18. Bd4.",
+    []
+   ],
+   [
+    38,
+    "The pawn went to c5. Your queen on d4 is attacked. What do you play?",
+    "Qd1. Moves the queen away from the attack, to d1 and attacks the pawn on d5. Everything else is much weaker.",
+    []
+   ],
+   [
+    44,
+    "The knight went to d7. What do you play?",
+    "f4. Fights for the centre from the side. The engine goes on 23. f4 Be4 24. a4 f5 25. Bxe4.",
+    []
+   ],
+   [
+    66,
+    "The rook took on c3. What do you play?",
+    "Rxd5. Takes the pawn on d5. The engine goes on 34. Rxd5 R3c7 35. Rd6 Qe7 36. Rxa6.",
+    []
+   ],
+   [
+    74,
+    "The king went to g7. What do you play?",
+    "Qa7+. Brings the queen to a7 and gives check. Everything else is much weaker. The engine goes on 38. Qa7+ Kh6 39. Rd6 Qg6 40. fxg5+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Nfd4 or Nbd4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

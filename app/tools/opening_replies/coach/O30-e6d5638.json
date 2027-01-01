@@ -103,5 +103,58 @@
    "The queen may get locked out."
   ]
  ],
- "end": "Good: two pawns against one on the queen's side. Trade pieces and run with them."
+ "end": "Good: two pawns against one on the queen's side. Trade pieces and run with them.",
+ "game": {
+  "auto": 1,
+  "t": "Paravyan, David plays your side",
+  "who": [
+   "OK97",
+   "Paravyan, David",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/chesscom-rapid-chess-championship-2022--week-15/knockout-stage/Rkk3NJyM/5wNlUIko",
+  "ev": "Chess.com Rapid Chess Championship 2022 | Week 15",
+  "m": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Bb5+ Bd7 Be2 O-O O-O Bg4 Rb1 cxd4 cxd4 Bxf3 Bxf3 Bxd4 Rxb7 Nc6 Ba3 Qc8 Rb3 Rd8 Qc1 Qa6 e5 Rac8 Bxc6 Rxc6 Qh6 Bxf2+ Kxf2 Rc2+ Kg1 Qxf1+ Kxf1 Rd1#",
+  "intro": "Paravyan, David (2954) wins with this line. The game follows it for 9 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    23,
+    "The pawn took on d4. What do you play?",
+    "...Bxf3. Takes the knight on f3 and attacks the pawn on e4.",
+    []
+   ],
+   [
+    27,
+    "The rook took on b7. What do you play?",
+    "...Nc6. Develops the knight to c6. It looks at d4 and e5. The engine goes on 14...Nc6 15. Qa4 Qc8 16. Rb3 Qe6.",
+    []
+   ],
+   [
+    31,
+    "The rook went to b3. What do you play?",
+    "...Rd8. Brings the rook to d8, on the open file. The engine goes on 16...Rd8 17. Qb1 Qe6 18. h3 Bb6.",
+    []
+   ],
+   [
+    35,
+    "The pawn went to e5. What do you play?",
+    "...Rac8. Brings the rook to c8, on the open file. The engine goes on 18...Rac8 19. Bxc6 Rxc6 20. Qf4 Qe2.",
+    []
+   ],
+   [
+    39,
+    "The queen went to h6. What do you play?",
+    "...Bxf2+. Takes the pawn on f2 and gives check. Everything else is much weaker. The engine goes on 20...Bxf2+ 21. Kxf2 Rc2+ 22. Kg3 Qxf1.",
+    []
+   ],
+   [
+    43,
+    "The king went to g1. What do you play?",
+    "...Qxf1+. Takes the rook on f1 and gives check. Everything else is much weaker. The engine goes on 22...Qxf1+ 23. Kxf1 Rd1#.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...cxd4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

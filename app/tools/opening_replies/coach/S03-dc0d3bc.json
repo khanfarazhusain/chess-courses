@@ -106,5 +106,58 @@
    "He breaks through with ...c4 and ...b5."
   ]
  ],
- "end": "Even. Good knight on c4 against his bishop on g7."
+ "end": "Even. Good knight on c4 against his bishop on g7.",
+ "game": {
+  "auto": 1,
+  "t": "Sindarov, Javokhir plays your side",
+  "who": [
+   "Sindarov, Javokhir",
+   "Gukesh D",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-5/ueVpeXxW/qF0qEop5",
+  "ev": "FIDE World Chess Championship 2026",
+  "m": "Nf3 d5 g3 Nf6 Bg2 c5 O-O g6 d3 Bg7 Nbd2 O-O e4 Nc6 c3 dxe4 dxe4 Qc7 Qe2 Rd8 Nc4 b5 Bf4 Qb7 e5 Nd5 Ne3 Be6 Rfd1 Nxf4 gxf4 Bh6 Ng5 Bxg5 fxg5 Qb6 h4 c4 Nd5 Bxd5 Bxd5 e6 Bg2 Qc5 h5 Rac8 Bxc6 Qxc6 h6 Kf8 Kh2 Ke8 Qe3 a6 Kg3 Rd5 Rxd5 Qxd5 a4 Rd8 f3 Qd2 Qxd2 Rxd2 axb5 axb5 Ra8+ Ke7 Rh8 Rd8 Rxh7 Rb8 f4 Rd8 Rg7 Kf8 f5 gxf5 g6 fxg6 Rxg6 Kf7 Rf6+ Kg8 Rxe6 Rd2 Re7 Rxb2 e6 Re2 Rg7+ Kh8 e7",
+  "intro": "Sindarov, Javokhir (2782) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    20,
+    "The rook went to d8. What do you play?",
+    "Nc4. Brings the knight to c4. It looks at e5. The engine goes on 11. Nc4 Ne8 12. Ne3 b6 13. Re1.",
+    []
+   ],
+   [
+    26,
+    "The knight went to d5. Your knight on c4 is attacked. What do you play?",
+    "Ne3. Moves the knight away from the attack, to e3. It looks at d5. The engine goes on 14. Ne3 Be6 15. h4 h6 16. h5.",
+    []
+   ],
+   [
+    64,
+    "The rook took on d2. What do you play?",
+    "axb5. Takes the pawn on b5 and attacks the pawn on a6. Everything else is much weaker.",
+    []
+   ],
+   [
+    70,
+    "The rook went to d8. Your rook on h8 is attacked. What do you play?",
+    "Rxh7. Takes the pawn on h7 and pins the pawn on f7. Everything else is much weaker. The engine goes on 36. Rxh7 Rc8 37. Kf4 Rd8 38. Ke3.",
+    []
+   ],
+   [
+    76,
+    "The king went to f8. What do you play?",
+    "f5. Fights for the centre from the side. The engine goes on 39. f5 gxf5 40. g6 fxg6 41. Rxg6.",
+    []
+   ],
+   [
+    92,
+    "The king went to h8. What do you play?",
+    "e7. Moves the pawn to e7 and takes space on the king's side. Everything else is much weaker. The engine goes on 47. e7 b4 48. Rf7 bxc3 49. Kf3.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with exd5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

@@ -106,5 +106,60 @@
    "The attack is over."
   ]
  ],
- "end": "Even to a little better: e5 is a strong post."
+ "end": "Even to a little better: e5 is a strong post.",
+ "game": {
+  "auto": 1,
+  "t": "Stefanova, Antoaneta plays your side",
+  "who": [
+   "Stefanova, Antoaneta",
+   "Mammadzada, Gunay",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/battle-of-champions-2025--blitz-women/round-4/eLwM4mOm/T0RgI1Gd",
+  "ev": "Battle of Champions 2025 | Blitz Women",
+  "m": "d4 Nf6 Bg5 e6 Nd2 d5 e3 Be7 Bd3 h6 Bh4 O-O Ngf3 c5 c3 b6 O-O Ba6 Bxa6 Nxa6 Ne5 Nb8 f4 Ne4 Bxe7 Qxe7 Nxe4 dxe4 Qc2 Qb7 dxc5 bxc5 Rad1 f6 Nc4 f5 Rd6 Nd7 Qb3 Qxb3 axb3 Nb6 Nxb6 axb6 Rfd1 Ra2 R1d2 Re8 Rxb6 Ra1+ Kf2 Rb1 b4 cxb4 Rxb4 e5 fxe5 Rxe5 Kg3 Kh7 Rb7 Kg6 Rdd7 Kf6 Rf7+ Ke6 Rxg7 Rd5 Rg6+",
+  "intro": "Stefanova, Antoaneta (2383) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    14,
+    "The pawn went to c5. What do you play?",
+    "c3. Supports the centre square d4. The engine goes on 8. c3 b6 9. Qe2 Bb7 10. Ne5.",
+    [
+     "dxc5"
+    ]
+   ],
+   [
+    26,
+    "The queen took on e7. What do you play?",
+    "Nxe4. Takes the knight on e4. The engine goes on 14. Nxe4 dxe4 15. Qc2 Nd7 16. Qxe4.",
+    []
+   ],
+   [
+    46,
+    "The rook went to a2. What do you play?",
+    "R1d2. Brings the rook to d2 and protects the pawn on b2. The engine goes on 24. R1d2 Kf7 25. Rxb6 Ra1+ 26. Kf2.",
+    []
+   ],
+   [
+    60,
+    "The king went to h7. What do you play?",
+    "Rb7. Brings the rook to b7 and pins the pawn on g7. The engine goes on 31. Rb7 Re6 32. Rf2 Re1 33. Kf4.",
+    []
+   ],
+   [
+    64,
+    "The king went to f6. What do you play?",
+    "Rf7+. Brings the rook to f7 and gives check. The engine goes on 33. Rf7+ Ke6 34. Rxg7 Kd5 35. Rb5+.",
+    []
+   ],
+   [
+    68,
+    "The rook went to d5. What do you play?",
+    "Rg6+. Brings the rook to g6, gives check and attacks the pawn on h6. Everything else is much weaker. The engine goes on 35. Rg6+ Ke5 36. Re7#.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with c3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

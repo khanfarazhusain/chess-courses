@@ -106,5 +106,58 @@
    "Your pawns get weak."
   ]
  ],
- "end": "A bit better for you: space on the queen's side and his doubled b-pawns."
+ "end": "A bit better for you: space on the queen's side and his doubled b-pawns.",
+ "game": {
+  "auto": 1,
+  "t": "Umida Omonova plays your side",
+  "who": [
+   "Umida Omonova",
+   "Jiner Zhu",
+   "2023",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/19th-asian-games-womens-team/round-1/6I4yuX7G/a8TnYSmz",
+  "ev": "19th Asian Games Women's Team",
+  "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6 a4 a6 O-O d6 c3 Nf6 d3 h6 Be3 O-O Nbd2 Ne7 d4 Ng6 h3 exd4 cxd4 d5 e5 dxc4 exf6 Qxf6 Nxc4 Bf5 Nfe5 Rad8 Nxb6 Qxb6 Qf3 Be6 Qg3 Bd5 f4 Qf6 f5 Qh4 Bf2 Qxg3 Bxg3 Nxe5 dxe5 Rfe8 Rac1 Bc6 Rf2 Rd3 Kh2 Rb3 Rc4 Bxa4 Rxc7 Rxb4 e6 f6 Rd2 Kh7 Bd6 Re4 Rd3 Kh8 Rg3 Rg8 Bf8 Rxf8 Rgxg7 Re8 Rh7+ Kg8 Rcg7+ Kf8 Rxb7 Kg8 Rbg7+ Kf8 Rf7+ Kg8 Rhg7+ Kh8 e7 R8xe7 Rxe7 Bc2 Rh7+ Kg8 Reg7+ Kf8 Rc7 Kg8 Rhg7+ Kh8 Rgd7",
+  "intro": "Umida Omonova (2147) wins with this line. The game follows it for 5 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    28,
+    "The pawn took on c4. What do you play?",
+    "exf6. Takes the knight on f6.",
+    []
+   ],
+   [
+    42,
+    "The queen went to f6. What do you play?",
+    "f5. Fights for the centre from the side and attacks the knight on g6. The engine goes on 22. f5 Qh4 23. Qxh4 Nxh4 24. g3.",
+    []
+   ],
+   [
+    60,
+    "The rook took on b4. What do you play?",
+    "e6. Supports the centre and opens a line for a bishop. The engine goes on 31. e6 f6 32. Rd2 Kh8 33. Bd6.",
+    []
+   ],
+   [
+    66,
+    "The rook went to e4. What do you play?",
+    "Rd3. Brings the rook to d3, on the open file. The engine goes on 34. Rd3 Rg8 35. Rg3 Bd1 36. Rxb7.",
+    []
+   ],
+   [
+    72,
+    "The rook took on f8. What do you play?",
+    "Rgxg7. Takes the pawn on g7. Everything else is much weaker. The engine goes on 37. Rgxg7 Rb8 38. Rh7+ Kg8 39. Rcg7+.",
+    []
+   ],
+   [
+    90,
+    "The bishop went to c2. What do you play?",
+    "Rh7+. Brings the rook to h7, gives check and attacks the pawn on h6. The engine goes on 46. Rh7+ Kg8 47. Reg7+ Kf8 48. Rc7.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Nd5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

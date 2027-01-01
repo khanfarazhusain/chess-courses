@@ -104,5 +104,62 @@
    "Then your bishop on c1 is locked in and the knight on f5 jumps to e3."
   ]
  ],
- "end": "You are already there. The pure pawn endgame is winning for you, so look for trades."
+ "end": "You are already there. The pure pawn endgame is winning for you, so look for trades.",
+ "game": {
+  "auto": 1,
+  "t": "Vachier-Lagrave, Maxime plays your side",
+  "who": [
+   "Vachier-Lagrave, Maxime",
+   "Caruana, Fabiano",
+   "",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/saint-louis-rapid--blitz--grand-chess-tour-2022/rapid-day-3-rounds-7-9/OVC6zvbi/sjotuxAM",
+  "ev": "Saint Louis Rapid & Blitz | Grand Chess Tour 2022",
+  "m": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5 Bf4 Be7 Rad1 Nh4 Nxh4 Bxh4 Ne2 g5 Bg3 Bxg3 Nxg3 Ke7 f4 gxf4 Rxf4 Be6 Nf5+ Bxf5 Rxf5 Rag8 Kh2 Rh7 Rd2 h4 Rf4 Ke6 Rdd4 Rhg7 Rf2 Rh7 a4 c5 Rf6+ Kxe5 Rdf4 Rd8 R4f5+ Ke4 Rxc5 c6 Rf2 Ke3 Rcf5 Rd1 R5f3+ Ke4 Re2+ Kd5 Re7 Rc1 Rf2 b5 axb5 cxb5 Rxa7 Rg7 c3 Rb1 Rd7+",
+  "intro": "Vachier-Lagrave, Maxime (2758) wins with this line. The game follows it for 10 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    26,
+    "The bishop took on h4. What do you play?",
+    "Ne2. Brings the knight to e2. It looks at d4.",
+    [
+     "e6",
+     "Ne4",
+     "Rfe1"
+    ]
+   ],
+   [
+    46,
+    "The king went to e6. What do you play?",
+    "Rdd4. Brings the rook to d4, on the open file. The engine goes on 24. Rdd4 Rhg7 25. Rf2 Rh7 26. Rb4.",
+    []
+   ],
+   [
+    54,
+    "The king took on e5. Your rook on d4 is attacked. What do you play?",
+    "Rdf4. Moves the rook away from the attack, to f4 and protects the rook on f6. Everything else is much weaker. The engine goes on 28. Rdf4 Rgg7 29. a5 b6 30. c3.",
+    []
+   ],
+   [
+    58,
+    "The king went to e4. What do you play?",
+    "Rxc5. Takes the pawn on c5 and attacks the pawn on c7. The engine goes on 30. Rxc5 c6 31. Rf2 Rd5 32. Re2+.",
+    []
+   ],
+   [
+    62,
+    "The king went to e3. Your rook on f2 is attacked. What do you play?",
+    "Rcf5. Brings the rook to f5 and protects the rook on f2. The engine goes on 32. Rcf5 Rd4 33. R5f3+ Ke4 34. b3.",
+    []
+   ],
+   [
+    68,
+    "The king went to d5. What do you play?",
+    "Re7. Brings the rook to e7 and attacks the pawn on b7. The engine goes on 35. Re7 Rd4 36. a5 Rb4 37. Rd3+.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Ne2 and Nf4 or Ng3. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

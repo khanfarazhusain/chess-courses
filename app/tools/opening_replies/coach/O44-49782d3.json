@@ -106,5 +106,58 @@
    "b4 then takes your only good square."
   ]
  ],
- "end": "Even. d5 is strong or weak: it depends on your c6 break."
+ "end": "Even. d5 is strong or weak: it depends on your c6 break.",
+ "game": {
+  "auto": 1,
+  "t": "Marin, Mihail plays your side",
+  "who": [
+   "Jirasek, Pavel",
+   "Marin, Mihail",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/xxi-gran-hotel-bali-festival-2024--group-a-open/round-7/dgz9f5vx/wojkyc58",
+  "ev": "XXI Gran Hotel Bali Festival 2024 | Group A - Open",
+  "m": "c4 b6 d4 Bb7 Nc3 e6 a3 f5 d5 Nf6 g3 Bd6 Nf3 O-O Bg2 Na6 b4 c6 dxc6 dxc6 O-O Qe7 e4 fxe4 Ng5 Be5 Qc2 c5 b5 Nb4 Qb3 Nd3 Be3 h6 Nh3 g5 Ra2 Bxc3 Qxc3 e5 Kh1 Ng4 Qd2 a6 a4 axb5 axb5 Nxe3 fxe3 Rxf1+ Bxf1 Rf8 Qg2 Qf7 Kg1 g4 Nf2 Ne1 Nxg4 Nxg2 Nxh6+ Kg7 Nxf7 Nxe3 Re2 Nxf1 Nd6 Ba8 g4 e3 Nf5+ Rxf5 gxf5 Nd2 Rxe3 Nxc4 Rc3 Bd5 Rd3 Bf7 Kf2 Kf6 Rd7 e4 Kg3 e3 h4 Be8 Rd8 Bxb5 h5 e2 Kf2 Ne3 Rf8+ Ke7",
+  "intro": "Marin, Mihail (2431) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    59,
+    "The knight took on g4. What do you play?",
+    "...Nxg2. Takes the queen on g2. Everything else is much weaker. The engine goes on 30...Nxg2 31. Nxh6+ Kg7 32. Nxf7 Nxe3.",
+    []
+   ],
+   [
+    63,
+    "The knight took on f7. Your knight on g2 is attacked. What do you play?",
+    "...Nxe3. Takes the pawn on e3. Everything else is much weaker. The engine goes on 32...Nxe3 33. Re2 Nxf1 34. Nd6 Ba8.",
+    []
+   ],
+   [
+    67,
+    "The knight went to d6. Your bishop on b7 is attacked. What do you play?",
+    "...Ba8. Moves the bishop away from the attack, to a8. Everything else is much weaker. The engine goes on 34...Ba8 35. g4 Rf4 36. Ra2 e3.",
+    []
+   ],
+   [
+    73,
+    "The pawn took on f5. Your knight on f1 is attacked. What do you play?",
+    "...Nd2. Moves the knight away from the attack, to d2 and attacks the pawn on c4. Everything else is much weaker. The engine goes on 37...Nd2 38. Rxe3 Nxc4 39. Rg3+ Kf6.",
+    []
+   ],
+   [
+    85,
+    "The king went to g3. What do you play?",
+    "...e3. Supports the centre and opens a line for a bishop. The engine goes on 43...e3 44. Rb7 Bh5 45. Rb8 Kxf5.",
+    []
+   ],
+   [
+    93,
+    "The king went to f2. What do you play?",
+    "...Ne3. Brings the knight to e3 and attacks the pawn on f5. The engine goes on 47...Ne3 48. Rd2 Ng4+ 49. Ke1 Ne5.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nc5. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

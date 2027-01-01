@@ -108,5 +108,62 @@
    "The square e5 is then a home for his knight for ever."
   ]
  ],
- "end": "Symmetrical pawns and open files: equal. Put a rook on the e-file first."
+ "end": "Symmetrical pawns and open files: equal. Put a rook on the e-file first.",
+ "game": {
+  "auto": 1,
+  "t": "Nepomniachtchi, Ian plays your side",
+  "who": [
+   "Vokhidov, Shamsiddin",
+   "Nepomniachtchi, Ian",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/chesscom-rapid-chess-championship-2022--week-25/round-4-swiss/nAbVHnqp/BKTgbufv",
+  "ev": "Chess.com Rapid Chess Championship 2022 | Week 25",
+  "m": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 Nbd2 Bf5 Re1 Nxd2 Qxd2 Qd7 Bxf5 Qxf5 Ne5 Nd8 Qa5 c6 Bd2 O-O Bb4 Bxb4 Qxb4 Ne6 Qxb7 Rab8 Qxa7 Rxb2 Nxc6 Qxc2 Ne7+ Kh8 Rf1 Nf4 Qa3 Qe4 Ng6+ hxg6 Qxf8+ Kh7 f3 Qe2",
+  "intro": "Nepomniachtchi, Ian (2732) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    17,
+    "The rook went to e1. What do you play?",
+    "...Nxd2. Takes the knight on d2.",
+    []
+   ],
+   [
+    23,
+    "The knight went to e5. What do you play?",
+    "...Nd8. Brings the knight to d8 and guards f7. The engine goes on 12...Nd8 13. Nd3 Ne6 14. Re5 Qf6.",
+    [
+     "f6"
+    ]
+   ],
+   [
+    27,
+    "The bishop went to d2. What do you play?",
+    "...O-O. Castles: the king is safer and the rook joins the game. The engine goes on 14...O-O 15. Qc7 Bf6 16. Qd7 Qe6.",
+    [
+     "b6"
+    ]
+   ],
+   [
+    33,
+    "The queen took on b7. What do you play?",
+    "...Rab8. Brings the rook to b8 and attacks the queen on b7. The engine goes on 17...Rab8 18. Qxc6 Rxb2 19. Rac1 Rxa2.",
+    []
+   ],
+   [
+    37,
+    "The knight took on c6. What do you play?",
+    "...Qxc2. Takes the pawn on c2 and attacks the knight on c6. The engine goes on 19...Qxc2 20. Ne7+ Kh8 21. Rf1 Nf4.",
+    []
+   ],
+   [
+    43,
+    "The queen went to a3. What do you play?",
+    "...Qe4. Brings the queen to e4 and attacks the pawn on d4. Everything else is much weaker. The engine goes on 22...Qe4 23. Qf3 Ne2+ 24. Kh1 Qxe7.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Nb4 after c4. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

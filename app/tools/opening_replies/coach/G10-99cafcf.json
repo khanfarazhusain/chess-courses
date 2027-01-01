@@ -106,5 +106,68 @@
    "Take the pawn when nothing better is there."
   ]
  ],
- "end": "A pawn down. Chase first."
+ "end": "A pawn down. Chase first.",
+ "game": {
+  "auto": 1,
+  "t": "bingkunggg plays your side",
+  "who": [
+   "bingkunggg",
+   "saurav555007",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/q23JtrTS",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "e4 e5 f4 d6 Nf3 Qe7 Bc4 exf4 O-O h6 d4 g5 e5 Be6 d5 Bg4 exd6 Qxd6 Re1+ Be7 Qd3 Nd7 Nc3 O-O-O Nb5 Nc5 Nxd6+ Bxd6 Qa3 Kb8 Ne5 Bh5 b4 Nd7 Nxd7+ Kc8 Nc5 Bxc5+ bxc5 a6 Bxa6 bxa6 Qxa6+ Kd7 c6+ Kd6 Qb5 Nf6 Ba3#",
+  "intro": "bingkunggg (1764) wins with this line. The game follows it for 4 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    16,
+    "The bishop went to g4. What do you play?",
+    "exd6. Takes the pawn on d6 and attacks the queen on e7. The engine goes on 9. exd6 Qxd6 10. Re1+ Kd8 11. b3.",
+    []
+   ],
+   [
+    22,
+    "The knight went to d7. What do you play?",
+    "Nc3. Develops the knight to c3. It looks at e4 and d5. The engine goes on 12. Nc3 O-O-O 13. Nb5 Qb6+ 14. Kh1.",
+    [
+     "Kh1"
+    ]
+   ],
+   [
+    26,
+    "The knight went to c5. Your queen on d3 is attacked. What do you play?",
+    "Nxd6+. Takes the queen on d6, gives check and attacks the pawn on f7. Everything else is much weaker. The engine goes on 14. Nxd6+ Bxd6 15. Qa3 Kb8 16. b4.",
+    []
+   ],
+   [
+    32,
+    "The bishop went to h5. What do you play?",
+    "b4. Moves the pawn to b4 and attacks the knight on c5. The engine goes on 17. b4 Bxe5 18. Rxe5 Nd7 19. Bb2.",
+    []
+   ],
+   [
+    44,
+    "The king went to d7. What do you play?",
+    "c6+. Supports the centre square d4 and gives check. The engine goes on 23. c6+ Kd6 24. Ba3+ Kxd5 25. Qb5+.",
+    [
+     "Qa4+",
+     "Qb5+",
+     "Qc6+"
+    ]
+   ],
+   [
+    48,
+    "The knight went to f6. What do you play?",
+    "Ba3#. Checkmate.",
+    [
+     "Qb4+",
+     "c4",
+     "a4"
+    ]
+   ]
+  ],
+  "last": "Your plan on this page starts with Kf2. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

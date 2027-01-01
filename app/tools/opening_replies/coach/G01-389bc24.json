@@ -106,5 +106,63 @@
    "...f3 and checks come."
   ]
  ],
- "end": "Even if f4 falls: his h- and f-pawns are weak."
+ "end": "Even if f4 falls: his h- and f-pawns are weak.",
+ "game": {
+  "auto": 1,
+  "t": "Generic_Chess321 plays your side",
+  "who": [
+   "Generic_Chess321",
+   "Mandakh6363",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/FMxZFgM7",
+  "ev": "Lichess, Rated Rapid game",
+  "m": "e4 e5 f4 exf4 Nf3 d6 d4 g5 h4 g4 Ng1 Bh6 Nc3 Bd7 Nge2 f3 Nf4 Qf6 Nfd5 f2+ Ke2 Qg6 Bxh6 Nxh6 Nxc7+ Kd8 Nxa8 g3 Qd2 Bg4+ Kd3 Nc6 Qg5+ Kd7 Qxg6 hxg6 Ke3 Rxa8 d5 Ne5 Kf4 a6 Kxg3 f5 Kxf2 fxe4 Nxe4 Rf8+ Kg1 Nf5 Nf2 Ng3 Nxg4 Nxg4 Rh3 Ne4 Bd3 Nef2 Rf3",
+  "intro": "Generic_Chess321 (2059) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    12,
+    "The bishop went to h6. What do you play?",
+    "Nc3. Develops the knight to c3. It looks at e4 and d5. The engine goes on 7. Nc3 c6 8. Qd2 Nf6 9. Bd3.",
+    []
+   ],
+   [
+    18,
+    "The queen went to f6. What do you play?",
+    "Nfd5. Brings the knight to d5 and attacks the queen on f6. The engine goes on 10. Nfd5 f2+ 11. Ke2 Qg6 12. Bxh6.",
+    [
+     "Ncd5"
+    ]
+   ],
+   [
+    22,
+    "The queen went to g6. What do you play?",
+    "Bxh6. Takes the bishop on h6, and the bishop is developed. The engine goes on 12. Bxh6 Nxh6 13. Qd2 g3 14. Nxc7+.",
+    [
+     "g3",
+     "Nxc7+"
+    ]
+   ],
+   [
+    26,
+    "The king went to d8. Your knight on c7 is attacked. What do you play?",
+    "Nxa8. Takes the rook on a8: nobody guards it. The engine goes on 14. Nxa8 g3 15. Qd2 Bg4+ 16. Kd3.",
+    []
+   ],
+   [
+    42,
+    "The pawn went to a6. What do you play?",
+    "Kxg3. Takes the pawn on g3 and attacks the pawn on f2. The engine goes on 22. Kxg3 f5 23. Kxf2 f4 24. Bd3.",
+    []
+   ],
+   [
+    54,
+    "The knight took on g4. Your rook on h1 is attacked. What do you play?",
+    "Rh3. Moves the rook away from the attack, to h3 and attacks the knight on g3. Everything else is much weaker. The engine goes on 28. Rh3 Nxf1 29. Rxf1 Rc8 30. Rb3.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Be2. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

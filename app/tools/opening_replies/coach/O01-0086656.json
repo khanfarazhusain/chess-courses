@@ -107,5 +107,66 @@
    "It is a long term target."
   ]
  ],
- "end": "Good for you: the d4 pawn and his cramped side."
+ "end": "Good for you: the d4 pawn and his cramped side.",
+ "game": {
+  "auto": 1,
+  "t": "Pajarogris plays your side",
+  "who": [
+   "Pajarogris",
+   "Janmoslem",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/feVzFTaq",
+  "ev": "Lichess, Rated Blitz game",
+  "m": "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 d3 d6 O-O Nf6 Bg5 Be7 Nd2 O-O Qe2 h6 Bh4 Nh7 Bxe7 Qxe7 Rae1 Kh8 h3 f6 Nf3 c5 Nh4 Qe8 Qf3 Ng5 Qg3 Qh5 f4 Bd7 fxg5 hxg5 Nf5 Bxf5 Rxf5 Rad8 h4 g6 Rd5 Qxh4 Qxh4+ gxh4 Kh2 Kg7 Kh3 Rh8 Rf1 a6 a3 b5 Bb3 g5 Rdf5 Rh6 Bd5 a5 c3 Rb8 cxd4 cxd4 Ba2 b4 Rxa5 bxa3 bxa3 Rb7 Bc4",
+  "intro": "Pajarogris (2009) wins with this line. The game follows it for 7 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    14,
+    "The bishop went to e7. What do you play?",
+    "Nd2. Develops the knight to d2. It looks at e4. The engine goes on 8. Nd2 O-O 9. h3 Be6 10. Bxe6.",
+    [
+     "h3",
+     "a4",
+     "Bb3"
+    ]
+   ],
+   [
+    26,
+    "The pawn went to f6. What do you play?",
+    "Nf3. Brings the knight to f3 and attacks the pawn on d4. The engine goes on 14. Nf3 Re8 15. Nxd4 f5 16. f4.",
+    []
+   ],
+   [
+    34,
+    "The queen went to h5. What do you play?",
+    "f4. Fights for the centre from the side and attacks the knight on g5. The engine goes on 18. f4 Kh7 19. fxg5 Qxg5 20. Qxg5.",
+    []
+   ],
+   [
+    38,
+    "The pawn took on g5. Your knight on h4 is attacked. What do you play?",
+    "Nf5. Moves the knight away from the attack, to f5 and attacks the pawn on d6. The engine goes on 20. Nf5 Bxf5 21. exf5 Kh7 22. Qxd6.",
+    []
+   ],
+   [
+    44,
+    "The pawn went to g6. Your rook on f5 is attacked. What do you play?",
+    "Rd5. Moves the rook away from the attack, to d5 and attacks the pawn on d4. The engine goes on 23. Rd5 Qxh4 24. Qxh4+ gxh4 25. b4.",
+    [
+     "Rf2",
+     "Rf3",
+     "Rff1"
+    ]
+   ],
+   [
+    64,
+    "The rook went to b8. What do you play?",
+    "cxd4. Takes the pawn on d4. The engine goes on 33. cxd4 Rd8 34. Kh2 cxd4 35. Be6.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with Nd2. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }

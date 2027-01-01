@@ -103,5 +103,58 @@
    "Each quiet move helps his attack."
   ]
  ],
- "end": "When his centre has been traded, his king is more open than yours. Endgames are fine."
+ "end": "When his centre has been traded, his king is more open than yours. Endgames are fine.",
+ "game": {
+  "auto": 1,
+  "t": "Boyer, Mahel plays your side",
+  "who": [
+   "Smeets, Jan",
+   "Boyer, Mahel",
+   "",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/european-rapid--blitz-chess-championship-2024--rapid/round-11/j3txuFxo/oX6GsnJK",
+  "ev": "European Rapid & Blitz Chess Championship 2024 | Rapid",
+  "m": "e4 g6 d4 Bg7 Nc3 d6 f4 Nf6 Nf3 O-O Bd3 Nc6 O-O e5 d5 Nd4 f5 c6 Kh1 cxd5 Nxd4 dxe4 Nxe4 Nxe4 Bxe4 exd4 Qf3 Bxf5 Bxf5 gxf5 Qxf5 Rc8 Bg5 Qc7 Rf2 Qc5 Qf4 Qe5 Qd2 f5 Re1 Rxc2 Qd1 Rxf2 Rxe5 dxe5 Qb3+ Kh8 Kg1 Re2 Kf1 d3 Qxd3 Rxb2 Qd7 Rc2 Be7 Rfc8 Bd8 h6 Qe8+ Kh7 Qd7 R8c6 Qxf5+ Kh8 h4 Rd2",
+  "intro": "Boyer, Mahel (2496) wins with this line. The game follows it for 6 moves. Find the moves that decided it.",
+  "stops": [
+   [
+    19,
+    "The king went to h1. What do you play?",
+    "...cxd5. Takes the pawn on d5 and attacks the pawn on e4. The engine goes on 10...cxd5 11. Nxd5 Nxd5 12. Nxd4 Nf6.",
+    []
+   ],
+   [
+    25,
+    "The bishop took on e4. What do you play?",
+    "...exd4. Takes the knight on d4. The engine goes on 13...exd4 14. Bd2 Bd7 15. Qf3 Be5.",
+    []
+   ],
+   [
+    43,
+    "The queen went to d1. Your queen on e5 is attacked. What do you play?",
+    "...Rxf2. Takes the rook on f2 and attacks the pawn on b2. Everything else is much weaker.",
+    []
+   ],
+   [
+    49,
+    "The king went to g1. Your rook on f2 is attacked. What do you play?",
+    "...Re2. Moves the rook away from the attack, to e2.",
+    []
+   ],
+   [
+    53,
+    "The queen took on d3. Your rook on e2 is attacked. What do you play?",
+    "...Rxb2. Takes the pawn on b2 and attacks the pawn on a2.",
+    []
+   ],
+   [
+    67,
+    "The pawn went to h4. What do you play?",
+    "...Rd2. Brings the rook to d2 and attacks the bishop on d8. Everything else is much weaker. The engine goes on 34...Rd2 35. Qb1 Rxd8 36. Qxb7 Rc2.",
+    []
+   ]
+  ],
+  "last": "Your plan on this page starts with ...Na6. Look in the game where the winner followed the plan, and where the other side let it happen."
+ }
 }
