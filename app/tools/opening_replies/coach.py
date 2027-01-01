@@ -7,7 +7,7 @@ coach/<ID>.json is written by hand: the kind of position, both plans, pawn break
 the endgame, and a model game with questions: from the library (app/study/data, n) or from Lichess (who, m, src, ev).
 The games of the variations come from variation_games.py. The facts come from plans.py and from the engine.
 The script stops when a line or game is not legal, a question is not on a move of the student's side, or the move of a
-question is more than WORSE below the best (and below WON). It adds the game's moves and, for each question, the moves that are as good (CLOSE).
+question is more than WORSE below the best (and below WON). It adds the drawings of coach_board.py, the game's moves and, for each question, the moves that are as good (CLOSE).
 """
 import argparse
 import json
@@ -17,6 +17,7 @@ from pathlib import Path
 import chess
 import chess.engine
 
+from coach_board import drawings
 from engine_all import TRAIN
 
 HERE, OUT = Path(__file__).resolve().parent / 'coach', TRAIN.parent / 'repertoire' / 'coach'
@@ -67,6 +68,7 @@ def main():
                     print(f.stem, ply, san, own, r[:4])
                 b.push_san(san)
             bad += [f'{f.stem}: no move {k}' for k in at if k >= len(mv)]
+        d['v'] = drawings(d, me)                              # every text as arrows and squares
         (OUT / f.name).write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     en.quit()
     (OUT / 'index.json').write_text(json.dumps(sorted(f.stem for f in OUT.glob('*.json') if f.stem != 'index')) + '\n')
