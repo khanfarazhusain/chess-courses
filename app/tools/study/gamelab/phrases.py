@@ -1,6 +1,7 @@
 """Game Lab: every sentence the generator can use. key -> text or a list of texts (the app takes one of them by the move number).
 {0} {1}: arguments. 'N@f5' becomes "knight on f5", 'N' alone "knight", a list is joined with commas and "and". {O}: the other side (White or Black), {H}: your colour.
 The sentences are written so that they are true for both sides; 'you' is only used where the text is about the reader's own moves.
+The app finds a sentence by its place, and the saved games hold those numbers: never delete or insert a sentence in P or RULES. New ones go to the end of MORE.
 RULES: the rule for your own games that belongs to a theme."""
 P = {
 # ---- what a move does (used for candidates, purpose and the other side's moves)
@@ -135,7 +136,7 @@ P = {
 'g_tradeq': ['Trade the queens.'],
 'g_king': ['Walk with the king: {0}.'],
 'g_win': ['Go for the {0}: {1}.'],
-'g_next': ['The next moves in the game are {0}.'],
+'g_next': ['In the game this comes next: {0}.'],
 'g_mate': ['Finish the game: mate is near.'],
 'g_force': ['Play the forced line to its end: {0}.'],
 # ---- what was missed
@@ -244,4 +245,7 @@ RULES = {
 'x_quiet': ['When you are not sure, compare two moves, not one. The second look often finds the better move.'],
 'ahead': ['In a better position take away the last active idea of the other side first.'],
 'behind0': ['In a worse position look for activity. Passive defence usually loses slowly.'],
+}
+MORE = {
+'d_one': ['{0} is the move Stockfish sees at once. Play its line to the end and ask why.'],
 }

@@ -6,10 +6,10 @@ import argparse, glob, gzip, json, math, os, re, sys
 import chess
 from chess import WHITE, BLACK, PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from phrases import P, RULES
+from phrases import P, RULES, MORE
 from openings import plan
 APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
-KEYS = list(P) + ['R:' + k for k in RULES]; NUM = {k: i for i, k in enumerate(KEYS)}
+KEYS = list(P) + ['R:' + k for k in RULES] + list(MORE); P.update(MORE); NUM = {k: i for i, k in enumerate(KEYS)}
 VAL = {PAWN: 1, KNIGHT: 3, BISHOP: 3, ROOK: 5, QUEEN: 9, KING: 100}; SYM = ' PNBRQK'
 WORD = {PAWN: 'pawn', KNIGHT: 'knight', BISHOP: 'bishop', ROOK: 'rook', QUEEN: 'queen', KING: 'king'}
 CENTRE = [chess.D4, chess.E4, chess.D5, chess.E5]; N = chess.square_name
@@ -62,6 +62,13 @@ def quiet_end(b, u, lo, hi):
         if c.is_game_over(): return k + 1
         if k + 1 >= lo and not cap and not c.is_check() and (k + 1 >= len(u) or not c.is_capture(chess.Move.from_uci(u[k + 1]))): return k + 1
     return n
+def calm(b, u, k):
+    """True when the material after k moves of the line can be counted: no check, no trade still open"""
+    c = b.copy(stack=False)
+    for i in u[:k]: m = chess.Move.from_uci(i); cap = c.is_capture(m); c.push(m)
+    if c.is_game_over(): return True
+    if c.is_check() or (k < len(u) and c.is_capture(chess.Move.from_uci(u[k]))): return False
+    return not cap or k < len(u) or not any(y.to_square == m.to_square for y in c.generate_legal_captures())
 NAMES = {1: 'a pawn', 2: 'two pawns', 3: 'a piece', 5: 'a rook', 9: 'the queen'}
 def swing(b, u):
     """(points, words) the side to move wins in the line"""
@@ -334,7 +341,7 @@ def plans(G, p, h, hi=16):
     k = [i for i in idx if B[i].piece_type_at(M[i].from_square) == KING and not B[i].is_castling(M[i])]
     if len(k) >= 3: out.append((k[0], ['g_king', '>'.join([N(M[k[0]].from_square)] + [N(M[i].to_square) for i in k[:4]])])); used.update(k)
     for i in idx:
-        if i not in used and B[i].piece_type_at(M[i].from_square) == ROOK and not B[i].is_capture(M[i]) and file(M[i].to_square) not in pfiles(B[i], h) and file(M[i].from_square) != file(M[i].to_square): out.append((i, ['g_file', 'abcdefgh'[file(M[i].to_square)], S[i]])); used.add(i); break
+        if i not in used and B[i].piece_type_at(M[i].from_square) == ROOK and not B[i].is_capture(M[i]) and file(M[i].to_square) not in pfiles(B[i], h) and file(M[i].from_square) != file(M[i].to_square): out.append((i, ['g_file', 'abcdefgh'[file(M[i].to_square)], S[i].rstrip('+')])); used.add(i); break
     tr = [S[i] for i in idx if i not in used and B[i].is_capture(M[i]) and VAL[B[i].piece_type_at(M[i].to_square) or PAWN] >= 3]
     if len(tr) >= 2: out.append((p + 9, ['g_trade', '>'.join(tr[:3])]))
     out.sort(key=lambda x: x[0]); return [x[1] for x in out]
@@ -411,15 +418,19 @@ def explain(g, meta, raw, sans, op, year, players):
                     return swing(x, line[:k])
                 d, w = total(k)
                 if d and (d < 0) != (v < -35) and abs(v) < 9000 and (d < 0 or v <= 35):                # a pawn is given and comes back: show that
-                    k2 = next((j for j in range(k + 1, len(line) + 1) if total(j)[0] == 0 and quiet_end(x, line, j, j) == j), None)
+                    k2 = next((j for j in range(k + 1, len(line) + 1) if total(j)[0] == 0 and calm(x, line, j)), None)
                     if k2: k = k2; d, w = total(k)
+                if d and abs(v) < 9000 and not calm(x, line, k):                                      # never count in the middle of a trade
+                    k2 = next((j for j in range(k + 1, min(len(line), k + 3) + 1) if calm(x, line, j)), None)
+                    if k2: k = k2; d, w = total(k)
+                    else: d, w = 0, ''
                 fc = F if line[0] == u else facts(x, mm, z, last, tm, None, (), end, book, None, h)[0]; idea = [list(f[1:]) for f in pick(fc, 2, ('threat', 'threatmate', 'route', 'prepare', 'matein'))]
                 vd = [level(v)]
                 if w and d and abs(v) < 9000: vd.append([('r_win' if v > 35 else 'r_hcomp') if d > 0 else 'r_lose' if v < -35 else 'r_comp', w])
                 if best - v >= 30 and abs(v) < 9000 and best < 9000: vd.append(['r_less', pct(best - v)])
                 elif v == best and len(C) > 1 and len(C) > 1 and best - C[1][0] >= 30 and best < 9000: vd.append(['r_best'])
                 c3.append([line[:k], v * (1 if h else -1), idea, vd])
-            m['c'] = c3; legal = x.legal_moves.count(); gap = C[0][0] - C[1][0] if len(C) > 1 else 999; played = next((i for i, c in enumerate(C) if c[1][0] == u), 0)
+            m['c'] = c3; legal = x.legal_moves.count(); gap = C[0][0] - C[1][0] if len(C) > 1 else 0; played = next((i for i, c in enumerate(C) if c[1][0] == u), 0)
             # the point of the position
             hole = None
             if legal == 1: see_ = ['s_check1'] if x.is_check() else ['s_one']
@@ -468,6 +479,7 @@ def explain(g, meta, raw, sans, op, year, players):
                 if f[1] in J and J[f[1]] not in jobs: jobs.append(J[f[1]])
             san = sans[p]
             if legal == 1: D.append(['d_legal'])
+            elif len(C) == 1 and not err: D.append(['d_one', san])
             elif played == 0 and best > 9000: D.append(['d_mate', san])
             elif err and drop >= 10: D.append(['d_badx', bsan])
             elif err: D.append(['d_bad', bsan, pct(loss)])
