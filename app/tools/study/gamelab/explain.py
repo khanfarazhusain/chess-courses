@@ -235,7 +235,8 @@ def facts(b, mv, a, last=None, threat=None, nxt=None, mine_next=(), end=False, b
         cl = [s for s in chess.SquareSet(a.occupied_co[c]) if s != t0 and a.piece_type_at(s) in (BISHOP, ROOK, QUEEN) and len(a.attacks(s)) - len(b.attacks(s)) >= 3]
         if cl and not cap: add(50, 'clears', '|'.join(at(a, s) for s in cl[:2]))
         deep = [s for s in ctrl if rank(s, c) >= 4 and s not in was and not a.attackers(not c, s) & pawns(a, not c)]
-        if deep and not cap: add(30, 'eyes', '|'.join(N(s) for s in sorted(deep, key=lambda s: -rank(s, c))[:3]))
+        deep = [s for s in deep if s != f0]
+        if deep and not cap and pt != KING: add(30, 'eyes', '|'.join(N(s) for s in sorted(deep, key=lambda s: -rank(s, c))[:3]))
     if not F: add(10, 'quiet')
     F.sort(key=lambda x: -x[0]); return F, mk, ar
 sq = lambda n: '1 square' if n == 1 else f'{n} squares'
