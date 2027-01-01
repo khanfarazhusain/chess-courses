@@ -1,0 +1,461 @@
+## iqp
+y P('N','e5')
+y P('B','d3 b3 g5 c2') and zk or P('Q','d3') and zk
+y P('R','e1 c1')
+y mv('d4d5')
+h P('N','d5')
+h trade('NB')
+h P('RQ') and onf('d')
+h quiet and hitsq('d4') and pt in 'NB' or quiet and hitsq('d4') and pt in 'RQ'
+p mv('d4d5')
+## hang
+y quiet and (hitsq('d4') or hitsq('c4')) and pt in 'RNBQ'
+y P('R','c1 d1') or P('N','e5')
+y mv('d4d5') or mv('c4c5')
+h P('R','c8 d8')
+h mv('b7b5','e6e5','b6b5')
+h P('NBRQ','c5 d5')
+p mv('d4d5')
+## minor
+y P('R','b1') or mv('b2b4','b4b5')
+y cap=='P' and to in ('c6','a6') or mv('b4b5')
+y P('R','c1') or P('N','c5 e5')
+y quiet and up<3 and pt in 'NBRQ' and guardk
+h P('N','e4') or P('R','e8')
+h P('B','d6') or P('Q','h4') or P('R','e6 g6 h6')
+h P('N','c4') or mv('b7b5') or (pt in 'NB' and to=='b5')
+p mv('b4b5')
+## french
+y zk and pt in 'QNBR'
+y mv('f4f5','h4h5') or P('N','f4 g4')
+y quiet and hitsq('d4') and pt!='P'
+h mv('c7c5','c5d4') or (pt=='P' and to=='c5')
+h mv('f7f6','f6e5')
+h P('N','c6 f5') or P('Q','b6')
+h pt=='B' and to in ('a6','b5')
+p mv('f4f5')
+## kid
+y mv('c4c5','b2b4') or P('R','c1')
+y P('R','c1 b1') or P('N','c4 b5')
+y quiet and (hitsq('f3') or hitsq('g2')) and pt!='P'
+h mv('f7f5','f5f4','g6g5','g5g4')
+h P('N','g6 f6') or P('R','f7 g7')
+h pt=='B' and cap in ('N','B') and cap
+p mv('c4c5')
+## maroczy
+y quiet and (hitsq('d5') or hitsq('b5')) and pt!='P'
+y P('N','d5')
+y P('R','d1 c1')
+h trade('NB')
+h mv('a7a6','b7b5','d6d5') or P('R','b8')
+h P('N','c5')
+p mv('f2f4','b3b4','b2b4')
+## stone
+y P('N','e5')
+y P('B','d3') or P('Q','f3 h5 e2') or P('R','f3 h3')
+y P('B','d2 e1 h4')
+h P('N','e4')
+h pt=='B' and cap=='B' or pt=='N' and cap=='B' or pt=='B' and to in ('a6','f5')
+h pt=='P' and to in ('c5','b5','c4','b4')
+p mv('g2g4')
+## hedge
+y quiet and up<3 and pt in 'NBQR'
+y mv('b2b4','b3b4','d3d4','a2a3')
+y P('R','c1 d1')
+h quiet and pt in 'NBQR' and up>=2
+h quiet and (hitsq('b4') or hitsq('d4')) and pt!='P'
+h quiet and hitsq('d3') and pt in 'RQB'
+p mv('d3d4','b2b4')
+## dopen
+y P('R','d1')
+y P('N','e3 d5 f5')
+y quiet and gain>=3 and pt in 'NB'
+h mv('c7c6','g7g6')
+h P('R','d8')
+h cap=='N'
+p mv('c2c3','c7c6')
+## open
+y P('R') and openf
+y pt=='P' and to in ('h3','g3','h6','g6') 
+y quiet and doub
+h trade('NBRQ')
+h quiet and saves
+p pt=='P' and to in ('h3','h6')
+## passed
+y pp and pt=='P' and quiet
+y pt=='R' and behind
+y trade('NBRQ') 
+y quiet and att('PNBR') and pt in 'QRBN' and zk
+h pt in 'NBKR' and blocks
+h pt=='Q' and (chk or zk) and not cap
+h quiet and hitp and pt in 'QRB'
+p pp and pt=='P' and quiet
+## opp
+y pt=='P' and fork_king and quiet and up>=3
+y pt=='P' and cap and fork_king
+y quiet and att('QRBN') and zk
+y pt=='P' and quiet and fork_king and lose
+h pt=='Q' and cap=='Q' or (pt=='P' and to[0] in 'de')
+h quiet and guardk and pt!='P'
+p pt=='P' and quiet and fork_king and up>=4
+## storm
+y quiet and hitc and pt!='P'
+y quiet and zk and pt in 'NBRQ'
+y pt=='P' and cap and fork_king or P('R') and openf
+h pt=='P' and to[0] in 'de' and up>=3
+h quiet and guardk and pt!='P'
+h trade('QNBR')
+p pt=='P' and fork_king and touch
+## pieces
+y quiet and zk and pt in 'NBRQ'
+y P('R') and up in (2,3) and quiet or P('N','f5 g5')
+y cap=='N' and to in ('f6','c6','f8') or cap in ('N','B') and zn
+y quiet and matein
+h trade('NBQ')
+h quiet and guardk and pt in 'NB'
+h cap=='' and lose or cap in ('N','B') and zk0
+p pt=='P' and fork_king
+## centre
+y pt=='P' and to[0] in 'cdef' and touch or pt=='P' and cap and to[0] in 'de'
+y P('R') and to[0] in 'de'
+y quiet and castleno
+y chk or quiet and att('QRBN')
+h san.startswith('O-O') or pt=='K'
+h pt=='Q' and cap=='Q'
+h pt=='P' and quiet and to[0] in 'de'
+p pt=='P' and to[0] in 'cdef' and touch
+## mgreek
+y pt=='B' and cap=='P' and to in ('h7','g7')
+y pt=='N' and chk or P('N','g5')
+y pt=='Q' and up>=3
+p pt=='P' and up>=3 or P('B') and cap=='P'
+## mksac
+y pt in 'NB' and cap=='P'
+y pt in 'QR' and (chk or zk)
+y chk and att('QRBN') or cap in ('N','B','R','Q') and cap and up>=3
+p pt=='P' and up>=4
+## mlift
+y pt=='P' and quiet or quiet and fr[1]=='3' and pt in 'NBQ'
+y P('R') and up==2 and quiet
+y pt in 'QR' and zk and up>=2
+p P('R') and up==2
+## mbattery
+y pt in 'QB' and quiet and batt
+y cap in ('N','B','R') and cap and zn or pt=='P' and up>=4 and fork_king
+y quiet and zk and pt in 'QB'
+p pt in 'NBQR' and up>=5 and zk0
+## pair
+y pt=='P' and (cap or touch)
+y pt=='P' and quiet and attn
+y pt=='B' and quiet and not att('NB') and up<4
+y pt=='B' and quiet and gain>=3
+h pt=='P' and quiet and not touch and up>=3
+h pt=='N' and up>=3 and up<=5 and solid
+h cap=='B'
+p pt=='P' and to in ('f4','h4','a4')
+## goodn
+y pt=='P' and quiet and othercol
+y pt=='N' and up>=3 and quiet
+y pt=='P' and quiet and not touch and up>=3
+y quiet and att('P') and pt in 'QNR'
+h pt=='P' and (cap or touch)
+h pt=='P' and quiet and bcol
+h pt=='B' and cap=='N' or pt=='N' and cap=='B' or pt=='B' and quiet and att('N')
+p pt=='P' and quiet and not touch and up>=3
+## oppb
+y quiet and zk and pt in 'QBR'
+y quiet and pt in 'QB' and batt or pt=='Q' and zk and quiet
+y pt=='P' and up>=4 and fork_king or chk and pt in 'QR'
+h pt=='Q' and cap=='Q' or pt=='Q' and quiet and att('Q')
+h pt=='K' and quiet
+h quiet and pt in 'PBQR' and guardk
+p pt=='P' and quiet and up>=3
+## outpost
+y quiet and pt in 'RQB' and zk
+y trade('NB')
+y P('R') and quiet and behindn
+h capout
+h pt=='P' and quiet and abs(F(ts)-F(opos))>=3
+h pt=='R' and cap=='N'
+p quiet and pt in 'RQB' and zk
+## file
+y pt in 'RQ' and quiet and dbl
+y pt=='R' and up>=6
+y quiet and pt in 'NBP' and up>=3 and entry
+h P('R') and quiet and samef
+h quiet and pt in 'NBKQ' and guard7
+h pt=='P' and (cap or touch)
+p pt=='P' and cap
+## seventh
+y pt in 'RQ' and up==6 and att('P')
+y pt in 'QN' and zk and quiet or chk and pt in 'QN'
+y P('R') and up==6 and quiet and twor
+h pt in 'RQ' and quiet and att('R')
+h pt=='K' and quiet
+h pt in 'QRNB' and (att('QR') or chk) and quiet
+p pt=='P' and quiet and to in ('h3','g3')
+## space
+y quiet and pt in 'NBRQ' and up<4
+y quiet and pt in 'RQ' and abs(F(ts)-F(fs))>=2
+y pt=='P' and touch
+h trade('NBRQ')
+h pt=='P' and touch
+h pt in 'NBQR' and up>=3 and up<=5 and quiet and solid2
+p pt=='P' and quiet and up>=4
+## mworst
+y quiet and gain>=3
+y quiet and gain>=2 and pt in 'NBR'
+y pt=='N' and quiet and gain>=2 or pt=='B' and quiet and gain>=3
+y quiet and gain>=4
+p pt=='P' and quiet
+## mprevent
+y quiet
+y pt=='P' and quiet or pt=='K' and quiet
+y quiet and pt in 'NBRQ'
+p pt=='P' and to in ('h3','a3','g3','b3','a4','h4')
+## mxsac
+y pt=='R' and cap in ('N','B') and lose
+y pt in 'PBNQ' and cap or att('P') and quiet
+y quiet and pt in 'NBQ' and up>=3
+p quiet and pt in 'NBQP'
+## mbreak
+y pt=='P' and touch
+y pt in 'RB' and quiet
+y pt=='P' and touch and hitsown
+y pt=='P' and (touch or cap)
+p pt=='P' and touch
+## mfile
+y pt in 'RQ' and quiet and dbl
+y pt in 'RQ' and quiet and att('P')
+y quiet and att('P') and pt in 'NBQR' and press
+p pt=='P' and cap
+## mfork
+y pt in 'NBQR' and len(hit)>=2 and quiet
+y pt=='N' and len(hit)>=2
+y pt in 'NBRQ' and len(hit)>=2 and not reta
+y len(hit)>=2 and chk
+p pt=='P' and len(hit)>=2
+## mpin
+y pinned and quiet and pt in 'PNBRQ'
+y cap and pinned0 and pt in 'NBRQP'
+p pt=='P' and hitpin
+## mdisc
+y disc
+y disc and not chk and pt!='P'
+y disc and chk and cap
+p disc and pt=='P'
+## msac
+y lose and cap
+y lose and (chk or cap)
+y cap and not lose and up>=3
+p pp and pt=='P' or pt=='R' and openf
+## xqb
+y pt in 'QB' and quiet and batt
+y cap=='N' or cap=='B' and zn
+p mateq('B') or chk and pt=='Q'
+## xqn
+y P('N','g5 f5 h5 g4 h6') and quiet
+y pt=='Q' and quiet and zk
+p mateq('N') or chk and pt in 'QN'
+## xqp
+y pt=='P' and to in ('f6','h6') 
+y pt=='Q' and to[0] in 'gh'
+y pt in 'QRB' and quiet and zk
+p mateq('P') or pt=='P' and up>=5
+## xqr
+y pt in 'QR' and quiet and zk
+y pt in 'QR' and chk
+p pt=='P' and up>=4 or mateq('R')
+## xladder
+y pt in 'RQ' and up>=6 and quiet or pt in 'RQ' and chk
+y mate and pt in 'RQ' or pt in 'RQ' and chk and up==7
+p pt in 'RQ' and up>=6
+## xbackrank
+y pt in 'RQ' and quiet and up>=3
+y pt in 'RQ' and up==7 and chk or lose and up>=6
+p mate or pt in 'RQ' and up>=6
+## xhfile
+y pt=='P' and to[0]=='h' or cap and to in ('h7','h6','g6')
+y pt in 'QNBRP' and zk and up>=4
+p pt in 'RQ' and to[0]=='h'
+## xanastasia
+y pt=='N' and up>=5
+y cap and to in ('h7','h2') or lose and zn or pt in 'QR' and chk
+y pt in 'RQ' and to[0] in 'hag' and (chk or quiet)
+p mate or pt in 'RQ' and chk
+## xarabian
+y pt=='N' and up>=5 and zk0
+y pt=='R' and (up>=6 or to[0] in 'ha')
+p mate or pt=='R' and chk
+## xopera
+y pt=='P' and (cap or touch) or pt=='R' and openf
+y lose or cap in ('N','B','R') and cap and zn
+p mate or pt=='R' and chk
+## xrook7
+y chk
+y pt in 'QNBPK' and quiet and zk or pt=='P' and up>=4
+p mate or pt=='R' and chk
+## xknight
+y pt in 'QRB' and (chk or zk)
+y pt in 'QRBP' and quiet and zk or chk and pt in 'QR'
+p mate or pt=='N' and chk
+## xopenking
+y quiet and pt in 'QRBNPK' and zk
+y chk and pt in 'QRBN'
+p mate or chk
+## pawn
+y pt=='K' and quiet and gaink
+y pp and pt=='P'
+y pt=='K' and cap=='P'
+y pt=='P' and quiet and up<=3
+h pt=='K' and opposition
+h pt=='K' and insq
+h pt=='K' and to[0] in 'abgh' and up<=1 or pt=='K' and guardp
+p pp and pt=='P' and up>=5
+## rook
+y P('R') and quiet and gain>=3
+y pt=='R' and behind
+y pt=='R' and cuts
+y pt=='K' and quiet and gaink
+h P('R') and quiet and gain>=3
+h pt=='R' and chk and far3
+h pt=='K' and frontp or pt=='R' and up==2 and quiet
+p P('R') and att('P') and quiet
+## rooks2
+y P('R') and (openf or up==6)
+y P('R') and up==6 and twor
+y P('R') and att('P') and quiet
+h pt=='R' and cap=='R'
+h quiet and pt in 'RK' and guard7
+p pt=='R' and chk
+## queen
+y pp and pt=='P' and up>=5
+y pt=='Q' and to in ('d4','e4','d5','e5','c4','c5','f4','f5') and quiet
+y pt=='K' and quiet and up>=3
+h pt=='Q' and chk
+h pt=='Q' and quiet and (hitp or blocks)
+p pt=='K' and quiet
+## knight
+y pt=='K' and quiet and gaink
+y pp and pt=='P' and to[0] in 'abgh'
+y pt=='N' and cap=='N' or pt=='K' and cap=='N'
+h pt=='N' and cap=='P'
+h pt=='P' and cap or pt=='N' and att('P')
+p pt=='K' and quiet
+## bishop
+y pt=='P' and quiet and othercol
+y pt=='B' and att('P') and quiet
+y pt in 'KB' and quiet and up>=2
+h pt=='P' and quiet and othercol
+h pt=='K' and frontp or pt=='K' and quiet
+p pt=='P' and quiet
+## oppbish
+y pp and pt=='P'
+y pt=='K' and quiet and up>=3
+y pt=='B' and att('P') and quiet or pt=='K' and cap=='P'
+h pt in 'BK' and (blocks or frontp)
+h cap=='R' or cap=='P' and pt in 'KB' or pt=='B' and quiet
+p pp and pt=='P' and up>=4
+## bvn
+y pt=='P' and (cap or touch)
+y pt=='B' and quiet and nocage
+y pt=='K' and quiet and up>=3 and kn
+h pt=='P' and cap and kn or pt=='N' and quiet
+h pt=='P' and quiet and not kn and bother
+p pt=='P' and quiet and up>=3
+## rbsame
+y pt in 'RB' and quiet and att('P')
+y cap in ('B','R') and cap
+y pt in 'RB' and cap
+h pt=='R' and cap=='R' or cap=='R'
+h P('R') and quiet and gain>=3
+p pt=='P' and quiet
+## rbopp
+y P('R') and quiet and up>=3
+y pt in 'BR' and quiet and (zk or att('P'))
+h cap=='R'
+h pt=='P' and quiet
+p P('R') and quiet and att('P')
+## rn
+y pt in 'RN' and quiet and zk
+y P('N') and quiet and solid2 and up>=3
+y cap in ('R','N') and cap
+h cap in ('R','N') and cap
+h pt=='K' and quiet
+p pt=='N' and len(hit)>=2
+## rbn
+y pt in 'RB' and quiet and up>=3 and not kn
+y pt=='N' and quiet and solid2 and up>=3
+h cap in ('R','B','N') and cap
+h pt=='N' and quiet
+p pt in 'RB' and quiet and gain>=3
+## minor2
+y pt=='K' and quiet and gaink
+y pt=='B' and quiet and gain>=2
+y pt in 'NBK' and quiet and att('P') 
+h cap in ('B','N') and cap
+h pt=='P' and quiet
+p pt=='K' and quiet and up>=2
+## rvm
+y P('R') and openf
+y pt=='R' and att('P') and quiet
+y pt=='R' and (chk or cuts)
+h pt in 'NB' and quiet
+h pt=='P' and cap or pt=='P' and quiet
+h cap=='P'
+p P('R') and quiet and up>=3
+## rvp
+y pt=='K' and quiet
+y pt=='R' and quiet
+h pt=='K' and quiet
+h pp and pt=='P'
+p pt=='K' and quiet or pt=='R'
+## mvp
+y pt in 'BN' and quiet
+y pt=='P' and quiet or pt=='K' and cap=='P'
+h cap=='P' or pt=='P' and touch
+h pp and pt=='P'
+p cap=='P'
+## qvr
+y pt=='Q' and chk
+y pt=='K' and quiet
+h pt in 'RK' and quiet
+h pt=='R' and chk or pt=='K'
+p pt=='Q' and quiet
+## tking
+y pt=='K' and quiet and up<=3
+y pt=='K' and quiet and up>=4
+y pt=='K' and (cap=='P' or att('P'))
+p pt=='K' and quiet and up>=3
+## toutside
+y pp and pt=='P' and quiet
+y pt=='K' and quiet and att('P') or pt=='K' and cap=='P'
+y pt=='K' and cap=='P'
+p pp and pt=='P' and up>=4
+## tconnected
+y pp and pt=='P' and quiet
+y pt=='K' and quiet and up>=3
+y pp and pt=='P' and up>=5
+p pp and pt=='P' and quiet and up>=4
+## tprotected
+y pt in 'KR' and quiet and up>=2
+y pt=='K' and quiet and up>=2
+p quiet and pt in 'RBNQK' and att('P')
+## tbehind
+y pp and pt=='P' and up>=3
+y pt=='K' and quiet
+p pt=='R' and behind
+## tcut
+y pt=='R' and cuts
+y pt=='K' and quiet
+y pp and pt=='P' or pt=='K' and quiet and up>=3
+p pt=='R' and cuts
+## tseventh
+y pt=='R' and up==6 
+y pt=='R' and up==6 and cap=='P' or pt=='R' and up==6 and quiet
+p pt=='R' and up==6 and cap=='P'
+## ttwo
+y quiet and att('P') and pt in 'RBNQK'
+y quiet and att('P') and pt in 'RBN' and abs(F(ts)-F(fs))>=2
+y pt=='P' and (touch or cap)
+p cap=='P' and pt in 'RBNK'
