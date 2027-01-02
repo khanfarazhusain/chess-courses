@@ -91,6 +91,8 @@ G22 4 Black attacks the centre at once. White keeps an extra pawn.
 G21 4 Black plays f5 on move two. White stands clearly better.
 G23 4 It lives from one trap. Learn the trap, then White is much better.
 G11 4 White gives a knight for one pawn. Only for quick games with friends.
+O48 3 FARAZ KHAN's own opening. A knight stays on g5 as bait, and taking it loses by force. Learn the safe move Nh3 too, because 8...Nc6 is a good answer.
+G29 3 FARAZ KHAN's own gambit. Two bishops are given for the king. Learn when it works and when to play the safe 7.Nc3.
 '''
 def main():
     C = {}; part = None; K = {'Openings': 'O', 'Opening systems': 'S', 'Gambits': 'G'}; n = 0
@@ -101,7 +103,7 @@ def main():
         if m and part: C[part, m[2]] = (int(m[3].replace(',', '')), int(m[1]))
     I = {l['id']: l['title'].split(' (')[0] for p in json.load(open(f'{A}/course/index.json'))['parts'][1:4] for l in p['lessons'] if 'V' not in l['id']}; L, k = {}, {}
     for r in T.strip().split('\n'):
-        i, t, why = r.split(' ', 2); k[i[0]] = k.get(i[0], 0) + 1; g, p = C[i[0], I[i]]; L[i] = [k[i[0]], int(t), g, p, why]
+        i, t, why = r.split(' ', 2); k[i[0]] = k.get(i[0], 0) + 1; g, p = C.get((i[0], I[i]), (0, sum(x[0] == i[0] for x in I))); L[i] = [k[i[0]], int(t), g, p, why]
     assert set(L) == set(I), set(I) ^ set(L)
     json.dump({'n': n, 'l': L}, open(f'{A}/learn/order.json', 'w'), ensure_ascii=False, separators=(',', ':')); print(len(L), 'rows')
 if __name__ == '__main__': main()

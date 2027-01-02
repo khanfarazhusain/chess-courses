@@ -71,8 +71,11 @@ def takes(b, shown):
     return [b.san(m) for m in b.legal_moves if m.to_square == to and b.is_capture(m) and b.san(m) != shown]
 
 
+IDS = None
+
+
 def ids():
-    return [x[0] for x in json.loads((OUT / 'index.json').read_text())]
+    return IDS or [x[0] for x in json.loads((OUT / 'index.json').read_text())]
 
 
 def search(A):
@@ -151,5 +154,7 @@ if __name__ == '__main__':
     ap.add_argument('--threads', type=int, default=4)
     ap.add_argument('--out')
     ap.add_argument('--build')
+    ap.add_argument('--ids', help='only these openings, O48,G29')
     A = ap.parse_args()
+    IDS = A.ids and A.ids.split(',')
     build(A.build) if A.build else search(A)

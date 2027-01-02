@@ -42,17 +42,17 @@ def variations():
     return out
 
 
-def all_lines(what):
+def all_lines(what, only=None):
     if what == 'main':
-        return [(side, line) for _, _, side, line in openings()]
+        return [(side, line) for o, _, side, line in openings() if not only or o in only]
     side = {x[0]: x[2] for x in json.loads((TRAIN / 'index.json').read_text())}
-    return [(side[o], l['m'].split()) for o, l in variations()]
+    return [(side[o], l['m'].split()) for o, l in variations() if not only or o in only]
 
 
-def positions(what='main'):
+def positions(what='main', only=None):
     """Every position after an opponent move that leaves the line or stays in it, once each: {key: fen}."""
     out = {}
-    for side, line in all_lines(what):
+    for side, line in all_lines(what, only):
         me = side == 'w'
         b = chess.Board()
         for san in line:
@@ -64,7 +64,7 @@ def positions(what='main'):
                         out.setdefault(key(a), a.fen())
             b.push_san(san)
     if what != 'main':
-        for q in positions():
+        for q in positions('main', only):
             out.pop(q, None)
     return out
 
@@ -75,12 +75,13 @@ def main():
     ap.add_argument('--engine')
     ap.add_argument('--count', action='store_true')
     ap.add_argument('--set', default='main', choices=['main', 'variations'])
+    ap.add_argument('--only', help='only these openings, O48,G29 (new ones)')
     ap.add_argument('--shard', default='0/1')
     ap.add_argument('--out')
     ap.add_argument('--nodes', type=int, default=8_000_000)
     ap.add_argument('--multipv', type=int, default=10)
     A = ap.parse_args()
-    P = positions(A.set)
+    P = positions(A.set, A.only and A.only.split(','))
     if A.count:
         print(len(openings()), 'openings', len(P), 'positions')
         return
