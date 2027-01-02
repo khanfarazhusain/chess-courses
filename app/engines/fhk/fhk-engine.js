@@ -15,17 +15,29 @@
   }
   // lanes: its own moves, the coach, and the check of moves already played do not wait for each other
   const call = (msg, key = ID) => (W[key] || (W[key] = start(key))).call(msg);
-  function move(fen, o = {}) {
+  // the opening chosen for it (play/opening-line.js): the move of that opening, or null when the position is not in it
+  const lineOf = (fen, o) => (o.opening && window.OpeningLine ? OpeningLine.at(o.opening, fen) : null);
+  const named = (r, line) => (r.reasons ? { ...r, reasons: [`Your chosen opening: ${line.name}.`, ...r.reasons] } : r);
+  async function move(fen, o = {}) {
+    const line = await lineOf(fen, o);
+    if (line) { const q = new Chess(fen).move({ from: line.uci.slice(0, 2), to: line.uci.slice(2, 4), promotion: line.uci[4] }); if (o.moveOnly) return { bestmove: line.uci, san: q.san, book: true, ms: 0 }; return coach(fen, { ...o, uci: line.uci }); }
     const l = LEVELS[Math.min(5, Math.max(1, o.level || 4)) - 1], c = o.clock;
     const time = c ? Math.max(50, Math.min(l.time, c.me / 25 + (c.inc || 0) * 0.8)) : l.time;
     return call({ cmd: 'think', fen, fens: o.fens || [], depth: l.depth || 0, time, reasons: !o.moveOnly, ...extra });
   }
   // fast: an engine that coaches with fixed short times (look = the first look, below level 5; quick = for each side question)
   const limits = o => { if (fast) return { quick: fast.quick, time: Math.min(o.time || 1e9, (o.level || 5) < 5 ? fast.look : fast.time) }; const l = LEVELS[Math.min(5, Math.max(1, o.level || 4)) - 1]; return { depth: l.depth || 0, time: o.time || l.time }; };
-  const coach = (fen, o = {}) => call({ cmd: 'coach', fen, fens: o.fens || [], moves: o.moves || [], uci: o.uci || null, ...limits(o) }, ID + 'coach' + (o.own || ''));
+  async function coach(fen, o = {}) {
+    const found = await lineOf(fen, o), line = found && (!o.uci || o.uci === found.uci) ? found : null;
+    const r = await call({ cmd: 'coach', fen, fens: o.fens || [], moves: o.moves || [], uci: o.uci || (line && line.uci) || null, line: !!line, ...limits(o) }, ID + 'coach' + (o.own || ''));
+    return line ? named(r, line) : r;
+  }
   /* Moves already played are checked by several workers at once, so a whole game does not take minutes. */
   const LANES = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
-  const explain = (fen, uci, o = {}) => call({ cmd: 'explain', fen, uci, fens: o.fens || [], moves: o.moves || [], ...limits(o) }, ID + 'check' + (o.lane || ''));
+  async function explain(fen, uci, o = {}) {
+    const line = await lineOf(fen, o), t = await call({ cmd: 'explain', fen, uci, fens: o.fens || [], moves: o.moves || [], ...limits(o) }, ID + 'check' + (o.lane || ''));
+    return line && line.uci === uci ? OpeningLine.kept(t, line) : t;
+  }
   const drop = own => [ID + 'coach', ID + 'check'].forEach(k => { if (W[k + own] && Object.keys(W[k + own].wait).length) E.stop(k + own); });   // the page has moved on: stop its unfinished work
   const freeLanes = () => { for (let i = 1; i < LANES; i++) { const k = ID + 'check' + i; if (W[k] && !Object.keys(W[k].wait).length) E.stop(k); } };
   const STEP = { 1: 'Step 1: read his move first', 4: 'Step 4: list every check, capture and threat', 7: 'Step 7: check his checks, captures and threats before you let go', opening: 'Room one: the opening rules', middlegame: 'Room two: the middlegame rules', endgame: 'Room three: the endgame rules' };

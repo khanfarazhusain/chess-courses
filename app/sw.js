@@ -1,6 +1,6 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v485';
+const C = 'chess-course-v486';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'net.js', 'app.js', 'arrows.js', 'learn/order.js', 'learn/order.json', 'learn.js', 'course/index.json', 'manifest.webmanifest',
@@ -8,7 +8,7 @@ const CORE = ['./', 'index.html', 'style.css', 'net.js', 'app.js', 'arrows.js', 
   'practice/practice.js', 'practice/rush.js', 'practice/practice.css', 'practice/chess.js', 'practice/course-ex.json', 'practice/themes.json', 'practice/tactics.json', 'practice/examples/M78.json',
   'practice/lichess/index.json', 'engines/engines.js', 'engines/more-engines.js', 'engines/engine-ui.js',
   'study/study.js', 'study/recent.js', 'study/lab.js', 'study/walk.js', 'study/teach.js', 'study/mid.js', 'study/allgames.js', 'study/mid/index.json', 'study/mid/quiz.json', 'study/end/index.json', 'study/end/theory.gz', 'study/labs/index.json', 'study/labs/18215.json', 'study/labs/phrases.json', 'study/labs/heroes.txt', 'learn/lab/index.json', 'study/analyze.js', 'study/board.js', 'ui.css', 'info.js', 'shell.js', 'shell.css', 'theme.css', 'pc.css', 'palette.js', 'study/study.css', 'study/data/meta.json', 'play/games.js', 'engines/adam2/adam-lessons.js',
-  'play/play.js', 'play/position.js', 'play/play.css', 'play/coach.js', 'play/fhk-view.js', 'play/coach-pick.js', 'play/strip.js', 'play/coach-rules.js', 'play/coach.css', 'play/lichess.js', 'play/course-explain.js',
+  'play/play.js', 'play/position.js', 'play/play.css', 'play/coach.js', 'play/opening-line.js', 'learn/repertoire/follow/index.json', 'play/fhk-view.js', 'play/coach-pick.js', 'play/strip.js', 'play/coach-rules.js', 'play/coach.css', 'play/lichess.js', 'play/course-explain.js',
   // Calculate it step by step (the walkthroughs themselves, course/calc/U###.json, are saved with "Save the whole course offline")
   'learn/trainer.js', 'learn/trainer.css', 'learn/train/index.json', 'learn/repertoire.js', 'learn/repertoire-deep.js', 'learn/repertoire/index.json', 'learn/repertoire/coach/index.json', 'learn/repertoire/tree/index.json', 'learn/repertoire/O01.json',
   // Learn like Adam: the course, its positions, the 100 rules with their boards and the model games

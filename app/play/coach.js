@@ -8,10 +8,11 @@
   const KEY = 'chesscourse.coach.v1';
   const COACHES = CoachPick.NAMES;
   const isF = () => CoachPick.deep(S.eng);                    // FHK have their own card (fhk-view.js)
+  const opening = () => (isF() ? S.openingFhk : S.opening) || '';      // each coach has its own
   const lane = () => (isF() ? S.eng : 'adam2') + 'coach';       // the worker the coach calculates in
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
   const LIVE_SOURCES = ['engine', 'lichess-ai', 'free', 'lichess-other'];
-  let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '', hide: false, choose: false, deep: true };
+  let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '', openingFhk: '', hide: false, choose: false, deep: true };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   const syncLevel = () => { S.level = Engines[S.eng].level(); };  // chosen in the coach box or in Puzzle Lab, 5 unless changed
   if (!COACHES[S.eng]) S.eng = 'adam2';
@@ -90,14 +91,14 @@
     syncLevel();
     const my = ++token, p = ply, fen = ctx.fens[p];
     if (new Chess(fen).game_over()) return;
-    const id = [S.eng, S.level, S.method, S.opening, ...ctx.fens.slice(0, p + 1)].join('|');
+    const id = [S.eng, S.level, S.method, opening(), ...ctx.fens.slice(0, p + 1)].join('|');
     stopDeep();
     if (prep.id !== id) stopPrep();
     else if (prep.job) { data = { wait: true }; busy = true; render(); await prep.job.catch(() => null); if (my !== token) return; busy = false; }   // the helper is on this very position
     if (memo.has(id) && !(memo.get(id).k < 1 && !canDeep())) { data = memo.get(id); render(); return deeper(my, p, fen); }
     data = { wait: true };
     busy = true;
-    const base = (level, method) => Object.assign({ lane: 'coach', level, method, opening: S.opening, all: true }, history(p));
+    const base = (level, method) => Object.assign({ lane: 'coach', level, method, opening: opening(), all: true }, history(p));
     let quick = null;
     try {
       // yellow first, at every level
@@ -139,8 +140,8 @@
   const altOf = (r, sec) => ({ uci: r.bestmove, san: r.san, sec, cp: r.score && r.score.cp, why: (r.reasons || []).slice(0, 3) });
   /* FHK takes its thinking time directly (3 s for the first answer); Adam's course method takes a multiple of its own. */
   const helperCall = (fen, lane, more) => (isF()
-    ? Engines.bestMove(S.eng, fen, Object.assign({ lane: 'coach', own: lane, level: S.level }, more))
-    : Engines.bestMove('adam2', fen, Object.assign({ lane, level: S.level, method: S.method, opening: S.opening, all: true }, more)));
+    ? Engines.bestMove(S.eng, fen, Object.assign({ lane: 'coach', own: lane, level: S.level, opening: opening() }, more))
+    : Engines.bestMove('adam2', fen, Object.assign({ lane, level: S.level, method: S.method, opening: opening(), all: true }, more)));
   async function deeper(my, p, fen) {
     const d = data;
     if (deepRun || !d || !d.r || d.quick || !canDeep()) return;
@@ -185,7 +186,7 @@
       if (run !== prep.run) return;
       const g = new Chess(fen);
       if (!g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) || g.game_over()) continue;
-      const id = [S.eng, S.level, S.method, S.opening, ...seen, g.fen()].join('|');
+      const id = [S.eng, S.level, S.method, opening(), ...seen, g.fen()].join('|');
       if (memo.has(id)) continue;
       const quick = quickFirst();
       prep.id = id;
@@ -227,7 +228,7 @@
     verdict = { p, wait: true };
     try {
       // the deep calculation here: the course method leaves quiet moves off its candidate list and cannot value them
-      const t = await Engines[eng].explain(ctx.fens[p], u, Object.assign({ level: S.level, method: 'engine', opening: S.opening }, history(p)));
+      const t = await Engines[eng].explain(ctx.fens[p], u, Object.assign({ level: S.level, method: 'engine', opening: opening() }, history(p)));
       if (!ctx || ctx.key !== key || !verdict || verdict.p !== p || eng !== S.eng || !allowed(ctx)) return;
       verdict = { p, t };
     } catch (e) { verdict = null; }
@@ -306,7 +307,7 @@
       return `<p>After <b>${esc(r.san)}</b> his best reply is <b>${esc(data.reply.san)}</b>.</p>`;
     }
     const c = r.candidates.find(x => x.uci === r.bestmove) || { rules: [] };
-    const book = r.reasons.some(x => /^your chosen opening/.test(x));      // a book move is played without being valued
+    const book = r.reasons.some(x => /^your chosen opening/i.test(x));      // a book move is played without being valued
     const word = r.score.cp >= 250 ? 'winning' : r.score.cp >= 60 ? 'better' : r.score.cp > -60 ? 'equal' : r.score.cp > -250 ? 'worse' : 'losing';
     const kept = c.rules.filter(x => x.v > 0), broke = c.rules.filter(x => x.v < 0), rules = a => a.map(ruleHTML).join('');
     const lk = r.secondLook, look = lk && lk.moves.length ? `<p>🔎 Second look (${lessons(['M158']).join('') || 'M158'}): first <b>${esc(lk.first.san)}</b>, then I calculated all moves again. Best: ${lk.moves.slice(0, 3).map(x => `<b>${esc(x.san)}</b>`).join(', ')}.${lk.changed ? ' So I changed my mind.' : lk.first.uci === r.bestmove ? ' Nothing clearly better, so I kept it.' : ''}</p>` : '';
@@ -366,10 +367,9 @@
   const engSeg = () => `<div class="cspeed ceng cengs">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
   const methodSeg = () => `<div class="cspeed ceng">${Object.entries(METHODS).map(([k, t]) => `<button class="${S.method === k ? 'on' : ''}" data-coach="method" data-v="${k}">${t}</button>`).join('')}</div>`;
   const levelSeg = () => isF() ? `<p class="muted small">${`${COACHES[S.eng]} always coaches at its highest level (3 seconds for the main search).`}</p>` : `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines[S.eng].level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
-  function openingHTML() {                                    // the opening the coach follows while the game stays in its lines
-    const reps = window.AdamBook && AdamBook.reps; if (!reps) return '';
-    const group = (l, t) => `<optgroup label="${t}">${Object.entries(reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${S.opening === k ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`;
-    return `<label class="pval-open copen"><span><b>Coach's opening</b></span><select class="popen" data-copen><option value="">Coach decides</option>${group('O', 'Openings')}${group('S', 'Systems')}${group('G', 'Gambits')}</select></label>`;
+  function openingHTML() {                                    // the opening this coach follows while the game stays in the lines of the Opening Repertoire
+    const L = window.OpeningLine; if (!L || !Object.keys(L.list).length) return '';
+    return `<label class="pval-open copen"><span><b>${COACHES[S.eng]}'s opening</b></span><select class="popen" data-copen><option value="">${COACHES[S.eng]} decides</option>${L.options(opening())}</select></label><p class="muted small">${COACHES[S.eng]} follows your Opening Repertoire. When the line ends, it thinks for itself.</p>`;
   }
   /* the card, smallest first: the coach's move on top, then the explanation and the settings as closed drop downs */
   const open = { why: false, set: false, you: false, burger: false };
@@ -380,7 +380,7 @@
     if (hidden() && !data.error) return '<p class="cmove">🧑‍🏫 Choose your move, then check it.</p>';
     if (data.error) return `<p class="perr">The coach could not think: ${esc(data.error)}</p>`;
     const r = data.r, cp = r.score.cp;
-    const word = r.reasons.some(x => /^your chosen opening/.test(x)) ? 'opening move' : cp >= 250 ? 'winning' : cp >= 60 ? 'better' : cp > -60 ? 'equal' : cp > -250 ? 'worse' : 'losing';
+    const word = r.reasons.some(x => /^your chosen opening/i.test(x)) ? 'opening move' : cp >= 250 ? 'winning' : cp >= 60 ? 'better' : cp > -60 ? 'equal' : cp > -250 ? 'worse' : 'losing';
     const note = data.quick ? '⚡ checking deeper…' : data.changed ? `better than ${esc(data.changed)}` : word;
     return `<p class="cmove">🧑‍🏫 ${data.quick ? 'First look' : 'Coach'}: <b>${esc(r.san)}</b> <small>${note}</small></p>`;
   }
@@ -393,7 +393,7 @@
   function inner() {
     const sp = speed(), can = allowed(ctx);
     const settings = `<div class="cspeed">${[['full', 'Full'], ['quick', 'Quick']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-coach="speed" data-v="${k}">${t}</button>`).join('')}${ctx.force ? '' : '<button data-coach="off" aria-label="Turn the coach off">Coach off</button>'}</div>
-      ${can ? `<div class="cml">${engSeg()}${S.eng === 'adam2' ? methodSeg() : ''}${levelSeg()}</div>` + (isF() ? '' : openingHTML()) : ''}`;
+      ${can ? `<div class="cml">${engSeg()}${S.eng === 'adam2' ? methodSeg() : ''}${levelSeg()}</div>` + openingHTML() : ''}`;
     const broke = can && !isF() ? brokeRules() : [], you = can && isF() && judged() ? FHKView.verdict(sanAt(verdict.p, ctx.moves[verdict.p]), judged()) : '';
     const why = can && myMove() && !hidden() ? body() : '';
     return `${can ? navRow() + `<div class="chd">${moveHTML()}${verdictChip()}</div>${hideRow()}${altsHTML()}` : '<p class="coff">Coach is off while you play a person or a bot (fair play). It explains every move after the game.</p>'}
@@ -541,10 +541,10 @@
   for (const t of ['pointerdown', 'pointerup', 'click']) window.addEventListener(t, intercept, true);
 
   const redraw = () => { if (ctx && ctx.redraw) return ctx.redraw(); if (window.Lichess && Lichess.active) Lichess.draw(); else if (window.Play) Play.redraw(); };
-  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<div class="cml">${engSeg()}${S.eng === 'adam2' ? methodSeg() : ''}${levelSeg()}</div>${isF() ? '' : openingHTML()}` : ''}`;
+  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<div class="cml">${engSeg()}${S.eng === 'adam2' ? methodSeg() : ''}${levelSeg()}</div>${openingHTML()}` : ''}`;
   document.addEventListener('change', e => {
     if (e.target.matches && e.target.matches('[data-copen]')) {
-      S.opening = e.target.value; save(); reset(); verdict = null;
+      S[isF() ? 'openingFhk' : 'opening'] = e.target.value; save(); reset(); verdict = null;
       if (ctx && S.on && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
       return render();
     }

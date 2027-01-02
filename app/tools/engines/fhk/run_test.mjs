@@ -33,7 +33,7 @@ if (part === 'play') {                                     // the real Play tab:
 } else if (part === 'coach') {                             // the coach set to FHK: its card, and its answer to a weak move
   await page.addInitScript(() => localStorage.setItem('chesscourse.coach.v1', JSON.stringify({ on: true, speed: 'full', eng: 'fhk', method: 'course', opening: '' })));
   await page.goto(new URL('#play', base).href); await page.locator('[data-pmodesel="human"]').first().click(); await page.locator('[data-peng="fhk"]').first().click(); await page.locator('[data-pa="start"]').first().click();
-  const ready = () => page.waitForFunction(() => { const t = (document.getElementById('coach') || {}).innerText || ''; return /Coach:/.test(t) && !/checking deeper|thinking/.test(t); }, null, { timeout: 90000 });
+  const ready = () => page.waitForFunction(() => { const t = (document.getElementById('coach') || {}).innerText || ''; return /Coach:/.test(t) && !/checking deeper|is thinking/.test(t); }, null, { timeout: 90000 });
   await ready(); await page.locator('[data-sq="g2"]').first().click(); await page.waitForTimeout(400); await page.locator('[data-sq="g4"]').first().click();
   await page.locator('[data-cdrop="you"]').waitFor({ timeout: 90000 }); await ready();
   for (const k of ['you', 'why']) await page.locator(`[data-cdrop="${k}"] > summary`).click();
@@ -56,7 +56,7 @@ if (part === 'play') {                                     // the real Play tab:
   await page.goto(new URL('puzzle-lab/', base).href); await page.waitForSelector('#board img'); await page.click('#start');
   await page.waitForFunction(() => /step 1 of/.test(document.getElementById('ccount').textContent), null, { timeout: 90000 });
   const steps = []; for (;;) { steps.push(await page.locator('#cbody .now').innerText()); if (await page.locator('#cnext').isDisabled()) break; await page.click('#cnext'); if (/^Depth 6/.test(steps[steps.length - 1])) await page.screenshot({ path: out.replace('.json', '-depth.png'), fullPage: true }); }
-  await page.click('#test'); await page.waitForFunction(() => /\/12 solved/.test(document.getElementById('testout').textContent), null, { timeout: 400000 });
+  await page.evaluate(() => { for (let e = document.getElementById('test'); e; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true; }); await page.click('#test'); await page.waitForFunction(() => /\/12 solved/.test(document.getElementById('testout').textContent), null, { timeout: 400000 });
   r = { steps, solved: await page.locator('#testout').innerText() }; r.ok = steps.some(s => /What does he want/.test(s)) && steps.some(s => /^Depth 8/.test(s)) && steps.some(s => /main line/.test(s)) && /^Final choice/.test(steps[steps.length - 1]);
 } else if (part === 'analysis') {                          // the coach chooser in the game analysis: FHK, its report, then Adam 2.0; and FHK's review of a game
   await page.addInitScript(() => { if (!localStorage.getItem('chesscourse.adamver')) localStorage.setItem('chesscourse.adamver', 'fhk'); });
