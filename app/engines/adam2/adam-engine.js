@@ -18,7 +18,7 @@
   E.register('adam2', {
     label: 'Adam 2.0 (rule-based coach)', builtin: true, files: [],
     note: 'Built into the app: no download. Plays by the rules of the course and explains every move.',
-    move: (fen, o = {}) => { const { lane, ...opts } = o; return call({ type: 'think', fen, opts }, lane ? 'adam2' + lane : 'adam2'); },
+    move: async (fen, o = {}) => { const { lane, ...opts } = o; if (o.opening && !o.line && window.OpeningLine) opts.line = await OpeningLine.at(o.opening, fen); return call({ type: 'think', fen, opts }, lane ? 'adam2' + lane : 'adam2'); },
   });
   E.sources.adam2 = 'https://github.com/khanfarazhusain/chess-courses/tree/main/app/engines/adam';
   E.licences.push(() => `<b>Adam 2.0</b>, this app's own rule-based engine and coach, built from this app's course lessons; part of this app (AGPL v3).`);
@@ -30,6 +30,6 @@
     replies: (fen, history) => call({ type: 'replies', fen, history }, 'adam2prep'),   // the three likeliest moves, for the coach's helper
     value: (fen, ms) => call({ type: 'value', fen, ms }, 'adam2strip'),     // centipawns for the side to move (play/strip.js)
     review: (moves, opts) => call({ type: 'review', moves, opts }, 'adam2check'),
-    explain: (fen, uci, opts) => call({ type: 'explain', fen, uci, opts }, 'adam2check'),
+    explain: async (fen, uci, opts = {}) => { const line = opts.opening && window.OpeningLine ? await OpeningLine.at(opts.opening, fen) : null, t = await call({ type: 'explain', fen, uci, opts: line ? { ...opts, line } : opts }, 'adam2check'); return line && line.uci === uci ? OpeningLine.kept(t, line) : t; },
   };
 })();
