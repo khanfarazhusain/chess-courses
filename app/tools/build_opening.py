@@ -4,8 +4,8 @@
     python app/tools/build_opening.py
 
 Reads opening_data_o.py (openings O01-O42), opening_data_s.py (systems S01-S12),
-opening_data_g.py (gambits G01-G28) and opening_new_vars.py (openings O43-O47 and the extra
-variation lessons V3, V4, ...). Validates every slide, task and quiz with python-chess, writes the
+opening_data_g.py (gambits G01-G28), opening_new_vars.py (openings O43-O47 and the extra
+variation lessons V3, V4, ...) and khan_openings.py (O48 and G29, with all their lines in Level 8). Validates every slide, task and quiz with python-chess, writes the
 O*/S*/G* lesson files and updates parts 2-4 and the totals in course/index.json.
 All other lessons and parts stay as they are.
 After this run practice/tools/build_practice.py and practice/tools/build_drill.py.
@@ -226,6 +226,7 @@ import variation_extra as VX  # noqa: E402
 import variation_fix as VF  # noqa: E402
 import parent_fix as PF  # noqa: E402
 import opening_new_vars as NV  # noqa: E402
+import khan_openings as KH  # noqa: E402
 
 _ALL_LINES = None
 
@@ -247,7 +248,7 @@ def all_lines():
 
 
 def own_lines(E):
-    """Lines of one opening, used for the new openings O43-O47."""
+    """Lines of one opening, used for the new openings (O43-O48, G29)."""
     return ([(E['line'], E['idea'])] + [(v[1], v[2]) for v in E['vars']] + [(E['trap'][1], E['trap'][2])]
             + [(r[1], r[2]) for r in E['replies']])
 
@@ -262,7 +263,7 @@ def reply_line(main, reply):
 def add_new_vars(E):
     """E['more'] = the extra variations of this opening from opening_new_vars.py."""
     E['more'] = []
-    for parent, name, line, idea, wp, bp, more, replies in NV.NEW:
+    for parent, name, line, idea, wp, bp, more, replies in NV.NEW + KH.NEW:
         if parent != E['id']:
             continue
         main = line.split()
@@ -413,6 +414,14 @@ def build_lesson(E, allE, part, rnd):
         secs[2]['items'].append({'k': 'pt', 'id': f'{U}.p{n}', 'n': n, 'x': x, 'ch': chunks(x),
                                  'bds': line_bds(v['line'].split(), v['name']), 'vlesson': f"{U}V{nv + j + 1}"})
 
+    if E.get('lines'):
+        items = []
+        for group, name, line, note in E['lines']:
+            n += 1
+            x = f"{group}: {name}\n- Moves: {san_str(line.split())}\n- Why: {note}"
+            items.append({'k': 'pt', 'id': f'{U}.p{n}', 'n': n, 'x': x, 'ch': chunks(x), 'bds': line_bds(line.split(), name)})
+        secs.append({'h': f'Level 8 - All {len(items)} lines: mate, queen, rook', 'items': items})
+
     for i, e in enumerate(ex, 1):
         e['id'] = f'{U}.e{i}'
         e['n'] = str(i)
@@ -520,7 +529,7 @@ def index_item(d):
 
 
 def load_entries(modname):
-    """The corrected entries of one part: (old ones, new openings O43-O47). Call once per module."""
+    """The corrected entries of one part: (old ones, new openings O43-O48 and G29). Call once per module."""
     old = __import__(modname).ENTRIES
     for E in old:
         patch(E)
@@ -530,6 +539,13 @@ def load_entries(modname):
         keys = ('id', 't', 'kind', 'line', 'idea', 'wp', 'bp', 'key', 'vars', 'trap', 'expert', 'replies')
         new = [dict(zip(keys, o), kind='Opening', more=[], new=True) for o in NV.NEW_OPENINGS]
         VX.PLANS.update(NV.NEW_PLANS)
+    KH.check()
+    for o in {'opening_data_o': KH.OPENINGS, 'opening_data_g': KH.GAMBITS}.get(modname, []):
+        E = dict(zip(('id', 't', 'kind', 'line', 'idea', 'wp', 'bp', 'key', 'vars', 'trap', 'expert', 'replies'), o),
+                 kind='Opening' if o[0][0] == 'O' else 'Gambit', new=True, lines=KH.LINES[o[0]])
+        add_new_vars(E)
+        VX.PLANS.update({(E['id'], vi): (E['wp'], E['bp']) for vi in range(len(E['vars']))})
+        new.append(E)
     return old, new
 
 
@@ -538,12 +554,13 @@ def build_part(part_no, modname):
     old, new = load_entries(modname)
     old_vars = [var_entry(E, vi) for E in old for vi in range(len(E['vars']))]
     all_vars = old_vars + [var_entry(E, len(E['vars']) + j) for E in old for j in range(len(E['more']))]
-    all_vars += [var_entry(E, vi) for E in new for vi in range(len(E['vars']))]
+    all_vars += [var_entry(E, vi) for E in new if not E.get('lines') for vi in range(len(E['vars']))]
+    their_vars = all_vars + [var_entry(E, vi) for E in new if E.get('lines') for vi in range(len(E['vars']))]
     out = []
     for E in old + new:
-        out.append(build_lesson(E, old + new if E.get('new') else old, part_no, random.Random(E['id'])))
+        out.append(build_lesson(E, old + [x for x in new if x is E or E.get('lines') or not x.get('lines')] if E.get('new') else old, part_no, random.Random(E['id'])))
         for vi in range(len(E['vars']) + len(E['more'])):
-            pool = old_vars if vi < len(E['vars']) and not E.get('new') else all_vars
+            pool = their_vars if E.get('lines') else old_vars if vi < len(E['vars']) and not E.get('new') else all_vars
             out.append(build_variation_lesson(E, vi, part_no, pool, random.Random(f"{E['id']}V{vi + 1}")))
     return out
 

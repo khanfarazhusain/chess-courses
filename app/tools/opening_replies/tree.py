@@ -21,7 +21,7 @@ import chess
 import chess.engine
 
 from build_all import OUT, counts
-from engine_all import MATE, key
+from engine_all import MATE, TRAIN, key
 
 SHARE, CLOSE, ENOUGH, DEEP, TAIL = 4, 25, 120, 30, 26      # %, centipawns, games, half-moves of the tree, half-moves with the engine's line
 
@@ -44,9 +44,19 @@ def answers(op):
     return main, by, at
 
 
-def grow(op, en, nodes, budget, freq):
+def grow(op, en, nodes, budget, freq, wide=0):
     main, by, at = answers(op)
     me = chess.WHITE if main['side'] == 'w' else chess.BLACK
+    course = {}
+    if wide:
+        for l in json.loads((TRAIN / f'{op}.json').read_text())['lines']:
+            q = chess.Board()
+            for san in l['m'].split():
+                if q.turn != me:
+                    course.setdefault(key(q), [])
+                    if san not in course[key(q)]:
+                        course[key(q)].append(san)
+                q.push_san(san)
     b, root = chess.Board(), []
     if me == chess.WHITE:
         root = [main['line'][0]]
@@ -61,6 +71,10 @@ def grow(op, en, nodes, budget, freq):
             go = []
         elif games >= ENOUGH:
             go = [(m, k / games) for m, k in c.most_common() if 100 * k / games >= SHARE]
+        elif wide and not b.is_game_over():                   # nobody plays it yet: the engine's best moves of the other side, and those of the course
+            r = [(b.san(x['pv'][0]), x['score'].relative.score(mate_score=MATE)) for x in en.analyse(b, chess.engine.Limit(nodes=nodes // 4), multipv=wide, game=object())]
+            go = [(m, None) for m, v in r if r[0][1] - v <= 80]
+            go += [(m, None) for m in course.get(key(b), []) if m not in [x[0] for x in go]]
         else:
             go = [(pv[0], None)] if pv else []
         for m, share in go:
@@ -123,6 +137,7 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--nodes', type=int, default=2_500_000)
     ap.add_argument('--budget', type=int, default=400)
+    ap.add_argument('--wide', type=int, default=0, help='where there are no games: follow this many moves of the engine, and the moves of the course')
     ap.add_argument('--threads', type=int, default=4)
     A = ap.parse_args()
     k, n = map(int, A.shard.split('/'))
@@ -132,7 +147,7 @@ def main():
     en.configure({'Threads': A.threads, 'Hash': 512})
     out, t = {}, time.time()
     for op in ops:
-        out[op], size = grow(op, en, A.nodes, A.budget, freq)
+        out[op], size = grow(op, en, A.nodes, A.budget, freq, A.wide)
         print(op, size, 'positions', round(time.time() - t), 's', flush=True)
     en.quit()
     json.dump(out, open(A.out, 'w'))

@@ -1,0 +1,119 @@
+name: Add openings to the repertoire and the Opening Lab
+# For openings that are new in app/learn/train/: every answer, the deep tree, the captures and the Opening Lab, only for the ids in
+# app/tools/opening_replies/add-run.txt (first line). Nothing of the other openings changes. Starts when that file changes on a working branch.
+# The counts (how often people play a move) come from an old run of opening-counts.yml, the number in the second line.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['app/tools/opening_replies/add-run.txt']
+permissions:
+  contents: write
+  actions: read
+env:
+  SF: /tmp/stockfish/stockfish-ubuntu-x86-64-avx2
+  GET: |
+    pip install -q chess==1.11.1
+    curl -sSL --retry 4 -o /tmp/sf.tar https://github.com/official-stockfish/Stockfish/releases/download/sf_18/stockfish-ubuntu-x86-64-avx2.tar
+    tar xf /tmp/sf.tar -C /tmp
+  SAVE: |
+    git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+    git add -A app/learn; git commit -qm "$MSG [skip ci]"; git pull -q --rebase; git push
+jobs:
+  ids:
+    runs-on: ubuntu-latest
+    outputs: { ids: '${{ steps.r.outputs.ids }}', list: '${{ steps.r.outputs.list }}', counts: '${{ steps.r.outputs.counts }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - id: r
+        run: |
+          i=$(sed -n 1p app/tools/opening_replies/add-run.txt); echo "ids=$i" >> $GITHUB_OUTPUT
+          echo "list=$(python3 -c "import json,sys;print(json.dumps(sys.argv[1].split(',')))" "$i")" >> $GITHUB_OUTPUT; echo "counts=$(sed -n 2p app/tools/opening_replies/add-run.txt)" >> $GITHUB_OUTPUT
+  replies:
+    needs: ids
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: { k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - run: eval "$GET"
+      - run: |
+          for s in main variations; do python3 app/tools/opening_replies/engine_all.py --set $s --only ${{ needs.ids.outputs.ids }} --nodes 3000000 --engine $SF --shard ${{ matrix.k }}/20 --out all-$s-${{ matrix.k }}.json; done
+      - uses: actions/upload-artifact@v4
+        with: { name: 'add-all-${{ matrix.k }}', path: 'all-*.json' }
+  repertoire:
+    needs: [ids, replies]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'add-all-*', path: /tmp/rep, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'counts-*', path: /tmp/counts, merge-multiple: true, run-id: '${{ needs.ids.outputs.counts }}', github-token: '${{ github.token }}' }
+      - run: eval "$GET"
+      - run: |
+          cd app/tools/opening_replies; python3 build_all.py --replies /tmp/rep --counts /tmp/counts --only ${{ needs.ids.outputs.ids }}
+          python3 coach.py --engine $SF --only ${{ needs.ids.outputs.ids }}
+      - run: MSG='Opening Repertoire, every answer for ${{ needs.ids.outputs.ids }}'; eval "$SAVE"
+  tree:
+    needs: [ids, repertoire]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      matrix: { id: '${{ fromJSON(needs.ids.outputs.list) }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'counts-*', path: /tmp/counts, merge-multiple: true, run-id: '${{ needs.ids.outputs.counts }}', github-token: '${{ github.token }}' }
+      - run: eval "$GET"
+      - run: python3 app/tools/opening_replies/tree.py --engine $SF --counts /tmp/counts --only ${{ matrix.id }} --wide 3 --budget 700 --out tree-${{ matrix.id }}.json
+      - uses: actions/upload-artifact@v4
+        with: { name: 'add-tree-${{ matrix.id }}', path: 'tree-*.json' }
+  tree-save:
+    needs: [ids, tree]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'add-tree-*', path: /tmp/tree, merge-multiple: true }
+      - run: pip install -q chess==1.11.1; python3 app/tools/opening_replies/tree_build.py /tmp/tree --add
+      - run: MSG='Opening Repertoire, go deeper for ${{ needs.ids.outputs.ids }}'; eval "$SAVE"
+  lab:
+    needs: [ids, tree-save]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: { k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - run: eval "$GET"
+      - run: |
+          python3 app/tools/opening_replies/take.py --engine $SF --ids ${{ needs.ids.outputs.ids }} --shard ${{ matrix.k }}/20 --out take-${{ matrix.k }}.json
+          rm -rf app/learn/lab; G=app/tools/study/gamelab/openlab.py
+          python3 $G --engine $SF --ids ${{ needs.ids.outputs.ids }} --cut ${{ matrix.k }}/20 | tee log-${{ matrix.k }}.txt
+          python3 $G --engine $SF --ids ${{ needs.ids.outputs.ids }} --cut ${{ matrix.k }}/20 --tree | tee -a log-${{ matrix.k }}.txt
+          mkdir -p out/lab; mv take-*.json log-*.txt out/; rm -f app/learn/lab/index.json; cp -r app/learn/lab/. out/lab/
+      - uses: actions/upload-artifact@v4
+        with: { name: 'add-lab-${{ matrix.k }}', path: out }
+  save:
+    needs: [ids, lab]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'add-lab-*', path: /tmp/out, merge-multiple: true }
+      - run: |
+          pip install -q chess==1.11.1; cat /tmp/out/log-*.txt; cp -r /tmp/out/lab/. app/learn/lab/
+          python3 app/tools/opening_replies/take.py --build /tmp/out --ids ${{ needs.ids.outputs.ids }}
+          python3 app/tools/study/gamelab/openlab.py --join --ids ${{ needs.ids.outputs.ids }}; python3 app/tools/study/gamelab/openlab.py --index
+      - run: MSG='Opening Lab and captures for ${{ needs.ids.outputs.ids }}'; eval "$SAVE"

@@ -54,7 +54,7 @@ def branches(ask, b, real, rep, side):
             s = b.san(chess.Move.from_uci(pv.split()[0])); r = next((r for r in rows if r[0] == s), None)
             if s != real and r: often.append(r)
         often = often[:2]
-    gift = sorted([r for r in rows if r not in often and r[5] >= 150 and ((r[4] or 0) >= .5 or r[6] >= .15)], key=lambda r: (-(r[4] or 0), -r[6]))[:1]
+    gift = sorted([r for r in rows if r not in often and (r[5] or 0) >= 150 and ((r[4] or 0) >= .5 or r[6] >= .15)], key=lambda r: (-(r[4] or 0), -r[6]))[:1]
     for r in often + gift:
         u, c = legal(b, [r[0], r[1]] + r[3][:3])
         if len(u) < 2 or u[0] in seen: continue
@@ -134,8 +134,8 @@ def chapters(ID, l, main, t, side, n, sv, end=None):
         add('Good trades and bad trades', [f"<b>{'Good' if g == 'good' else 'Bad'}: {a[0].lower() + a[1:]}.</b> {b}" for g, a, b in c['trades']]); add('The usual mistakes here', two(c['slips'])); add('If it comes to an endgame', [c['end']] if c.get('end') else [])
     return out
 def one(job):
-    path, ID, limit = job; d = load(f'train/{ID}.json'); side = d['side'] == 'w'; rep = answers(ID); book = known(); e = Engine(path); ask = asker(e); M = load(f'repertoire/masters/{ID}.json', {}); labs, rows, bad = {}, [], []
-    for l in d['lines'][:limit or 999]:
+    path, ID, limit, cut = job; d = load(f'train/{ID}.json'); side = d['side'] == 'w'; rep = answers(ID); book = known(); e = Engine(path); ask = asker(e); M = load(f'repertoire/masters/{ID}.json', {}); labs, rows, bad = {}, [], []
+    for l in piece(d['lines'][:limit or 999], cut):
         try:
             sans = l['m'].split(); n = len(sans); told = set(); main = d['lines'][0]['m'].split(); same = 0 if l is d['lines'][0] else next((i for i, (u, v) in enumerate(zip(sans, main)) if u != v), min(n, len(main)))      # moves known from the main line
             b = chess.Board(); at = [b.copy()]
@@ -160,10 +160,10 @@ def one(job):
         except Exception as x:
             import traceback; bad.append((ID, l['id'], repr(x), traceback.format_exc()[-400:]))
     e.say('quit'); os.makedirs(f'{APP}/learn/lab', exist_ok=True)
-    open(f'{APP}/learn/lab/{ID}.gz', 'wb').write(gzip.compress(json.dumps({'t': d['t'], 'side': d['side'], 'lines': rows, 'labs': labs}, separators=(',', ':'), ensure_ascii=False).encode(), 9, mtime=0)); return ID, len(labs), bad
+    open(f'{APP}/learn/lab/{ID}{tail(cut)}.gz', 'wb').write(gzip.compress(json.dumps({'t': d['t'], 'side': d['side'], 'lines': rows, 'labs': labs}, separators=(',', ':'), ensure_ascii=False).encode(), 9, mtime=0)); return ID, len(labs), bad
 FIELDS = ('p', 'a', 'g', 'x', 'd', 'see', 'r', 'm', 'ar', 't', 'cl', 'ce', 'ci', 'cv')
 def treelab(job):
-    path, ID, limit = job; T = load(f'repertoire/tree/{ID}.json'); d = load(f'train/{ID}.json'); R = load(f'repertoire/{ID}.json'); side = R['side'] == 'w'; e = Engine(path); ask = asker(e); book = known(); rep = None; bad = []
+    path, ID, limit, cut = job; T = load(f'repertoire/tree/{ID}.json'); d = load(f'train/{ID}.json'); R = load(f'repertoire/{ID}.json'); side = R['side'] == 'w'; e = Engine(path); ask = asker(e); book = known(); rep = None; bad = []
     nodes = []; leaves = []                                  # nodes: [path of moves up to and with the answer]; leaves: (number, moves, tail)
     def walk(kids, ms):
         for k in kids:
@@ -172,10 +172,10 @@ def treelab(job):
             if real: walk(k[5], me)
             else: leaves.append((i, me, [q[0] for q in k[6]] if not k[5] else []))
     walk(T['kids'], T['root']); num = {tuple(m): i for i, m in enumerate(nodes)}; out = [None] * len(nodes); leaf = {}; root = [None] * len(T['root'])
-    for i, ms, tail in leaves[:limit or None]:
+    for i, ms, rest in piece(leaves[:limit or None], cut):
         try:
             b = chess.Board(); at = [b.copy()]; sans = []
-            for s in ms + tail:
+            for s in ms + rest:
                 try: b.push_san(s)
                 except ValueError: break
                 sans.append(s); at.append(b.copy())
@@ -214,12 +214,28 @@ def treelab(job):
         except Exception as x:
             import traceback; bad.append((ID, i, repr(x), traceback.format_exc()[-300:]))
     e.say('quit'); os.makedirs(f'{APP}/learn/lab/tree', exist_ok=True)
-    open(f'{APP}/learn/lab/tree/{ID}.gz', 'wb').write(gzip.compress(json.dumps({'root': root, 'n': out, 'leaf': leaf, 'ev0': E['ev'][0]}, separators=(',', ':'), ensure_ascii=False).encode(), 9, mtime=0)); return ID, sum(q is not None for q in out), bad[:3] + ([len(bad)] if bad else []) + [f'of {len(out)} nodes, {len(leaves)} lines']
+    open(f'{APP}/learn/lab/tree/{ID}{tail(cut)}.gz', 'wb').write(gzip.compress(json.dumps({'root': root, 'n': out, 'leaf': leaf, 'ev0': E['ev'][0]}, separators=(',', ':'), ensure_ascii=False).encode(), 9, mtime=0)); return ID, sum(q is not None for q in out), bad[:3] + ([len(bad)] if bad else []) + [f'of {len(out)} nodes, {len(leaves)} lines']
+def piece(rows, cut): k, n = cut; return rows[len(rows) * k // n:len(rows) * (k + 1) // n]
+def tail(cut): return f'.{cut[0]}' if cut[1] > 1 else ''
+def join(ids):
+    """the pieces <ID>.<k>.gz of --cut -> <ID>.gz"""
+    save = lambda f, d: open(f, 'wb').write(gzip.compress(json.dumps(d, separators=(',', ':'), ensure_ascii=False).encode(), 9, mtime=0))
+    for d in (f'{APP}/learn/lab', f'{APP}/learn/lab/tree'):
+        for i in ids:
+            fs = sorted(glob.glob(f'{d}/{i}.*.gz'), key=lambda f: int(f.split('.')[-2])); P = [json.loads(gzip.open(f).read()) for f in fs]
+            if not P: continue
+            x = P[0]
+            for y in P[1:]:
+                if 'labs' in x: x['lines'] += y['lines']; x['labs'].update(y['labs'])
+                else: x['leaf'].update(y['leaf']); x['n'] = [u or v for u, v in zip(x['n'], y['n'])]; x['root'] = [u or v for u, v in zip(x['root'], y['root'])]
+            save(f'{d}/{i}.gz', x); print(i, len(x['labs']) if 'labs' in x else f"{sum(q is not None for q in x['n'])} of {len(x['n'])} nodes", 'from', len(P), 'pieces')
+            for f in fs: os.remove(f)
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('--engine'); a.add_argument('--ids'); a.add_argument('--lines', type=int, default=0); a.add_argument('--jobs', type=int, default=4); a.add_argument('--part', default='0/1'); a.add_argument('--index', action='store_true'); a.add_argument('--tree', action='store_true'); o = a.parse_args(); t0 = time.time()
-    ALL = [x[0] for x in load('train/index.json')]; k, parts = map(int, o.part.split('/')); ids = [] if o.index else o.ids.split(',') if o.ids else ALL[k::parts]
+    a = argparse.ArgumentParser(); a.add_argument('--engine'); a.add_argument('--ids'); a.add_argument('--lines', type=int, default=0); a.add_argument('--jobs', type=int, default=4); a.add_argument('--part', default='0/1'); a.add_argument('--index', action='store_true'); a.add_argument('--tree', action='store_true'); a.add_argument('--cut', default='0/1', help='only piece k of n of the lines of each opening; --join puts the pieces together'); a.add_argument('--join', action='store_true'); o = a.parse_args(); t0 = time.time()
+    ALL = [x[0] for x in load('train/index.json')]; k, parts = map(int, o.part.split('/')); cut = tuple(map(int, o.cut.split('/'))); ids = [] if o.index else o.ids.split(',') if o.ids else ALL[k::parts]
+    if o.join: return join(ids)
     with ProcessPoolExecutor(o.jobs) as X:
-        for i, n, bad in X.map(treelab if o.tree else one, [(o.engine, i, o.lines) for i in ids if not o.tree or os.path.exists(f'{APP}/learn/repertoire/tree/{i}.json')]): print(i, n, 'lines', round(time.time() - t0), 's', *bad, sep=' ', flush=True)
+        for i, n, bad in X.map(treelab if o.tree else one, [(o.engine, i, o.lines, cut) for i in ids if not o.tree or os.path.exists(f'{APP}/learn/repertoire/tree/{i}.json')]): print(i, n, 'lines', round(time.time() - t0), 's', *bad, sep=' ', flush=True)
     if o.tree: return
     idx = []
     for i in ALL:

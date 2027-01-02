@@ -52,6 +52,8 @@ PLANS = {
 'Center Game': ('White opens the centre at once, and the queen comes out early.', 'Castle long and attack.', 'Win time against the queen and open the game with d5.'),
 'Owen Defense': ('Black puts the bishop on b7 and attacks e4 from far away.', 'Take the centre and guard e4 well.', 'Hit the centre with c5 and press on e4.'),
 'Polish Opening': ('White starts with the b-pawn and a bishop on b2.', 'Gain space on the queenside and press on e5.', 'Take the centre with e5 and d5.'),
+'Khan Gambit': ('White leaves the centre empty, puts the bishop on b2, and throws the g-pawn forward when Black has shut in the bishop on c8 with e6.', 'Chase the knight from f6 with g5, aim both bishops at the king, and castle by hand later.', 'Hit back in the centre with e5 or c5 and do not castle into the two bishops too early.'),
+'Khan Poisonous Knight': ('White does not castle and leaves a knight on g5 as bait. Who takes it opens the h-file.', 'Play h4, Bd3 and Ng5, and look at h7, the h-file and the rook on a8.', 'Leave the knight alone and close the long diagonal with Nc6 or d5.'),
 '': ('This is a rare opening, so the general rules are the best guide.', 'Take a share of the centre, develop, and make the king safe.', 'Take a share of the centre, develop, and make the king safe.'),
 }
 ALIAS = {

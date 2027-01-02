@@ -106,7 +106,7 @@ writes `app/course/calc/U###.json` (one file per lesson, loaded when a walkthrou
 
 ## Opening Trainer (`learn/trainer.js`, route `#learn/trainer`)
 
-Learns one opening until every course line of it is remembered. Pick any of the 87 openings, as White or Black:
+Learns one opening until every course line of it is remembered. Pick any of the 89 openings, as White or Black:
 1 understand the main line, 2 play it from memory 3 times, 3 learn every line, 4 traps and plans, 5 exam. After the exam each line
 comes back after 1, 3, 7 and 21 days; a forgotten line starts again from 1 day. When every line has passed the 21-day revision the opening gets 🏆.
 Lines can be switched off. Saved in `P.trainer['O13b']` (opening + side); the fields are described at the top of `trainer.js`.
@@ -117,7 +117,7 @@ is never taught as a good one but asked as "avoid the trap".
 
 ## Opening Repertoire (`learn/repertoire.js`, route `#learn/repertoire`)
 
-87 openings, for White or Black. Each has one main line, and an answer to **every** legal move of the other side at each step of it (17,496 answers).
+89 openings, for White or Black. Each has one main line, and an answer to **every** legal move of the other side at each step of it (17,496 answers).
 The moves played most in real games come first ("Learn these first", shares from Lichess games rated 1000 to 2000).
 Moves with the same answer stand together with one short reason, so there are few things to remember: free pieces, "nobody guards e5",
 and one usual answer per step. The lesson shows every answer on the board; the drill plays any of these moves and asks for the answer.
@@ -138,6 +138,11 @@ leads into another opening, and adds counts and plan to `O01.json`. A main-line 
 
 **Variations.** `build_all.py` also builds (`--variations O01,O02` only for these) every variation of the course (`engine_all.py --set variations`) as its own line with an answer to every
 move: `learn/repertoire/<ID>-<line>.json`. The page of an opening groups them: the other side leaves the main line, your other choices, the main line goes on.
+
+**FARAZ KHAN's own openings**: the Khan Gambit (`G29`, 1.b3 d5 2.Bb2 Nf6 3.e3 e6 4.g4) and the Khan Poisonous Knight (`O48`, 1.b3 Nf6 2.Bb2 e6 3.e3 Be7 4.Nf3 O-O 5.h4) are in
+`tools/khan_openings.py`, with all 70 lines found for them (Level 8 of the lessons). Never remove one of these lines: `python3 tools/khan_openings.py` checks them.
+**A new opening** needs no new run for the others: write its id in `tools/opening_replies/add-run.txt`; `.github/workflows/opening-add.yml` then makes the answers, the deep tree, the captures and the
+Opening Lab only for it. Where nobody has played the moves yet, the tree follows the three best moves of the engine and the moves of the course (`tree.py --wide`).
 
 **My repertoire** (`#learn/repertoire/mine`, `P.repMine`): one opening for White, one against 1.e4, one against 1.d4. The drill, the revision and the finder then use only these.
 **Find my answer** (`/<ID>/find`): play the moves as they happened at the board; the same position by another order of moves is found too. Revision comes after 1, 3, 7, 21 and 60 days.
@@ -405,7 +410,7 @@ AGPL-3.0 (`app/LICENSE`) because it ships GPL/AGPL engines.
 - **Why behind every idea** of the two labs: `tools/study/gamelab/why.txt`, written into both `index.json` files by `why.py`. The real game moment for each idea: conditions in `show.txt`, found by `show.py` (run `--part k/n --out f`, then `--join`), shown move by move on the topic page.
 - **The six steps of the course in every lab** (`study/walk.js`, `study/lab.js`): Guard, Strike, Read, Aim, Improve, Move (M152) in openings and middlegames, Tactics, Count, Passers, King, Pieces, Move (M184) in endings, or the FHK order with its rounds of calculation (button in the lab). Read, Aim and Count are decided once and then shown as fixed. Steps shared by the burger and the calculation: `BurgerScan.sameCard` (`burger/scan.js`). Each step links its lesson (`TAUGHT` in `study/lab.js`), general rules are said only once in a game; check with `tools/study/gamelab/taught.mjs`. Names and lessons of the topics: `tools/study/gamelab/course.py`. Counts over all library games: `decide.py`; quality of the suggested moves against Stockfish: `audit.mjs`, `audit.py`.
 - **Middlegame Lab and Endgame Lab** (`study/mid.js`, `study/lab.js`, routes `#study/lab/mid`, `#study/lab/mid/<topic>`, `#study/lab/mid/quiz`, `#study/lab/end`, `#study/lab/end/<topic>`, `#study/lab/t<position>`, game at a place: `#study/lab/<game>/<half-move>/<topic>`): topics found in all library games by `midscan.py` and `endscan.py` (no engine), lessons in `midtopics.py` and `endtopics.py`, chosen games and numbers in `study/mid/index.json` and `study/end/index.json`. `midlab.py` and `endlab.py` add tempting wrong moves and pawn moves (`x/<id % 64>.gz`), Stockfish games (`sf/<topic>.gz`) and the theory positions (`study/end/theory.gz`); on GitHub: `midlab.yml`, `endlab.yml`, started by a change of `midlab-run.txt`, `endlab-run.txt`.
-- **Opening Lab** (`study/lab.js`, routes `#study/lab/open`, `#study/lab/open/<ID>`, `#study/lab/o<ID>-<line>`): the Game Lab for the 930 course lines of the 87 openings, with the tempting wrong move, what else the other side plays (shares and answers of the Opening Repertoire), the plans of the coach page, how it goes on, and grandmaster games. `tools/study/gamelab/openlab.py` makes `learn/lab/<ID>.gz` from `learn/train/`, `learn/repertoire/` and Stockfish; on GitHub: `openlab.yml`, started by a change of `openlab-run.txt`. The whole Opening Repertoire (43,580 positions, route `#study/lab/o<ID>~<node>`, button 🧪 on the "Go deeper" page) is in `learn/lab/tree/<ID>.gz`, made with `--tree`: one entry for each position in the order of `learn/repertoire/tree/<ID>.json`, and for the end of each line the plan and the pawn moves that are right or wrong now. Run it again when a course line or the repertoire changes.
+- **Opening Lab** (`study/lab.js`, routes `#study/lab/open`, `#study/lab/open/<ID>`, `#study/lab/o<ID>-<line>`): the Game Lab for the 1,089 course lines of the 89 openings, with the tempting wrong move, what else the other side plays (shares and answers of the Opening Repertoire), the plans of the coach page, how it goes on, and grandmaster games. `tools/study/gamelab/openlab.py` makes `learn/lab/<ID>.gz` from `learn/train/`, `learn/repertoire/` and Stockfish; on GitHub: `openlab.yml`, started by a change of `openlab-run.txt`. The whole Opening Repertoire (43,580 positions, route `#study/lab/o<ID>~<node>`, button 🧪 on the "Go deeper" page) is in `learn/lab/tree/<ID>.gz`, made with `--tree`: one entry for each position in the order of `learn/repertoire/tree/<ID>.json`, and for the end of each line the plan and the pawn moves that are right or wrong now. Run it again when a course line or the repertoire changes.
 - Game 18215 is written by hand: `tools/study/labs/18215.mjs`, built with `node app/tools/study/build_lab.mjs <id> <seconds>`. A device copy of the app without `study/labs/all/` loads those files from the site.
 - Test: `node app/tools/study/test_library.mjs <address>` (pretend Lichess; `LIVE=1` uses the real one).
 

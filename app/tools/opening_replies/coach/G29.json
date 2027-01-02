@@ -1,0 +1,130 @@
+{
+ "pos": {
+  "t": "Two bishops, one king",
+  "line": "b3 d5 Bb2 Nf6 e3 e6 g4 Be7 g5 Nfd7 h4 O-O Bd3",
+  "marks": [
+   "b2",
+   "d3",
+   "g7",
+   "h7",
+   "g5",
+   "h4"
+  ],
+  "p": [
+   "Your bishops on b2 and d3 look at g7 and h7, the two squares in front of his king.",
+   "The pawn on g5 chased his knight from f6 to d7. That knight was the guard of h7 and it closed the long diagonal.",
+   "You have given no pawn yet. But his centre is strong, so the next moves must be exact."
+  ]
+ },
+ "you": [
+  [
+   "Bxh7+ and Qh5+",
+   "Only when he lost a move with ...c5, ...b6, ...a5 or ...c6. Then the double sacrifice wins."
+  ],
+  [
+   "Bxg7",
+   "The second bishop. His king has to take it or the rook is lost."
+  ],
+  [
+   "Nf3 after Qh6+",
+   "The quiet move. The pawn on g6 comes next, and the knight keeps the black pieces from g5."
+  ],
+  [
+   "Nc3 and f4",
+   "The slow plan when the sacrifice does not work."
+  ]
+ ],
+ "them": [
+  [
+   "...e5",
+   "His best answer. The centre pawns open his bishop on c8. Play Bf5 and trade it."
+  ],
+  [
+   "...Nc6",
+   "Now the sacrifice gives only a draw by check. Take the draw or play Nc3."
+  ],
+  [
+   "...f5",
+   "He covers h7. Put your knight on c3, then play f4 to stop ...f4."
+  ],
+  [
+   "...h6",
+   "The pawn attacks g5. Qh5 is strong: you look at h6 and g7."
+  ]
+ ],
+ "breaks": [
+  [
+   "g6",
+   "When your queen stands on h5 or h6.",
+   "Not at once after Qh6+: play Nf3 first, or he escapes with a draw."
+  ],
+  [
+   "h5",
+   "To push h6 and open g7.",
+   "Not when the pawn on g5 is left without a guard."
+  ],
+  [
+   "d4",
+   "Against his centre, when you chose the slow plan.",
+   "Not when your bishop on b2 is needed on the open diagonal."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b2",
+   "It looks at g7. Keep the diagonal open."
+  ],
+  [
+   "Bishop on d3",
+   "It looks at h7."
+  ],
+  [
+   "Queen on h5",
+   "She attacks h7 and h6."
+  ],
+  [
+   "Rook on g1",
+   "It joins without castling, as soon as the g-file is open."
+  ],
+  [
+   "King on d1, c1 and b1",
+   "Castle by hand when the attack is slow."
+  ]
+ ],
+ "bad": [
+  "Your king on e1",
+  "It has no castle yet. When the centre opens with ...e5 and ...d4, walk to the queenside in time."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on c8 for yours after ...e5",
+   "His attack in the centre gets slower."
+  ],
+  [
+   "bad",
+   "Queens during the attack",
+   "You gave two bishops. Without the queen there is no mate."
+  ],
+  [
+   "bad",
+   "Your bishop on b2 without need",
+   "It is the piece that makes g7 weak."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing g6 too early",
+   "After Qh6+ the move Nf3 comes first. At once g6 is only a draw."
+  ],
+  [
+   "Sacrificing after ...e5",
+   "The queen on d8 and the open centre save him. Play Bf5."
+  ],
+  [
+   "Playing g4 when his bishop on c8 is free",
+   "Wait for ...e6. Against ...Bf5 play h3 first."
+  ]
+ ],
+ "end": "In an endgame your pawns on g5 and h4 need guards. Trade the h-pawn when you can and use the bishop on b2."
+}

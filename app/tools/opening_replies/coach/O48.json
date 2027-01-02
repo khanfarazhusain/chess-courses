@@ -1,0 +1,134 @@
+{
+ "pos": {
+  "t": "The knight nobody may take",
+  "line": "b3 Nf6 Bb2 e6 e3 Be7 Nf3 O-O h4 b6 Bd3 c5 Ng5 h6 Qf3",
+  "marks": [
+   "g5",
+   "h7",
+   "a8",
+   "f3",
+   "h1",
+   "b2"
+  ],
+  "p": [
+   "Your knight on g5 is attacked by a pawn and you leave it there. If he takes, the pawn on h4 takes back and the h-file is open for your rook.",
+   "The queen on f3 has a second target: the rook on a8, because ...b6 opened that diagonal.",
+   "After ...hxg5 and hxg5 every legal move loses to mate. So his job is not to take, and to guard a8."
+  ]
+ },
+ "you": [
+  [
+   "hxg5",
+   "After he took the knight. The h-file is open and the knight on f6 is attacked too."
+  ],
+  [
+   "Qh5 or Qh3",
+   "The queen goes to the h-file and threatens mate on h7 or h8."
+  ],
+  [
+   "Rh8+",
+   "The rook gives itself. His king must take it and the queen comes with check."
+  ],
+  [
+   "Qxa8",
+   "When he only looks at the knight."
+  ],
+  [
+   "g4 and g5",
+   "When he guards everything with ...Nc6 or ...d5."
+  ]
+ ],
+ "them": [
+  [
+   "...Nc6",
+   "The best move. It closes the diagonal and the knight guards the rook. Play g4 at once."
+  ],
+  [
+   "...d5",
+   "Also good: it closes the diagonal. Your queen moves to g2 or h3 later."
+  ],
+  [
+   "...Bb7",
+   "Before your queen is on f3 this stops the trap: Qf3 would lose the queen. Go back with Nh3."
+  ],
+  [
+   "...Ne8",
+   "He opens the diagonal of his bishop on e7. Qe4 threatens h7 and a8."
+  ]
+ ],
+ "breaks": [
+  [
+   "g4",
+   "After ...Nc6 or ...d5, to push on to g5.",
+   "Not when he can simply take the knight because your queen has left f3."
+  ],
+  [
+   "h5",
+   "Against ...g6.",
+   "Not when your knight on g5 needs the pawn on h4."
+  ],
+  [
+   "c4",
+   "Against ...d5 and ...Nbd7.",
+   "Not when your bishop on d3 has no way back."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on g5",
+   "It attacks h7 and is the bait."
+  ],
+  [
+   "Rook on h1",
+   "Do not castle. It works on the h-file from its first square."
+  ],
+  [
+   "Bishop on d3",
+   "It looks at h7."
+  ],
+  [
+   "Bishop on b2",
+   "It attacks the knight on f6, the guard of h7."
+  ],
+  [
+   "Queen on f3",
+   "She sees a8 and can go to h3 and h5."
+  ]
+ ],
+ "bad": [
+  "Your king on e1",
+  "It stays in the middle. If the attack is over, walk to d1 and c1 and bring the rook from a1."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your bishop on b2 for his knight on f6",
+   "The guard of h7 is gone."
+  ],
+  [
+   "bad",
+   "Your knight on g5 for nothing when your queen is not on f3",
+   "Then the pawn is simply a piece up for him."
+  ],
+  [
+   "good",
+   "Rook on h1 for a mate",
+   "Count to the end first."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing Qf3 with his bishop on b7",
+   "It takes your queen. Look at b7 every time."
+  ],
+  [
+   "Playing Ng5 before he has castled",
+   "Without his king on g8 there is no mate on the h-file."
+  ],
+  [
+   "Playing Ng5 against ...d5 and ...Nbd7",
+   "The knight on d7 guards f6. Play c4."
+  ]
+ ],
+ "end": "If the queens are gone, your open h-file and the bishop on b2 still press. Bring the king to the centre and do not hurry."
+}

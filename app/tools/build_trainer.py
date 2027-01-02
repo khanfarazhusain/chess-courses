@@ -26,7 +26,7 @@ LIMIT = {'reply': 90, 'var': 140}          # centipawns a move may lose before t
 NAME = {1: 'pawn', 2: 'knight', 3: 'bishop', 4: 'rook', 5: 'queen', 6: 'king'}
 VALUE = {1: 1, 2: 3, 3: 3, 4: 5, 5: 9, 6: 99}
 # the side that chooses the opening, where the last common move does not show it
-SIDE = {**dict.fromkeys(('O07', 'O08', 'O10', 'O11', 'O12', 'G14', 'S01', 'S02', 'S03', 'S04', 'S08', 'S09', 'S10', 'S11', 'S12'), 'w'),
+SIDE = {**dict.fromkeys(('O07', 'O08', 'O10', 'O11', 'O12', 'G14', 'S01', 'S02', 'S03', 'S04', 'S08', 'S09', 'S10', 'S11', 'S12', 'O48', 'G29'), 'w'),
         **dict.fromkeys(('O16', 'O20', 'O23', 'O24', 'O31', 'O33', 'O34', 'S05', 'S06', 'S07', 'G16', 'G20', 'G21', 'G22', 'G26'), 'b')}
 
 
@@ -75,7 +75,10 @@ def lines_of(E):
                     keep.append(x)
             continue
         keep.append(x)
-    return out + keep
+    # the lines found for an opening of our own (khan_openings.py): every one stays, also when it is the start of another
+    own = [('own', f'{g}: {n}', m.split(), note, E['wp'], E['bp'], m.split()) for g, n, m, note in E.get('lines', [])]
+    have = {tuple(x[2]) for x in own}
+    return out + own + [x for x in keep if tuple(x[2]) not in have]
 
 
 # ------------------------------------------------------------------ mistakes (Stockfish)
@@ -229,6 +232,7 @@ def build(book):
         stem = common([main] + [BO.var_data(E, v)['line'].split() for v in range(len(E['vars']) + len(E['more']))])
         whys, W, rows, used = [], {}, [], {'w': set(), 'b': set()}
         for kind, name, moves, note, wp, bp, base in lines:
+            own, kind = kind == 'own', 'var' if kind == 'own' else kind
             b, ix = chess.Board(), []
             for san in moves:
                 mv = b.parse_san(san)
@@ -241,10 +245,10 @@ def build(book):
             row = {'id': hashlib.md5(' '.join(moves).encode()).hexdigest()[:7], 'k': kind, 'n': name, 'm': ' '.join(moves),
                    'y': ix, 'note': note, 'wp': wp, 'bp': bp}
             for side in 'wb':
-                p = [len(moves) - (len(moves) % 2 == (0 if side == 'w' else 1))] if kind == 'main' else side_part(moves, kind, base, main, side, bad)
+                p = [len(moves) - (len(moves) % 2 == (0 if side == 'w' else 1))] if kind == 'main' or (own and side == SIDE[E['id']]) else side_part(moves, kind, base, main, side, bad)
                 if p:
                     sig = (tuple(moves[:p[0]]), len(p) > 1)
-                    if kind != 'main' and (sig in used[side] or (len(p) == 1 and any(len(u[0]) >= p[0] and u[0][:p[0]] == sig[0] for u in used[side]))):
+                    if kind != 'main' and not own and (sig in used[side] or (len(p) == 1 and any(len(u[0]) >= p[0] and u[0][:p[0]] == sig[0] for u in used[side]))):
                         continue
                     used[side].add(sig)
                     row[side] = p

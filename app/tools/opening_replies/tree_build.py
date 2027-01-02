@@ -107,6 +107,8 @@ def convert(op, d, main):
 def main():
     out, index = OUT / 'tree', {}
     out.mkdir(exist_ok=True)
+    if '--add' in sys.argv:                                    # keep the trees of the openings that are not in DIR
+        index = json.loads((out / 'index.json').read_text())
     raw = {}
     for f in sorted(glob.glob(f'{sys.argv[1]}/tree-*.json')):
         raw.update(json.load(open(f)))
@@ -114,7 +116,7 @@ def main():
         d = convert(op, raw[op], json.loads((OUT / f'{op}.json').read_text()))
         index[op] = [d['n'], d['deep'], d['slips']]
         (out / f'{op}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-    (out / 'index.json').write_text(json.dumps(index, separators=(',', ':')) + '\n')
+    (out / 'index.json').write_text(json.dumps(dict(sorted(index.items())), separators=(',', ':')) + '\n')
     print(len(index), 'trees;', sum(v[0] for v in index.values()), 'positions;', sum(v[2] for v in index.values()), 'mistakes')
 
 

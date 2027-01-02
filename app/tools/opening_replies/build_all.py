@@ -334,7 +334,9 @@ def main():
     ap.add_argument('--replies', required=True)
     ap.add_argument('--counts', required=True)
     ap.add_argument('--variations', help='only the variations of these openings, O01,O02')
+    ap.add_argument('--only', help='build only these openings, O48,G29, and keep the files of all others')
     A = ap.parse_args()
+    only = A.only.split(',') if A.only else None
     rep = {}
     for f in sorted(glob.glob(f'{A.replies}/all-*.json')):    # a later file wins
         rep.update(json.load(open(f)))
@@ -355,9 +357,10 @@ def main():
         v = [x[1] for x in v]
         links[k] = sorted(v, key=lambda o: ('OSG'.index(o[0]), o))[0]
     for f in OUT.glob('*-*.json'):
-        f.unlink()
+        if not only or f.name.split('-')[0] in only:
+            f.unlink()
     index, bad = [], []
-    var = [(o, l) for o, l in variations() if not A.variations or o in A.variations.split(',')]
+    var = [(o, l) for o, l in variations() if (not A.variations or o in A.variations.split(',')) and (not only or o in only)]
 
     for _, l in var:                                          # the course leaves out some of the + signs
         b = chess.Board()
@@ -376,9 +379,18 @@ def main():
         return Opening(op, side, [line] + [l['m'].split() for k in ('var', 'reply') for o, l in var if o == op and l['k'] == k], rep, freq, links)
 
     for op, title, side, line in ops:
+        if only and op not in only:
+            continue
         C, train = opening(op, side, line), json.loads((TRAIN / f'{op}.json').read_text())
         d, known = build(C, title, line, train)
         finish(C, d, known)
+    if only:
+        old = [x for x in json.loads((OUT / 'index.json').read_text()) if x[0] not in only]
+        rank = {x[0]: i for i, x in enumerate(json.loads((TRAIN / 'index.json').read_text()))}
+        index = sorted(old + index, key=lambda x: rank[x[0]])
+        (OUT / 'index.json').write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+        print(len(index), 'openings;', *bad, sep='\n')
+        return
     # the hand-written Italian Game: counts, links and plan
     d = json.loads((OUT / 'O01.json').read_text())
     train = json.loads((TRAIN / 'O01.json').read_text())
