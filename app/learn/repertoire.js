@@ -515,7 +515,7 @@
 
   window.Repertoire = {
     view, click,
-    card: () => `<a class="card trow tcard" href="#${START}"><span class="tpc">📒</span><span class="tn"><b>Opening Repertoire</b><small>An answer to every move, in 87 openings with their variations</small></span><span class="tst">›</span></a>`,
+    card: () => `<a class="card trow tcard" href="#${START}"><span class="tpc">📒</span><span class="tn"><b>Opening Repertoire</b><small>An answer to every move, in 89 openings with their variations</small></span><span class="tst">›</span></a>`,
     files: () => (LIST ? Promise.resolve() : loadList()).then(() => ['learn/repertoire/index.json', ...LIST.flatMap(x => [x[0], ...x[4].map(v => `${x[0]}-${v}`)]).map(x => `learn/repertoire/${x}.json`), ...LIST.map(x => `learn/repertoire/masters/${x[0]}.json`), 'learn/repertoire/coach/index.json', ...PAGES.map(x => `learn/repertoire/coach/${x}.json`), ...Deep.files()]),
     state: () => ({ D, L, F, M, W: Deep.state(), DATA, COACH, TREE: Deep.TREE }),                            // read by the tests
   };

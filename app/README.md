@@ -106,7 +106,7 @@ writes `app/course/calc/U###.json` (one file per lesson, loaded when a walkthrou
 
 ## Opening Trainer (`learn/trainer.js`, route `#learn/trainer`)
 
-Learns one opening until every course line of it is remembered. Pick any of the 87 openings, as White or Black:
+Learns one opening until every course line of it is remembered. Pick any of the 89 openings, as White or Black:
 1 understand the main line, 2 play it from memory 3 times, 3 learn every line, 4 traps and plans, 5 exam. After the exam each line
 comes back after 1, 3, 7 and 21 days; a forgotten line starts again from 1 day. When every line has passed the 21-day revision the opening gets 🏆.
 Lines can be switched off. Saved in `P.trainer['O13b']` (opening + side); the fields are described at the top of `trainer.js`.
@@ -117,7 +117,7 @@ is never taught as a good one but asked as "avoid the trap".
 
 ## Opening Repertoire (`learn/repertoire.js`, route `#learn/repertoire`)
 
-87 openings, for White or Black. Each has one main line, and an answer to **every** legal move of the other side at each step of it (17,496 answers).
+89 openings, for White or Black. Each has one main line, and an answer to **every** legal move of the other side at each step of it (17,496 answers).
 The moves played most in real games come first ("Learn these first", shares from Lichess games rated 1000 to 2000).
 Moves with the same answer stand together with one short reason, so there are few things to remember: free pieces, "nobody guards e5",
 and one usual answer per step. The lesson shows every answer on the board; the drill plays any of these moves and asks for the answer.
@@ -138,6 +138,11 @@ leads into another opening, and adds counts and plan to `O01.json`. A main-line 
 
 **Variations.** `build_all.py` also builds (`--variations O01,O02` only for these) every variation of the course (`engine_all.py --set variations`) as its own line with an answer to every
 move: `learn/repertoire/<ID>-<line>.json`. The page of an opening groups them: the other side leaves the main line, your other choices, the main line goes on.
+
+**FARAZ KHAN's own openings**: the Khan Gambit (`G29`, 1.b3 d5 2.Bb2 Nf6 3.e3 e6 4.g4) and the Khan Poisonous Knight (`O48`, 1.b3 Nf6 2.Bb2 e6 3.e3 Be7 4.Nf3 O-O 5.h4) are in
+`tools/khan_openings.py`, with all 70 lines found for them (Level 8 of the lessons). Never remove one of these lines: `python3 tools/khan_openings.py` checks them.
+**A new opening** needs no new run for the others: write its id in `tools/opening_replies/add-run.txt`; `.github/workflows/opening-add.yml` then makes the answers, the deep tree, the captures and the
+Opening Lab only for it. Where nobody has played the moves yet, the tree follows the three best moves of the engine and the moves of the course (`tree.py --wide`).
 
 **My repertoire** (`#learn/repertoire/mine`, `P.repMine`): one opening for White, one against 1.e4, one against 1.d4. The drill, the revision and the finder then use only these.
 **Find my answer** (`/<ID>/find`): play the moves as they happened at the board; the same position by another order of moves is found too. Revision comes after 1, 3, 7, 21 and 60 days.
