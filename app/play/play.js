@@ -43,7 +43,7 @@
       level: s => `Level ${s.level} · ${(ADAM_LV.find(x => x[0] === s.level) || ADAM_LV[2])[1]}${s.method === 'course' ? ' · course method' : ''}`, eloOf: () => null },
     { id: 'fhk', name: 'FHK', ic: '🚀', tag: 'Own engine · built in · strong, and says why',
       note: 'FHK is our own engine with its own neural network. Levels 1 and 2 look only a few half-moves ahead; levels 3 to 5 think for a fixed time and are very strong. After each move it gives its reasons. It has no measured Elo here, so games do not change your rating.',
-      def: { level: 5 }, opts: (s, G) => ({ level: s.level, moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
+      def: { level: 5 }, opts: (s, G) => ({ level: s.level, opening: s.opening || '', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level} · ${FHK_LV[s.level - 1][1]}`, eloOf: () => null },
     { id: 'stockfish', name: 'Stockfish 19', ic: '🐟', tag: 'Engine · very strong',
       note: 'The strongest engine here. Its Elo setting is Stockfish\'s own (UCI_Elo, 1320-3190). Below 1320 use Skill level 0-20 instead. It plays like an engine, not like a human.',
@@ -616,8 +616,8 @@
     else h += slider('elo', 1000, 2500, 100, s.elo, 'Copies players rated');
     if ('varied' in s) h += `<label class="tgl ptgl"><span><b>Varied moves</b><small>Picks moves at random in proportion to how likely a human is to play them (temperature 1), instead of always the most likely move. More human, usually weaker and different every game.</small></span>
       <input type="checkbox" data-pvar ${s.varied ? 'checked' : ''}><i aria-hidden="true"></i></label>`;
-    if (isAdam(id) && window.AdamBook) h += `<label class="pval-open"><span><b>Opening ${e.name} plays</b></span><select class="popen" data-popen><option value="">${e.name} decides</option>${[['O', 'Openings'], ['S', 'Systems'], ['G', 'Gambits']].map(([l, t]) => `<optgroup label="${t}">${Object.entries(AdamBook.reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${s.opening === k ? 'selected' : ''}>${escp(r.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
-      <p class="muted small">Pick an opening for the colour ${e.name} plays. ${e.name} follows it as long as the game stays in its lines.</p>`;
+    if ((isAdam(id) || deep(id)) && window.OpeningLine) h += `<label class="pval-open"><span><b>Opening ${e.name} plays</b></span><select class="popen" data-popen><option value="">${e.name} decides</option>${OpeningLine.options(s.opening)}</select></label>
+      <p class="muted small">${e.name} plays the moves of your Opening Repertoire as long as the game stays in its lines. After that it thinks for itself.</p>`;
     if (id === 'patricia') h += `<p class="muted small">Patricia uses its nearest level: ${patLevel(s.elo)}.</p>`;
     if (cv) h += '';
     else if (e.eloOf(s) == null) h += `<p class="pwarn small">ℹ Games against this setting do not change your Elo, because it is not a measured Elo. You still get XP.</p>`;

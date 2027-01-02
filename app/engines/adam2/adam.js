@@ -673,9 +673,10 @@
       const near = kept.filter(c => c.total >= pick.total - 15 && (!sound || sound.has(c.m.from + c.m.to + (c.m.promotion || '')))); pick = near[Math.floor(Math.random() * near.length)] || pick;
     }
     // the opening chosen in Play: its line is played while the position is in it, gambits included
-    const rep0 = opts.opening && !pick.mate && MOT.repMove(opts.opening, fen);
+    // opts.line = {uci, name, id}: the move of the Opening Repertoire (play/opening-line.js), checked with Stockfish there, so nothing below replaces it
+    const rep0 = !pick.mate && (opts.line || (opts.opening && MOT.repMove(opts.opening, fen)));
     const repC = rep0 && cands.find(c => c.m.from + c.m.to + (c.m.promotion || '') === rep0.uci);
-    if (repC && (!sound || sound.has(rep0.uci))) { pick = repC; pick.rules = pick.rules || []; }
+    if (repC && (opts.line || !sound || sound.has(rep0.uci))) { pick = repC; pick.rules = pick.rules || []; }
     /* Adam 2.0, the player's rule: these course rules are kept, not only scored. When the chosen move breaks one, a
      * sound kept move that breaks none is played instead, if the calculation finds it at most 0.4 pawn worse. */
     const STRICT = ['O8', 'O14', 'O20', 'O22', 'M2', 'M15', 'M23', 'M25', 'K2', 'K3'];
@@ -869,13 +870,15 @@
       const c = u !== id(pick) && cands.find(x => id(x) === u);
       if (c) { pick = c; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; }
     }
+    const forced = !!(opts.line && repC);
+    if (forced && pick !== repC) { pick = repC; pick.judg = pick.judg || []; pick.out = null; devNote = between = second = lazyWhy = wasteWhy = freeTaken = null; }
     if (tie) {                                                 // the quiet moves about as good as the one played, for the student (M34)
       const pickId = pick.m.from + pick.m.to + (pick.m.promotion || ''), mine = tie.find(q => q.uci === pickId);
       const near = mine ? tie.filter(q => Math.abs(q.v - mine.v) <= TIE).sort((p, q) => (q === mine) - (p === mine) || q.v - p.v).slice(0, 4) : [];
       tie = near.length > 1 ? near : null;
     }
     let ark = null;
-    if (!pick.mate) {
+    if (!pick.mate && !forced) {
       const found = cands.filter(c => c.out !== 'unsafe' && (noahsArk(fen, c.m) || arkSetup(fen, c.m)) && c.calc >= pick.calc - 300 && !(lookV && lookV.get(c.m.from + c.m.to) && lookV.get(pick.m.from + pick.m.to) && lookV.get(c.m.from + c.m.to).v < lookV.get(pick.m.from + pick.m.to).v - 60))[0];
       if (found) { ark = `Noah's Ark trap (M187): ${found.m.san} closes the pawn net around his bishop`; pick = found; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; }
     }
@@ -907,7 +910,7 @@
     for (const q of (pick.judg || []).filter(q => q.v > 0).sort((p, q) => q.v - p.v).slice(0, 2)) reasons.push(`judgement: ${q.why} (${q.id}, ${q.v > 0 ? '+' : ''}${q.v})`);
     if (pick.sac === 'judged') reasons.push(`a positional sacrifice of ${(pick.given / 100).toFixed(1)}, judged sound by J1/J2 (U158, U159)`);
     if (safety.blocked.length) reasons.push(`safety check: ${safety.blocked.length} move${safety.blocked.length > 1 ? 's' : ''} that give material without a forced return were refused`);
-    if (repC && pick === repC) reasons.unshift(`your chosen opening: ${rep0.name} (${opts.opening})`);
+    if (repC && pick === repC) reasons.unshift(`your chosen opening: ${rep0.name} (${rep0.id || opts.opening})`);
     if (devNote) reasons.unshift(devNote);
     if (between) reasons.unshift(between);
     if (ark) reasons.unshift(ark);

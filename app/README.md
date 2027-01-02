@@ -153,6 +153,9 @@ repertoire's, and drills these positions. A new slip counts as a missed answer, 
 another order of moves gives the same position; a whole line played against the app; and the other side's mistakes to punish. Data `learn/repertoire/tree/`, made from `opening-tree.yml`
 (`tree.py`) by `tree_build.py DIR`. Without this data the app does not show these pages. The sentences about single moves come from `reasons.py`.
 
+**Coaches follow it** (`play/opening-line.js`): an opening chosen for Adam 2.0 or FHK (coach settings, or the strength settings of the opponent) is played from these lines; when the
+game leaves them the engine thinks for itself. Data `learn/repertoire/follow/<ID>.json`, made by `node tools/opening_replies/follow.js`: run it again after `build_all.py` or `tree_build.py`.
+
 **Understand it** (`/<ID>/coach`, `/<ID>/game`): plans of both sides, pawn breaks, where the pieces belong, the problem piece, trades, usual mistakes, the endgame, and a model game with
 questions. The texts are written by hand in `tools/opening_replies/coach/<ID>.json`; `plans.py` gives the facts from the game library (what masters play from there),
 `coach.py --engine SF` checks lines and questions with Stockfish and writes `learn/repertoire/coach/`.

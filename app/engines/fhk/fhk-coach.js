@@ -31,7 +31,7 @@ var FHKCoach = (function () {
   /* everything both commands need: the main search, the board, and the candidates with their course rules */
   function setup(d, S) {
     const pos = new E.Position(d.fen), prev = before(d.fens), ch = new Chess(d.fen), me = ch.turn(), a = C.fromChess(ch);
-    const told = d.quick && d.cmd === 'coach' && d.uci && pos.legalMoves().find(q => pos.uci(q) === d.uci), all = [];      // Horizon's book move: no search for another move first
+    const told = (d.quick || d.line) && d.cmd === 'coach' && d.uci && pos.legalMoves().find(q => pos.uci(q) === d.uci), all = [];      // the move of the chosen opening: no search for another move first
     let main = told ? Object.assign({ deep: all }, go(pos, S, { time: d.time, depth: d.depth, moves: [told], prev, onIter: z => all.push(z) })) : search(d, S, pos, prev);
     if (d.cmd === 'coach' && d.uci && pos.uci(main.move) !== d.uci) {   // the move is already played: that one is explained
       const m = pos.legalMoves().find(q => pos.uci(q) === d.uci), deep = []; if (m) main = Object.assign({ deep }, go(pos, S, { time: d.time, depth: d.depth, moves: [m], prev, onIter: z => deep.push(z) }));
