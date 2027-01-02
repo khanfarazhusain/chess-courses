@@ -54,7 +54,7 @@ def branches(ask, b, real, rep, side):
             s = b.san(chess.Move.from_uci(pv.split()[0])); r = next((r for r in rows if r[0] == s), None)
             if s != real and r: often.append(r)
         often = often[:2]
-    gift = sorted([r for r in rows if r not in often and r[5] >= 150 and ((r[4] or 0) >= .5 or r[6] >= .15)], key=lambda r: (-(r[4] or 0), -r[6]))[:1]
+    gift = sorted([r for r in rows if r not in often and (r[5] or 0) >= 150 and ((r[4] or 0) >= .5 or r[6] >= .15)], key=lambda r: (-(r[4] or 0), -r[6]))[:1]
     for r in often + gift:
         u, c = legal(b, [r[0], r[1]] + r[3][:3])
         if len(u) < 2 or u[0] in seen: continue
