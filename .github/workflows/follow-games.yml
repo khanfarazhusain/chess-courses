@@ -1,0 +1,36 @@
+name: Coach follows an opening (test games)
+# app/tools/opening_replies/follow_game.mjs: each coach plays whole games with a chosen opening. Starts when follow-run.txt (the opening ids) changes on a working branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['app/tools/opening_replies/follow-run.txt']
+permissions:
+  contents: read
+jobs:
+  ids:
+    runs-on: ubuntu-24.04
+    outputs: { list: '${{ steps.r.outputs.list }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "list=$(python3 -c "import json;print(json.dumps(open('app/tools/opening_replies/follow-run.txt').read().split()))")" >> $GITHUB_OUTPUT
+  game:
+    needs: ids
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix: { id: '${{ fromJSON(needs.ids.outputs.list) }}', coach: [adam2, fhk], mode: [free, main] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2; mkdir -p out
+          node app/tools/opening_replies/follow_game.mjs http://127.0.0.1:8000/app/ ${{ matrix.id }} ${{ matrix.coach }} ${{ matrix.mode }} out/${{ matrix.id }}-${{ matrix.coach }}-${{ matrix.mode }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'follow-${{ matrix.id }}-${{ matrix.coach }}-${{ matrix.mode }}', path: out }
